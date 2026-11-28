@@ -251,7 +251,6 @@
   .aprofundar-corpo h3 { margin-top: var(--espaco-4); }
   .historia .aprofundar { background: transparent; }
 
-
   /* Modo de leitura: Essencial ou Completo */
   .modo { margin-top: var(--espaco-5); }
   .modo-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-bottom: var(--espaco-2); }
@@ -272,6 +271,7 @@
   html.modo-completo .aprofundar:not(.fontes-bloco) .aprofundar-titulo { font-size: var(--tamanho-4); }
   html.modo-completo .aprofundar:not(.fontes-bloco) > .aprofundar-corpo { padding: 0; }
 
+
   /* Glossário: palavra difícil com explicação de um toque */
   .termo { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted var(--azul-medio); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .termo:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; border-radius: 4px; }
@@ -280,6 +280,16 @@
   .glossario strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
   .glossario p { margin: var(--espaco-2) 0 var(--espaco-4); }
   @media (min-width: 720px) { .glossario { bottom: var(--espaco-6); } }
+  .resumo-sub { margin: var(--espaco-5) 0 var(--espaco-2); font-size: var(--tamanho-3); }
+  .resumo-viavel { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--espaco-2); }
+  .resumo-viavel li { background: var(--verde-claro); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); font-size: var(--tamanho-2); }
+  .resumo-viavel b { display: block; color: var(--verde-escuro); }
+  /* Abrir tudo */
+  .abrir-tudo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); margin: var(--espaco-5) 0 var(--espaco-4); padding-top: var(--espaco-4); border-top: 2px dashed var(--azul-claro); }
+  .abrir-tudo-linha p { margin: 0; flex: 1 1 180px; font-size: var(--tamanho-2); color: var(--texto-suave); }
+  .abrir-tudo { font: inherit; font-weight: var(--peso-forte); cursor: pointer; border: 0; background: var(--azul); color: var(--branco); padding: 10px 18px; border-radius: var(--forma-pilula); min-height: 44px; display: inline-flex; align-items: center; gap: var(--espaco-2); }
+  .abrir-tudo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .abrir-tudo:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
 
   @media (prefers-reduced-motion: reduce) {
     .barra-divisao div { transition: none; }
@@ -311,22 +321,29 @@
     <span class="modo-rotulo" id="modo-rotulo">Como você quer ler?</span>
     <div class="modo-chave">
       <button type="button" data-modo="essencial" aria-pressed="true"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Essencial</b><small>a ideia · 10 min</small></button>
-      <button type="button" data-modo="completo" aria-pressed="false"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Completo</b><small>números e leis · 23 min</small></button>
+      <button type="button" data-modo="completo" aria-pressed="false"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Completo</b><small>números e leis · 27 min</small></button>
     </div>
     <p class="modo-nota" id="modo-nota" aria-live="polite">Só a ideia central. Os números, as regras e as leis ficam no modo Completo.</p>
   </div>
 
-  <!-- EM 1 MINUTO -->
-  <section class="resumo" aria-labelledby="resumo-titulo">
-    <span class="ato">Em 1 minuto</span>
-    <h2 id="resumo-titulo">A ideia em quatro passos</h2>
+  <!-- EM 2 MINUTOS -->
+  <section class="resumo" id="resumo" aria-labelledby="resumo-titulo">
+    <span class="ato">Em 2 minutos</span>
+    <h2 id="resumo-titulo">A ideia, e por que ela fica de pé</h2>
     <ol class="resumo-passos">
       <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a4 4 0 0 1 8 0v2M12 12v3"/></svg></span><div><strong>Hoje o dinheiro grande fica parado</strong><p class="frases">Quem tem muito patrimônio quase não vende ações. Pega empréstimo usando elas como garantia, e esse dinheiro não vira emprego aqui.</p></div></li>
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7l8 4v10zM7 21v-3M12 21v-3M17 21v-3"/></svg></span><div><strong>O FSRI leva esse dinheiro para a indústria</strong><p class="frases">O investidor põe dinheiro em empresas brasileiras de tecnologia e indústria. Elas são escolhidas numa banca pública, transmitida ao vivo.</p></div></li>
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><strong>O risco é dividido</strong><p class="frases">Se a empresa quebrar, um seguro cobre parte do prejuízo. Quem fica 5 anos ganha desconto no imposto de renda na parte que foi para a indústria.</p></div></li>
+      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7l8 4v10zM7 21v-3M12 21v-3M17 21v-3"/></svg></span><div><strong>O FSRI leva esse dinheiro para a indústria</strong><p class="frases">O investidor põe dinheiro em empresas brasileiras de tecnologia e indústria. Elas são escolhidas numa banca pública, transmitida ao vivo, e recebem o dinheiro aos poucos, por meta cumprida.</p></div></li>
+      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><strong>O risco é dividido</strong><p class="frases">Se a empresa quebrar, um seguro cobre parte do prejuízo. Quem fica 5 anos ganha desconto no imposto de renda na parte que foi para indústria e tecnologia de ponta.</p></div></li>
       <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l5-6 4 3 7-9"/><path d="M15 8h5v5"/></svg></span><div><strong>Se der certo, o país ganha junto</strong><p class="frases">Fábrica nova contrata e paga imposto. O governo arrecada mais sem criar imposto novo.</p></div></li>
     </ol>
-    <p class="resumo-nota">Quer ir direto a um ponto?</p>
+    <h3 class="resumo-sub">Por que dá para fazer</h3>
+    <ul class="resumo-viavel">
+      <li><b>Começa sem lei nova.</b> O BNDES e a Finep já podem entrar como cotistas de um fundo assim, com as regras que a CVM já tem.</li>
+      <li><b>O custo tem teto.</b> O desconto no imposto começa limitado a R$&nbsp;1 bilhão por ano, fixado no orçamento.</li>
+      <li><b>O incentivo vai só para a indústria.</b> O lucro de aplicativo e de moradia paga o imposto de sempre.</li>
+      <li><b>O seguro tem fim.</b> Ele sai de um fundo fechado. Acabou o dinheiro, acabam as coberturas novas.</li>
+    </ul>
+    
     <nav class="atalhos" aria-label="Ir direto para">
       <a href="#regras">As regras</a><a href="#faixas">Riscos e seguro</a><a href="#retorno">Quanto rende</a><a href="#criticas">Críticas</a><a href="#roteiro">Leis</a><a href="#simulador">Simulador</a>
     </nav>
@@ -394,7 +411,7 @@
     <ol class="fluxo">
       <li><span class="n">1</span><div><strong>O dinheiro sai do investidor</strong>Do próprio bolso, ou de um empréstimo com as ações como garantia.</div></li>
       <li><span class="n">2</span><div><strong>Vai para empresas aprovadas</strong>Projetos escolhidos numa <button class="termo" type="button" popovertarget="g-banca">banca pública</button> do FSRI.</div></li>
-      <li><span class="n">3</span><div><strong>Parte do imposto vira investimento</strong>Por 5 anos, a parte aplicada em indústria e tecnologia de ponta <button class="termo" type="button" popovertarget="g-faixas">(Faixas 2 e 3)</button> abate parte do imposto de renda. Depois, o lucro sai sem imposto.</div></li>
+      <li><span class="n">3</span><div><strong>Parte do imposto vira investimento</strong>Por 5 anos, a parte aplicada em indústria e tecnologia de ponta (<button class="termo" type="button" popovertarget="g-faixas">Faixas 2 e 3</button>) abate parte do imposto de renda. Depois, o lucro dessa parte sai sem imposto.</div></li>
       <li><span class="n">4</span><div><strong>O investidor sai</strong>A empresa abre capital na <button class="termo" type="button" popovertarget="g-b3">bolsa</button> ou é vendida. Ele vende a parte dele e, se pegou empréstimo, quita.</div></li>
     </ol>
 
@@ -465,7 +482,7 @@
     </details>
 
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Todas as regras do incentivo</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 2 min</span><span class="aprofundar-titulo">Todas as regras do incentivo</span></span></summary>
       <div class="aprofundar-corpo">
     <div class="cartao regras" id="regras">
       <h3>As regras, numa olhada só</h3>
@@ -477,15 +494,15 @@
             <li>No mínimo 15% na Faixa 3, de tecnologia de ponta.</li>
             <li>No máximo 20% em moradia.</li>
             <li>Pelo menos 5 anos investido.</li>
-            <li>Nada de concorrente ou fornecedor das suas empresas.</li>
+            <li>Nada de concorrente ou fornecedor das suas empresas, nem empresa de parente ou sócio.</li>
             <li>Mostrar quem é o dono final. Fundo ou empresa no exterior que esconde quem manda fica de fora.</li>
           </ul>
         </div>
         <div>
           <strong>O que o investidor ganha</strong>
           <ul>
-            <li><b>Desconto no imposto de renda:</b> 2% por ano da parte nas Faixas 2 e 3, por 5 anos, até metade do imposto de renda do ano. O país todo tem um teto de desconto por ano, definido no orçamento.</li>
-            <li><b>Lucro isento</b> depois de 5 anos, fora do imposto mínimo, como a LCA.</li>
+            <li><b>Desconto no imposto de renda:</b> 2% por ano da parte nas Faixas 2 e 3, por 5 anos, até metade do imposto de renda do ano. Só conta o dinheiro que a empresa já recebeu depois de cada meta auditada. O país todo tem um teto de desconto por ano, definido no orçamento. A proposta começa com R$&nbsp;1 bilhão por ano, o bastante para o desconto de até R$&nbsp;50 bilhões investidos nas Faixas 2 e 3.</li>
+            <li><b>Lucro isento</b> depois de 5 anos, fora do imposto mínimo, como a LCA, só na parte das Faixas 2 e 3. O lucro da Faixa 1 e da moradia paga o imposto de sempre.</li>
             <li><b>Seguro</b> de 20%, 35% ou 50% da perda, conforme a faixa, em falência auditada, pago por um fundo garantidor com teto.</li>
           </ul>
         </div>
@@ -568,7 +585,7 @@
       <div class="cartao aplicacao"><strong>Fundo imobiliário</strong><span class="risco medio">Risco médio</span><dl><dt>Imposto</dt><dd>Rendimento isento, se o fundo é da bolsa, tem pelo menos 100 cotistas e você tem menos de 10% das cotas. Na venda, 20% sobre o ganho</dd><dt>Imposto mínimo</dt><dd>Fica de fora</dd><dt>2021 a 2025</dt><dd><b>R$ 132</b> (IFIX)</dd></dl></div>
       <div class="cartao aplicacao"><strong>Ações na bolsa</strong><span class="risco alto">Risco alto</span><dl><dt>Imposto</dt><dd>15% sobre o ganho na venda. Se uma empresa paga mais de R$ 50 mil de dividendo no mês, retém 10% do total</dd><dt>Imposto mínimo</dt><dd>Entra</dd><dt>2021 a 2025</dt><dd><b>R$ 135</b> (Ibovespa)</dd></dl></div>
       <div class="cartao aplicacao"><strong>Fundos que compram parte de empresas</strong><span class="risco alto">Risco alto</span><dl><dt>Imposto</dt><dd>15% sobre o lucro</dd><dt>Imposto mínimo</dt><dd>Entra</dd><dt>Histórico</dt><dd><b>1,1 vez</b> o CDI (1994 a 2022)</dd></dl></div>
-      <div class="cartao aplicacao fsri"><strong>FSRI (proposta)</strong><span class="risco alto">Risco alto, com seguro</span><dl><dt>Imposto</dt><dd>Desconto no imposto de renda por 5 anos, na parte das Faixas 2 e 3. Depois, lucro isento</dd><dt>Imposto mínimo</dt><dd>O lucro fica de fora depois de 5 anos</dd><dt>2021 a 2025</dt><dd>Ainda não existe</dd></dl></div>
+      <div class="cartao aplicacao fsri"><strong>FSRI (proposta)</strong><span class="risco alto">Risco alto, com seguro</span><dl><dt>Imposto</dt><dd>Desconto no imposto de renda por 5 anos, na parte das Faixas 2 e 3. Depois, lucro dessa parte isento</dd><dt>Imposto mínimo</dt><dd>O lucro das Faixas 2 e 3 fica de fora depois de 5 anos</dd><dt>2021 a 2025</dt><dd>Ainda não existe</dd></dl></div>
     </div>
     <p class="pequeno suave">Inflação no período: 33% (IPCA, IBGE). Índices da B3 compilados pela Monte Bravo com dados da Bloomberg (janeiro de 2026). Impostos: Leis 11.033, de 2004, 12.431, de 2011, e 15.270, de 2025.</p>
       </div>
@@ -622,7 +639,7 @@
         <li class="cena">
           <span class="quando">Etapa 1 · Maratona nacional de inovação</span>
           <h3>O desafio é publicado</h3>
-          <p>O governo publica um problema concreto: sensores hospitalares nacionais. Uma engenheira, um técnico de enfermagem e um programador se inscrevem.</p>
+          <p>O governo publica um problema concreto, ligado às missões da Nova Indústria Brasil, a política industrial do governo federal: sensores hospitalares nacionais. Uma engenheira, um técnico de enfermagem e um programador se inscrevem.</p>
         </li>
         <li class="cena">
           <span class="quando">Etapa 2 · Aceleração · 4 meses</span>
@@ -666,6 +683,7 @@
       <div class="quadro bom"><b>A multa</b><p>Comprovada a infração, a multa vai até 20% do faturamento no setor (art. 37).</p></div>
     </div>
     <p>O que é novo, e precisa de lei: prazo curto para casos de plataforma digital e o acesso do CADE a dados de nota fiscal e Pix, com sigilo. A regra vale para qualquer empresa, brasileira ou estrangeira.</p>
+    <p>O caminho rápido só vale contra quem tem 20% ou mais do mercado. É a partir daí que a lei presume posição dominante (art. 36, § 2º). Plataforma nova que dá cupom para crescer fica fora dele.</p>
       </div>
     </details>
 
@@ -720,7 +738,8 @@
     <details class="critica">
       <summary>O desconto no imposto é dinheiro que o governo deixa de arrecadar.</summary>
       <div class="resposta">
-        <p>Por isso tem dois tetos. Para cada pessoa: 2% por ano da parte nas Faixas 2 e 3, até metade do imposto de renda do ano. Para o país: um valor por ano fixado no orçamento, como pede a Lei de Responsabilidade Fiscal (art. 14).</p>
+        <p>Por isso tem dois tetos. Para cada pessoa: 2% por ano da parte nas Faixas 2 e 3, até metade do imposto de renda do ano. Para o país: um valor por ano fixado no orçamento, começando com R$&nbsp;1 bilhão, como pede a Lei de Responsabilidade Fiscal (art. 14).</p>
+        <p>A ideia não é nova. A Lei do Bem (Lei 11.196, de 2005) já deixa a empresa abater do imposto o que gasta com pesquisa. O FSRI leva a mesma lógica para quem financia a pesquisa de outra empresa.</p>
         <p>Quem sai antes de 5 anos devolve.</p>
       </div>
     </details>
@@ -742,6 +761,14 @@
     </details>
 
     <details class="critica">
+      <summary>Na Fase 1, o banco público vai pagar o prejuízo do investidor rico?</summary>
+      <div class="resposta">
+        <p>O BNDES entra como cotista, fiscalizado pela CVM, e só perde até o tamanho da própria cota. Em troca, fica com parte do ganho.</p>
+        <p>Sem essa proteção, o dinheiro privado não entra em chip e biotecnologia com o CDI acima de 13% ao ano. Com ela, cada R$&nbsp;1 público atrai de R$&nbsp;1 a R$&nbsp;4 privados, conforme a faixa.</p>
+      </div>
+    </details>
+
+    <details class="critica">
       <summary>Vai virar cabide para os mesmos grupos de sempre.</summary>
       <div class="resposta">
         <p>A seleção é aberta, a banca é transmitida ao vivo e o dinheiro sai por metas auditadas.</p>
@@ -750,10 +777,18 @@
     </details>
 
     <details class="critica">
+      <summary>E se a empresa ficar parada só para o investidor ganhar o desconto?</summary>
+      <div class="resposta">
+        <p>O desconto só conta o dinheiro que a empresa recebeu depois de cumprir cada meta auditada. Dinheiro parado no caixa não dá desconto.</p>
+        <p>E empresa de parente, sócio, concorrente ou fornecedor fica de fora.</p>
+      </div>
+    </details>
+
+    <details class="critica">
       <summary>Punir quem vende barato afasta empresa estrangeira.</summary>
       <div class="resposta">
         <p>A regra já existe na lei de concorrência e vale para qualquer empresa, brasileira ou estrangeira.</p>
-        <p>Só pune quem vende abaixo do custo para quebrar concorrente, depois de processo com direito de defesa. Preço baixo com lucro continua liberado.</p>
+        <p>Só pune quem vende abaixo do custo para quebrar concorrente, depois de processo com direito de defesa. Preço baixo com lucro continua liberado, e o caminho rápido só vale contra quem tem 20% ou mais do mercado.</p>
       </div>
     </details>
 
@@ -800,7 +835,7 @@
     <h2>Começa sem lei nova, cresce com lei</h2>
     <p>O núcleo do FSRI, a carteira mista e a seleção pública, pode ser testado com o que já existe. O incentivo no imposto vem depois, com lei.</p>
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 2 min</span><span class="aprofundar-titulo">O que entra em cada fase</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 3 min</span><span class="aprofundar-titulo">O que entra em cada fase</span></span></summary>
       <div class="aprofundar-corpo">
     <div class="esferas">
       <div class="cartao">
@@ -808,7 +843,9 @@
         <p>O BNDES já escolhe fundos por chamada pública e entra como cotista. Em 2025 e 2026, abriu chamadas para startups, inteligência artificial, saúde e transição energética. A Fase 1 usa o mesmo caminho:</p>
         <ul>
           <li>uma chamada para um fundo de carteira mista, com Faixa 1 e Faixa 3, com BNDES e Finep como cotistas;</li>
-          <li>maratona de inovação, banca ao vivo e dinheiro por metas como regras do fundo;</li>
+          <li>a cota do BNDES e da Finep perde primeiro: até 20%, 35% ou 50% da perda, conforme a faixa, como o seguro da Fase 2. Para isso, a cota pública é 20%, 35% ou 50% do dinheiro de cada faixa: cada R$&nbsp;1 público atrai R$&nbsp;4, R$&nbsp;1,86 ou R$&nbsp;1 privado. Em troca, fica com 10% a 15% do ganho acima do CDI. As regras da CVM já permitem cotas com direitos diferentes no mesmo fundo (Resolução CVM 175, de 2022);</li>
+          <li>empresas que já faturam, sobretudo da Faixa 2, podem emitir debênture incentivada, um título isento de imposto para pessoa física, que já vale para projetos de pesquisa e inovação em saúde, transformação digital, energia e aeroespacial (Decreto 11.964, de 2024, art. 7º). Debênture paga juros, então serve para quem tem receita. A startup da Faixa 3 fica no fundo, com a cota pública;</li>
+          <li>maratona de inovação, com desafios ligados às missões da Nova Indústria Brasil e consulta pública, banca ao vivo e dinheiro por metas como regras do fundo;</li>
           <li>Goiás entra com um fundo estadual e compras públicas de inovação (Marco Legal das Startups).</li>
         </ul>
         <p class="pequeno suave">O fundo da Fase 1 continua um fundo comum até o fim. O seguro da Fase 2 só vale para aportes feitos depois da lei, e nada da Fase 1 passa para a carteira segurada.</p>
@@ -817,11 +854,11 @@
         <span class="selo azul">Fase 2 · Lei federal</span>
         <p>Um projeto de lei que cria o FSRI e muda a lei do imposto de renda (Lei 9.250, inclusive o art. 16-A do imposto mínimo), com o custo para o governo estimado e um teto por ano. Ele define:</p>
         <ul>
-          <li>o desconto no imposto de renda, só na parte das Faixas 2 e 3 e com teto anual no orçamento, e a isenção do lucro depois de 5 anos, só para aporte que cumpre as regras;</li>
+          <li>o desconto no imposto de renda, só na parte das Faixas 2 e 3, sobre o dinheiro liberado por meta auditada e com teto anual no orçamento, e a isenção do lucro das Faixas 2 e 3 depois de 5 anos, só para aporte que cumpre as regras;</li>
           <li>o seguro via BNDES e Finep, pago por um fundo garantidor fechado, com teto por faixa;</li>
           <li>as auditorias pagas pela taxa de administração do próprio fundo, sem tributo novo;</li>
           <li>a regra do imposto sobre fortuna: se ele for criado, o aporte conta como pagamento;</li>
-          <li>o caminho rápido no CADE para plataformas digitais, com acesso a nota fiscal e Pix;</li>
+          <li>o caminho rápido no CADE para plataformas digitais, contra quem tem 20% ou mais do mercado, com acesso a nota fiscal e Pix;</li>
           <li>a exigência do dono final para entrar no fundo.</li>
         </ul>
       </div>
@@ -855,7 +892,7 @@
 
   <section class="capitulo">
     <details class="aprofundar fontes-bloco">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">17 fontes oficiais</span><span class="aprofundar-titulo">Fontes e referências</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">22 fontes oficiais e estudos</span><span class="aprofundar-titulo">Fontes e referências</span></span></summary>
       <div class="aprofundar-corpo">
     <ul class="fontes">
       <li>Proposta de Política Pública: Fundo Soberano de Reindustrialização e Inovação (FSRI), documento de trabalho, 2026. Os percentuais, prazos e valores da proposta vêm dela e são parâmetros propostos, não dados medidos. Isso vale também para o desconto de 2% ao ano no imposto de renda. A exceção são os números de aplicações e fundos que já existem, no capítulo 5.</li>
@@ -865,6 +902,10 @@
       <li><a href="https://www.gov.br/pt-br/servicos/informar-beneficiario-final-a-receita-federal">Informar beneficiário final à Receita Federal</a>, serviço do gov.br para empresas e fundos, inclusive estrangeiros.</li>
       <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm">Lei nº 14.754, de 12 de dezembro de 2023</a>, que tributa todo ano o lucro de empresas no exterior controladas por pessoas físicas residentes no Brasil (Planalto).</li>
       <li><a href="https://www.bndes.gov.br/wps/portal/site/home/mercado-de-capitais/fundos-de-investimentos/chamadas-publicas-para-selecao-de-fundos">Chamadas públicas para seleção de fundos, BNDES</a>: FIP Conexões Startups 2026, FIP IA 2026, FIP Complexo da Saúde 2025 e FIP Transição Energética 2025.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d11964.htm">Decreto nº 11.964, de 26 de março de 2024</a>, art. 7º: debêntures incentivadas da Lei 12.431 também para projetos intensivos em pesquisa, desenvolvimento e inovação em transição energética, transformação ecológica, transformação digital, complexo industrial da saúde e complexo aeroespacial e de defesa (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11196.htm">Lei nº 11.196, de 21 de novembro de 2005</a>, a Lei do Bem: incentivo no imposto para empresas que gastam com pesquisa e inovação (Planalto).</li>
+      <li><a href="https://www.gov.br/mdic/pt-br/assuntos/nova-industria-brasil">Nova Indústria Brasil</a>, política industrial com missões aprovadas pelo Conselho Nacional de Desenvolvimento Industrial (CNDI), MDIC, 2024.</li>
+      <li><a href="https://conteudo.cvm.gov.br/legislacao/resolucoes/resol175.html">Resolução CVM nº 175, de 23 de dezembro de 2022</a>, regras dos fundos de investimento, inclusive classes de cotas com direitos diferentes (CVM).</li>
       <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm">Lei Complementar nº 182, de 1º de junho de 2021</a>, o Marco Legal das Startups (Planalto).</li>
       <li><a href="https://spectrainvest.com/en/estudo/performance-of-brazilian-private-equity-and-venture-capital-funds-1994-2022-2/">Performance of Brazilian Private Equity and Venture Capital Funds (1994-2022)</a>, Insper, Spectra Investments e ABVCAP, dados até dezembro de 2022 (em inglês). Fonte dos números de fundos do capítulo 5.</li>
       <li><a href="https://www.montebravo.com.br/wp-content/uploads/2025/12/Tabela-Periodica-Monte-Bravo-Janeiro-2026.pdf">Tabela periódica de retornos</a>, Monte Bravo, com dados da Bloomberg até 31/12/2025: CDI, Ibovespa e IFIX (índices da B3) e IPCA (IBGE) de 2021 a 2025.</li>
