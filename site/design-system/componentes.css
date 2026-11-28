@@ -36,6 +36,9 @@ a {
 a:hover, a:focus-visible { text-decoration-color: currentColor; }
 a:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 4px; }
 .link-seta { text-decoration: none; font-weight: var(--peso-forte); }
+/* Link de voltar ("← Propostas"): seta desenhada, centrada na altura do texto. */
+a:has(> .seta-voltar) { display: inline-flex; align-items: center; gap: .35em; }
+.seta-voltar { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .link-seta:hover, .link-seta:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 a.cartao { display: block; text-decoration: none; color: inherit; transition: transform .15s; }
 a.cartao:hover { transform: translateY(-3px); }
