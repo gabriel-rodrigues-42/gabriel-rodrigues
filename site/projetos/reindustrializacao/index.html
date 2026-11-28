@@ -175,11 +175,12 @@
   .cena p + p { margin-top: var(--espaco-2); }
 
   /* Predação: antes e depois */
-  .linha-tempo { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .linha-tempo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
   .quadro { background: var(--areia); border-radius: var(--forma-opcao); padding: var(--espaco-4); }
   .quadro b { display: block; color: var(--azul); margin-bottom: var(--espaco-1); }
   .quadro p { margin: 0; font-size: var(--tamanho-2); }
   .quadro.bom { background: var(--verde-claro); }
+  .linha-tempo + p { margin-top: var(--espaco-4); }
   @media (max-width: 600px) { .linha-tempo { grid-template-columns: 1fr; } }
   .seta-baixo { text-align: center; font-size: var(--tamanho-5); color: var(--verde); line-height: 1; margin: var(--espaco-4) 0; }
 
@@ -279,9 +280,16 @@
         <strong>O que o FSRI faz diferente</strong>
         <ul>
           <li>Não pune o patrimônio parado. Dá um motivo para ele trabalhar aqui.</li>
-          <li>Usa o mesmo empréstimo que já existe, só que apontado para indústria nova.</li>
+          <li>Aceita o mesmo empréstimo que já existe, ou dinheiro, apontado para indústria nova.</li>
         </ul>
       </div>
+    </div>
+
+    <div class="pior-caso" id="fortuna">
+      <h3>E se vier o imposto sobre fortuna?</h3>
+      <p>A Constituição prevê um imposto sobre grandes fortunas desde 1988 (art. 153, VII). Ele nunca foi criado, porque depende de uma lei complementar que o Congresso não aprovou.</p>
+      <p>Se um dia ele vier, o FSRI propõe uma regra. Cada R$ 1 investido no fundo naquele ano vale R$ 1 a menos desse imposto. O dinheiro precisa ficar 5 anos, e quem sai antes paga o imposto com correção.</p>
+      <p>A pessoa escolhe: paga o imposto ou põe o dinheiro para trabalhar aqui.</p>
     </div>
   </section>
 
@@ -291,12 +299,12 @@
   <section class="capitulo revelar" style="margin-top: 0">
     <span class="ato">Capítulo 3 · A virada</span>
     <h2>O caminho do dinheiro</h2>
-    <p>O investidor continua pegando crédito com as ações como garantia. Só muda o destino do dinheiro.</p>
+    <p>Quem já pega crédito dando ações como garantia pode continuar assim. Quem prefere aplica dinheiro. Só muda o destino.</p>
     <ol class="fluxo">
-      <li><span class="n">1</span><div><strong>O crédito sai do banco</strong>Com as ações do investidor como garantia.</div></li>
+      <li><span class="n">1</span><div><strong>O dinheiro sai do investidor</strong>Do próprio bolso, ou de um empréstimo com as ações como garantia.</div></li>
       <li><span class="n">2</span><div><strong>Vai para empresas aprovadas</strong>Projetos escolhidos numa banca pública do FSRI.</div></li>
       <li><span class="n">3</span><div><strong>Parte do imposto vira investimento</strong>Por 5 anos, o aporte abate parte do imposto de renda. Depois, o lucro sai sem imposto.</div></li>
-      <li><span class="n">4</span><div><strong>O investidor sai</strong>A empresa abre capital na bolsa (B3) ou é vendida. Ele vende a parte dele e quita o empréstimo.</div></li>
+      <li><span class="n">4</span><div><strong>O investidor sai</strong>A empresa abre capital na bolsa (B3) ou é vendida. Ele vende a parte dele e, se pegou empréstimo, quita.</div></li>
     </ol>
 
     <p>As faixas de risco e as regras do incentivo vêm no próximo capítulo.</p>
@@ -370,6 +378,7 @@
             <li>No mínimo 15% na Faixa 3, de tecnologia de ponta.</li>
             <li>Pelo menos 5 anos investido.</li>
             <li>Nada de concorrente ou fornecedor das suas empresas.</li>
+            <li>Mostrar quem é o dono final. Fundo ou empresa no exterior que esconde quem manda fica de fora.</li>
           </ul>
         </div>
         <div>
@@ -381,7 +390,7 @@
           </ul>
         </div>
       </div>
-      <p class="pequeno suave">Quem sai antes de 5 anos devolve o desconto. As ações dadas como garantia seguem o imposto de sempre.</p>
+      <p class="pequeno suave">Quem sai antes de 5 anos devolve o desconto. O aporte pode ser em dinheiro ou com empréstimo. As ações dadas como garantia seguem o imposto de sempre.</p>
     </div>
 
     <h3 class="subtitulo">Se o projeto quebrar, quem paga?</h3>
@@ -413,7 +422,7 @@
 
     <h3 class="subtitulo">Quem entra</h3>
     <div class="saidas">
-      <div class="cartao saida"><strong>Patrimônio grande</strong><p>Já pega crédito dando ações como garantia e paga o imposto mínimo. Se o projeto quebrar, a dívida com o banco continua. O empréstimo paga IOF, até 3,38% do valor na contratação (Decreto 6.306, de 2007). E se as ações da garantia caírem muito, o banco pede mais garantia ou vende parte delas.</p></div>
+      <div class="cartao saida"><strong>Patrimônio grande</strong><p>Aplica dinheiro ou pega crédito dando ações como garantia. Quem escolhe o empréstimo corre dois riscos a mais. Se o projeto quebrar, a dívida com o banco continua. E se as ações da garantia caírem muito, o banco pede mais garantia ou vende parte delas. O empréstimo ainda paga IOF, até 3,38% do valor na contratação (Decreto 6.306, de 2007).</p></div>
       <div class="cartao saida"><strong>Patrimônio menor</strong><p>Compra cotas com teto de R$ 20 mil por ano, como a CVM já faz com startups (Resolução CVM 88, de 2022).</p></div>
     </div>
     <p>O investidor escolhe as empresas entre as aprovadas, ou compra uma carteira pronta, feita por um gestor fiscalizado pela CVM, que cuida do mercado de ações. Ele recebe quando a empresa divide lucro, abre capital na B3 ou é vendida.</p>
@@ -513,12 +522,15 @@
     <span class="ato">Capítulo 7 · Concorrência justa</span>
     <h2>Quando o gigante vende abaixo do custo</h2>
     <p>Plataforma brasileira nova costuma quebrar por um jogo conhecido. Uma gigante cobra abaixo do custo por anos, as concorrentes fecham, e depois vêm o monopólio e as taxas altas.</p>
-    <h3>O antídoto: uma defesa automática</h3>
+    <p>Isso já é proibido. Vender abaixo do custo, sem justificativa, é infração contra a concorrência (Lei 12.529, de 2011, art. 36). Mas, se o processo demora, a concorrente pequena fecha antes do fim.</p>
+    <h3>A proposta: um caminho rápido no CADE</h3>
     <div class="linha-tempo">
-      <div class="quadro bom"><b>O CADE enxerga</b><p>O órgão que fiscaliza a concorrência cruza nota fiscal e Pix para acompanhar preços e margens de cada setor, em cada cidade.</p></div>
-      <div class="quadro bom"><b>A taxa dispara</b><p>Quem vende abaixo do custo para quebrar concorrente paga a CIDE-Concorrencial, uma contribuição nova, naquela cidade.</p></div>
-      <div class="quadro bom"><b>O jogo se equilibra</b><p>O dinheiro arrecadado baixa as taxas da plataforma nacional atacada.</p></div>
+      <div class="quadro bom"><b>A denúncia</b><p>A plataforma atacada leva o caso ao CADE, o órgão que fiscaliza a concorrência.</p></div>
+      <div class="quadro bom"><b>A prova</b><p>O CADE cruza nota fiscal e Pix daquela cidade para ver se o preço fica abaixo do custo.</p></div>
+      <div class="quadro bom"><b>A ordem para parar</b><p>Com prova forte, o CADE manda suspender a prática na hora (art. 84). A empresa pode se defender.</p></div>
+      <div class="quadro bom"><b>A multa</b><p>Comprovada a infração, a multa vai até 20% do faturamento no setor (art. 37).</p></div>
     </div>
+    <p>O que é novo, e precisa de lei: prazo curto para casos de plataforma digital e o acesso do CADE a dados de nota fiscal e Pix, com sigilo. A regra vale para qualquer empresa, brasileira ou estrangeira.</p>
 
     <h3 class="subtitulo">Quem ganha</h3>
     <p>As plataformas da Faixa 1 nascem ligadas ao Gov.br e ao Pix. Isso baixa o custo de cada cliente e deixa cobrar taxas menores. Um exemplo que já existe é o <a href="/projetos/galera-club/">galera.club</a>.</p>
@@ -564,6 +576,7 @@
       <div class="resposta">
         <p>Hoje o rico já tem papéis isentos sem dar nada em troca: LCI, LCA, debênture incentivada e fundo imobiliário ficam fora do imposto mínimo (Lei 15.270, de 2025).</p>
         <p>O FSRI só dá desconto se o dinheiro virar fábrica, patente ou plataforma aqui, por 5 anos.</p>
+        <p>E, se um dia vier o <a href="#fortuna">imposto sobre fortuna</a>, a regra é simples: ou paga, ou investe aqui por 5 anos.</p>
       </div>
     </details>
 
@@ -592,10 +605,26 @@
     </details>
 
     <details class="critica">
-      <summary>Taxa automática sobre empresa estrangeira afasta investimento.</summary>
+      <summary>Punir quem vende barato afasta empresa estrangeira.</summary>
       <div class="resposta">
-        <p>A CIDE-Concorrencial não olha a origem da empresa.</p>
-        <p>Só incide em quem vende abaixo do custo para quebrar concorrente, e só naquela cidade.</p>
+        <p>A regra já existe na lei de concorrência e vale para qualquer empresa, brasileira ou estrangeira.</p>
+        <p>Só pune quem vende abaixo do custo para quebrar concorrente, depois de processo com direito de defesa. Preço baixo com lucro continua liberado.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>E quem esconde o dinheiro em empresa de fachada?</summary>
+      <div class="resposta">
+        <p>Fica de fora. Só entra no FSRI quem mostra o dono final, como a Receita já pede no cadastro de empresas.</p>
+        <p>E o lucro de empresa no exterior controlada por brasileiro já paga imposto todo ano (Lei 14.754, de 2023).</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>Isso vai ficar parado esperando o Congresso.</summary>
+      <div class="resposta">
+        <p>A primeira fase não precisa de lei nova. O BNDES já escolhe fundos por chamada pública e entra como cotista.</p>
+        <p>Dá para testar agora a carteira com Faixa 1 e Faixa 3, a maratona e a banca. O desconto no imposto vem na segunda fase, com lei. Veja o <a href="#roteiro">capítulo 10</a>.</p>
       </div>
     </details>
 
@@ -621,23 +650,35 @@
   </section>
 
   <!-- LEI -->
-  <section class="capitulo revelar">
+  <section class="capitulo revelar" id="roteiro">
     <span class="ato">Capítulo 10 · Como sai do papel</span>
-    <h2>O roteiro para virar lei</h2>
+    <h2>Começa sem lei nova, cresce com lei</h2>
+    <p>O núcleo do FSRI, a carteira mista e a seleção pública, pode ser testado com o que já existe. O incentivo no imposto vem depois, com lei.</p>
     <div class="esferas">
       <div class="cartao">
-        <span class="selo azul">Federal · Câmara dos Deputados</span>
+        <span class="selo">Fase 1 · Sem lei nova</span>
+        <p>O BNDES já escolhe fundos por chamada pública e entra como cotista. Em 2025 e 2026, abriu chamadas para startups, inteligência artificial, saúde e transição energética. A Fase 1 usa o mesmo caminho:</p>
+        <ul>
+          <li>uma chamada para um fundo de carteira mista, com Faixa 1 e Faixa 3, com BNDES e Finep como cotistas;</li>
+          <li>maratona de inovação, banca ao vivo e dinheiro por metas como regras do fundo;</li>
+          <li>Goiás entra com um fundo estadual e compras públicas de inovação (Marco Legal das Startups).</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <span class="selo azul">Fase 2 · Lei federal</span>
         <p>Um projeto de lei que cria o FSRI e muda a lei do imposto de renda (Lei 9.250, inclusive o art. 16-A do imposto mínimo), com o custo para o governo estimado e um teto por ano. Ele define:</p>
         <ul>
           <li>o desconto no imposto de renda e a isenção do lucro depois de 5 anos, só para aporte que cumpre as regras;</li>
           <li>o seguro via BNDES e Finep, com teto por faixa;</li>
-          <li>o gatilho da CIDE-Concorrencial dentro do Sistema Brasileiro de Defesa da Concorrência (Lei nº 12.529/2011).</li>
+          <li>a regra do imposto sobre fortuna: se ele for criado, o aporte conta como pagamento;</li>
+          <li>o caminho rápido no CADE para plataformas digitais, com acesso a nota fiscal e Pix;</li>
+          <li>a exigência do dono final para entrar no fundo.</li>
         </ul>
       </div>
       <div class="cartao">
-        <span class="selo">Estadual · Assembleia Legislativa de Goiás</span>
+        <span class="selo">Fase 2 · Lei de Goiás</span>
         <ul>
-          <li>Fundo Estadual de Co-investimento e Inovação Industrial, como braço regional;</li>
+          <li>Fundo Estadual de Co-investimento e Inovação Industrial, como braço regional permanente;</li>
           <li>regras para o Estado comprar soluções inovadoras;</li>
           <li>Circuito Goiano de Hackathons Industriais, com FAPEG, UFG e setor produtivo.</li>
         </ul>
@@ -663,7 +704,11 @@
     <h3>Fontes e referências</h3>
     <ul class="fontes">
       <li>Proposta de Política Pública: Fundo Soberano de Reindustrialização e Inovação (FSRI), documento de trabalho, 2026. Os percentuais, prazos e valores da proposta vêm dela e são parâmetros propostos, não dados medidos. Isso vale também para o desconto de 2% ao ano no imposto de renda. A exceção são os números de aplicações e fundos que já existem, no capítulo 5.</li>
-      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12529.htm">Lei nº 12.529, de 30 de novembro de 2011</a>, que estrutura o Sistema Brasileiro de Defesa da Concorrência (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12529.htm">Lei nº 12.529, de 30 de novembro de 2011</a>, que estrutura o Sistema Brasileiro de Defesa da Concorrência: art. 36 (vender abaixo do custo sem justificativa é infração), art. 37 (multa de 0,1% a 20% do faturamento) e art. 84 (medida preventiva) (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Constituição Federal de 1988</a>, art. 153, VII: imposto sobre grandes fortunas, nos termos de lei complementar, que nunca foi aprovada (Planalto).</li>
+      <li><a href="https://www.gov.br/pt-br/servicos/informar-beneficiario-final-a-receita-federal">Informar beneficiário final à Receita Federal</a>, serviço do gov.br para empresas e fundos, inclusive estrangeiros.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm">Lei nº 14.754, de 12 de dezembro de 2023</a>, que tributa todo ano o lucro de empresas no exterior controladas por pessoas físicas residentes no Brasil (Planalto).</li>
+      <li><a href="https://www.bndes.gov.br/wps/portal/site/home/mercado-de-capitais/fundos-de-investimentos/chamadas-publicas-para-selecao-de-fundos">Chamadas públicas para seleção de fundos, BNDES</a>: FIP Conexões Startups 2026, FIP IA 2026, FIP Complexo da Saúde 2025 e FIP Transição Energética 2025.</li>
       <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm">Lei Complementar nº 182, de 1º de junho de 2021</a>, o Marco Legal das Startups (Planalto).</li>
       <li><a href="https://spectrainvest.com/en/estudo/performance-of-brazilian-private-equity-and-venture-capital-funds-1994-2022-2/">Performance of Brazilian Private Equity and Venture Capital Funds (1994-2022)</a>, Insper, Spectra Investments e ABVCAP, dados até dezembro de 2022 (em inglês). Fonte dos números de fundos do capítulo 5.</li>
       <li><a href="https://www.montebravo.com.br/wp-content/uploads/2025/12/Tabela-Periodica-Monte-Bravo-Janeiro-2026.pdf">Tabela periódica de retornos</a>, Monte Bravo, com dados da Bloomberg até 31/12/2025: CDI, Ibovespa e IFIX (índices da B3) e IPCA (IBGE) de 2021 a 2025.</li>
