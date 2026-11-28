@@ -121,12 +121,12 @@
       r2: p => `Faixa 3 com no mínimo 15% do aporte (agora: ${p})`,
       r3: p => `Faixa 1 com no mínimo 40% do aporte (agora: ${p})`,
       r4: p => `Moradia com no máximo 20% do aporte (agora: ${p})`,
-      sim: 'Aporte incentivado. Por 5 anos, a parte nas Faixas 2 e 3 abate parte do imposto de renda. Depois, o lucro fica livre de imposto.',
+      sim: 'Aporte incentivado. Por 5 anos, a parte nas Faixas 2 e 3 abate parte do imposto de renda. Depois, o lucro das Faixas 2 e 3 fica livre de imposto.',
       nao: 'Ainda sem incentivo: sem desconto no imposto de renda, e o lucro paga 15% de imposto. Cumpra as regras acima.',
       vazio: 'Escolha pelo menos uma empresa no passo 2 para ver a simulação.',
       ruim: 'Cenário ruim', medio: 'Cenário médio', bom: 'Cenário bom', cdi: 'CDI',
       aa: v => `${fmtPct(v)} ao ano`,
-      isento: 'Lucro livre de imposto (isento)', comIR: 'Já sem os 15% de imposto sobre o lucro',
+      isento: 'Lucro das Faixas 2 e 3 livre de imposto', comIR: 'Já sem os 15% de imposto sobre o lucro',
       ruimNota: 'Como os fundos que ficaram entre os piores: 12,65 pontos por ano abaixo da média.',
       medioNota: 'Termina com 1,1 vez o que o CDI daria, como a média de 387 fundos brasileiros (1994 a 2022).',
       bomNota: 'Como os fundos que ficaram entre os melhores: 12,65 pontos por ano acima da média.',
@@ -141,7 +141,7 @@
       fiiNota: 'Se repetir o IFIX de 2021 a 2025. Supõe rendimento isento: cotista com menos de 10% do fundo.',
       acoesNota: 'Se repetir o Ibovespa de 2021 a 2025.',
       isentoCurto: 'Isento',
-      desconto: v => `Inclui ${v} de desconto no imposto (2% por ano da parte nas Faixas 2 e 3, por 5 anos, corrigido pelo CDI até o fim do prazo). Só vale inteiro se o seu imposto de renda do ano for pelo menos o dobro desse desconto.`,
+      desconto: v => `Inclui ${v} de desconto no imposto (2% por ano da parte nas Faixas 2 e 3, por 5 anos, corrigido pelo CDI até o fim do prazo, supondo que as empresas cumpriram as metas e receberam todo o dinheiro). Só vale inteiro se o seu imposto de renda do ano for pelo menos o dobro desse desconto.`,
       exemploMargem: v => `Com o banco cobrando 2 pontos a mais que o CDI, o cenário médio ficaria em ${v}.`,
       margemChamada: 'Atenção à chamada de margem: se as ações dadas como garantia caírem muito, o banco pede mais garantia ou vende parte delas, mesmo que o FSRI esteja indo bem. A conta não simula isso.',
       juros: (v, taxa, iof) => `Os juros do empréstimo somam ${v} no prazo (${taxa} ao ano), com ${iof} de IOF, e já saíram de cada linha. Pegar empréstimo para aplicar em CDB dá prejuízo, porque o banco cobra mais do que o CDB paga.`,
@@ -163,7 +163,7 @@
         cada: p => `Em ${p} anos, cada R$ 100 viraria:`,
         rodape1: 'Simulação com dados de fundos reais (Insper, Spectra e ABVCAP, 1994-2022).',
         rodape2: 'Não é promessa de retorno. Empresas inventadas.',
-        incentivo: 'Aporte incentivado: desconto no imposto e lucro isento',
+        incentivo: 'Aporte incentivado: desconto e isenção no imposto',
         semIncentivo: 'Sem incentivo: lucro paga 15% de imposto',
       },
       imp: {
@@ -200,12 +200,12 @@
       r2: p => `Tier 3 with at least 15% of the investment (now: ${p})`,
       r3: p => `Tier 1 with at least 40% of the investment (now: ${p})`,
       r4: p => `Housing with at most 20% of the investment (now: ${p})`,
-      sim: 'Incentivized investment. For 5 years, the share in Tiers 2 and 3 takes part off income tax. After that, the profit is tax-free.',
+      sim: 'Incentivized investment. For 5 years, the share in Tiers 2 and 3 takes part off income tax. After that, profit from Tiers 2 and 3 is tax-free.',
       nao: 'No incentive yet: no income-tax discount, and the profit pays 15% tax. Meet the rules above.',
       vazio: 'Pick at least one company in step 2 to see the simulation.',
       ruim: 'Bad scenario', medio: 'Average scenario', bom: 'Good scenario', cdi: 'CDI',
       aa: v => `${fmtPct(v)} a year`,
-      isento: 'Tax-free profit (exempt)', comIR: 'After the 15% tax on the profit',
+      isento: 'Profit from Tiers 2 and 3 is tax-free', comIR: 'After the 15% tax on the profit',
       ruimNota: 'Like the funds that ended up among the worst: 12.65 points a year below average.',
       medioNota: 'Ends with 1.1 times what the CDI would pay, like the average of 387 Brazilian funds (1994 to 2022).',
       bomNota: 'Like the funds that ended up among the best: 12.65 points a year above average.',
@@ -220,7 +220,7 @@
       fiiNota: 'If it repeats the IFIX from 2021 to 2025. Assumes tax-exempt income: holder with less than 10% of the fund.',
       acoesNota: 'If it repeats the Ibovespa from 2021 to 2025.',
       isentoCurto: 'Tax-exempt',
-      desconto: v => `Includes ${v} of tax discount (2% a year of the share in Tiers 2 and 3, for 5 years, grown at the CDI to the end of the period). It only applies in full if your yearly income tax is at least twice that discount.`,
+      desconto: v => `Includes ${v} of tax discount (2% a year of the share in Tiers 2 and 3, for 5 years, grown at the CDI to the end of the period, assuming the companies met their milestones and received all the money). It only applies in full if your yearly income tax is at least twice that discount.`,
       exemploMargem: v => `If the bank charges 2 points above the CDI, the average scenario would be ${v}.`,
       margemChamada: 'Watch out for margin calls: if the shares pledged as collateral fall sharply, the bank asks for more collateral or sells part of them, even if the FSRI is doing well. The math does not simulate this.',
       juros: (v, taxa, iof) => `Loan interest adds up to ${v} over the period (${taxa} a year), including ${iof} of IOF tax, and is already taken out of every line. Borrowing to buy a bank CD loses money, because the bank charges more than the CD pays.`,
@@ -242,7 +242,7 @@
         cada: p => `In ${p} years, every R$100 would become:`,
         rodape1: 'Simulation with data from real funds (Insper, Spectra and ABVCAP, 1994-2022).',
         rodape2: 'Not a promise of returns. Made-up companies.',
-        incentivo: 'Incentivized: tax discount and tax-free profit',
+        incentivo: 'Incentivized: tax discount and exemption',
         semIncentivo: 'No incentive: profit pays 15% tax',
       },
       imp: {
@@ -563,7 +563,8 @@
     const tx = { medio: Math.pow(VEZES_CDI, 1 / n) * (1 + cdiR) - 1 };
     tx.ruim = Math.max(-0.99, tx.medio - MEIA_DIFERENCA);
     tx.bom = tx.medio + MEIA_DIFERENCA;
-    const impF = isento ? 0 : IR;
+    // Com as regras, só o lucro das Faixas 2 e 3 fica isento; Faixa 1 e moradia pagam os 15% de sempre.
+    const impF = isento ? IR * (a.f1 + a.f4) : IR;
     // Cada desconto anual vira dinheiro na mão naquele ano; corrigimos pelo CDI até o fim do prazo.
     let desconto = 0;
     if (grande && a.ok) for (let k = 1; k <= ANOS_DESCONTO; k++) desconto += V * (a.f2 + a.f3) * DESCONTO_ANO * fator(k, n);
