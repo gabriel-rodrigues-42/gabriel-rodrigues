@@ -312,7 +312,8 @@
     });
   }
   window.grFrases = dividirFrases;
-  function dividirTodas() { document.querySelectorAll(".frases").forEach(dividirFrases); }
+  // O título de pergunta dos blocos Aprofundar (proposta.css) segue a mesma regra, sem precisar da classe.
+  function dividirTodas() { document.querySelectorAll(".frases, .aprofundar-titulo").forEach(dividirFrases); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", dividirTodas);
   else dividirTodas();
 
