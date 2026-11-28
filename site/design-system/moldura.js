@@ -22,8 +22,11 @@
     rodape: ["Do you think I should try?", "Open source on GitHub", "Privacy", "Cookies", "Design system"],
     aviso: "Personal, informational pre-campaign website. No request for votes. Ideas under construction, open to criticism.",
     cookiesRotulo: "Analytics cookies",
-    cookies: "May I count visits with Google Analytics to learn which ideas interest people most? No ads.",
-    saibaMais: "How cookies are used",
+    cookies: "May I count visits with Google Analytics? No ads.",
+    cookiesCurto: "May I count visits?",
+    nao: "No",
+    sim: "Yes",
+    saibaMais: "Learn more",
     recusar: "Decline",
     aceitar: "Accept",
     idiomaRotulo: "Language",
@@ -41,8 +44,11 @@
     rodape: ["Acredita que eu devo tentar?", "Código aberto no GitHub", "Privacidade", "Cookies", "Design system"],
     aviso: "Site pessoal e informativo de pré-campanha. Não há pedido de voto. Ideias em construção, abertas a crítica.",
     cookiesRotulo: "Cookies de medição",
-    cookies: "Posso contar as visitas com o Google Analytics para saber quais ideias interessam mais? Sem anúncios.",
-    saibaMais: "Como uso cookies",
+    cookies: "Posso contar as visitas com o Google Analytics? Sem anúncios.",
+    cookiesCurto: "Posso contar as visitas?",
+    nao: "Não",
+    sim: "Sim",
+    saibaMais: "Saiba mais",
     recusar: "Recusar",
     aceitar: "Aceitar",
     idiomaRotulo: "Idioma",
@@ -436,17 +442,27 @@
     document.head.appendChild(s);
   }
 
+  // Formato do aviso. "faixa" é o padrão; "?cookies=faixa|pilula|topo" mostra cada formato
+  // na hora (mesmo com a escolha já salva), para comparar na prévia do PR.
+  const FORMATOS = ["faixa", "pilula", "topo"];
+  const pedido = new URLSearchParams(location.search).get("cookies");
+  const FORMATO = FORMATOS.includes(pedido) ? pedido : "faixa";
+
+  // Aceitar e Recusar têm o mesmo peso (mesmo tamanho, mesma cor), como pede o guia de cookies da ANPD.
   function mostrarAviso() {
     if (document.querySelector(".moldura-cookies")) return;
-    const aviso = document.createElement("div");
-    aviso.className = "moldura-cookies";
-    aviso.setAttribute("role", "dialog");
+    const aviso = document.createElement(FORMATO === "topo" ? "section" : "div");
+    aviso.className = "moldura-cookies moldura-cookies-" + FORMATO;
+    aviso.setAttribute("role", "region");
     aviso.setAttribute("aria-label", T.cookiesRotulo);
-    aviso.innerHTML = `
-      <p>${T.cookies} <a href="${RAIZ}privacidade/#cookies">${T.saibaMais}</a></p>
+    const saibaMais = `<a href="${RAIZ}privacidade/#cookies">${T.saibaMais}</a>`;
+    const texto = FORMATO === "pilula"
+      ? `<p>${T.cookiesCurto} <a class="moldura-cookies-info" href="${RAIZ}privacidade/#cookies" aria-label="${T.saibaMais}: ${T.cookies}" title="${T.cookies}">?</a></p>`
+      : `<p>${T.cookies} ${saibaMais}</p>`;
+    aviso.innerHTML = `${texto}
       <div class="moldura-cookies-botoes">
-        <button type="button" data-escolha="recusado">${T.recusar}</button>
-        <button type="button" data-escolha="aceito">${T.aceitar}</button>
+        <button type="button" data-escolha="recusado">${FORMATO === "pilula" ? T.nao : T.recusar}</button>
+        <button type="button" data-escolha="aceito">${FORMATO === "pilula" ? T.sim : T.aceitar}</button>
       </div>`;
     aviso.addEventListener("click", (e) => {
       const b = e.target.closest("[data-escolha]");
@@ -456,12 +472,15 @@
       else if (gtmCarregado) location.reload(); // recusou depois de aceitar: recarrega sem o GTM
       aviso.remove();
     });
-    document.body.appendChild(aviso);
+    // No topo, o aviso entra logo abaixo do cabeçalho e empurra a página (não cobre nada).
+    const cabecalho = document.querySelector("gr-cabecalho");
+    if (FORMATO === "topo" && cabecalho) cabecalho.after(aviso);
+    else document.body.appendChild(aviso);
   }
 
   const escolha = lerEscolha();
   if (escolha === "aceito") carregarGtm();
-  document.addEventListener("DOMContentLoaded", () => { if (!lerEscolha()) mostrarAviso(); });
+  document.addEventListener("DOMContentLoaded", () => { if (!lerEscolha() || pedido) mostrarAviso(); });
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-buscar]")) { abrirBusca(); return; }
     const botaoLeitura = e.target.closest("[data-modo-leitura-botao]");
