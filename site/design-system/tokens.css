@@ -10,6 +10,8 @@
   --verde-escuro: #00602a;   /* texto verde sobre fundo claro (contraste AA) */
   --verde-fundo: #00843a;    /* fundo verde com texto branco (contraste 4,8:1, AA) */
   --verde-claro: #d6f2df;
+  --whatsapp: #25d366;         /* verde da marca WhatsApp, só no botão de compartilhar */
+  --whatsapp-texto: #0b141a;   /* texto escuro sobre --whatsapp (contraste 10,6:1) */
   --amarelo: #ffdf00;
   --amarelo-escuro: #c9a800;
   --amarelo-claro: #fff6b8;
