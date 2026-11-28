@@ -24,6 +24,7 @@
     cookiesRotulo: "Analytics cookies",
     cookies: "May I count visits with Google Analytics? No ads.",
     cookiesCurto: "May I count visits?",
+    cookiesAnotado: "Got it.",
     nao: "No",
     sim: "Yes",
     saibaMais: "Learn more",
@@ -44,6 +45,7 @@
     cookiesRotulo: "Cookies de medição",
     cookies: "Posso contar as visitas com o Google Analytics? Sem anúncios.",
     cookiesCurto: "Posso contar as visitas?",
+    cookiesAnotado: "Anotado.",
     nao: "Não",
     sim: "Sim",
     saibaMais: "Saiba mais",
@@ -438,6 +440,18 @@
     document.head.appendChild(s);
   }
 
+  // Biscoito de chocolate que leva três mordidas (máscara com três círculos que crescem) e solta farelos.
+  const BISCOITO = `<svg class="moldura-biscoito" viewBox="0 0 40 40" aria-hidden="true">
+      <mask id="moldura-mordidas"><rect width="40" height="40" fill="#fff"/>
+        <circle class="m1" cx="35" cy="9" r="8.5"/><circle class="m2" cx="39" cy="20" r="8.5"/><circle class="m3" cx="36" cy="31" r="8.5"/></mask>
+      <g mask="url(#moldura-mordidas)">
+        <circle cx="20" cy="20" r="17" class="massa"/>
+        <circle cx="13" cy="13" r="2.4" class="gota"/><circle cx="22" cy="10" r="1.8" class="gota"/><circle cx="11" cy="23" r="2" class="gota"/>
+        <circle cx="19" cy="20" r="2.2" class="gota"/><circle cx="26" cy="27" r="2.4" class="gota"/><circle cx="16" cy="30" r="1.7" class="gota"/><circle cx="28" cy="16" r="1.6" class="gota"/>
+      </g>
+      <circle class="farelo f1" cx="33" cy="12" r="1.2"/><circle class="farelo f2" cx="36" cy="21" r="1"/><circle class="farelo f3" cx="33" cy="30" r="1.3"/>
+    </svg>`;
+
   // Pílula pequena no canto: só a pergunta, "?" para os detalhes e Não/Sim com o mesmo peso
   // (mesmo tamanho, mesma cor), como pede o guia de cookies da ANPD. Nunca cobre o painel de apoio.
   function mostrarAviso() {
@@ -455,10 +469,20 @@
     aviso.addEventListener("click", (e) => {
       const b = e.target.closest("[data-escolha]");
       if (!b) return;
-      salvarEscolha(b.dataset.escolha);
-      if (b.dataset.escolha === "aceito") carregarGtm();
-      else if (gtmCarregado) location.reload(); // recusou depois de aceitar: recarrega sem o GTM
-      aviso.remove();
+      const escolha = b.dataset.escolha;
+      salvarEscolha(escolha);
+      if (escolha === "aceito") carregarGtm();
+      // Depois de QUALQUER resposta, a mesma mordida no biscoito (menos de 1 s) e a pílula some.
+      // É igual para Sim e Não, para não premiar o aceite (guia de cookies da ANPD).
+      const fim = () => {
+        aviso.remove();
+        if (escolha === "recusado" && gtmCarregado) location.reload(); // recusou depois de aceitar: recarrega sem o GTM
+      };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { fim(); return; }
+      aviso.classList.add("moldura-cookies-mordida");
+      aviso.setAttribute("aria-live", "polite");
+      aviso.innerHTML = `${BISCOITO}<p>${T.cookiesAnotado}</p>`;
+      setTimeout(fim, 1300);
     });
     document.body.appendChild(aviso);
   }
