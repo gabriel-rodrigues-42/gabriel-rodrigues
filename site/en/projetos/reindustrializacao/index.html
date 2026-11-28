@@ -175,11 +175,12 @@
   .cena p + p { margin-top: var(--espaco-2); }
 
   /* Predação: antes e depois */
-  .linha-tempo { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .linha-tempo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
   .quadro { background: var(--areia); border-radius: var(--forma-opcao); padding: var(--espaco-4); }
   .quadro b { display: block; color: var(--azul); margin-bottom: var(--espaco-1); }
   .quadro p { margin: 0; font-size: var(--tamanho-2); }
   .quadro.bom { background: var(--verde-claro); }
+  .linha-tempo + p { margin-top: var(--espaco-4); }
   @media (max-width: 600px) { .linha-tempo { grid-template-columns: 1fr; } }
   .seta-baixo { text-align: center; font-size: var(--tamanho-5); color: var(--verde); line-height: 1; margin: var(--espaco-4) 0; }
 
@@ -279,9 +280,16 @@
         <strong>What the FSRI does differently</strong>
         <ul>
           <li>It doesn't punish idle wealth. It gives it a reason to work here.</li>
-          <li>It uses the same loan that already exists, only pointed at new industry.</li>
+          <li>It accepts the same loan that already exists, or cash, pointed at new industry.</li>
         </ul>
       </div>
+    </div>
+
+    <div class="pior-caso" id="fortuna">
+      <h3>What if a wealth tax comes?</h3>
+      <p>Brazil's Constitution has provided for a tax on large fortunes since 1988 (article 153, VII). It was never created, because it needs a complementary law that Congress never passed.</p>
+      <p>If it ever comes, the FSRI proposes a rule. Each R$1 invested in the fund that year counts as R$1 less of that tax. The money must stay 5 years, and anyone who leaves earlier pays the tax with inflation correction.</p>
+      <p>People choose: pay the tax or put the money to work here.</p>
     </div>
   </section>
 
@@ -291,12 +299,12 @@
   <section class="capitulo revelar" style="margin-top: 0">
     <span class="ato">Chapter 3 · The turn</span>
     <h2>The path of the money</h2>
-    <p>The investor keeps borrowing with shares as collateral. Only the money's destination changes.</p>
+    <p>Anyone who already borrows with shares as collateral can keep doing so. Anyone who prefers can put in cash. Only the destination changes.</p>
     <ol class="fluxo">
-      <li><span class="n">1</span><div><strong>The credit leaves the bank</strong>With the investor's shares as collateral.</div></li>
+      <li><span class="n">1</span><div><strong>The money comes from the investor</strong>Out of their own pocket, or from a loan with shares as collateral.</div></li>
       <li><span class="n">2</span><div><strong>It goes to approved companies</strong>Projects picked by a public FSRI panel.</div></li>
       <li><span class="n">3</span><div><strong>Part of the tax becomes investment</strong>For 5 years, the investment takes part off income tax. After that, the profit comes out tax-free.</div></li>
-      <li><span class="n">4</span><div><strong>The investor exits</strong>The company lists on B3, the Brazilian stock exchange, or is sold. They sell their stake and pay off the loan.</div></li>
+      <li><span class="n">4</span><div><strong>The investor exits</strong>The company lists on B3, the Brazilian stock exchange, or is sold. They sell their stake and, if they borrowed, pay off the loan.</div></li>
     </ol>
 
     <p>The risk tiers and the incentive rules come in the next chapter.</p>
@@ -370,6 +378,7 @@
             <li>At least 15% in Tier 3, in cutting-edge technology.</li>
             <li>At least 5 years invested.</li>
             <li>No competitors or suppliers of your own companies.</li>
+            <li>Show who the final owner is. A fund or offshore company that hides who's in charge stays out.</li>
           </ul>
         </div>
         <div>
@@ -381,7 +390,7 @@
           </ul>
         </div>
       </div>
-      <p class="pequeno suave">Anyone who leaves before 5 years pays back the discount. Shares used as collateral keep their usual tax.</p>
+      <p class="pequeno suave">Anyone who leaves before 5 years pays back the discount. The investment can be cash or a loan. Shares used as collateral keep their usual tax.</p>
     </div>
 
     <h3 class="subtitulo">If the project fails, who pays?</h3>
@@ -413,7 +422,7 @@
 
     <h3 class="subtitulo">Who gets in</h3>
     <div class="saidas">
-      <div class="cartao saida"><strong>Large wealth</strong><p>Already borrows with shares as collateral and pays the minimum tax. If the project fails, the debt with the bank remains. The loan pays IOF tax, up to 3.38% of the amount when it's signed (Decree 6,306 of 2007). And if the pledged shares fall sharply, the bank asks for more collateral or sells part of them.</p></div>
+      <div class="cartao saida"><strong>Large wealth</strong><p>Puts in cash or borrows with shares as collateral. Choosing the loan adds two risks. If the project fails, the debt with the bank remains. And if the pledged shares fall sharply, the bank asks for more collateral or sells part of them. The loan also pays IOF tax, up to 3.38% of the amount when it's signed (Decree 6,306 of 2007).</p></div>
       <div class="cartao saida"><strong>Smaller wealth</strong><p>Buys fund shares capped at R$ 20,000 a year, as the CVM already does for startups (CVM Resolution 88 of 2022).</p></div>
     </div>
     <p>The investor picks companies from the approved list, or buys a ready-made portfolio built by a manager supervised by the CVM, Brazil's securities regulator. They get paid when the company shares profit, lists on B3 or is sold.</p>
@@ -513,12 +522,15 @@
     <span class="ato">Chapter 7 · Fair competition</span>
     <h2>When the giant sells below cost</h2>
     <p>A new Brazilian platform usually fails because of a familiar game. A giant charges below cost for years, competitors close, and then come the monopoly and the high fees.</p>
-    <h3>The antidote: an automatic defense</h3>
+    <p>This is already illegal. Selling below cost without a reason is an offense against competition (Law 12,529 of 2011, article 36). But if the case drags on, the small competitor closes before it ends.</p>
+    <h3>The proposal: a fast track at CADE</h3>
     <div class="linha-tempo">
-      <div class="quadro bom"><b>CADE sees it</b><p>Brazil's competition authority cross-checks electronic invoices and Pix to track prices and margins in each sector, in each city.</p></div>
-      <div class="quadro bom"><b>The levy kicks in</b><p>Whoever sells below cost to break competitors pays the CIDE-Concorrencial, a new contribution, in that city.</p></div>
-      <div class="quadro bom"><b>The game evens out</b><p>The money collected lowers the fees of the Brazilian platform under attack.</p></div>
+      <div class="quadro bom"><b>The complaint</b><p>The platform under attack takes the case to CADE, Brazil's competition authority.</p></div>
+      <div class="quadro bom"><b>The proof</b><p>CADE cross-checks electronic invoices and Pix in that city to see whether prices are below cost.</p></div>
+      <div class="quadro bom"><b>The order to stop</b><p>With strong proof, CADE orders the practice suspended right away (article 84). The company can defend itself.</p></div>
+      <div class="quadro bom"><b>The fine</b><p>Once the offense is proven, the fine goes up to 20% of revenue in that sector (article 37).</p></div>
     </div>
+    <p>What's new, and needs a law: a short deadline for digital-platform cases and CADE access to invoice and Pix data, under secrecy. The rule applies to any company, Brazilian or foreign.</p>
 
     <h3 class="subtitulo">Who wins</h3>
     <p>Tier 1 platforms are born connected to Gov.br, the federal government's digital ID, and to Pix. That lowers the cost of each customer and lets them charge lower fees. One example that already exists is <a href="/en/projetos/galera-club/">galera.club</a>.</p>
@@ -564,6 +576,7 @@
       <div class="resposta">
         <p>Today the rich already have exempt bonds without giving anything back: LCI, LCA, infrastructure bonds and real-estate funds are left out of the minimum tax (Law 15,270 of 2025).</p>
         <p>The FSRI only gives a discount if the money becomes a factory, patent or platform here, for 5 years.</p>
+        <p>And if a <a href="#fortuna">wealth tax</a> ever comes, the rule is simple: pay it, or invest here for 5 years.</p>
       </div>
     </details>
 
@@ -592,10 +605,26 @@
     </details>
 
     <details class="critica">
-      <summary>An automatic levy on foreign companies scares off investment.</summary>
+      <summary>Punishing low prices scares off foreign companies.</summary>
       <div class="resposta">
-        <p>The CIDE-Concorrencial doesn't look at where a company is from.</p>
-        <p>It only applies to whoever sells below cost to break competitors, and only in that city.</p>
+        <p>The rule already exists in competition law and applies to any company, Brazilian or foreign.</p>
+        <p>It only punishes selling below cost to break competitors, after a case with the right to a defense. Low prices with a profit stay allowed.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>What about people who hide money in shell companies?</summary>
+      <div class="resposta">
+        <p>They stay out. Only those who show the final owner join the FSRI, as the Federal Revenue already requires in the company registry.</p>
+        <p>And profit from offshore companies controlled by Brazilians already pays tax every year (Law 14,754 of 2023).</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>This will sit waiting for Congress.</summary>
+      <div class="resposta">
+        <p>The first phase needs no new law. BNDES already picks funds through public calls and invests in them.</p>
+        <p>The mixed portfolio with Tier 1 and Tier 3, the innovation marathon and the panel can be tested now. The tax discount comes in the second phase, with a law. See <a href="#roteiro">chapter 10</a>.</p>
       </div>
     </details>
 
@@ -621,23 +650,35 @@
   </section>
 
   <!-- LEI -->
-  <section class="capitulo revelar">
+  <section class="capitulo revelar" id="roteiro">
     <span class="ato">Chapter 10 · How it leaves the paper</span>
-    <h2>The roadmap to becoming law</h2>
+    <h2>Starts with no new law, grows with one</h2>
+    <p>The core of the FSRI, the mixed portfolio and public selection, can be tested with what already exists. The tax incentive comes later, with a law.</p>
     <div class="esferas">
       <div class="cartao">
-        <span class="selo azul">Federal · Chamber of Deputies</span>
+        <span class="selo">Phase 1 · No new law</span>
+        <p>BNDES already picks funds through public calls and invests in them. In 2025 and 2026 it opened calls for startups, artificial intelligence, health and the energy transition. Phase 1 uses the same path:</p>
+        <ul>
+          <li>a call for a mixed-portfolio fund, with Tier 1 and Tier 3, with BNDES and Finep as investors;</li>
+          <li>innovation marathon, live panel and money by milestones as the fund's rules;</li>
+          <li>Goiás joins with a state fund and public purchases of innovation (the Startup Legal Framework).</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <span class="selo azul">Phase 2 · Federal law</span>
         <p>A bill that creates the FSRI and changes the income-tax law (Law 9,250, including article 16-A on the minimum tax), with an estimate of the cost to the government and a yearly cap. It defines:</p>
         <ul>
           <li>the income-tax discount and the exemption of profit after 5 years, only for investments that follow the rules;</li>
           <li>the insurance through BNDES and Finep, with a cap per tier;</li>
-          <li>the CIDE-Concorrencial trigger within the Brazilian Competition Defense System (Law 12.529/2011).</li>
+          <li>the wealth-tax rule: if that tax is created, the investment counts as payment;</li>
+          <li>the fast track at CADE for digital platforms, with access to invoice and Pix data;</li>
+          <li>the final-owner requirement to join the fund.</li>
         </ul>
       </div>
       <div class="cartao">
-        <span class="selo">State · Legislative Assembly of Goiás</span>
+        <span class="selo">Phase 2 · Goiás state law</span>
         <ul>
-          <li>A State Fund for Co-investment and Industrial Innovation, as a regional arm;</li>
+          <li>A State Fund for Co-investment and Industrial Innovation, as a permanent regional arm;</li>
           <li>rules for the State to buy innovative solutions;</li>
           <li>a Goiás Circuit of Industrial Hackathons, with FAPEG, UFG and the productive sector.</li>
         </ul>
@@ -663,7 +704,11 @@
     <h3>Sources and references <small>(in Portuguese)</small></h3>
     <ul class="fontes">
       <li>Public Policy Proposal: Sovereign Fund for Reindustrialization and Innovation (FSRI), working paper, 2026. The proposal's percentages, terms and amounts come from it and are proposed parameters, not measured data. That also applies to the 2% a year discount on income tax. The exception is the figures on existing investments and funds, in chapter 5.</li>
-      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12529.htm">Law 12.529 of November 30, 2011</a>, which structures the Brazilian Competition Defense System (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12529.htm">Law 12.529 of November 30, 2011</a>, which structures the Brazilian Competition Defense System: article 36 (selling below cost without a reason is an offense), article 37 (fine of 0.1% to 20% of revenue) and article 84 (preventive measure) (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Federal Constitution of 1988</a>, article 153, VII: tax on large fortunes, under a complementary law that was never passed (Planalto).</li>
+      <li><a href="https://www.gov.br/pt-br/servicos/informar-beneficiario-final-a-receita-federal">Report the final beneficial owner to the Federal Revenue</a>, gov.br service for companies and funds, including foreign ones.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm">Law 14,754 of December 12, 2023</a>, which taxes every year the profit of offshore companies controlled by individuals living in Brazil (Planalto).</li>
+      <li><a href="https://www.bndes.gov.br/wps/portal/site/home/mercado-de-capitais/fundos-de-investimentos/chamadas-publicas-para-selecao-de-fundos">Public calls for fund selection, BNDES</a>: FIP Conexões Startups 2026, FIP IA 2026, FIP Complexo da Saúde 2025 and FIP Transição Energética 2025.</li>
       <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm">Complementary Law 182 of June 1, 2021</a>, Brazil's Startup Legal Framework (Planalto).</li>
       <li><a href="https://spectrainvest.com/en/estudo/performance-of-brazilian-private-equity-and-venture-capital-funds-1994-2022-2/">Performance of Brazilian Private Equity and Venture Capital Funds (1994-2022)</a>, Insper, Spectra Investments and ABVCAP, data through December 2022. Source of the fund numbers in chapter 5.</li>
       <li><a href="https://www.montebravo.com.br/wp-content/uploads/2025/12/Tabela-Periodica-Monte-Bravo-Janeiro-2026.pdf">Periodic table of returns</a>, Monte Bravo, with Bloomberg data through 12/31/2025: CDI, Ibovespa and IFIX (B3 indexes) and IPCA (IBGE) from 2021 to 2025.</li>
@@ -673,7 +718,7 @@
       <li><a href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais">Fiscal statistics</a>, Central Bank of Brazil: general government gross debt (51.5% of GDP in December 2013, 82.9% in September 2026) and public sector nominal interest (R$ 1.205 trillion, 8.99% of GDP, in the 12 months to September 2026). Release of Oct 29, 2026 (in Portuguese).</li>
       <li><a href="https://www.bcb.gov.br/publicacoes/rpm">Monetary Policy Report</a>, Central Bank of Brazil, June 2025, box on the determinants of the risk premium in Brazilian nominal rates: the higher the gross debt, the higher the risk premium (in Portuguese).</li>
       <li><a href="https://www.bcb.gov.br/publicacoes/focus">Focus survey</a>, Central Bank of Brazil, November 2026: median Selic of 13.75% at the end of 2026, 13% in 2027, 11% in 2028 and 10.5% in 2029 (in Portuguese).</li>
-      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm">Decree 6,306 of December 14, 2007</a>, art. 7, I, b, 2, and § 15: IOF tax of 0.0082% a day (capped at 365 days) plus 0.38% on loans to individuals (Planalto, in Portuguese).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm">Decree 6,306 of December 14, 2007</a>, art. 7, I, b, 2, and § 15: IOF tax of 0.0082% a day (capped at 365 days) plus 0.38% on loans to individuals (Planalto).</li>
       <li><a href="https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/001/resol088.pdf">CVM Resolution 88 of April 27, 2022</a>, which regulates investing in startups through online platforms and caps most people at R$ 20,000 a year (CVM).</li>
     </ul>
   </section>
