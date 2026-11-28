@@ -58,236 +58,7 @@
 <link rel="stylesheet" href="/design-system/video-curto.css">
 <script src="/design-system/video-curto.js" defer></script>
 <link rel="stylesheet" href="/design-system/proposta.css">
-<style>
-  /* Segunda frase do título sempre na linha de baixo, como manchete. */
-  h1 .linha { display: block; }
-  .suave { color: var(--texto-suave); }
-  .pequeno { font-size: var(--tamanho-2); }
-
-  /* Capítulos */
-  .pausa { text-align: center; padding: var(--espaco-6) var(--espaco-4); font-size: var(--tamanho-5); font-weight: var(--peso-forte); line-height: 1.2; color: var(--azul); }
-
-  /* Capa */
-  .capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
-  .botao { display: inline-flex; align-items: center; gap: var(--espaco-2); }
-  /* Chamada para o vídeo curto (link leve: nada do YouTube carrega na página) */
-  .icone { width: 18px; height: 18px; fill: currentColor; flex: none; }
-
-  /* Três passos do Buy, Borrow, Die */
-  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-3); margin: var(--espaco-4) 0; }
-  .passo { text-align: center; padding: var(--espaco-4) var(--espaco-3); }
-  .passo .bola { width: 64px; height: 64px; margin: 0 auto var(--espaco-3); display: grid; place-items: center; font-size: var(--tamanho-4); font-weight: var(--peso-forte); box-shadow: var(--sombra-clay); }
-  .passo:nth-child(1) .bola { background: var(--verde-fundo); color: var(--branco); border-radius: var(--forma-bolha-1); }
-  .passo:nth-child(2) .bola { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-2); }
-  .passo:nth-child(3) .bola { background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-3); }
-  .passo strong { display: block; color: var(--azul); }
-  .passo em { display: block; font-style: normal; font-size: var(--tamanho-1); color: var(--texto-suave); }
-  @media (max-width: 520px) { .passos { grid-template-columns: 1fr; } .passo { display: grid; grid-template-columns: 64px 1fr; gap: var(--espaco-3); text-align: left; align-items: center; } .passo .bola { margin: 0; } }
-
-  /* Comparação lado a lado */
-  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
-  .duas .cartao { padding: var(--espaco-4); }
-  .duas .contra { background: var(--areia); box-shadow: none; }
-  .duas .pro { background: var(--verde-claro); box-shadow: none; }
-  .duas ul { margin: var(--espaco-2) 0 0; padding-left: 1.1em; }
-  .futuros { margin-bottom: var(--espaco-4); }
-  .futuros li + li { margin-top: var(--espaco-2); }
-  @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
-
-  /* Fluxo do dinheiro */
-  .fluxo .n { background: var(--verde-fundo); }
-  .fluxo li:nth-child(even) .n { background: var(--azul); }
-  .fluxo li:last-child .n { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
-
-  /* Faixas de risco */
-  .abas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); margin: var(--espaco-4) 0; }
-  .aba { font: inherit; font-weight: var(--peso-forte); font-size: var(--tamanho-2); cursor: pointer; border: 2px solid var(--azul-claro); background: var(--branco); color: var(--azul); padding: 10px 8px; border-radius: var(--forma-opcao); text-align: center; white-space: nowrap; }
-  .aba[aria-selected="true"] { background: var(--azul); border-color: var(--azul); color: var(--branco); }
-  .aba:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-  .faixa-painel[hidden] { display: none; }
-  .faixa-painel .selo { margin-bottom: var(--espaco-3); }
-  .fatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--espaco-3); margin: var(--espaco-4) 0; }
-  .fato { background: var(--creme); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); }
-  .fato small { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
-  .fato b { display: block; font-size: var(--tamanho-4); color: var(--verde-escuro); line-height: 1.2; }
-  .fatos.elevados { grid-template-columns: 1fr; gap: var(--espaco-4); margin-bottom: var(--espaco-5); }
-  .fatos.elevados .fato { background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); padding: var(--espaco-4) var(--espaco-5); }
-  .fatos.elevados .fato b { font-size: var(--tamanho-5); white-space: nowrap; }
-  @media (min-width: 600px) { .fatos.elevados { grid-template-columns: repeat(3, 1fr); } .fatos.elevados .fato b { font-size: var(--tamanho-4); } }
-  /* Exemplos de setor: lista alinhada com ponto (1 coluna no celular, 2 a partir de 600px), sem pílula que quebra */
-  .setores { display: grid; grid-template-columns: 1fr; gap: var(--espaco-1) var(--espaco-4); padding: 0; list-style: none; margin: 0 0 var(--espaco-3); }
-  .setores li { position: relative; padding-left: 16px; color: var(--azul); font-weight: var(--peso-forte); font-size: var(--tamanho-2); line-height: 1.3; }
-  .setores li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
-  .setores a { color: inherit; }
-  /* Números da faixa: no celular, linhas rótulo e valor, sem buraco; a partir de 600px, 3 colunas */
-  .faixa-painel .fatos, .trilha-moradia .fatos { grid-template-columns: 1fr; gap: 0; background: var(--creme); border-radius: var(--forma-opcao); padding: var(--espaco-1) var(--espaco-4); }
-  .faixa-painel .fato, .trilha-moradia .fato { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espaco-3); background: none; border-radius: 0; padding: var(--espaco-2) 0; }
-  .faixa-painel .fato + .fato, .trilha-moradia .fato + .fato { border-top: 1px solid var(--azul-claro); }
-  .faixa-painel .fato b, .trilha-moradia .fato b { font-size: var(--tamanho-3); text-align: right; }
-  @media (min-width: 600px) {
-    .setores { grid-template-columns: 1fr 1fr; }
-    .faixa-painel .fatos, .trilha-moradia .fatos { grid-template-columns: repeat(3, 1fr); gap: var(--espaco-3); padding: var(--espaco-3) var(--espaco-4); }
-    .faixa-painel .fato, .trilha-moradia .fato { display: block; padding: 0; }
-    .faixa-painel .fato + .fato, .trilha-moradia .fato + .fato { border-top: 0; border-left: 1px solid var(--azul-claro); padding-left: var(--espaco-3); }
-    .faixa-painel .fato b, .trilha-moradia .fato b { text-align: left; }
-  }
-  .trilha-moradia { margin-top: var(--espaco-5); }
-  .trilha-moradia h3 { margin-top: var(--espaco-3); }
-
-  /* Simulador do prejuízo */
-  .simulador { margin-top: var(--espaco-5); }
-  .simulador .opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-3) 0 var(--espaco-4); }
-  .simulador .opcoes .opcao { width: auto; padding: 10px 14px; }
-  .barra-divisao { display: flex; height: 56px; border-radius: var(--forma-opcao); overflow: hidden; background: var(--creme); }
-  .barra-divisao div { display: grid; place-items: center; font-weight: var(--peso-forte); font-size: var(--tamanho-2); transition: flex-basis .5s ease; white-space: nowrap; overflow: hidden; }
-  .barra-divisao .privado { background: var(--azul); color: var(--branco); }
-  .barra-divisao .estado { background: var(--amarelo); color: var(--azul); }
-  .legenda-barra { display: flex; flex-wrap: wrap; gap: var(--espaco-4); margin-top: var(--espaco-3); font-size: var(--tamanho-2); }
-  .legenda-barra span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: var(--forma-bolha-1); margin-right: 6px; vertical-align: -1px; }
-  .legenda-barra .l-privado::before { background: var(--azul); }
-  .legenda-barra .l-estado::before { background: var(--amarelo); }
-
-  /* Regras numa olhada só */
-  .regras { margin: var(--espaco-5) 0; padding: var(--espaco-5) var(--espaco-4); background: var(--verde-claro); box-shadow: none; }
-  .regras h3 { margin-top: 0; }
-  .regras > p { margin: var(--espaco-4) 0 0; }
-  .regras-tit { display: block; color: var(--azul); margin-top: var(--espaco-4); }
-  .regras-numeros { list-style: none; padding: 0; margin: var(--espaco-3) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
-  .regras-numeros li { background: var(--branco); border-radius: var(--forma-opcao); padding: var(--espaco-3); }
-  .regras-numeros b { display: block; font-size: var(--tamanho-5); line-height: 1.1; color: var(--verde-escuro); white-space: nowrap; }
-  .regras-numeros span { display: block; margin-top: var(--espaco-1); font-size: var(--tamanho-2); line-height: 1.35; }
-  .regras-pontos { list-style: none; padding: 0; margin: var(--espaco-3) 0 0; }
-  .regras-pontos li { position: relative; padding: 0 0 var(--espaco-3) 40px; font-size: var(--tamanho-2); }
-  .regras-pontos li::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--branco); }
-  .regras-pontos li:last-child { padding-bottom: 0; }
-  .regras-pontos li:last-child::before { display: none; }
-  .regras-pontos .marco { position: absolute; left: 0; top: 0; width: 29px; height: 29px; display: grid; place-items: center; background: var(--branco); color: var(--azul); border-radius: var(--forma-bolha-1); }
-  .regras-pontos .marco-nao { color: var(--vermelho-fundo); }
-  .regras-ganhos .marco { background: var(--verde-fundo); color: var(--branco); border-radius: var(--forma-bolha-2); }
-  .regras-pontos .marco svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .regras-pontos b { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); line-height: 1.3; }
-  @media (min-width: 720px) { .regras-numeros { grid-template-columns: repeat(4, 1fr); } }
-  /* As regras entram uma a uma quando o bloco abre */
-  @media (prefers-reduced-motion: no-preference) {
-    .aprofundar[open] .regras-numeros li, .aprofundar[open] .regras-pontos li { animation: regra-entra .45s ease-out both; }
-    .aprofundar[open] .regras-numeros li:nth-child(2) { animation-delay: .07s; }
-    .aprofundar[open] .regras-numeros li:nth-child(3) { animation-delay: .14s; }
-    .aprofundar[open] .regras-numeros li:nth-child(4) { animation-delay: .21s; }
-    .aprofundar[open] .regras-pontos li:nth-child(2) { animation-delay: .1s; }
-    .aprofundar[open] .regras-pontos li:nth-child(3) { animation-delay: .2s; }
-    @keyframes regra-entra { from { opacity: 0; transform: translateY(10px); } }
-  }
-  /* Onde o dinheiro grande fica hoje */
-  .aplicacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--espaco-3); margin: var(--espaco-4) 0 var(--espaco-3); }
-  .aplicacao { padding: var(--espaco-4); }
-  .aplicacao > strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
-  .aplicacao .risco { display: inline-block; margin: var(--espaco-2) 0 var(--espaco-3); font-size: var(--tamanho-1); font-weight: var(--peso-forte); padding: 3px 10px; border-radius: var(--forma-pilula); }
-  .risco.baixo { background: var(--verde-claro); color: var(--verde-escuro); }
-  .risco.medio { background: var(--amarelo-claro); color: var(--texto); }
-  .risco.alto { background: var(--areia); color: var(--texto); }
-  .aplicacao dl { margin: 0; font-size: var(--tamanho-2); }
-  .aplicacao dt { font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-top: var(--espaco-2); }
-  .aplicacao dd { margin: 0; }
-  .aplicacao dd b { color: var(--verde-escuro); font-size: var(--tamanho-3); }
-  .aplicacao.fsri { outline: 3px solid var(--amarelo); }
-  /* Travas */
-  .travas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-4); }
-  .trava { padding: var(--espaco-4) var(--espaco-5); }
-  .trava .cadeado { width: 40px; height: 40px; display: grid; place-items: center; background: var(--verde-claro); color: var(--verde-escuro); border-radius: var(--forma-bolha-2); margin-bottom: var(--espaco-3); }
-  .trava .cadeado svg { width: 22px; height: 22px; fill: currentColor; }
-  .trava strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
-  .trava p { margin: 0; font-size: var(--tamanho-2); }
-
-  /* Jornada (história ilustrativa) */
-  .historia { background: var(--azul); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); }
-  .historia h2, .historia h3 { color: var(--branco); }
-  .historia .ato { color: var(--amarelo); }
-  .historia .aviso-ficcao { font-size: var(--tamanho-1); opacity: .8; }
-  .cenas { list-style: none; padding: 0; margin: var(--espaco-5) 0 0; display: grid; gap: var(--espaco-4); }
-  .cena { background: var(--branco-vidro); border-radius: var(--forma-opcao); padding: var(--espaco-4); }
-  .cena .quando { display: inline-block; background: var(--amarelo); color: var(--azul); font-weight: var(--peso-forte); font-size: var(--tamanho-1); text-transform: uppercase; letter-spacing: .05em; padding: 4px 10px; border-radius: var(--forma-selo); margin-bottom: var(--espaco-2); }
-  .cena p { margin: 0; }
-  .cena p + p { margin-top: var(--espaco-2); }
-
-  /* Predação: antes e depois */
-  .linha-tempo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
-  .quadro { background: var(--areia); border-radius: var(--forma-opcao); padding: var(--espaco-4); }
-  .quadro b { display: block; color: var(--azul); margin-bottom: var(--espaco-1); }
-  .quadro p { margin: 0; font-size: var(--tamanho-2); }
-  .quadro.bom { background: var(--verde-claro); }
-  .linha-tempo + p { margin-top: var(--espaco-4); }
-  @media (max-width: 600px) { .linha-tempo { grid-template-columns: 1fr; } }
-  .seta-baixo { text-align: center; font-size: var(--tamanho-5); color: var(--verde); line-height: 1; margin: var(--espaco-4) 0; }
-
-  /* Quem ganha */
-  .ganhadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
-  .ganhador { padding: var(--espaco-4); }
-  .ganhador strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); }
-  .ganhador p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
-
-  /* Goiás */
-  .goias { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
-  .goias .cartao { padding: var(--espaco-4) var(--espaco-5); }
-  .goias .onde { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--verde-escuro); }
-  .goias p { margin: 0; font-size: var(--tamanho-2); }
-  @media (max-width: 560px) { .goias { grid-template-columns: 1fr; } }
-
-  /* Críticas */
-
-  /* Lei */
-  .esferas { display: grid; gap: var(--espaco-4); margin-top: var(--espaco-4); }
-  .esferas .selo { margin-bottom: var(--espaco-2); }
-  .esferas ul { margin: 0; padding-left: 1.1em; }
-
-  .conversa .capa-acoes { justify-content: center; }
-
-  /* A conta do investidor */
-  .saidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
-  .saida { padding: var(--espaco-4); }
-  .saida strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
-  .saida p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
-  .saidas + p { margin-top: var(--espaco-4); }
-  .subtitulo { margin-top: var(--espaco-6); }
-  .pior-caso { background: var(--areia); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-5); }
-  .pior-caso h3 { margin-top: 0; }
-  .pior-caso p:last-child { margin-bottom: 0; }
-  .simulador-bloco { background: var(--verde-claro); }
-  .simulador-bloco ol { padding-left: var(--espaco-5); margin: var(--espaco-3) 0 var(--espaco-5); }
-  .simulador-bloco li + li { margin-top: var(--espaco-2); }
-
-  /* Em 2 minutos: a ideia como uma trilha, um passo ligado ao outro */
-  .resumo { margin-top: var(--espaco-6); padding: var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
-  .resumo h2 { margin-top: var(--espaco-1); }
-  .trilha { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; }
-  .trilha li { position: relative; padding: 0 0 var(--espaco-4) 40px; }
-  .trilha li::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--azul-claro); }
-  .trilha-viavel li:last-child { padding-bottom: 0; }
-  .trilha-viavel li:last-child::before { display: none; }
-  .trilha .marco { position: absolute; left: 0; top: 0; width: 29px; height: 29px; display: grid; place-items: center; font-size: var(--tamanho-1); font-weight: var(--peso-forte); background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-1); }
-  .trilha-passos li:nth-child(2) .marco { background: var(--verde-fundo); border-radius: var(--forma-bolha-2); }
-  .trilha-passos li:nth-child(3) .marco { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
-  .trilha-passos li:nth-child(4) .marco { background: var(--verde-fundo); }
-  .trilha-passos li:last-child::before { background: none; border-left: 3px dashed var(--azul-claro); width: 0; border-radius: 0; bottom: calc(-1 * var(--espaco-6)); }
-  .trilha strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
-  .trilha p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
-  .trilha-sub { margin: var(--espaco-2) 0 var(--espaco-3) 40px; font-size: var(--tamanho-3); color: var(--verde-escuro); }
-  .trilha-viavel .marco { background: var(--verde-claro); color: var(--verde-escuro); }
-  .trilha-viavel .marco svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .trilha-viavel li { font-size: var(--tamanho-2); }
-  .trilha-viavel strong { font-size: var(--tamanho-2); }
-  .atalhos-bloco { margin-top: var(--espaco-5); padding-top: var(--espaco-4); border-top: 2px dashed var(--azul-claro); }
-  .atalhos-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-bottom: var(--espaco-2); }
-  .atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); }
-  .atalhos a { text-decoration: none; text-align: center; white-space: nowrap; font-weight: var(--peso-forte); font-size: var(--tamanho-2); color: var(--azul); background: var(--azul-claro); padding: 10px 4px; border-radius: var(--forma-pilula); }
-  .atalhos a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-  @media (max-width: 359px) { .atalhos a { font-size: var(--tamanho-1); } }
-  .atalhos-bloco .abrir-tudo { margin-top: var(--espaco-3); width: 100%; justify-content: center; }
-  .aprofundar-corpo .cartao.regras, .aprofundar-corpo .trilha-moradia { margin: 0; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .barra-divisao div { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="/projetos/reindustrializacao/pagina.css">
 </head>
 <body>
 <gr-cabecalho></gr-cabecalho>
@@ -331,7 +102,6 @@
     <div class="atalhos-bloco">
       <span class="atalhos-rotulo" id="atalhos-rotulo">Jump to</span>
       <nav class="atalhos" aria-labelledby="atalhos-rotulo"><a href="#rules">Rules</a><a href="#faixas">Risks</a><a href="#return">Returns</a><a href="#criticas">Criticism</a><a href="#roteiro">Laws</a><a href="#simulator">Simulator</a></nav>
-      <button class="abrir-tudo" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Open all 10 details</span></button>
     </div>
   </section>
 
@@ -355,7 +125,7 @@
       <div class="cartao passo"><div class="bola">3</div><div><strong>Never sell</strong><em>"Die": hold until the end</em>Live on that credit. The wealth sits still and pays almost no tax.</div></div>
     </div>
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">The 2026 minimum tax and the wealth tax</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">The rich already pay a minimum tax. What if a wealth tax comes?</span></span></summary>
       <div class="aprofundar-corpo">
     <p>Since 2026, anyone earning more than R$ 600,000 a year pays a minimum income tax that reaches 10% from R$ 1.2 million (Law 15,270 of 2025). But some things are left out of it: LCI and LCA notes (bank bonds tied to real estate and agribusiness), tax-exempt infrastructure bonds and real-estate funds.</p>
     <div class="pior-caso" id="fortuna">
@@ -451,7 +221,7 @@
     </div>
 
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Housing, a separate track</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">And housing: which tier is it in?</span></span></summary>
       <div class="aprofundar-corpo">
     <div class="cartao trilha-moradia">
       <span class="selo">Outside the tiers · its own track</span>
@@ -468,26 +238,26 @@
     </details>
 
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 2 min</span><span class="aprofundar-titulo">All the incentive rules</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 2 min</span><span class="aprofundar-titulo">What must the investor do, and what do they get?</span></span></summary>
       <div class="aprofundar-corpo">
     <div class="cartao regras" id="rules">
       <h3>The rules, at a glance</h3>
       <strong class="regras-tit">For the investment to get the incentive</strong>
       <ul class="regras-numeros">
         <li><b>40%</b><span>of the investment, at least, in Tier 1, with a quick return. Housing doesn't count.</span></li>
-        <li><b>15%</b><span>at least in Tier 3, in cutting-edge technology.</span></li>
-        <li><b>20%</b><span>at most in housing.</span></li>
-        <li><b>5 years</b><span>invested, at least.</span></li>
+        <li style="--i:1"><b>15%</b><span>at least in Tier 3, in cutting-edge technology.</span></li>
+        <li style="--i:2"><b>20%</b><span>at most in housing.</span></li>
+        <li style="--i:3"><b>5 years</b><span>invested, at least.</span></li>
       </ul>
-      <ul class="regras-pontos">
+      <ul class="trilha regras-pontos">
         <li><span class="marco marco-nao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span>No competitors or suppliers of your own companies, nor companies of relatives or partners.</li>
-        <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></span>Show who the final owner is. A fund or offshore company that hides who's in charge stays out.</li>
+        <li style="--i:1"><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></span>Show who the final owner is. A fund or offshore company that hides who's in charge stays out.</li>
       </ul>
       <strong class="regras-tit">What the investor gets</strong>
-      <ul class="regras-pontos regras-ganhos">
+      <ul class="trilha regras-pontos regras-ganhos">
         <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><b>An income-tax discount</b>2% a year of the share in Tiers 2 and 3, for 5 years, up to half of that year's income tax. Only money the company has received after each audited milestone counts. The whole country has a yearly discount cap, set in the budget. The proposal starts at R$1 billion a year, enough for the discount on up to R$50 billion invested in Tiers 2 and 3.</li>
-        <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6-1.2 1.4-2.5 1.4-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg></span><b>Tax-free profit</b>after 5 years, left out of the minimum tax, like LCA notes, only on the share in Tiers 2 and 3. Profit from Tier 1 and housing pays the usual tax.</li>
-        <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><b>Insurance</b>for 20%, 35% or 50% of the loss, depending on the tier, in an audited bankruptcy, paid by a guarantee fund with a cap.</li>
+        <li style="--i:1"><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6-1.2 1.4-2.5 1.4-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg></span><b>Tax-free profit</b>after 5 years, left out of the minimum tax, like LCA notes, only on the share in Tiers 2 and 3. Profit from Tier 1 and housing pays the usual tax.</li>
+        <li style="--i:2"><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><b>Insurance</b>for 20%, 35% or 50% of the loss, depending on the tier, in an audited bankruptcy, paid by a guarantee fund with a cap.</li>
       </ul>
       <p class="pequeno suave">Anyone who leaves before 5 years pays back the discount. The investment can be cash or a loan. Shares used as collateral keep their usual tax.</p>
     </div>
@@ -511,7 +281,7 @@
     </div>
 
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">The three locks on the insurance</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Can someone game the insurance?</span></span></summary>
       <div class="aprofundar-corpo">
     <div class="travas">
       <div class="cartao trava"><div class="cadeado"><svg><use href="#i-cadeado"/></svg></div><strong>Only audited bankruptcy</strong><p>The insurance only pays in a bankruptcy confirmed by an audit, with no bad faith. It doesn't cover profit that never came.</p></div>
@@ -531,7 +301,7 @@
 
 
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Who can get in and how companies are picked</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Who can invest, and who picks the companies?</span></span></summary>
       <div class="aprofundar-corpo">
     <h3>Who gets in</h3>
     <div class="saidas">
@@ -543,7 +313,7 @@
     </details>
 
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">How much similar funds have earned</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Has a fund like this ever made money?</span></span></summary>
       <div class="aprofundar-corpo">
     <h3>How much similar funds have earned</h3>
     <p>Insper, Spectra and ABVCAP measured 387 Brazilian funds that buy stakes in companies, from 1994 to 2022.</p>
@@ -557,7 +327,7 @@
     </details>
 
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 2 min</span><span class="aprofundar-titulo">Where big money sits today: six options side by side</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 2 min</span><span class="aprofundar-titulo">Where is big money today, and what does it earn?</span></span></summary>
       <div class="aprofundar-corpo">
     <h3>Where big money sits today</h3>
     <p>Risk, tax and what R$ 100 at the start of 2021 became by the end of 2025, before tax.</p>
@@ -574,7 +344,7 @@
     </details>
 
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 2 min</span><span class="aprofundar-titulo">Two possible futures: with and without the FSRI</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 2 min</span><span class="aprofundar-titulo">What does Brazil look like with the FSRI, and without it?</span></span></summary>
       <div class="aprofundar-corpo">
     <h3>Two possible futures</h3>
     <p class="frases">Nobody knows the future. But today's numbers show where each path leads.</p>
@@ -654,7 +424,7 @@
     <h2>When the giant sells below cost</h2>
     <p>A new Brazilian platform usually fails because of a familiar game. A giant charges below cost for years, competitors close, and then come the monopoly and the high fees.</p>
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">How the CADE fast track would work</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">What if a fund-backed company crushes a small rival?</span></span></summary>
       <div class="aprofundar-corpo">
     <p>This is already illegal. Selling below cost without a reason is an offense against competition (Law 12,529 of 2011, article 36). But if the case drags on, the small competitor closes before it ends.</p>
     <h3>The proposal: a fast track at CADE</h3>
@@ -817,7 +587,7 @@
     <h2>Starts with no new law, grows with one</h2>
     <p>The core of the FSRI, the mixed portfolio and public selection, can be tested with what already exists. The tax incentive comes later, with a law.</p>
     <details class="aprofundar">
-      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 3 min</span><span class="aprofundar-titulo">What goes into each phase</span></span></summary>
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 3 min</span><span class="aprofundar-titulo">Can it start now, without a new law?</span></span></summary>
       <div class="aprofundar-corpo">
     <div class="esferas">
       <div class="cartao">
@@ -874,7 +644,7 @@
   </section>
 
   <section class="capitulo">
-    <details class="aprofundar fontes-bloco">
+    <details class="aprofundar">
       <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">22 official sources and studies</span><span class="aprofundar-titulo">Sources and references <small>(in Portuguese)</small></span></span></summary>
       <div class="aprofundar-corpo">
     <ul class="fontes">
@@ -964,44 +734,6 @@
   window.addEventListener("hashchange", abrirAlvo);
   abrirAlvo();
 
-  // Abrir tudo / Fechar tudo. Ao abrir, a página rola até o primeiro bloco,
-  // os blocos piscam um contorno e um aviso curto confirma o que aconteceu.
-  const botaoTudo = document.querySelector(".abrir-tudo");
-  const blocos = [...document.querySelectorAll(".aprofundar:not(.fontes-bloco)")];
-  const semAnimacao = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function atualizarTudo() {
-    const todos = blocos.every((d) => d.open);
-    botaoTudo.setAttribute("aria-pressed", String(todos));
-    botaoTudo.querySelector("span").textContent = todos ? "Close all 10 details" : "Open all 10 details";
-    botaoTudo.querySelector("path").setAttribute("d", todos ? "M5 12h14" : "M12 5v14M5 12h14");
-  }
-  function avisar(texto) {
-    let aviso = document.querySelector(".aviso-detalhes");
-    if (!aviso) {
-      aviso = document.createElement("p");
-      aviso.className = "aviso-detalhes";
-      aviso.setAttribute("role", "status");
-      document.body.append(aviso);
-    }
-    aviso.textContent = texto;
-    aviso.classList.add("visivel");
-    clearTimeout(avisar.tempo);
-    avisar.tempo = setTimeout(() => aviso.classList.remove("visivel"), 2600);
-  }
-  botaoTudo.addEventListener("click", () => {
-    const abrir = !blocos.every((d) => d.open);
-    blocos.forEach((d) => {
-      d.open = abrir;
-      d.classList.remove("destaque");
-      if (abrir) { void d.offsetWidth; d.classList.add("destaque"); }
-    });
-    atualizarTudo();
-    if (abrir) {
-      blocos[0].scrollIntoView({ behavior: semAnimacao ? "auto" : "smooth", block: "start" });
-      avisar("10 technical details open");
-    }
-  });
-  blocos.forEach((d) => d.addEventListener("toggle", atualizarTudo));
 })();
 </script>
 </body>

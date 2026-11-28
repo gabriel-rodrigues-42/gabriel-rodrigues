@@ -1,0 +1,215 @@
+/* Página do FSRI (PT e EN). O estilo comum das propostas está em design-system/proposta.css. */
+/* Segunda frase do título sempre na linha de baixo, como manchete. */
+h1 .linha { display: block; }
+.suave { color: var(--texto-suave); }
+.pequeno { font-size: var(--tamanho-2); }
+
+/* Capítulos */
+.pausa { text-align: center; padding: var(--espaco-6) var(--espaco-4); font-size: var(--tamanho-5); font-weight: var(--peso-forte); line-height: 1.2; color: var(--azul); }
+
+/* Capa */
+.capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+.botao { display: inline-flex; align-items: center; gap: var(--espaco-2); }
+/* Chamada para o vídeo curto (link leve: nada do YouTube carrega na página) */
+.icone { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+/* Três passos do Buy, Borrow, Die */
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-3); margin: var(--espaco-4) 0; }
+.passo { text-align: center; padding: var(--espaco-4) var(--espaco-3); }
+.passo .bola { width: 64px; height: 64px; margin: 0 auto var(--espaco-3); display: grid; place-items: center; font-size: var(--tamanho-4); font-weight: var(--peso-forte); box-shadow: var(--sombra-clay); }
+.passo:nth-child(1) .bola { background: var(--verde-fundo); color: var(--branco); border-radius: var(--forma-bolha-1); }
+.passo:nth-child(2) .bola { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-2); }
+.passo:nth-child(3) .bola { background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-3); }
+.passo strong { display: block; color: var(--azul); }
+.passo em { display: block; font-style: normal; font-size: var(--tamanho-1); color: var(--texto-suave); }
+@media (max-width: 520px) { .passos { grid-template-columns: 1fr; } .passo { display: grid; grid-template-columns: 64px 1fr; gap: var(--espaco-3); text-align: left; align-items: center; } .passo .bola { margin: 0; } }
+
+/* Comparação lado a lado */
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.duas .cartao { padding: var(--espaco-4); }
+.duas .contra { background: var(--areia); box-shadow: none; }
+.duas .pro { background: var(--verde-claro); box-shadow: none; }
+.duas ul { margin: var(--espaco-2) 0 0; padding-left: 1.1em; }
+.futuros { margin-bottom: var(--espaco-4); }
+.futuros li + li { margin-top: var(--espaco-2); }
+@media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
+
+/* Fluxo do dinheiro */
+.fluxo .n { background: var(--verde-fundo); }
+.fluxo li:nth-child(even) .n { background: var(--azul); }
+.fluxo li:last-child .n { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
+
+/* Faixas de risco */
+.abas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); margin: var(--espaco-4) 0; }
+.aba { font: inherit; font-weight: var(--peso-forte); font-size: var(--tamanho-2); cursor: pointer; border: 2px solid var(--azul-claro); background: var(--branco); color: var(--azul); padding: 10px 8px; border-radius: var(--forma-opcao); text-align: center; white-space: nowrap; }
+.aba[aria-selected="true"] { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+.aba:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+.faixa-painel[hidden] { display: none; }
+.faixa-painel .selo { margin-bottom: var(--espaco-3); }
+/* Números: no celular, linhas rótulo e valor, sem buraco; a partir de 600px, 3 colunas */
+.fatos { display: grid; margin: var(--espaco-4) 0; background: var(--creme); border-radius: var(--forma-opcao); padding: var(--espaco-1) var(--espaco-4); }
+.fato { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espaco-3); padding: var(--espaco-2) 0; }
+.fato + .fato { border-top: 1px solid var(--azul-claro); }
+.fato small { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
+.fato b { display: block; font-size: var(--tamanho-3); color: var(--verde-escuro); line-height: 1.2; text-align: right; }
+.fatos.elevados { gap: var(--espaco-4); margin-bottom: var(--espaco-5); background: none; padding: 0; }
+.fatos.elevados .fato { display: block; background: var(--branco); border: 0; border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); padding: var(--espaco-4) var(--espaco-5); }
+.fatos.elevados .fato b { font-size: var(--tamanho-5); white-space: nowrap; text-align: left; }
+@media (min-width: 600px) { .fatos.elevados { grid-template-columns: repeat(3, 1fr); } .fatos.elevados .fato b { font-size: var(--tamanho-4); } }
+/* Exemplos de setor: lista alinhada com ponto (1 coluna no celular, 2 a partir de 600px), sem pílula que quebra */
+.setores { display: grid; grid-template-columns: 1fr; gap: var(--espaco-1) var(--espaco-4); padding: 0; list-style: none; margin: 0 0 var(--espaco-3); }
+.setores li { position: relative; padding-left: 16px; color: var(--azul); font-weight: var(--peso-forte); font-size: var(--tamanho-2); line-height: 1.3; }
+.setores li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
+.setores a { color: inherit; }
+@media (min-width: 600px) {
+  .setores { grid-template-columns: 1fr 1fr; }
+  .fatos:not(.elevados) { grid-template-columns: repeat(3, 1fr); gap: var(--espaco-3); padding: var(--espaco-3) var(--espaco-4); }
+  .fatos:not(.elevados) .fato { display: block; padding: 0; }
+  .fatos:not(.elevados) .fato + .fato { border-top: 0; border-left: 1px solid var(--azul-claro); padding-left: var(--espaco-3); }
+  .fatos:not(.elevados) .fato b { text-align: left; }
+}
+.trilha-moradia h3 { margin-top: var(--espaco-3); }
+
+/* Simulador do prejuízo */
+.simulador { margin-top: var(--espaco-5); }
+.simulador .opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-3) 0 var(--espaco-4); }
+.simulador .opcoes .opcao { width: auto; padding: 10px 14px; }
+.barra-divisao { display: flex; height: 56px; border-radius: var(--forma-opcao); overflow: hidden; background: var(--creme); }
+.barra-divisao div { display: grid; place-items: center; font-weight: var(--peso-forte); font-size: var(--tamanho-2); transition: flex-basis .5s ease; white-space: nowrap; overflow: hidden; }
+.barra-divisao .privado { background: var(--azul); color: var(--branco); }
+.barra-divisao .estado { background: var(--amarelo); color: var(--azul); }
+.legenda-barra { display: flex; flex-wrap: wrap; gap: var(--espaco-4); margin-top: var(--espaco-3); font-size: var(--tamanho-2); }
+.legenda-barra span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: var(--forma-bolha-1); margin-right: 6px; vertical-align: -1px; }
+.legenda-barra .l-privado::before { background: var(--azul); }
+.legenda-barra .l-estado::before { background: var(--amarelo); }
+
+/* Regras numa olhada só */
+.regras { margin: 0; padding: var(--espaco-5) var(--espaco-4); background: var(--verde-claro); box-shadow: none; }
+.regras h3 { margin-top: 0; }
+.regras > p { margin: var(--espaco-4) 0 0; }
+.regras-tit { display: block; color: var(--azul); margin-top: var(--espaco-4); }
+.regras-numeros { list-style: none; padding: 0; margin: var(--espaco-3) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
+.regras-numeros li { background: var(--branco); border-radius: var(--forma-opcao); padding: var(--espaco-3); }
+.regras-numeros b { display: block; font-size: var(--tamanho-5); line-height: 1.1; color: var(--verde-escuro); white-space: nowrap; }
+.regras-numeros span { display: block; margin-top: var(--espaco-1); font-size: var(--tamanho-2); line-height: 1.35; }
+.regras-pontos { margin-top: var(--espaco-3); }
+.regras-pontos li { padding-bottom: var(--espaco-3); font-size: var(--tamanho-2); }
+.trilha.regras-pontos li::before { background: var(--branco); }
+.trilha.regras-pontos .marco { background: var(--branco); color: var(--azul); }
+.trilha.regras-pontos .marco-nao { color: var(--vermelho-fundo); }
+.trilha.regras-ganhos .marco { background: var(--verde-fundo); color: var(--branco); border-radius: var(--forma-bolha-2); }
+.regras-pontos b { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); line-height: 1.3; }
+@media (min-width: 720px) { .regras-numeros { grid-template-columns: repeat(4, 1fr); } }
+/* As regras entram uma a uma quando o bloco abre */
+@media (prefers-reduced-motion: no-preference) {
+  .aprofundar[open] .regras li { animation: aprofundar-abre .45s ease-out both; animation-delay: calc(var(--i, 0) * .07s); }
+}
+/* Onde o dinheiro grande fica hoje */
+.aplicacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--espaco-3); margin: var(--espaco-4) 0 var(--espaco-3); }
+.aplicacao { padding: var(--espaco-4); }
+.aplicacao > strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+.aplicacao .risco { display: inline-block; margin: var(--espaco-2) 0 var(--espaco-3); font-size: var(--tamanho-1); font-weight: var(--peso-forte); padding: 3px 10px; border-radius: var(--forma-pilula); }
+.risco.baixo { background: var(--verde-claro); color: var(--verde-escuro); }
+.risco.medio { background: var(--amarelo-claro); color: var(--texto); }
+.risco.alto { background: var(--areia); color: var(--texto); }
+.aplicacao dl { margin: 0; font-size: var(--tamanho-2); }
+.aplicacao dt { font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-top: var(--espaco-2); }
+.aplicacao dd { margin: 0; }
+.aplicacao dd b { color: var(--verde-escuro); font-size: var(--tamanho-3); }
+.aplicacao.fsri { outline: 3px solid var(--amarelo); }
+/* Travas */
+.travas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.trava { padding: var(--espaco-4) var(--espaco-5); }
+.trava .cadeado { width: 40px; height: 40px; display: grid; place-items: center; background: var(--verde-claro); color: var(--verde-escuro); border-radius: var(--forma-bolha-2); margin-bottom: var(--espaco-3); }
+.trava .cadeado svg { width: 22px; height: 22px; fill: currentColor; }
+.trava strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+.trava p { margin: 0; font-size: var(--tamanho-2); }
+
+/* Jornada (história ilustrativa) */
+.historia { background: var(--azul); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); }
+.historia h2, .historia h3 { color: var(--branco); }
+.historia .ato { color: var(--amarelo); }
+.historia .aviso-ficcao { font-size: var(--tamanho-1); opacity: .8; }
+.cenas { list-style: none; padding: 0; margin: var(--espaco-5) 0 0; display: grid; gap: var(--espaco-4); }
+.cena { background: var(--branco-vidro); border-radius: var(--forma-opcao); padding: var(--espaco-4); }
+.cena .quando { display: inline-block; background: var(--amarelo); color: var(--azul); font-weight: var(--peso-forte); font-size: var(--tamanho-1); text-transform: uppercase; letter-spacing: .05em; padding: 4px 10px; border-radius: var(--forma-selo); margin-bottom: var(--espaco-2); }
+.cena p { margin: 0; }
+.cena p + p { margin-top: var(--espaco-2); }
+
+/* Predação: antes e depois */
+.linha-tempo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+.quadro { background: var(--areia); border-radius: var(--forma-opcao); padding: var(--espaco-4); }
+.quadro b { display: block; color: var(--azul); margin-bottom: var(--espaco-1); }
+.quadro p { margin: 0; font-size: var(--tamanho-2); }
+.quadro.bom { background: var(--verde-claro); }
+.linha-tempo + p { margin-top: var(--espaco-4); }
+@media (max-width: 600px) { .linha-tempo { grid-template-columns: 1fr; } }
+.seta-baixo { text-align: center; font-size: var(--tamanho-5); color: var(--verde); line-height: 1; margin: var(--espaco-4) 0; }
+
+/* Quem ganha */
+.ganhadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+.ganhador { padding: var(--espaco-4); }
+.ganhador strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); }
+.ganhador p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+
+/* Goiás */
+.goias { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.goias .cartao { padding: var(--espaco-4) var(--espaco-5); }
+.goias .onde { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--verde-escuro); }
+.goias p { margin: 0; font-size: var(--tamanho-2); }
+@media (max-width: 560px) { .goias { grid-template-columns: 1fr; } }
+
+/* Críticas */
+
+/* Lei */
+.esferas { display: grid; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.esferas .selo { margin-bottom: var(--espaco-2); }
+.esferas ul { margin: 0; padding-left: 1.1em; }
+
+.conversa .capa-acoes { justify-content: center; }
+
+/* A conta do investidor */
+.saidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+.saida { padding: var(--espaco-4); }
+.saida strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
+.saida p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+.saidas + p { margin-top: var(--espaco-4); }
+.subtitulo { margin-top: var(--espaco-6); }
+.pior-caso { background: var(--areia); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-5); }
+.pior-caso h3 { margin-top: 0; }
+.pior-caso p:last-child { margin-bottom: 0; }
+.simulador-bloco { background: var(--verde-claro); }
+.simulador-bloco ol { padding-left: var(--espaco-5); margin: var(--espaco-3) 0 var(--espaco-5); }
+.simulador-bloco li + li { margin-top: var(--espaco-2); }
+
+/* Em 2 minutos: a ideia como uma trilha, um passo ligado ao outro */
+.resumo { margin-top: var(--espaco-6); padding: var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
+.resumo h2 { margin-top: var(--espaco-1); }
+.trilha { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; }
+.trilha li { position: relative; padding: 0 0 var(--espaco-4) 40px; }
+.trilha li::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--azul-claro); }
+.trilha-viavel li:last-child, .regras-pontos li:last-child { padding-bottom: 0; }
+.trilha-viavel li:last-child::before, .regras-pontos li:last-child::before { display: none; }
+.trilha .marco { position: absolute; left: 0; top: 0; width: 29px; height: 29px; display: grid; place-items: center; font-size: var(--tamanho-1); font-weight: var(--peso-forte); background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-1); }
+.trilha-passos li:nth-child(even) .marco { background: var(--verde-fundo); }
+.trilha-passos li:nth-child(2) .marco { border-radius: var(--forma-bolha-2); }
+.trilha-passos li:nth-child(3) .marco { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
+.trilha-passos li:last-child::before { background: none; border-left: 3px dashed var(--azul-claro); width: 0; border-radius: 0; bottom: calc(-1 * var(--espaco-6)); }
+.trilha strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+.trilha p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+.trilha-sub { margin: var(--espaco-2) 0 var(--espaco-3) 40px; font-size: var(--tamanho-3); color: var(--verde-escuro); }
+.trilha-viavel .marco { background: var(--verde-claro); color: var(--verde-escuro); }
+.trilha .marco svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.trilha-viavel li { font-size: var(--tamanho-2); }
+.trilha-viavel strong { font-size: var(--tamanho-2); }
+.atalhos-bloco { margin-top: var(--espaco-5); padding-top: var(--espaco-4); border-top: 2px dashed var(--azul-claro); }
+.atalhos-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-bottom: var(--espaco-2); }
+.atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); }
+.atalhos a { text-decoration: none; text-align: center; white-space: nowrap; font-weight: var(--peso-forte); font-size: var(--tamanho-2); color: var(--azul); background: var(--azul-claro); padding: 10px 4px; border-radius: var(--forma-pilula); }
+.atalhos a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+@media (max-width: 359px) { .atalhos a { font-size: var(--tamanho-1); } }
+.aprofundar-corpo .trilha-moradia { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-divisao div { transition: none; }
+}
