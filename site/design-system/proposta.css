@@ -69,3 +69,9 @@ p { margin: 0 0 var(--espaco-3); }
 .abrir-tudo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .abrir-tudo[aria-pressed="true"] { background: var(--azul); color: var(--branco); }
 .abrir-tudo:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+/* Retorno do Abrir tudo: os blocos piscam um contorno e um aviso curto aparece */
+.aprofundar.destaque { animation: aprofundar-destaque 1.6s ease-out; }
+@keyframes aprofundar-destaque { 0%, 40% { box-shadow: 0 0 0 4px var(--amarelo); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.aviso-detalhes { position: fixed; left: 50%; bottom: calc(var(--barra-altura, 0px) + env(safe-area-inset-bottom, 0px) + var(--espaco-5)); z-index: 60; margin: 0; padding: 10px 18px; border-radius: var(--forma-pilula); background: var(--azul); color: var(--branco); font-weight: var(--peso-forte); font-size: var(--tamanho-2); white-space: nowrap; box-shadow: var(--sombra-cartao); opacity: 0; transform: translate(-50%, 12px); transition: opacity .25s, transform .25s; pointer-events: none; }
+.aviso-detalhes.visivel { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .aprofundar.destaque { animation: none; outline: 4px solid var(--amarelo); } .aviso-detalhes { transition: none; } }
