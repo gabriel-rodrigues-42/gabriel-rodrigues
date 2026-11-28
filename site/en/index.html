@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabriel Rodrigues · Software engineering in public service</title>
-<meta name="description" content="Gabriel Rodrigues: a software developer in Goiânia, Brazil, who studies politics to bring software engineering into government.">
+<title>Gabriel Rodrigues · Software engineering in Brazil's government</title>
+<meta name="description" content="Gabriel Rodrigues is a software developer in Goiânia, Brazil. He studies in public how to fix Brazil's systems, with proposals, data and sources.">
 <link rel="canonical" href="https://gabriel-rodrigues.com/en/">
 <link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/">
 <link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/">
@@ -20,14 +20,14 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Gabriel Rodrigues">
 <meta property="og:url" content="https://gabriel-rodrigues.com/en/">
-<meta property="og:title" content="Gabriel Rodrigues · Software engineering in public service">
+<meta property="og:title" content="Gabriel Rodrigues · Software engineering in Brazil's government">
 <meta property="og:description" content="Gabriel Rodrigues: a software developer in Goiânia, Brazil, who studies politics to bring software engineering into government.">
 <meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gabriel Rodrigues, software engineering at the service of Brazil">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gabriel Rodrigues · Software engineering in public service">
+<meta name="twitter:title" content="Gabriel Rodrigues · Software engineering in Brazil's government">
 <meta name="twitter:description" content="Gabriel Rodrigues: a software developer in Goiânia, Brazil, who studies politics to bring software engineering into government.">
 <meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
 <script type="application/ld+json">
@@ -355,7 +355,7 @@
     try {
       const r = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
       const corpo = await r.json().catch(() => ({}));
-      if (r.ok) { form.reset(); mostrarFicha(corpo.posicao, dados.nome); return avisar("Thank you! I got your support. I'll send news soon.", true); }
+      if (r.ok) { form.reset(); window.grMedir?.("apoio_enviado"); mostrarFicha(corpo.posicao, dados.nome); return avisar("Thank you! I got your support. I'll send news soon.", true); }
       else if (r.status === 503) return avisar("The form is still being set up. Please come back in a few days.");
       else if (r.status === 400) return avisar("Please check the email, the city and the authorization.");
       else return avisar("Couldn't send it. Please try again.");
@@ -432,7 +432,7 @@
     try {
       const r = await fetch(formLema.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ opcao }) });
       const corpo = await r.json().catch(() => ({}));
-      if (r.ok && corpo.ok) { guardar(opcao); mostrarResultado(corpo.pct, opcao); carimbar(opcao); return (respostaLema.textContent = "Thank you! Your vote was counted."); }
+      if (r.ok && corpo.ok) { guardar(opcao); window.grMedir?.("voto_lema", { opcao }); mostrarResultado(corpo.pct, opcao); carimbar(opcao); return (respostaLema.textContent = "Thank you! Your vote was counted."); }
       return (respostaLema.textContent = r.status === 503 ? "Voting is still being set up. Come back in a few days." : corpo.erro || "I couldn't save your vote. Please try again.");
     } catch {
       return (respostaLema.textContent = "No connection. Please try again.");

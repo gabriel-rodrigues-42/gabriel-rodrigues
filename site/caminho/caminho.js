@@ -433,8 +433,9 @@
           const url = location.origin + location.pathname + hashDe(E);
           const texto = E.exemplo ? T.textoEx : T.textoMeu;
           try {
-            if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ title: document.title, text: texto, url }); return; }
+            if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ title: document.title, text: texto, url }); window.grCompartilhou?.("nativo", "caminho"); return; }
             await navigator.clipboard.writeText(url); copiado.textContent = T.copiado;
+            window.grCompartilhou?.("copiar_link", "caminho");
           } catch { copiado.textContent = url; }
         } }, T.compartilhar),
         copiado,

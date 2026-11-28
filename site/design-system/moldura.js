@@ -461,6 +461,35 @@
     document.head.appendChild(s);
   }
 
+  // Eventos de medição (GA4, pelo GTM). Só saem com o aceite da pílula de cookies: sem aceite,
+  // nada vai para o dataLayer. Nunca mande dado pessoal (nome, email, cidade, valor do simulador):
+  // só o nome do evento e de que página ou proposta ele veio. Lista e nomes em
+  // docs/medicao.md, junto com o passo a passo do GTM e dos eventos-chave no GA4.
+  // Uso: window.grMedir("apoio_proposta", { proposta: "cidade-esponja" }).
+  window.grMedir = (evento, params = {}) => {
+    if (lerEscolha() !== "aceito") return;
+    window.dataLayer.push({ event: evento, idioma: EN ? "en" : "pt", ...params });
+  };
+  // Atalho para o evento "share" (nome recomendado pelo Google): metodo é whatsapp, threads,
+  // facebook, x, nativo (menu do aparelho), copiar_link ou imagem.
+  window.grCompartilhou = (metodo, tipo, item = location.pathname) =>
+    window.grMedir("share", { method: metodo, content_type: tipo, item_id: item });
+
+  // Links de compartilhar que já existem no HTML (WhatsApp, Threads, Facebook, X) contam sozinhos.
+  const REDES = [["wa.me", "whatsapp"], ["api.whatsapp.com", "whatsapp"], ["threads.net", "threads"], ["threads.com", "threads"],
+    ["facebook.com", "facebook"], ["x.com", "x"], ["twitter.com", "x"]];
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href^='https://']");
+    if (!a) return;
+    let u;
+    try { u = new URL(a.href); } catch { return; }
+    const rede = REDES.find(([h]) => u.hostname === h || u.hostname.endsWith("." + h));
+    const ehPartilha = rede && (rede[1] === "whatsapp" || /intent|share/.test(u.pathname));
+    if (!rede || !ehPartilha) return;
+    const tipo = a.closest("[data-medir-tipo]")?.dataset.medirTipo || (location.pathname.includes("/projetos/") ? "proposta" : "pagina");
+    window.grCompartilhou(rede[1], tipo);
+  }, true);
+
   // Biscoito de chocolate que leva três mordidas (máscara com três círculos que crescem) e solta farelos.
   const BISCOITO = `<svg class="moldura-biscoito" viewBox="0 0 40 40" aria-hidden="true">
       <mask id="moldura-mordidas"><rect width="40" height="40" fill="#fff"/>
