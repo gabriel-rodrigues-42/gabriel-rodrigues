@@ -24,9 +24,9 @@
         fechar: "Close video",
         fora: "Open on YouTube",
         titulo: "Video on YouTube",
-        verCurto: (d) => (d ? `Switch to vertical (${d})` : "Switch to vertical (Short)"),
-        verCompleto: (d) => (d ? `Switch to full video (${d})` : "Switch to full video (16:9)"),
-        subAmbos: (dc, ds) => `Full video (${dc}) or vertical summary (${ds}), in\u00a0Portuguese.`,
+        verCurto: (d) => (d ? `Watch the phone version (${d})` : "Watch the phone version"),
+        verCompleto: (d) => (d ? `Watch the full video (${d})` : "Watch the full video"),
+        subAmbos: (dc) => (dc ? `Full video (${dc}) or phone version, in\u00a0Portuguese.` : "Full video or phone version, in\u00a0Portuguese."),
         subCompleto: (d) => (d ? `Watch the full video (${d}, in\u00a0Portuguese).` : "Watch the full video (in\u00a0Portuguese)."),
         subCurto: (d) => (d ? `Watch the short video (${d}, in\u00a0Portuguese).` : "Watch the short video (in\u00a0Portuguese)."),
       }
@@ -34,9 +34,9 @@
         fechar: "Fechar vídeo",
         fora: "Abrir no YouTube",
         titulo: "Vídeo no YouTube",
-        verCurto: (d) => (d ? `Ver versão vertical (${d})` : "Ver versão vertical (Short)"),
-        verCompleto: (d) => (d ? `Ver vídeo completo (${d})` : "Ver vídeo completo (16:9)"),
-        subAmbos: (dc, ds) => `Vídeo completo (${dc}) ou resumo vertical (${ds}).`,
+        verCurto: (d) => (d ? `Ver versão para celular (${d})` : "Ver versão para celular"),
+        verCompleto: (d) => (d ? `Ver vídeo completo (${d})` : "Ver vídeo completo"),
+        subAmbos: (dc) => (dc ? `Vídeo completo (${dc}) ou versão para celular.` : "Vídeo completo ou versão para celular."),
         subCompleto: (d) => (d ? `Assista ao vídeo completo (${d}).` : "Assista ao vídeo completo."),
         subCurto: (d) => (d ? `Assista ao vídeo curto (${d}).` : "Assista ao vídeo curto do Gabriel."),
       };
@@ -87,12 +87,13 @@
   function resolverSlot(entrada, agora) {
     const completo = itemDisponivel(entrada.completo, agora);
     let curto = itemDisponivel(entrada.curto, agora);
-    // Assim que o vídeo completo novo estrear, não volta a oferecer o Short antigo.
-    if (completo && curto && curto.anterior) curto = null;
+    const telaGrande = window.matchMedia("(min-width: 720px)").matches;
+    // Entre a estreia do vídeo completo e a do Short novo, o computador mostra só o completo
+    // e o celular continua no Short antigo (com botão para o completo).
+    if (completo && curto && curto.anterior && telaGrande) curto = null;
     if (!completo && !curto) return null;
 
-    // Desktop prioriza o vídeo completo (16:9); celular prioriza o vertical (9:16) quando ambos estão no ar.
-    const telaGrande = window.matchMedia("(min-width: 720px)").matches;
+    // Computador prioriza o vídeo completo (16:9); celular prioriza o vertical (9:16) quando ambos estão no ar.
     const principal =
       completo && curto
         ? telaGrande
@@ -126,8 +127,8 @@
 
       const sub = link.querySelector("span.suave");
       if (sub) {
-        if (res.completo && res.curto && res.curto.duracao) {
-          sub.textContent = T.subAmbos(res.completo.duracao, res.curto.duracao);
+        if (res.completo && res.curto) {
+          sub.textContent = T.subAmbos(res.completo.duracao);
         } else if (res.completo) {
           sub.textContent = T.subCompleto(res.completo.duracao);
         } else {

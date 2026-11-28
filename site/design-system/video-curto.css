@@ -17,7 +17,7 @@
 .video-curto-janela .tela { width: min(92vw, calc((100dvh - 140px) * 9 / 16), 420px); aspect-ratio: 9 / 16; border-radius: var(--forma-opcao); overflow: hidden; background: var(--texto); }
 .video-curto-janela .tela.widescreen { width: min(94vw, calc((100dvh - 140px) * 16 / 9), 960px); aspect-ratio: 16 / 9; }
 .video-curto-janela iframe { display: block; width: 100%; height: 100%; border: 0; }
-.video-curto-janela .acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); justify-content: center; align-items: center; }
+.video-curto-janela .acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); justify-content: center; align-items: center; padding-inline: var(--espaco-4); }
 .video-curto-janela .fechar,
 .video-curto-janela .alternar { font: inherit; font-weight: var(--peso-forte); font-size: var(--tamanho-2); min-height: 44px; padding: var(--espaco-2) var(--espaco-4); border: 0; border-radius: var(--forma-pilula); cursor: pointer; }
 .video-curto-janela .fechar { background: var(--creme); color: var(--texto); }
