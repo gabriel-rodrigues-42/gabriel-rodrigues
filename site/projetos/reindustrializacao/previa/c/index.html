@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia C · Reindustrializar o Brasil</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Fundo Soberano de Reindustrialização e Inovação (FSRI): como transformar o crédito que os grandes patrimônios já usam em fábricas, patentes e plataformas brasileiras.">
+<meta name="author" content="Gabriel Rodrigues">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Gabriel Rodrigues">
+<meta property="og:url" content="https://gabriel-rodrigues.com/projetos/reindustrializacao/">
+<meta property="og:title" content="Reindustrializar o Brasil · Gabriel Rodrigues">
+<meta property="og:description" content="Fundo Soberano de Reindustrialização e Inovação (FSRI): como transformar o crédito que os grandes patrimônios já usam em fábricas, patentes e plataformas brasileiras.">
+<meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Rodrigues, engenharia de software a serviço do Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reindustrializar o Brasil · Gabriel Rodrigues">
+<meta name="twitter:description" content="Fundo Soberano de Reindustrialização e Inovação (FSRI): como transformar o crédito que os grandes patrimônios já usam em fábricas, patentes e plataformas brasileiras.">
+<meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Reindustrializar o Brasil com o dinheiro que já existe",
+ "description": "Fundo Soberano de Reindustrialização e Inovação (FSRI): como transformar o crédito que os grandes patrimônios já usam em fábricas, patentes e plataformas brasileiras.",
+ "inLanguage": "pt-BR",
+ "image": "https://gabriel-rodrigues.com/og.jpg",
+ "author": {
+  "@type": "Person",
+  "name": "Gabriel Rodrigues",
+  "url": "https://gabriel-rodrigues.com/"
+ },
+ "mainEntityOfPage": "https://gabriel-rodrigues.com/projetos/reindustrializacao/",
+ "datePublished": "2026-11-19"
+}
+</script>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/design-system/apoiar.css">
+<script src="/design-system/apoiar.js"></script>
+<link rel="stylesheet" href="/design-system/video-curto.css">
+<script src="/design-system/video-curto.js" defer></script>
+<link rel="stylesheet" href="/design-system/proposta.css">
+<style>
+  /* Segunda frase do título sempre na linha de baixo, como manchete. */
+  h1 .linha { display: block; }
+  .suave { color: var(--texto-suave); }
+  .pequeno { font-size: var(--tamanho-2); }
+
+  /* Capítulos */
+  .pausa { text-align: center; padding: var(--espaco-6) var(--espaco-4); font-size: var(--tamanho-5); font-weight: var(--peso-forte); line-height: 1.2; color: var(--azul); }
+
+  /* Capa */
+  .capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+  .botao { display: inline-flex; align-items: center; gap: var(--espaco-2); }
+  /* Chamada para o vídeo curto (link leve: nada do YouTube carrega na página) */
+  .icone { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+  /* Três passos do Buy, Borrow, Die */
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-3); margin: var(--espaco-4) 0; }
+  .passo { text-align: center; padding: var(--espaco-4) var(--espaco-3); }
+  .passo .bola { width: 64px; height: 64px; margin: 0 auto var(--espaco-3); display: grid; place-items: center; font-size: var(--tamanho-4); font-weight: var(--peso-forte); box-shadow: var(--sombra-clay); }
+  .passo:nth-child(1) .bola { background: var(--verde-fundo); color: var(--branco); border-radius: var(--forma-bolha-1); }
+  .passo:nth-child(2) .bola { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-2); }
+  .passo:nth-child(3) .bola { background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-3); }
+  .passo strong { display: block; color: var(--azul); }
+  .passo em { display: block; font-style: normal; font-size: var(--tamanho-1); color: var(--texto-suave); }
+  @media (max-width: 520px) { .passos { grid-template-columns: 1fr; } .passo { display: grid; grid-template-columns: 64px 1fr; gap: var(--espaco-3); text-align: left; align-items: center; } .passo .bola { margin: 0; } }
+
+  /* Comparação lado a lado */
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+  .duas .cartao { padding: var(--espaco-4); }
+  .duas .contra { background: var(--areia); box-shadow: none; }
+  .duas .pro { background: var(--verde-claro); box-shadow: none; }
+  .duas ul { margin: var(--espaco-2) 0 0; padding-left: 1.1em; }
+  .futuros { margin-bottom: var(--espaco-4); }
+  .futuros li + li { margin-top: var(--espaco-2); }
+  @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
+
+  /* Fluxo do dinheiro */
+  .fluxo .n { background: var(--verde-fundo); }
+  .fluxo li:nth-child(even) .n { background: var(--azul); }
+  .fluxo li:last-child .n { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
+
+  /* Faixas de risco */
+  .abas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-4) 0; }
+  .aba { font: inherit; font-weight: var(--peso-forte); font-size: var(--tamanho-2); cursor: pointer; border: 2px solid var(--azul-claro); background: var(--branco); color: var(--azul); padding: 10px 16px; border-radius: var(--forma-opcao); }
+  .aba[aria-selected="true"] { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+  .aba:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  .faixa-painel[hidden] { display: none; }
+  .faixa-painel .selo { margin-bottom: var(--espaco-3); }
+  .fatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--espaco-3); margin: var(--espaco-4) 0; }
+  .fato { background: var(--creme); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); }
+  .fato small { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
+  .fato b { display: block; font-size: var(--tamanho-4); color: var(--verde-escuro); line-height: 1.2; }
+  .fatos.elevados { grid-template-columns: 1fr; gap: var(--espaco-4); margin-bottom: var(--espaco-5); }
+  .fatos.elevados .fato { background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); padding: var(--espaco-4) var(--espaco-5); }
+  .fatos.elevados .fato b { font-size: var(--tamanho-5); white-space: nowrap; }
+  @media (min-width: 600px) { .fatos.elevados { grid-template-columns: repeat(3, 1fr); } .fatos.elevados .fato b { font-size: var(--tamanho-4); } }
+  .setores { display: flex; flex-wrap: wrap; gap: var(--espaco-2); padding: 0; list-style: none; margin: 0 0 var(--espaco-3); }
+  .trilha-moradia { margin-top: var(--espaco-5); }
+  .trilha-moradia h3 { margin-top: var(--espaco-3); }
+  .setores li { background: var(--azul-claro); color: var(--azul); font-weight: var(--peso-forte); font-size: var(--tamanho-1); padding: 6px 12px; border-radius: var(--forma-pilula); }
+
+  /* Simulador do prejuízo */
+  .simulador { margin-top: var(--espaco-5); }
+  .simulador .opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-3) 0 var(--espaco-4); }
+  .simulador .opcoes .opcao { width: auto; padding: 10px 14px; }
+  .barra-divisao { display: flex; height: 56px; border-radius: var(--forma-opcao); overflow: hidden; background: var(--creme); }
+  .barra-divisao div { display: grid; place-items: center; font-weight: var(--peso-forte); font-size: var(--tamanho-2); transition: flex-basis .5s ease; white-space: nowrap; overflow: hidden; }
+  .barra-divisao .privado { background: var(--azul); color: var(--branco); }
+  .barra-divisao .estado { background: var(--amarelo); color: var(--azul); }
+  .legenda-barra { display: flex; flex-wrap: wrap; gap: var(--espaco-4); margin-top: var(--espaco-3); font-size: var(--tamanho-2); }
+  .legenda-barra span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: var(--forma-bolha-1); margin-right: 6px; vertical-align: -1px; }
+  .legenda-barra .l-privado::before { background: var(--azul); }
+  .legenda-barra .l-estado::before { background: var(--amarelo); }
+
+  /* Regras numa olhada só */
+  .regras { margin: var(--espaco-5) 0; padding: var(--espaco-5); background: var(--verde-claro); box-shadow: none; }
+  .regras h3 { margin-top: 0; }
+  .regras > p { margin: var(--espaco-4) 0 0; }
+  .regras-colunas { display: grid; gap: var(--espaco-4); }
+  .regras-colunas strong { display: block; color: var(--azul); }
+  .regras-colunas ul { margin: var(--espaco-2) 0 0; padding-left: 1.1em; }
+  .regras-colunas li + li { margin-top: var(--espaco-2); }
+  .regras-colunas b { color: var(--verde-escuro); }
+  @media (min-width: 720px) { .regras-colunas { grid-template-columns: 1fr 1fr; } }
+  /* Onde o dinheiro grande fica hoje */
+  .aplicacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--espaco-3); margin: var(--espaco-4) 0 var(--espaco-3); }
+  .aplicacao { padding: var(--espaco-4); }
+  .aplicacao > strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+  .aplicacao .risco { display: inline-block; margin: var(--espaco-2) 0 var(--espaco-3); font-size: var(--tamanho-1); font-weight: var(--peso-forte); padding: 3px 10px; border-radius: var(--forma-pilula); }
+  .risco.baixo { background: var(--verde-claro); color: var(--verde-escuro); }
+  .risco.medio { background: var(--amarelo-claro); color: var(--texto); }
+  .risco.alto { background: var(--areia); color: var(--texto); }
+  .aplicacao dl { margin: 0; font-size: var(--tamanho-2); }
+  .aplicacao dt { font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-top: var(--espaco-2); }
+  .aplicacao dd { margin: 0; }
+  .aplicacao dd b { color: var(--verde-escuro); font-size: var(--tamanho-3); }
+  .aplicacao.fsri { outline: 3px solid var(--amarelo); }
+  /* Travas */
+  .travas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-4); }
+  .trava { padding: var(--espaco-4) var(--espaco-5); }
+  .trava .cadeado { width: 40px; height: 40px; display: grid; place-items: center; background: var(--verde-claro); color: var(--verde-escuro); border-radius: var(--forma-bolha-2); margin-bottom: var(--espaco-3); }
+  .trava .cadeado svg { width: 22px; height: 22px; fill: currentColor; }
+  .trava strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+  .trava p { margin: 0; font-size: var(--tamanho-2); }
+
+  /* Jornada (história ilustrativa) */
+  .historia { background: var(--azul); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); }
+  .historia h2, .historia h3 { color: var(--branco); }
+  .historia .ato { color: var(--amarelo); }
+  .historia .aviso-ficcao { font-size: var(--tamanho-1); opacity: .8; }
+  .cenas { list-style: none; padding: 0; margin: var(--espaco-5) 0 0; display: grid; gap: var(--espaco-4); }
+  .cena { background: var(--branco-vidro); border-radius: var(--forma-opcao); padding: var(--espaco-4); }
+  .cena .quando { display: inline-block; background: var(--amarelo); color: var(--azul); font-weight: var(--peso-forte); font-size: var(--tamanho-1); text-transform: uppercase; letter-spacing: .05em; padding: 4px 10px; border-radius: var(--forma-selo); margin-bottom: var(--espaco-2); }
+  .cena p { margin: 0; }
+  .cena p + p { margin-top: var(--espaco-2); }
+
+  /* Predação: antes e depois */
+  .linha-tempo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .quadro { background: var(--areia); border-radius: var(--forma-opcao); padding: var(--espaco-4); }
+  .quadro b { display: block; color: var(--azul); margin-bottom: var(--espaco-1); }
+  .quadro p { margin: 0; font-size: var(--tamanho-2); }
+  .quadro.bom { background: var(--verde-claro); }
+  .linha-tempo + p { margin-top: var(--espaco-4); }
+  @media (max-width: 600px) { .linha-tempo { grid-template-columns: 1fr; } }
+  .seta-baixo { text-align: center; font-size: var(--tamanho-5); color: var(--verde); line-height: 1; margin: var(--espaco-4) 0; }
+
+  /* Quem ganha */
+  .ganhadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .ganhador { padding: var(--espaco-4); }
+  .ganhador strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); }
+  .ganhador p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+
+  /* Goiás */
+  .goias { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+  .goias .cartao { padding: var(--espaco-4) var(--espaco-5); }
+  .goias .onde { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--verde-escuro); }
+  .goias p { margin: 0; font-size: var(--tamanho-2); }
+  @media (max-width: 560px) { .goias { grid-template-columns: 1fr; } }
+
+  /* Críticas */
+
+  /* Lei */
+  .esferas { display: grid; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+  .esferas .selo { margin-bottom: var(--espaco-2); }
+  .esferas ul { margin: 0; padding-left: 1.1em; }
+
+  .conversa .capa-acoes { justify-content: center; }
+
+  /* A conta do investidor */
+  .saidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .saida { padding: var(--espaco-4); }
+  .saida strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
+  .saida p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+  .saidas + p { margin-top: var(--espaco-4); }
+  .subtitulo { margin-top: var(--espaco-6); }
+  .pior-caso { background: var(--areia); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-5); }
+  .pior-caso h3 { margin-top: 0; }
+  .pior-caso p:last-child { margin-bottom: 0; }
+  .simulador-bloco { background: var(--verde-claro); }
+  .simulador-bloco ol { padding-left: var(--espaco-5); margin: var(--espaco-3) 0 var(--espaco-5); }
+  .simulador-bloco li + li { margin-top: var(--espaco-2); }
+
+  /* Em 1 minuto */
+  .resumo { margin-top: var(--espaco-6); padding: var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
+  .resumo h2 { margin-top: var(--espaco-1); }
+  .resumo-passos { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; display: grid; gap: var(--espaco-4); }
+  .resumo-passos li { display: grid; grid-template-columns: 52px 1fr; gap: var(--espaco-3); align-items: start; }
+  .resumo-passos .icone-bola { width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--forma-bolha-1); background: var(--azul-claro); color: var(--azul); }
+  .resumo-passos li:nth-child(2) .icone-bola { background: var(--verde-claro); color: var(--verde-escuro); border-radius: var(--forma-bolha-2); }
+  .resumo-passos li:nth-child(3) .icone-bola { background: var(--amarelo-claro); color: var(--azul); border-radius: var(--forma-bolha-3); }
+  .resumo-passos li:nth-child(4) .icone-bola { background: var(--verde-fundo); color: var(--branco); }
+  .resumo-passos svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .resumo-passos strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+  .resumo-passos p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+  .resumo-nota { margin: var(--espaco-5) 0 var(--espaco-3); font-size: var(--tamanho-2); color: var(--texto-suave); }
+  .atalhos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .atalhos a { text-decoration: none; font-weight: var(--peso-forte); font-size: var(--tamanho-2); color: var(--azul); background: var(--azul-claro); padding: 8px 14px; border-radius: var(--forma-pilula); }
+  .atalhos a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+
+  /* Aprofundar: a parte técnica guardada, um toque para abrir */
+  .aprofundar { margin-top: var(--espaco-4); border: 2px dashed var(--azul-claro); border-radius: var(--forma-opcao); background: var(--creme); }
+  .aprofundar[open] { border-style: solid; background: var(--branco); }
+  .aprofundar > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); padding: var(--espaco-3) var(--espaco-4); min-height: 48px; }
+  .aprofundar > summary::-webkit-details-marker { display: none; }
+  .aprofundar > summary::after { content: "+"; flex: none; width: 32px; height: 32px; display: grid; place-items: center; background: var(--azul); color: var(--branco); font-weight: var(--peso-forte); font-size: var(--tamanho-4); border-radius: var(--forma-bolha-2); }
+  .aprofundar[open] > summary::after { content: "−"; }
+  .aprofundar > summary:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  .aprofundar-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--verde-escuro); }
+  .aprofundar-titulo { display: block; font-weight: var(--peso-forte); color: var(--azul); line-height: 1.3; }
+  .aprofundar-corpo { padding: 0 var(--espaco-4) var(--espaco-4); }
+  .aprofundar-corpo > :first-child { margin-top: 0; }
+  .aprofundar-corpo .cartao.regras, .aprofundar-corpo .trilha-moradia { margin: 0; }
+  .aprofundar-corpo .pior-caso { margin-top: var(--espaco-4); }
+  .aprofundar-corpo h3 { margin-top: var(--espaco-4); }
+  .historia .aprofundar { background: transparent; }
+
+
+  /* Modo de leitura: Essencial ou Completo */
+  .modo { margin-top: var(--espaco-5); }
+  .modo-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-bottom: var(--espaco-2); }
+  .modo-chave { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--azul-claro); border-radius: var(--forma-opcao); }
+  .modo-chave button { font: inherit; cursor: pointer; border: 0; background: transparent; color: var(--azul); border-radius: var(--forma-opcao-dentro); padding: var(--espaco-3) var(--espaco-2); display: grid; justify-items: center; gap: 2px; min-height: 64px; }
+  .modo-chave button b { display: flex; align-items: center; gap: 6px; font-size: var(--tamanho-3); }
+  .modo-chave button small { font-size: var(--tamanho-1); color: var(--texto-suave); }
+  .modo-chave button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .modo-chave button[aria-pressed="true"] { background: var(--azul); color: var(--branco); box-shadow: 0 4px 0 -1px rgba(0, 0, 0, .2); }
+  .modo-chave button[aria-pressed="true"] small { color: var(--branco); opacity: .85; }
+  .modo-chave button:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  .modo-nota { margin: var(--espaco-2) 0 0; font-size: var(--tamanho-2); color: var(--texto-suave); }
+  html.modo-essencial .aprofundar:not(.fontes-bloco) { display: none; }
+  html.modo-completo .aprofundar:not(.fontes-bloco) { border: 0; background: transparent; margin-top: var(--espaco-5); }
+  html.modo-completo .aprofundar:not(.fontes-bloco) > summary { pointer-events: none; padding: 0 0 var(--espaco-3); min-height: 0; }
+  html.modo-completo .aprofundar:not(.fontes-bloco) > summary::after { display: none; }
+  html.modo-completo .aprofundar:not(.fontes-bloco) .aprofundar-rotulo { display: none; }
+  html.modo-completo .aprofundar:not(.fontes-bloco) .aprofundar-titulo { font-size: var(--tamanho-4); }
+  html.modo-completo .aprofundar:not(.fontes-bloco) > .aprofundar-corpo { padding: 0; }
+
+  /* Glossário: palavra difícil com explicação de um toque */
+  .termo { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted var(--azul-medio); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .termo:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; border-radius: 4px; }
+  .glossario { position: fixed; inset: auto var(--espaco-4) calc(var(--barra-altura, 0px) + env(safe-area-inset-bottom, 0px) + var(--espaco-4)); margin: 0 auto; max-width: 480px; border: 0; padding: var(--espaco-5); border-radius: var(--forma-cartao); background: var(--branco); color: var(--texto); box-shadow: 0 10px 40px rgba(0, 39, 118, .25); }
+  .glossario::backdrop { background: rgba(20, 33, 61, .35); }
+  .glossario strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
+  .glossario p { margin: var(--espaco-2) 0 var(--espaco-4); }
+  @media (min-width: 720px) { .glossario { bottom: var(--espaco-6); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .barra-divisao div { transition: none; }
+  }
+</style>
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<div class="bolha amarela"></div><div class="bolha verde"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h.5c1.4 0 2.5 1.1 2.5 2.5v6c0 1.4-1.1 2.5-2.5 2.5h-11C5.1 21 4 19.9 4 18.5v-6C4 11.1 5.1 10 6.5 10zm2 0h6V8a3 3 0 0 0-6 0z"/></symbol>
+</svg>
+
+<main>
+  <nav><a href="/projetos/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Propostas</a></nav>
+
+  <!-- CAPA -->
+  <header>
+    <span class="selo" style="margin-top: var(--espaco-5)">Proposta em estudo</span>
+    <h1>O dinheiro para reindustrializar o Brasil <span class="destaque">já existe</span>. <span class="linha">Ele só está parado.</span></h1>
+    <p class="lead">Quem tem muito patrimônio já pega crédito no banco dando as próprias ações como garantia. A proposta do Fundo Soberano de Reindustrialização e Inovação, o FSRI, é fazer esse dinheiro virar fábrica, patente e plataforma brasileira.</p>
+    <a class="video-curto" data-video="reindustrializacao" href="https://youtube.com/shorts/6Z7ZIdDEMwk">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span><strong>Prefere ver em vídeo?</strong><span class="suave">Assista ao vídeo curto do Gabriel.</span></span>
+    </a>
+  </header>
+  <div class="modo" role="group" aria-labelledby="modo-rotulo">
+    <span class="modo-rotulo" id="modo-rotulo">Como você quer ler?</span>
+    <div class="modo-chave">
+      <button type="button" data-modo="essencial" aria-pressed="true"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Essencial</b><small>a ideia · 10 min</small></button>
+      <button type="button" data-modo="completo" aria-pressed="false"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Completo</b><small>números e leis · 23 min</small></button>
+    </div>
+    <p class="modo-nota" id="modo-nota" aria-live="polite">Só a ideia central. Os números, as regras e as leis ficam no modo Completo.</p>
+  </div>
+
+  <!-- EM 1 MINUTO -->
+  <section class="resumo" aria-labelledby="resumo-titulo">
+    <span class="ato">Em 1 minuto</span>
+    <h2 id="resumo-titulo">A ideia em quatro passos</h2>
+    <ol class="resumo-passos">
+      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a4 4 0 0 1 8 0v2M12 12v3"/></svg></span><div><strong>Hoje o dinheiro grande fica parado</strong><p class="frases">Quem tem muito patrimônio quase não vende ações. Pega empréstimo usando elas como garantia, e esse dinheiro não vira emprego aqui.</p></div></li>
+      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7l8 4v10zM7 21v-3M12 21v-3M17 21v-3"/></svg></span><div><strong>O FSRI leva esse dinheiro para a indústria</strong><p class="frases">O investidor põe dinheiro em empresas brasileiras de tecnologia e indústria. Elas são escolhidas numa banca pública, transmitida ao vivo.</p></div></li>
+      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><strong>O risco é dividido</strong><p class="frases">Se a empresa quebrar, um seguro cobre parte do prejuízo. Quem fica 5 anos ganha desconto no imposto de renda na parte que foi para a indústria.</p></div></li>
+      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l5-6 4 3 7-9"/><path d="M15 8h5v5"/></svg></span><div><strong>Se der certo, o país ganha junto</strong><p class="frases">Fábrica nova contrata e paga imposto. O governo arrecada mais sem criar imposto novo.</p></div></li>
+    </ol>
+    <p class="resumo-nota">Quer ir direto a um ponto?</p>
+    <nav class="atalhos" aria-label="Ir direto para">
+      <a href="#regras">As regras</a><a href="#faixas">Riscos e seguro</a><a href="#retorno">Quanto rende</a><a href="#criticas">Críticas</a><a href="#roteiro">Leis</a><a href="#simulador">Simulador</a>
+    </nav>
+  </section>
+
+  <!-- ATO 1 -->
+  <section class="capitulo revelar">
+    <span class="ato">Capítulo 1 · O Brasil que compra pronto</span>
+    <h2>A gente exporta o bruto e importa o que vale mais</h2>
+    <p>Pense no chip do seu celular, no equipamento do hospital da sua cidade, na bateria que guarda energia, no aplicativo que leva você para casa. Quase tudo isso é feito, ou controlado, lá fora.</p>
+    <p>Quando o Brasil depende de fora para o que é estratégico, o valor fica lá fora também. Os empregos qualificados, as patentes e o lucro.</p>
+    <p class="grande">A proposta mira cinco frentes: tecnologia da informação, semicondutores, equipamentos médicos, mineração avançada e mobilidade.</p>
+  </section>
+
+  <!-- ATO 2 -->
+  <section class="capitulo revelar">
+    <span class="ato">Capítulo 2 · O segredo de quem tem muito</span>
+    <h2>Compra, pega emprestado, nunca vende</h2>
+    <p>Quem tem um patrimônio muito grande quase nunca vende as próprias ações. Vender gera imposto sobre ganho de capital. Então a estratégia é outra. Nos Estados Unidos ela tem até nome: <em>Buy, Borrow, Die</em>: compra, pega emprestado e deixa de herança.</p>
+    <div class="passos">
+      <div class="cartao passo"><div class="bola">1</div><div><strong>Compra</strong><em>Buy</em>Junta ações e participações em empresas.</div></div>
+      <div class="cartao passo"><div class="bola">2</div><div><strong>Pega emprestado</strong><em>Borrow</em>Usa essas ações como garantia para tomar crédito no banco.</div></div>
+      <div class="cartao passo"><div class="bola">3</div><div><strong>Nunca vende</strong><em>Die</em>Vive desse crédito. O patrimônio fica parado e quase não paga imposto.</div></div>
+    </div>
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">O imposto mínimo de 2026 e o imposto sobre fortuna</span></span></summary>
+      <div class="aprofundar-corpo">
+    <p>Desde 2026, quem ganha mais de R$ 600 mil por ano paga um imposto mínimo sobre a renda, que chega a 10% a partir de R$ 1,2 milhão (Lei 15.270, de 2025). Mas ficam fora dessa conta a LCI e a LCA (títulos de banco ligados a imóvel e agro), a debênture incentivada (título de obra de infraestrutura) e o fundo imobiliário.</p>
+    <div class="pior-caso" id="fortuna">
+      <h3>E se vier o imposto sobre fortuna?</h3>
+      <p>A Constituição prevê um imposto sobre grandes fortunas desde 1988 (art. 153, VII). Ele nunca foi criado, porque depende de uma lei complementar que o Congresso não aprovou.</p>
+      <p>Se um dia ele vier, o FSRI propõe uma regra. Cada R$ 1 investido no fundo naquele ano vale R$ 1 a menos desse imposto. O dinheiro precisa ficar 5 anos, e quem sai antes paga o imposto com correção.</p>
+      <p>A pessoa escolhe: paga o imposto ou põe o dinheiro para trabalhar aqui.</p>
+    </div>
+      </div>
+    </details>
+
+    <p>A reação mais comum é dizer: então vamos taxar as grandes fortunas. O problema é que essa ideia costuma esbarrar em duas paredes.</p>
+    <div class="duas">
+      <div class="cartao contra">
+        <strong>Por que só taxar esbarra</strong>
+        <ul>
+          <li>O capital se muda. A pessoa troca de residência fiscal e leva o patrimônio junto.</li>
+          <li>Patrimônio não é dinheiro na conta. Ações e participações não viram imposto fácil sem serem vendidas.</li>
+        </ul>
+      </div>
+      <div class="cartao pro">
+        <strong>O que o FSRI faz diferente</strong>
+        <ul>
+          <li>Não pune o patrimônio parado. Dá um motivo para ele trabalhar aqui.</li>
+          <li>Aceita o mesmo empréstimo que já existe, ou dinheiro, apontado para indústria nova.</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <p class="pausa revelar">E se o mesmo empréstimo<br>construísse uma <span class="destaque">fábrica</span>?</p>
+
+  <!-- ATO 3 -->
+  <section class="capitulo revelar" style="margin-top: 0">
+    <span class="ato">Capítulo 3 · A virada</span>
+    <h2>O caminho do dinheiro</h2>
+    <p>Quem já pega crédito dando ações como garantia pode continuar assim. Quem prefere aplica dinheiro. Só muda o destino.</p>
+    <ol class="fluxo">
+      <li><span class="n">1</span><div><strong>O dinheiro sai do investidor</strong>Do próprio bolso, ou de um empréstimo com as ações como garantia.</div></li>
+      <li><span class="n">2</span><div><strong>Vai para empresas aprovadas</strong>Projetos escolhidos numa <button class="termo" type="button" popovertarget="g-banca">banca pública</button> do FSRI.</div></li>
+      <li><span class="n">3</span><div><strong>Parte do imposto vira investimento</strong>Por 5 anos, a parte aplicada em indústria e tecnologia de ponta <button class="termo" type="button" popovertarget="g-faixas">(Faixas 2 e 3)</button> abate parte do imposto de renda. Depois, o lucro sai sem imposto.</div></li>
+      <li><span class="n">4</span><div><strong>O investidor sai</strong>A empresa abre capital na <button class="termo" type="button" popovertarget="g-b3">bolsa</button> ou é vendida. Ele vende a parte dele e, se pegou empréstimo, quita.</div></li>
+    </ol>
+
+    <p>As faixas de risco e as regras do incentivo vêm no próximo capítulo.</p>
+  </section>
+
+  <!-- ATO 4 -->
+  <section class="capitulo revelar" id="faixas">
+    <span class="ato">Capítulo 4 · Risco do tamanho certo</span>
+    <h2>Três faixas, do aplicativo ao chip</h2>
+    <p>Ninguém põe dinheiro num chip brasileiro que leva 15 anos para dar retorno, a não ser que o risco seja dividido. Por isso o Estado, pelo BNDES e pela Finep (o banco de desenvolvimento e a agência de inovação do governo federal), cobre parte do prejuízo. Quanto maior o risco, maior a proteção.</p>
+
+    <div class="abas" role="tablist">
+      <button class="aba" role="tab" id="aba-1" aria-controls="faixa-1" aria-selected="true" type="button">Faixa 1</button>
+      <button class="aba" role="tab" id="aba-2" aria-controls="faixa-2" aria-selected="false" tabindex="-1" type="button">Faixa 2</button>
+      <button class="aba" role="tab" id="aba-3" aria-controls="faixa-3" aria-selected="false" tabindex="-1" type="button">Faixa 3</button>
+    </div>
+
+    <div class="cartao faixa-painel" role="tabpanel" id="faixa-1" aria-labelledby="aba-1">
+      <span class="selo">Baixo risco · retorno rápido</span>
+      <h3>Plataformas digitais e infraestrutura</h3>
+      <ul class="setores"><li>Mobilidade urbana</li><li>Bilheteria de eventos</li><li>Nuvem nacional</li><li>Cartórios digitais com histórico que não se apaga</li><li>Software para empresas</li><li>Empresas de pagamento e crédito digital</li></ul>
+      <div class="fatos">
+        <div class="fato"><small>Tempo até o retorno</small><b>2 a 4 anos</b></div>
+        <div class="fato"><small>Seguro estatal</small><b>até 20%</b></div>
+        <div class="fato"><small>Parte do aporte</small><b>no mínimo 40%</b></div>
+      </div>
+      <p class="pequeno suave">É a faixa que paga as contas: dá lucro cedo para pagar os juros do empréstimo.</p>
+    </div>
+    <div class="cartao faixa-painel" role="tabpanel" id="faixa-2" aria-labelledby="aba-2" hidden>
+      <span class="selo azul">Médio risco · indústria de base</span>
+      <h3>O que o país precisa fabricar</h3>
+      <ul class="setores"><li>Equipamentos médicos e hospitalares</li><li>Baterias e armazenamento de energia</li><li>Drones e automação agrícola</li><li>Refino de minerais estratégicos</li></ul>
+      <div class="fatos">
+        <div class="fato"><small>Tempo até o retorno</small><b>5 a 8 anos</b></div>
+        <div class="fato"><small>Seguro estatal</small><b>até 35%</b></div>
+        <div class="fato"><small>Contrapartida</small><b>patente no Brasil</b></div>
+      </div>
+      <p class="pequeno suave">O dinheiro é liberado conforme patentes e propriedade intelectual são registradas aqui. O conhecimento fica no país.</p>
+    </div>
+    <div class="cartao faixa-painel" role="tabpanel" id="faixa-3" aria-labelledby="aba-3" hidden>
+      <span class="selo amarelo">Alto risco · tecnologia de ponta</span>
+      <h3>As apostas que mudam um país</h3>
+      <ul class="setores"><li>Semicondutores</li><li>Biotecnologia avançada</li><li>Mobilidade elétrica nacional</li><li>Computação quântica</li><li>Aeroespacial</li></ul>
+      <div class="fatos">
+        <div class="fato"><small>Tempo até o retorno</small><b>10 a 15 anos</b></div>
+        <div class="fato"><small>Seguro estatal</small><b>até 50%</b></div>
+        <div class="fato"><small>Regra</small><b>obrigatória</b></div>
+      </div>
+      <p class="pequeno suave">Todo aporte incentivado precisa de pelo menos um projeto desta faixa.</p>
+    </div>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Moradia, a trilha à parte</span></span></summary>
+      <div class="aprofundar-corpo">
+    <div class="cartao trilha-moradia">
+      <span class="selo">Fora das faixas · trilha própria</span>
+      <h3>Moradia: risco baixo, prazo longo</h3>
+      <p>O risco é menor que o da Faixa 1, porque o prédio é a garantia e o governo paga a parte social. Mas leva décadas para se pagar, por isso tem trilha própria, com seguro menor.</p>
+      <div class="fatos">
+        <div class="fato"><small>Renda</small><b>desde o 2º ano</b></div>
+        <div class="fato"><small>Seguro estatal</small><b>até 10%</b></div>
+        <div class="fato"><small>Teto</small><b>20% do aporte</b></div>
+      </div>
+      <p class="pequeno suave">A parte em moradia não ganha desconto no imposto de renda e não conta nos 40% da Faixa 1. O aporte continua precisando de 40% na Faixa 1 e 15% na Faixa 3. <a href="/projetos/moradia-que-vira-sua/">Veja a proposta de moradia</a>.</p>
+    </div>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Todas as regras do incentivo</span></span></summary>
+      <div class="aprofundar-corpo">
+    <div class="cartao regras" id="regras">
+      <h3>As regras, numa olhada só</h3>
+      <div class="regras-colunas">
+        <div>
+          <strong>Para o aporte ganhar o incentivo</strong>
+          <ul>
+            <li>No mínimo 40% do aporte na Faixa 1, de retorno rápido. Moradia não conta.</li>
+            <li>No mínimo 15% na Faixa 3, de tecnologia de ponta.</li>
+            <li>No máximo 20% em moradia.</li>
+            <li>Pelo menos 5 anos investido.</li>
+            <li>Nada de concorrente ou fornecedor das suas empresas.</li>
+            <li>Mostrar quem é o dono final. Fundo ou empresa no exterior que esconde quem manda fica de fora.</li>
+          </ul>
+        </div>
+        <div>
+          <strong>O que o investidor ganha</strong>
+          <ul>
+            <li><b>Desconto no imposto de renda:</b> 2% por ano da parte nas Faixas 2 e 3, por 5 anos, até metade do imposto de renda do ano. O país todo tem um teto de desconto por ano, definido no orçamento.</li>
+            <li><b>Lucro isento</b> depois de 5 anos, fora do imposto mínimo, como a LCA.</li>
+            <li><b>Seguro</b> de 20%, 35% ou 50% da perda, conforme a faixa, em falência auditada, pago por um fundo garantidor com teto.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="pequeno suave">Quem sai antes de 5 anos devolve o desconto. O aporte pode ser em dinheiro ou com empréstimo. As ações dadas como garantia seguem o imposto de sempre.</p>
+    </div>
+      </div>
+    </details>
+
+    <h3 class="subtitulo">Se o projeto quebrar, quem paga?</h3>
+    <p>O investidor sempre paga a maior parte. Escolha uma faixa e veja como fica o prejuízo, a cada R$ 100, num projeto que faliu de verdade.</p>
+    <div class="cartao simulador">
+      <div class="opcoes" role="radiogroup">
+        <button class="opcao" type="button" role="radio" aria-checked="false" data-estado="20">Faixa 1</button>
+        <button class="opcao" type="button" role="radio" aria-checked="false" data-estado="35">Faixa 2</button>
+        <button class="opcao marcada" type="button" role="radio" aria-checked="true" data-estado="50">Faixa 3</button>
+      </div>
+      <div class="barra-divisao" id="divisao">
+        <div class="privado" id="parte-privada" style="flex-basis: 50%">R$ 50</div>
+        <div class="estado" id="parte-estado" style="flex-basis: 50%">R$ 50</div>
+      </div>
+      <div class="legenda-barra"><span class="l-privado">Investidor: no mínimo</span><span class="l-estado">Seguro estatal: no máximo</span></div>
+      <p class="pequeno suave" id="divisao-texto" aria-live="polite" style="margin-top: var(--espaco-3)">Na Faixa 3, o seguro cobre até R$ 50. O investidor arca com pelo menos R$ 50.</p>
+    </div>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">As três travas do seguro</span></span></summary>
+      <div class="aprofundar-corpo">
+    <div class="travas">
+      <div class="cartao trava"><div class="cadeado"><svg><use href="#i-cadeado"/></svg></div><strong>Só falência auditada</strong><p>O seguro só paga em falência comprovada por auditoria, sem má-fé. Não cobre lucro que não veio.</p></div>
+      <div class="cartao trava"><div class="cadeado"><svg><use href="#i-cadeado"/></svg></div><strong>Se der certo, o Estado ganha junto</strong><p>Nos projetos da Faixa 3 que derem certo, o Estado fica com 10% a 15%, que voltam para o fundo de seguros.</p></div>
+      <div class="cartao trava"><div class="cadeado"><svg><use href="#i-cadeado"/></svg></div><strong>O seguro tem fim</strong><p>Ele sai de um fundo garantidor fechado: um valor inicial fixo, os 10% a 15% dos sucessos e um prêmio pago pelo investidor. Acabou o dinheiro, acabam as coberturas novas. O Tesouro sabe o risco máximo desde o primeiro dia.</p></div>
+    </div>
+      </div>
+    </details>
+
+      </section>
+
+  <section class="capitulo revelar" id="retorno">
+    <span class="ato">Capítulo 5 · A conta de quem investe</span>
+    <h2>Quanto sobra para o investidor?</h2>
+    <p>O FSRI não existe, então qualquer número de retorno seria chute. O que dá para fazer é comparar com onde o dinheiro grande já está hoje.</p>
+    <p class="frases">Fundos que compram parte de empresas renderam, na média, um pouco mais que o <button class="termo" type="button" popovertarget="g-cdi">CDI</button>. O FSRI soma a isso um seguro e um desconto no imposto.</p>
+
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Quem pode entrar e como escolhe as empresas</span></span></summary>
+      <div class="aprofundar-corpo">
+    <h3>Quem entra</h3>
+    <div class="saidas">
+      <div class="cartao saida"><strong>Patrimônio grande</strong><p>Aplica dinheiro ou pega crédito dando ações como garantia. Quem escolhe o empréstimo corre dois riscos a mais. Se o projeto quebrar, a dívida com o banco continua. E se as ações da garantia caírem muito, o banco pede mais garantia ou vende parte delas. O empréstimo ainda paga IOF, até 3,38% do valor na contratação (Decreto 6.306, de 2007).</p></div>
+      <div class="cartao saida"><strong>Patrimônio menor</strong><p>Compra cotas com teto de R$ 20 mil por ano, como a CVM já faz com startups (Resolução CVM 88, de 2022).</p></div>
+    </div>
+    <p>O investidor escolhe as empresas entre as aprovadas, ou compra uma carteira pronta, feita por um gestor fiscalizado pela CVM, que cuida do mercado de ações. Ele recebe quando a empresa divide lucro, abre capital na B3 ou é vendida.</p>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Quanto fundos parecidos já renderam</span></span></summary>
+      <div class="aprofundar-corpo">
+    <h3>Quanto fundos parecidos já renderam</h3>
+    <p>Insper, Spectra e ABVCAP mediram 387 fundos brasileiros que compram parte de empresas, de 1994 a 2022.</p>
+    <div class="fatos elevados">
+      <div class="fato"><small>Média por ano</small><b>12,7%</b><span class="pequeno">em reais, já sem as taxas</span></div>
+      <div class="fato"><small>Comparado ao CDI</small><b>1,1 vez</b><span class="pequeno">a cada R$ 100 que o CDI daria, deram R$ 110</span></div>
+      <div class="fato"><small>Fundos bons contra ruins</small><b>25 pontos</b><span class="pequeno">por ano, entre o quarto de cima e o de baixo</span></div>
+    </div>
+    <p>O CDI é quanto rende o dinheiro deixado no banco, sem risco. Na média, esses fundos ganharam dele por pouco. Escolher bem pesa mais que o setor.</p>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 2 min</span><span class="aprofundar-titulo">Onde o dinheiro grande fica hoje: seis aplicações lado a lado</span></span></summary>
+      <div class="aprofundar-corpo">
+    <h3>Onde o dinheiro grande fica hoje</h3>
+    <p>Risco, imposto e quanto R$ 100 do começo de 2021 viraram no fim de 2025, antes do imposto.</p>
+    <div class="aplicacoes">
+      <div class="cartao aplicacao"><strong>Tesouro Selic e CDB</strong><span class="risco baixo">Risco baixo</span><dl><dt>Imposto</dt><dd>15% sobre o lucro, depois de 2 anos</dd><dt>Imposto mínimo</dt><dd>Entra, mas os 15% já pagos descontam</dd><dt>2021 a 2025</dt><dd><b>R$ 168</b> (CDI)</dd></dl></div>
+      <div class="cartao aplicacao"><strong>LCI, LCA e debênture incentivada</strong><span class="risco baixo">Risco baixo a médio</span><dl><dt>Imposto</dt><dd>Isento</dd><dt>Imposto mínimo</dt><dd>Fica de fora</dd><dt>2021 a 2025</dt><dd>Perto do CDI, ou inflação mais juros, conforme o papel</dd></dl></div>
+      <div class="cartao aplicacao"><strong>Fundo imobiliário</strong><span class="risco medio">Risco médio</span><dl><dt>Imposto</dt><dd>Rendimento isento, se o fundo é da bolsa, tem pelo menos 100 cotistas e você tem menos de 10% das cotas. Na venda, 20% sobre o ganho</dd><dt>Imposto mínimo</dt><dd>Fica de fora</dd><dt>2021 a 2025</dt><dd><b>R$ 132</b> (IFIX)</dd></dl></div>
+      <div class="cartao aplicacao"><strong>Ações na bolsa</strong><span class="risco alto">Risco alto</span><dl><dt>Imposto</dt><dd>15% sobre o ganho na venda. Se uma empresa paga mais de R$ 50 mil de dividendo no mês, retém 10% do total</dd><dt>Imposto mínimo</dt><dd>Entra</dd><dt>2021 a 2025</dt><dd><b>R$ 135</b> (Ibovespa)</dd></dl></div>
+      <div class="cartao aplicacao"><strong>Fundos que compram parte de empresas</strong><span class="risco alto">Risco alto</span><dl><dt>Imposto</dt><dd>15% sobre o lucro</dd><dt>Imposto mínimo</dt><dd>Entra</dd><dt>Histórico</dt><dd><b>1,1 vez</b> o CDI (1994 a 2022)</dd></dl></div>
+      <div class="cartao aplicacao fsri"><strong>FSRI (proposta)</strong><span class="risco alto">Risco alto, com seguro</span><dl><dt>Imposto</dt><dd>Desconto no imposto de renda por 5 anos, na parte das Faixas 2 e 3. Depois, lucro isento</dd><dt>Imposto mínimo</dt><dd>O lucro fica de fora depois de 5 anos</dd><dt>2021 a 2025</dt><dd>Ainda não existe</dd></dl></div>
+    </div>
+    <p class="pequeno suave">Inflação no período: 33% (IPCA, IBGE). Índices da B3 compilados pela Monte Bravo com dados da Bloomberg (janeiro de 2026). Impostos: Leis 11.033, de 2004, 12.431, de 2011, e 15.270, de 2025.</p>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 2 min</span><span class="aprofundar-titulo">Dois futuros possíveis: com e sem o FSRI</span></span></summary>
+      <div class="aprofundar-corpo">
+    <h3>Dois futuros possíveis</h3>
+    <p class="frases">Ninguém sabe o futuro. Mas dá para ver para onde cada caminho leva, com os números de hoje.</p>
+    <div class="duas futuros">
+      <div class="cartao contra">
+        <strong>Se nada mudar</strong>
+        <ul>
+          <li>A dívida do governo passou de 52% do PIB em 2013 para 83% em setembro de 2026 (Banco Central).</li>
+          <li>Em 12 meses, o setor público gastou R$&nbsp;1,2 trilhão só com juros. É 9% de tudo o que o país produz (Banco Central, setembro de 2026).</li>
+          <li>Quanto maior a dívida, mais juro o mercado cobra para emprestar ao Brasil (Banco Central, Relatório de Política Monetária, junho de 2025).</li>
+          <li>O dinheiro grande continua emprestado ao governo. A dívida cresce, os juros ficam altos, e quem paga a conta é quem pega crédito: o cidadão e a pequena empresa.</li>
+        </ul>
+      </div>
+      <div class="cartao pro">
+        <strong>Com o FSRI</strong>
+        <ul>
+          <li>Parte desse dinheiro vira fábrica, patente e plataforma. As empresas são escolhidas em maratona e banca públicas, e o dinheiro sai por metas.</li>
+          <li>A Faixa 1 dá lucro cedo e segura a carteira. A Faixa 3 constrói o que o país ainda não tem.</li>
+          <li>As empresas novas pagam imposto e contratam. O governo arrecada mais sem criar imposto.</li>
+          <li>O mercado já espera a Selic cair de 13,75% para 10,5% até 2029 (Boletim Focus, Banco Central, novembro de 2026). Com a dívida sob controle, ela pode cair mais. Com juros menores, o empréstimo fica mais barato e investir em empresa passa a valer mais.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="frases">O FSRI não promete esse futuro. Ele cria regras para que o dinheiro grande ajude a chegar lá: o investidor só ganha se o país ganhar.</p>
+      </div>
+    </details>
+
+    <p>Quem paga pouco imposto, ou precisa do dinheiro numa data certa, fica melhor na renda fixa. O <a href="/projetos/reindustrializacao/simulador/">simulador</a> faz a conta com os juros do seu banco, com os juros de hoje ou <a href="/projetos/reindustrializacao/simulador/?j=focus">caindo como o mercado espera</a>.</p>
+
+    <div class="pior-caso">
+      <h3>E se tudo der errado?</h3>
+      <p>O seguro devolve uma parte e o investidor perde o resto: pelo menos metade na Faixa 3 e 80% na Faixa 1, antes do desconto no imposto. Por isso o FSRI não serve para quem precisa do dinheiro numa data certa.</p>
+    </div>
+  </section>
+
+  <!-- ATO 6: história ilustrativa -->
+  <section class="capitulo revelar">
+    <div class="historia">
+      <span class="ato">Capítulo 6 · Como uma ideia recebe dinheiro</span>
+      <h2>De um problema real até a bolsa</h2>
+      <p>O dinheiro não vai para quem conhece alguém. Ele passa por um funil público, em quatro etapas. Acompanhe uma equipe imaginária.</p>
+      <p class="aviso-ficcao">História ilustrativa. A equipe é inventada; as etapas e as regras são as da proposta.</p>
+      <ol class="cenas">
+        <li class="cena">
+          <span class="quando">Etapa 1 · Maratona nacional de inovação</span>
+          <h3>O desafio é publicado</h3>
+          <p>O governo publica um problema concreto: sensores hospitalares nacionais. Uma engenheira, um técnico de enfermagem e um programador se inscrevem.</p>
+        </li>
+        <li class="cena">
+          <span class="quando">Etapa 2 · Aceleração · 4 meses</span>
+          <h3>Do papel ao protótipo</h3>
+          <p>A equipe vence e recebe de R$ 200 mil a R$ 500 mil, mais mentoria numa universidade ou instituto de pesquisa. Em quatro meses, sai um protótipo e um plano de negócios auditado.</p>
+        </li>
+        <li class="cena">
+          <span class="quando">Etapa 3 · Banca pública</span>
+          <h3>Uma banca técnica, ao vivo</h3>
+          <p>Engenheiros, especialistas e investidores avaliam o projeto numa sessão transmitida. Todo mundo vê por que um projeto passou e outro não.</p>
+        </li>
+        <li class="cena">
+          <span class="quando">Etapa 4 · Liberação por metas</span>
+          <h3>O dinheiro chega em partes</h3>
+          <p>Cada parte só sai quando a equipe cumpre uma meta conferida por auditoria.</p>
+        </li>
+        <li class="cena">
+          <span class="quando">Anos depois</span>
+          <h3>Um sensor brasileiro no hospital da sua cidade</h3>
+          <p>A empresa abre capital na B3. O investidor vende a parte dele e quita o empréstimo. A patente e os empregos ficam aqui.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ATO 7 -->
+  <!-- ATO 7 -->
+  <section class="capitulo revelar">
+    <span class="ato">Capítulo 7 · Concorrência justa</span>
+    <h2>Quando o gigante vende abaixo do custo</h2>
+    <p>Plataforma brasileira nova costuma quebrar por um jogo conhecido. Uma gigante cobra abaixo do custo por anos, as concorrentes fecham, e depois vêm o monopólio e as taxas altas.</p>
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Como funcionaria o caminho rápido no CADE</span></span></summary>
+      <div class="aprofundar-corpo">
+    <p>Isso já é proibido. Vender abaixo do custo, sem justificativa, é infração contra a concorrência (Lei 12.529, de 2011, art. 36). Mas, se o processo demora, a concorrente pequena fecha antes do fim.</p>
+    <h3>A proposta: um caminho rápido no CADE</h3>
+    <div class="linha-tempo">
+      <div class="quadro bom"><b>A denúncia</b><p>A plataforma atacada leva o caso ao CADE, o órgão que fiscaliza a concorrência.</p></div>
+      <div class="quadro bom"><b>A prova</b><p>O CADE cruza nota fiscal e Pix daquela cidade para ver se o preço fica abaixo do custo.</p></div>
+      <div class="quadro bom"><b>A ordem para parar</b><p>Com prova forte, o CADE manda suspender a prática na hora (art. 84). A empresa pode se defender.</p></div>
+      <div class="quadro bom"><b>A multa</b><p>Comprovada a infração, a multa vai até 20% do faturamento no setor (art. 37).</p></div>
+    </div>
+    <p>O que é novo, e precisa de lei: prazo curto para casos de plataforma digital e o acesso do CADE a dados de nota fiscal e Pix, com sigilo. A regra vale para qualquer empresa, brasileira ou estrangeira.</p>
+      </div>
+    </details>
+
+    <h3 class="subtitulo">Quem ganha</h3>
+    <p>As plataformas da Faixa 1 nascem ligadas ao Gov.br e ao Pix. Isso baixa o custo de cada cliente e deixa cobrar taxas menores. Um exemplo que já existe é o <a href="/projetos/galera-club/">galera.club</a>.</p>
+    <div class="ganhadores">
+      <div class="cartao ganhador"><strong>Quem trabalha</strong><p>O motorista e o produtor cultural ficam com mais de cada corrida e de cada ingresso.</p></div>
+      <div class="cartao ganhador"><strong>O consumidor</strong><p>Paga menos taxa e ganha concorrência.</p></div>
+      <div class="cartao ganhador"><strong>O pesquisador</strong><p>Vê o laboratório virar produto, com patente no Brasil.</p></div>
+      <div class="cartao ganhador"><strong>O país</strong><p>Depende menos de fora.</p></div>
+    </div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section class="capitulo revelar" id="simulador">
+    <div class="cartao simulador-bloco">
+      <span class="ato">Simulador</span>
+      <h2>Monte a sua carteira no FSRI</h2>
+      <p>Agora que você leu as regras, dá para testar. O simulador usa empresas inventadas e os números de fundos brasileiros reais.</p>
+      <ol>
+        <li>Escolha a porta, patrimônio grande ou menor, e quanto aplicaria.</li>
+        <li>Diga a sua área de atuação. O sistema tira as empresas que concorrem com você ou vendem para você.</li>
+        <li>Monte a carteira seguindo as regras, ou use a carteira pronta.</li>
+        <li>Compare o lucro com CDB, LCA, ações e fundo imobiliário, já sem o imposto e, na porta grande, com os juros do empréstimo.</li>
+      </ol>
+      <a class="botao verde" href="/projetos/reindustrializacao/simulador/">Abrir o simulador</a>
+    </div>
+  </section>
+
+  <!-- CRÍTICAS -->
+  <section class="capitulo revelar" id="criticas">
+    <span class="ato">Capítulo 8 · As críticas</span>
+    <h2>As críticas mais duras, e as respostas</h2>
+
+    <details class="critica">
+      <summary>Por que eu arriscaria meu patrimônio em empresas que não conheço e não controlo?</summary>
+      <div class="resposta">
+        <p>Se você precisa desse dinheiro, não deveria. Fundos assim renderam só um pouco mais que o CDI, com muita diferença entre bons e ruins.</p>
+        <p>O FSRI não promete retorno. O seguro corta parte da perda, e o desconto e a isenção aumentam o que sobra. Compare no <a href="#retorno">capítulo 5</a>.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>Isso é isenção de imposto para rico.</summary>
+      <div class="resposta">
+        <p>Hoje o rico já tem papéis isentos sem dar nada em troca: LCI, LCA, debênture incentivada e fundo imobiliário ficam fora do imposto mínimo (Lei 15.270, de 2025).</p>
+        <p>O FSRI só dá desconto na parte que vira fábrica e tecnologia de ponta aqui (Faixas 2 e 3), por 5 anos. Aplicativo e prédio não dão desconto.</p>
+        <p>E, se um dia vier o <a href="#fortuna">imposto sobre fortuna</a>, a regra é simples: ou paga, ou investe aqui por 5 anos.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>O desconto no imposto é dinheiro que o governo deixa de arrecadar.</summary>
+      <div class="resposta">
+        <p>Por isso tem dois tetos. Para cada pessoa: 2% por ano da parte nas Faixas 2 e 3, até metade do imposto de renda do ano. Para o país: um valor por ano fixado no orçamento, como pede a Lei de Responsabilidade Fiscal (art. 14).</p>
+        <p>Quem sai antes de 5 anos devolve.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>O Estado vai pagar a conta quando der errado.</summary>
+      <div class="resposta">
+        <p>O seguro sai de um fundo garantidor fechado, com teto. Acabou o dinheiro dele, acabam as coberturas novas. E o investidor arca com pelo menos metade do prejuízo.</p>
+        <p>Quando um projeto da Faixa 3 dá certo, o Estado fica com 10% a 15%.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>Fundo de indústria com prédio dentro?</summary>
+      <div class="resposta">
+        <p>A moradia tem teto de 20% do aporte e não ganha desconto no imposto. Assim ela não tira dinheiro dos chips.</p>
+        <p>Ela entra porque dá renda estável desde o 2º ano e ajuda a segurar a carteira enquanto a Faixa 3 amadurece.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>Vai virar cabide para os mesmos grupos de sempre.</summary>
+      <div class="resposta">
+        <p>A seleção é aberta, a banca é transmitida ao vivo e o dinheiro sai por metas auditadas.</p>
+        <p>E ninguém investe em concorrente ou fornecedor das próprias empresas.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>Punir quem vende barato afasta empresa estrangeira.</summary>
+      <div class="resposta">
+        <p>A regra já existe na lei de concorrência e vale para qualquer empresa, brasileira ou estrangeira.</p>
+        <p>Só pune quem vende abaixo do custo para quebrar concorrente, depois de processo com direito de defesa. Preço baixo com lucro continua liberado.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>E quem esconde o dinheiro em empresa de fachada?</summary>
+      <div class="resposta">
+        <p>Fica de fora. Só entra no FSRI quem mostra o dono final, como a Receita já pede no cadastro de empresas.</p>
+        <p>E o lucro de empresa no exterior controlada por brasileiro já paga imposto todo ano (Lei 14.754, de 2023).</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>Isso vai ficar parado esperando o Congresso.</summary>
+      <div class="resposta">
+        <p>A primeira fase não precisa de lei nova. O BNDES já escolhe fundos por chamada pública e entra como cotista.</p>
+        <p>Dá para testar agora a carteira com Faixa 1 e Faixa 3, a maratona e a banca. O desconto no imposto vem na segunda fase, com lei. Veja o <a href="#roteiro">capítulo 10</a>.</p>
+      </div>
+    </details>
+
+    <details class="critica">
+      <summary>Chip brasileiro? O Brasil não tem como competir nisso.</summary>
+      <div class="resposta">
+        <p>Por isso a Faixa 3 tem o prazo mais longo e a maior proteção, e é obrigatória.</p>
+        <p>Sem a regra, ninguém escolheria a aposta difícil.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="capitulo revelar">
+    <span class="ato">Capítulo 9 · Começando por Goiás</span>
+    <h2>Goiás como laboratório</h2>
+    <p>O FSRI pode ganhar um braço regional, a partir do que Goiás já faz bem.</p>
+    <div class="goias">
+      <div class="cartao"><span class="onde">Norte goiano</span><h3>Terras raras com valor agregado</h3><p>Refinar aqui os minerais críticos de Minaçu e região, em vez de exportar minério bruto.</p></div>
+      <div class="cartao"><span class="onde">Anápolis · DAIA</span><h3>Remédio e equipamento feito aqui</h3><p>Usar o polo farmoquímico para fabricar insumos de remédio e equipamentos médicos.</p></div>
+      <div class="cartao"><span class="onde">Sudoeste goiano</span><h3>Do agro à tecnologia no campo</h3><p>Maratonas de inovação em drones, sensores de solo e bioinsumos, com UFG e IF Goiano.</p></div>
+      <div class="cartao"><span class="onde">Todo o estado</span><h3>Tecnologia brasileira em teste</h3><p>Compras públicas de inovação para testar <a href="/projetos/cartorio-digital/">cartórios digitais</a>, mobilidade e gestão pública.</p></div>
+    </div>
+  </section>
+
+  <!-- LEI -->
+  <section class="capitulo revelar" id="roteiro">
+    <span class="ato">Capítulo 10 · Como sai do papel</span>
+    <h2>Começa sem lei nova, cresce com lei</h2>
+    <p>O núcleo do FSRI, a carteira mista e a seleção pública, pode ser testado com o que já existe. O incentivo no imposto vem depois, com lei.</p>
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 2 min</span><span class="aprofundar-titulo">O que entra em cada fase</span></span></summary>
+      <div class="aprofundar-corpo">
+    <div class="esferas">
+      <div class="cartao">
+        <span class="selo">Fase 1 · Sem lei nova</span>
+        <p>O BNDES já escolhe fundos por chamada pública e entra como cotista. Em 2025 e 2026, abriu chamadas para startups, inteligência artificial, saúde e transição energética. A Fase 1 usa o mesmo caminho:</p>
+        <ul>
+          <li>uma chamada para um fundo de carteira mista, com Faixa 1 e Faixa 3, com BNDES e Finep como cotistas;</li>
+          <li>maratona de inovação, banca ao vivo e dinheiro por metas como regras do fundo;</li>
+          <li>Goiás entra com um fundo estadual e compras públicas de inovação (Marco Legal das Startups).</li>
+        </ul>
+        <p class="pequeno suave">O fundo da Fase 1 continua um fundo comum até o fim. O seguro da Fase 2 só vale para aportes feitos depois da lei, e nada da Fase 1 passa para a carteira segurada.</p>
+      </div>
+      <div class="cartao">
+        <span class="selo azul">Fase 2 · Lei federal</span>
+        <p>Um projeto de lei que cria o FSRI e muda a lei do imposto de renda (Lei 9.250, inclusive o art. 16-A do imposto mínimo), com o custo para o governo estimado e um teto por ano. Ele define:</p>
+        <ul>
+          <li>o desconto no imposto de renda, só na parte das Faixas 2 e 3 e com teto anual no orçamento, e a isenção do lucro depois de 5 anos, só para aporte que cumpre as regras;</li>
+          <li>o seguro via BNDES e Finep, pago por um fundo garantidor fechado, com teto por faixa;</li>
+          <li>as auditorias pagas pela taxa de administração do próprio fundo, sem tributo novo;</li>
+          <li>a regra do imposto sobre fortuna: se ele for criado, o aporte conta como pagamento;</li>
+          <li>o caminho rápido no CADE para plataformas digitais, com acesso a nota fiscal e Pix;</li>
+          <li>a exigência do dono final para entrar no fundo.</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <span class="selo">Fase 2 · Lei de Goiás</span>
+        <ul>
+          <li>Fundo Estadual de Co-investimento e Inovação Industrial, como braço regional permanente;</li>
+          <li>regras para o Estado comprar soluções inovadoras;</li>
+          <li>Circuito Goiano de Hackathons Industriais, com FAPEG, UFG e setor produtivo.</li>
+        </ul>
+      </div>
+    </div>
+      </div>
+    </details>
+
+      </section>
+
+  <!-- FECHO -->
+  <section class="capitulo revelar">
+    <div class="conversa">
+      <span class="ato">Pra conversar</span>
+      <p class="grande">Se você pudesse escolher um produto que o Brasil passasse a fabricar aqui, qual seria?</p>
+      <p class="suave">Esta proposta está em estudo e aberta a críticas. Discorda de algum ponto? É exatamente isso que eu quero ouvir.</p>
+      <p class="suave">Postou sobre isso? Use as hashtags para a conversa se encontrar:</p>
+      <div class="hashtags"><span class="hashtag">#ReindustrializaBrasil</span><span class="hashtag">#SistemasMelhores</span></div>
+      <div class="capa-acoes">
+        <a class="botao secundario" href="/ideias/">Ver outras ideias</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="capitulo">
+    <details class="aprofundar fontes-bloco">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">17 fontes oficiais</span><span class="aprofundar-titulo">Fontes e referências</span></span></summary>
+      <div class="aprofundar-corpo">
+    <ul class="fontes">
+      <li>Proposta de Política Pública: Fundo Soberano de Reindustrialização e Inovação (FSRI), documento de trabalho, 2026. Os percentuais, prazos e valores da proposta vêm dela e são parâmetros propostos, não dados medidos. Isso vale também para o desconto de 2% ao ano no imposto de renda. A exceção são os números de aplicações e fundos que já existem, no capítulo 5.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12529.htm">Lei nº 12.529, de 30 de novembro de 2011</a>, que estrutura o Sistema Brasileiro de Defesa da Concorrência: art. 36 (vender abaixo do custo sem justificativa é infração), art. 37 (multa de 0,1% a 20% do faturamento) e art. 84 (medida preventiva) (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm">Lei Complementar nº 101, de 4 de maio de 2000</a>, a Lei de Responsabilidade Fiscal, art. 14: todo benefício tributário precisa de estimativa de impacto e de compensação ou previsão no orçamento (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm">Constituição Federal de 1988</a>, art. 153, VII: imposto sobre grandes fortunas, nos termos de lei complementar, que nunca foi aprovada (Planalto).</li>
+      <li><a href="https://www.gov.br/pt-br/servicos/informar-beneficiario-final-a-receita-federal">Informar beneficiário final à Receita Federal</a>, serviço do gov.br para empresas e fundos, inclusive estrangeiros.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm">Lei nº 14.754, de 12 de dezembro de 2023</a>, que tributa todo ano o lucro de empresas no exterior controladas por pessoas físicas residentes no Brasil (Planalto).</li>
+      <li><a href="https://www.bndes.gov.br/wps/portal/site/home/mercado-de-capitais/fundos-de-investimentos/chamadas-publicas-para-selecao-de-fundos">Chamadas públicas para seleção de fundos, BNDES</a>: FIP Conexões Startups 2026, FIP IA 2026, FIP Complexo da Saúde 2025 e FIP Transição Energética 2025.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm">Lei Complementar nº 182, de 1º de junho de 2021</a>, o Marco Legal das Startups (Planalto).</li>
+      <li><a href="https://spectrainvest.com/en/estudo/performance-of-brazilian-private-equity-and-venture-capital-funds-1994-2022-2/">Performance of Brazilian Private Equity and Venture Capital Funds (1994-2022)</a>, Insper, Spectra Investments e ABVCAP, dados até dezembro de 2022 (em inglês). Fonte dos números de fundos do capítulo 5.</li>
+      <li><a href="https://www.montebravo.com.br/wp-content/uploads/2025/12/Tabela-Periodica-Monte-Bravo-Janeiro-2026.pdf">Tabela periódica de retornos</a>, Monte Bravo, com dados da Bloomberg até 31/12/2025: CDI, Ibovespa e IFIX (índices da B3) e IPCA (IBGE) de 2021 a 2025.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11.033.htm">Lei nº 11.033, de 21 de dezembro de 2004</a>, imposto sobre renda fixa e bolsa e isenção de LCI, LCA e fundo imobiliário (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12431.htm">Lei nº 12.431, de 24 de junho de 2011</a>, isenção das debêntures de infraestrutura para pessoa física (Planalto).</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm">Lei nº 15.270, de 26 de novembro de 2025</a>, que cria o imposto mínimo sobre rendas acima de R$ 600 mil por ano, com alíquota de até 10%, e a retenção de 10% sobre dividendos acima de R$ 50 mil por mês. O art. 16-A deixa fora da conta poupança, LCI, LCA, CRI, CRA, debêntures incentivadas e fundos imobiliários (Presidência da República).</li>
+      <li><a href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais">Estatísticas fiscais</a>, Banco Central: dívida bruta do governo geral (51,5% do PIB em dezembro de 2013, 82,9% em setembro de 2026) e juros nominais do setor público (R$ 1,205 trilhão, 8,99% do PIB, em 12 meses até setembro de 2026). Nota de 29/10/2026.</li>
+      <li><a href="https://www.bcb.gov.br/publicacoes/rpm">Relatório de Política Monetária</a>, Banco Central, junho de 2025, boxe "Determinantes do prêmio de risco nas taxas nominais brasileiras": quanto maior a dívida bruta, maior o prêmio de risco.</li>
+      <li><a href="https://www.bcb.gov.br/publicacoes/focus">Boletim Focus</a>, Banco Central, novembro de 2026: mediana da Selic de 13,75% no fim de 2026, 13% em 2027, 11% em 2028 e 10,5% em 2029.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm">Decreto nº 6.306, de 14 de dezembro de 2007</a>, art. 7º, I, b, 2, e § 15: IOF de 0,0082% ao dia (teto de 365 dias) mais 0,38% no empréstimo para pessoa física (Planalto).</li>
+      <li><a href="https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/001/resol088.pdf">Resolução CVM nº 88, de 27 de abril de 2022</a>, que regula o investimento em startups por plataformas na internet e limita a R$ 20 mil por ano o aporte da maioria das pessoas (CVM).</li>
+    </ul>
+      </div>
+    </details>
+  </section>
+</main>
+<div class="glossario" id="g-banca" popover><strong>Banca pública</strong><p>Engenheiros, especialistas e investidores avaliam cada projeto numa sessão transmitida ao vivo. Todo mundo vê por que um passou e outro não.</p><button class="botao secundario" type="button" popovertarget="g-banca" popovertargetaction="hide">Entendi</button></div>
+<div class="glossario" id="g-faixas" popover><strong>Faixas 1, 2 e 3</strong><p>São os três níveis de risco do FSRI. A Faixa 1 é de plataformas digitais e dá retorno em 2 a 4 anos. A 2 é de indústria de base. A 3 é de tecnologia de ponta, como chips, e leva de 10 a 15 anos.</p><button class="botao secundario" type="button" popovertarget="g-faixas" popovertargetaction="hide">Entendi</button></div>
+<div class="glossario" id="g-b3" popover><strong>Bolsa (B3)</strong><p>A B3 é a bolsa de valores do Brasil, onde se compram e vendem ações. Quando uma empresa abre capital lá, qualquer pessoa pode comprar um pedaço dela.</p><button class="botao secundario" type="button" popovertarget="g-b3" popovertargetaction="hide">Entendi</button></div>
+<div class="glossario" id="g-cdi" popover><strong>CDI</strong><p>É quanto rende o dinheiro deixado no banco, sem risco. Serve de régua: um investimento bom precisa ganhar do CDI.</p><button class="botao secundario" type="button" popovertarget="g-cdi" popovertargetaction="hide">Entendi</button></div>
+<gr-apoiar></gr-apoiar>
+<gr-contribuir></gr-contribuir>
+<gr-rodape></gr-rodape>
+
+<script>
+(function () {
+  "use strict";
+
+  // Abas das faixas
+  const abas = [...document.querySelectorAll(".aba")];
+  function abrir(aba) {
+    abas.forEach((a) => {
+      const ativa = a === aba;
+      a.setAttribute("aria-selected", String(ativa));
+      a.tabIndex = ativa ? 0 : -1;
+      document.getElementById(a.getAttribute("aria-controls")).hidden = !ativa;
+    });
+  }
+  abas.forEach((a, i) => {
+    a.addEventListener("click", () => abrir(a));
+    a.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      const prox = abas[(i + d + abas.length) % abas.length];
+      abrir(prox); prox.focus();
+    });
+  });
+
+  // Quem paga o prejuízo
+  const opcoes = [...document.querySelectorAll(".simulador .opcao")];
+  const privada = document.getElementById("parte-privada");
+  const estatal = document.getElementById("parte-estado");
+  const texto = document.getElementById("divisao-texto");
+  opcoes.forEach((op, i) => op.addEventListener("click", () => {
+    const estado = +op.dataset.estado;
+    const investidor = 100 - estado;
+    opcoes.forEach((o) => { o.classList.toggle("marcada", o === op); o.setAttribute("aria-checked", String(o === op)); });
+    privada.style.flexBasis = investidor + "%";
+    estatal.style.flexBasis = estado + "%";
+    privada.textContent = "R$ " + investidor;
+    estatal.textContent = "R$ " + estado;
+    texto.textContent = "Na Faixa " + (i + 1) + ", o seguro cobre até R$ " + estado + ". O investidor arca com pelo menos R$ " + investidor + ".";
+  }));
+
+
+  // Modo Essencial ou Completo (a escolha fica no navegador)
+  const CHAVE_MODO = "gr-modo-fsri";
+  const botoesModo = [...document.querySelectorAll("[data-modo]")];
+  const notaModo = document.getElementById("modo-nota");
+  function usarModo(modo, salvar) {
+    document.documentElement.classList.toggle("modo-essencial", modo === "essencial");
+    document.documentElement.classList.toggle("modo-completo", modo === "completo");
+    botoesModo.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
+    document.querySelectorAll(".aprofundar:not(.fontes-bloco)").forEach((d) => { d.open = modo === "completo"; });
+    notaModo.textContent = modo === "completo"
+      ? "Tudo aberto: números, regras, leis e comparações."
+      : "Só a ideia central. Os números, as regras e as leis ficam no modo Completo.";
+    if (salvar) try { localStorage.setItem(CHAVE_MODO, modo); } catch { /* vale só nesta visita */ }
+  }
+  botoesModo.forEach((b) => b.addEventListener("click", () => usarModo(b.dataset.modo, true)));
+  let modoSalvo = null; try { modoSalvo = localStorage.getItem(CHAVE_MODO); } catch { /* sem armazenamento */ }
+  usarModo(modoSalvo === "completo" ? "completo" : "essencial", false);
+  // Link para algo do modo Completo liga o modo antes de rolar
+  function irParaAlvo() {
+    const alvo = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (alvo && alvo.closest(".aprofundar:not(.fontes-bloco)")) { usarModo("completo", false); alvo.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", irParaAlvo);
+  irParaAlvo();
+})();
+</script>
+</body>
+</html>
