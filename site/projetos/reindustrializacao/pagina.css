@@ -177,7 +177,8 @@ h1 .linha { display: block; }
 .simulador-bloco { background: var(--verde-claro); }
 .simulador-bloco .trilha { margin-bottom: var(--espaco-5); }
 .simulador-bloco .trilha li::before { background: var(--branco); }
-.simulador-bloco .trilha-passos li:last-child::before { border-left-color: var(--branco); bottom: calc(-1 * var(--espaco-5)); }
+.simulador-bloco .trilha-passos li:last-child { padding-bottom: 0; }
+.simulador-bloco .trilha-passos li:last-child::before { display: none; }
 .simulador-bloco .trilha p { margin: 0; padding-top: 3px; }
 
 /* Em 2 minutos: a ideia como uma trilha, um passo ligado ao outro */
