@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- O Cloudflare Pages manda esta página com status 404 para todo endereço que não existe.
+     Sem ela, qualquer endereço devolvia a página inicial com status 200, e o Google via
+     páginas repetidas (endereços antigos do domínio, de antes do site atual). -->
+<title>Page not found · Gabriel Rodrigues</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<style>
+  main { max-width: 680px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4) var(--espaco-7); }
+  h1 { font-size: var(--tamanho-5); line-height: 1.15; color: var(--azul); margin: var(--espaco-4) 0 var(--espaco-3); }
+  .caminhos a { color: var(--azul); }
+  .caminhos { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; display: grid; gap: var(--espaco-2); }
+</style>
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<main>
+  <h1>This page does not exist.</h1>
+  <p class="frases">The address may be old or have a typo. See if one of these helps.</p>
+  <ul class="caminhos">
+    <li><a class="link-seta" href="/en/projetos/">Proposals →</a></li>
+    <li><a class="link-seta" href="/en/sobre/">Who Gabriel is →</a></li>
+    <li><a class="link-seta" href="/en/">Home page →</a></li>
+    <li><a class="link-seta" href="#" data-buscar>Search the site →</a></li>
+  </ul>
+</main>
+<gr-rodape></gr-rodape>
+</body>
+</html>

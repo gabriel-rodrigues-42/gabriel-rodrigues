@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabriel Rodrigues · Engenharia de software no serviço público</title>
-<meta name="description" content="Gabriel Rodrigues: desenvolvedor de software em Goiânia (GO) que estuda política para levar a engenharia de software para o governo.">
+<title>Gabriel Rodrigues · Goiânia (GO): engenharia de software no governo</title>
+<meta name="description" content="Gabriel Rodrigues é desenvolvedor de software em Goiânia (GO). Estuda em público como consertar os sistemas do Brasil, com propostas, dados e fontes.">
 <link rel="canonical" href="https://gabriel-rodrigues.com/">
 <link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/">
 <link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/">
@@ -20,14 +20,14 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Gabriel Rodrigues">
 <meta property="og:url" content="https://gabriel-rodrigues.com/">
-<meta property="og:title" content="Gabriel Rodrigues · Engenharia de software no serviço público">
+<meta property="og:title" content="Gabriel Rodrigues · Goiânia (GO): engenharia de software no governo">
 <meta property="og:description" content="Gabriel Rodrigues: desenvolvedor de software em Goiânia (GO) que estuda política para levar a engenharia de software para o governo.">
 <meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gabriel Rodrigues, engenharia de software a serviço do Brasil">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gabriel Rodrigues · Engenharia de software no serviço público">
+<meta name="twitter:title" content="Gabriel Rodrigues · Goiânia (GO): engenharia de software no governo">
 <meta name="twitter:description" content="Gabriel Rodrigues: desenvolvedor de software em Goiânia (GO) que estuda política para levar a engenharia de software para o governo.">
 <meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
 <script type="application/ld+json">
@@ -352,7 +352,7 @@
     try {
       const r = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
       const corpo = await r.json().catch(() => ({}));
-      if (r.ok) { form.reset(); mostrarFicha(corpo.posicao, dados.nome); return avisar("Obrigado! Recebi seu apoio. Em breve mando novidades.", true); }
+      if (r.ok) { form.reset(); window.grMedir?.("apoio_enviado"); mostrarFicha(corpo.posicao, dados.nome); return avisar("Obrigado! Recebi seu apoio. Em breve mando novidades.", true); }
       else if (r.status === 503) return avisar("O formulário ainda está sendo ligado. Volte em alguns dias.");
       else return avisar(corpo.erro || "Não consegui enviar. Tente de novo.");
     } catch {
@@ -428,7 +428,7 @@
     try {
       const r = await fetch(formLema.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ opcao }) });
       const corpo = await r.json().catch(() => ({}));
-      if (r.ok && corpo.ok) { guardar(opcao); mostrarResultado(corpo.pct, opcao); carimbar(opcao); return (respostaLema.textContent = "Obrigado! Seu voto foi contado."); }
+      if (r.ok && corpo.ok) { guardar(opcao); window.grMedir?.("voto_lema", { opcao }); mostrarResultado(corpo.pct, opcao); carimbar(opcao); return (respostaLema.textContent = "Obrigado! Seu voto foi contado."); }
       return (respostaLema.textContent = r.status === 503 ? "A votação ainda está sendo ligada. Volte em alguns dias." : corpo.erro || "Não consegui guardar o voto. Tente de novo.");
     } catch {
       return (respostaLema.textContent = "Sem conexão. Tente de novo.");

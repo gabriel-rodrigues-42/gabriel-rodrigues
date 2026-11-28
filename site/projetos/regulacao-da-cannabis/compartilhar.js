@@ -16,6 +16,7 @@
       try {
         await navigator.clipboard.writeText(`${texto} ${url}`);
         aviso.textContent = copiado;
+        window.grCompartilhou?.("copiar_link", "frase");
       } catch {
         aviso.textContent = "";
       }
@@ -34,6 +35,7 @@
         menu.open = false;
         try {
           await navigator.share({ text: texto, url });
+          window.grCompartilhou?.("nativo", "frase");
         } catch (erro) {
           if (erro.name !== "AbortError") copiar();
         }

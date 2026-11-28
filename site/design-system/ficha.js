@@ -126,6 +126,7 @@
     if (compartilhar) compartilhar.onclick = async () => {
       try {
         await navigator.share({ files: [await pegarImagem()], text: dialog.dataset.texto || "" });
+        window.grCompartilhou?.("nativo", "apoio_numero");
       } catch (e) {
         if (e && e.name !== "AbortError" && salvar) { salvar.hidden = false; compartilhar.hidden = true; }
       }
@@ -137,6 +138,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
+      window.grCompartilhou?.("imagem", "apoio_numero");
     };
 
     dialog.querySelector(".ficha-numero").textContent = calmo() ? final : formatar(0);

@@ -1,11 +1,18 @@
 /* Simulador de aporte do FSRI.
-   Tudo roda no aparelho: nada é enviado nem guardado. O link e a imagem de
+   Tudo roda no aparelho: nada do que a pessoa digita é enviado nem guardado
+   (com o aceite de cookies, só os eventos de medição sem valores, ver docs/medicao.md). O link e a imagem de
    compartilhar levam só a carteira (empresas e porcentagens) e o prazo,
    nunca o valor em reais nem a área de atuação.
    Os textos saem do lang da página (pt-BR ou en). */
 (function () {
   const EN = document.documentElement.lang.startsWith('en');
   const L = EN ? 'en' : 'pt';
+
+  // Medição (GA4, só com o aceite de cookies; ver docs/medicao.md). Nunca manda valor, área nem empresas:
+  // só que a pessoa começou, que viu um resultado e se a carteira cumpre as regras.
+  const medir = (evento, params) => window.grMedir?.(evento, params);
+  let comecou = false, viuResultado = false, veioDeLink = false;
+  const comecar = () => { if (!comecou) { comecou = true; medir('simulador_fsri_inicio'); } };
 
   // Regras da proposta (/projetos/reindustrializacao/, capítulos 3, 4 e 6)
   const FAIXAS = {
@@ -312,6 +319,7 @@
 
   // Passo 1
   form.addEventListener('change', ev => {
+    comecar();
     if (ev.target.name === 'porta') {
       estado.porta = ev.target.value;
       campoValor.value = fmt(estado.porta === 'menor' ? 10000 : 10000000);
@@ -473,6 +481,7 @@
   lista.addEventListener('click', ev => {
     const b = ev.target.closest('[data-acao="alternar"]');
     if (!b) return;
+    comecar();
     const id = b.closest('.empresa').dataset.id;
     if (estado.sel.has(id)) estado.sel.delete(id); else { estado.sel.set(id, 50); pulsar = new Set([id]); }
     desenhar();
@@ -496,6 +505,7 @@
   }
 
   $('#sim-pronta').addEventListener('click', () => {
+    comecar();
     const livres = EMPRESAS.filter(e => !conflito(e));
     const f1 = livres.filter(e => e.f === 1).slice(0, 2);
     const f2 = livres.filter(e => e.f === 2).slice(0, 1);
@@ -680,6 +690,10 @@
     <div class="quebra"><h3>${esc(T.quebraT)}</h3><p>${T.quebra(fmt(c.perde), fmt(c.seguro))}</p><p>${esc(T.quebraNota)}</p></div>`;
     if (estado.porta === 'grande') { alvo.insertAdjacentHTML('beforeend', blocoImposto(c)); animarImposto(); }
     comp.hidden = false;
+    if (!viuResultado && (comecou || veioDeLink)) {
+      viuResultado = true;
+      medir('simulador_fsri_resultado', { origem: comecou ? 'propria' : 'link', regras_ok: analisar().ok ? 'sim' : 'nao', porta: estado.porta });
+    }
     atualizarLink();
     desenharCartao(c);
   }
@@ -723,7 +737,7 @@
   }
   $('#sim-copiar').addEventListener('click', async () => {
     const st = $('#sim-status');
-    try { await navigator.clipboard.writeText(linkCarteira()); st.textContent = T.linkOk; }
+    try { await navigator.clipboard.writeText(linkCarteira()); st.textContent = T.linkOk; window.grCompartilhou?.('copiar_link', 'simulador_fsri'); }
     catch (e) { st.textContent = T.linkErro; }
   });
 
@@ -805,7 +819,7 @@
     if (!blob) return;
     const arquivo = new File([blob], T.arquivo, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
-      try { await navigator.share({ files: [arquivo], title: T.card.titulo, url: linkCarteira() }); st.textContent = T.imgOk; return; }
+      try { await navigator.share({ files: [arquivo], title: T.card.titulo, url: linkCarteira() }); st.textContent = T.imgOk; window.grCompartilhou?.('nativo', 'simulador_fsri'); return; }
       catch (e) { if (e.name === 'AbortError') return; }
     }
     const a = document.createElement('a');
@@ -813,6 +827,7 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     st.textContent = T.baixada;
+    window.grCompartilhou?.('imagem', 'simulador_fsri');
   });
 
   // Carteira recebida por link
@@ -829,6 +844,7 @@
       if (EMPRESAS.some(e => e.id === id) && n >= 1 && n <= 100) estado.sel.set(id, n);
     });
     if (estado.sel.size) {
+      veioDeLink = true;
       const r = $('#sim-recebida');
       r.innerHTML = `<p>${esc(q.get('de') === 'moradia' ? T.deMoradia : T.recebida)}</p>`;
       r.hidden = false;

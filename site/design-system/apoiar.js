@@ -211,7 +211,8 @@
       if (navigator.share) {
         const b = el("button", "apoiar-acao principal");
         b.type = "button"; b.innerHTML = ICONE.partilha; b.append(el("span", "", T.compartilhar));
-        b.addEventListener("click", () => navigator.share({ title: this.titulo, text: T.textoPartilha(this.titulo), url: enderecoDaPagina() }).catch(() => {}));
+        b.addEventListener("click", () => navigator.share({ title: this.titulo, text: T.textoPartilha(this.titulo), url: enderecoDaPagina() })
+          .then(() => window.grCompartilhou?.("nativo", "proposta"), () => {}));
         acoes.append(b);
       }
       const wa = el("a", "apoiar-acao whatsapp");
@@ -223,7 +224,7 @@
       const copiarTexto = el("span", "", T.copiar);
       copiar.append(copiarTexto);
       copiar.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(enderecoDaPagina()); copiarTexto.textContent = T.copiado; }
+        try { await navigator.clipboard.writeText(enderecoDaPagina()); copiarTexto.textContent = T.copiado; window.grCompartilhou?.("copiar_link", "proposta"); }
         catch { prompt(T.copiar, enderecoDaPagina()); }
         setTimeout(() => (copiarTexto.textContent = T.copiar), 2500);
       });
@@ -299,6 +300,7 @@
         const dados = await resp.json().catch(() => ({}));
         if (!resp.ok || !dados.ok) throw new Error(dados.erro || T.erro);
         this.escreverStatus(dados.total, true);
+        window.grMedir?.("apoio_proposta", { proposta: this.id_ });
       } catch (erro) {
         esquecer(this.id_, false);
         this.apoiado = false;
