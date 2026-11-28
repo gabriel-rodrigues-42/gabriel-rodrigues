@@ -227,7 +227,10 @@
         catch { prompt(T.copiar, enderecoDaPagina()); }
         setTimeout(() => (copiarTexto.textContent = T.copiar), 2500);
       });
-      acoes.append(wa, copiar);
+      acoes.append(wa);
+      // No celular, o menu de compartilhar do aparelho já tem "Copiar". Lá o botão sairia repetido.
+      const celularComPartilha = navigator.share && matchMedia("(pointer: coarse)").matches;
+      if (!celularComPartilha) acoes.append(copiar);
       const nota = el("p", "apoiar-nota", T.nota + " ");
       const como = el("a", "", T.como); como.href = T.privacidade;
       nota.append(como);
