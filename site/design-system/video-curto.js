@@ -24,21 +24,62 @@
         fechar: "Close video",
         fora: "Open on YouTube",
         titulo: "Video on YouTube",
-        verCurto: (d) => (d ? `Watch the phone version (${d})` : "Watch the phone version"),
+        verCurto: (d, resumo) =>
+          resumo
+            ? d
+              ? `Watch the quick summary (${d})`
+              : "Watch the quick summary"
+            : d
+              ? `Watch the phone version (${d})`
+              : "Watch the phone version",
         verCompleto: (d) => (d ? `Watch the full video (${d})` : "Watch the full video"),
-        subAmbos: (dc) => (dc ? `Full video (${dc}) or phone version, in\u00a0Portuguese.` : "Full video or phone version, in\u00a0Portuguese."),
+        subAmbos: (dc) =>
+          dc ? `Full video (${dc}) or phone version, in\u00a0Portuguese.` : "Full video or phone version, in\u00a0Portuguese.",
+        subAmbosResumo: (dc, dr, telaGrande) =>
+          telaGrande
+            ? dc && dr
+              ? `Full video (${dc}) or quick summary (${dr}), in\u00a0Portuguese.`
+              : "Full video or quick summary, in\u00a0Portuguese."
+            : dc && dr
+              ? `Quick summary (${dr}). The full video (${dc}) explains everything, in\u00a0Portuguese.`
+              : "Quick summary. The full video explains everything, in\u00a0Portuguese.",
         subCompleto: (d) => (d ? `Watch the full video (${d}, in\u00a0Portuguese).` : "Watch the full video (in\u00a0Portuguese)."),
-        subCurto: (d) => (d ? `Watch the short video (${d}, in\u00a0Portuguese).` : "Watch the short video (in\u00a0Portuguese)."),
+        subCurto: (d, resumo) =>
+          resumo && d
+            ? `Watch the quick summary (${d}, in\u00a0Portuguese).`
+            : d
+              ? `Watch the short video (${d}, in\u00a0Portuguese).`
+              : "Watch the short video (in\u00a0Portuguese).",
       }
     : {
         fechar: "Fechar vídeo",
         fora: "Abrir no YouTube",
         titulo: "Vídeo no YouTube",
-        verCurto: (d) => (d ? `Ver versão para celular (${d})` : "Ver versão para celular"),
+        verCurto: (d, resumo) =>
+          resumo
+            ? d
+              ? `Ver resumo rápido (${d})`
+              : "Ver resumo rápido"
+            : d
+              ? `Ver versão para celular (${d})`
+              : "Ver versão para celular",
         verCompleto: (d) => (d ? `Ver vídeo completo (${d})` : "Ver vídeo completo"),
         subAmbos: (dc) => (dc ? `Vídeo completo (${dc}) ou versão para celular.` : "Vídeo completo ou versão para celular."),
+        subAmbosResumo: (dc, dr, telaGrande) =>
+          telaGrande
+            ? dc && dr
+              ? `Vídeo completo (${dc}) ou resumo rápido (${dr}).`
+              : "Vídeo completo ou resumo rápido."
+            : dc && dr
+              ? `Resumo rápido (${dr}). O completo (${dc}) explica tudo.`
+              : "Resumo rápido. O vídeo completo explica tudo.",
         subCompleto: (d) => (d ? `Assista ao vídeo completo (${d}).` : "Assista ao vídeo completo."),
-        subCurto: (d) => (d ? `Assista ao vídeo curto (${d}).` : "Assista ao vídeo curto do Gabriel."),
+        subCurto: (d, resumo) =>
+          resumo && d
+            ? `Assista ao resumo rápido (${d}).`
+            : d
+              ? `Assista ao vídeo curto (${d}).`
+              : "Assista ao vídeo curto do Gabriel.",
       };
 
   function agoraMs() {
@@ -76,21 +117,24 @@
     if (!item) return null;
     const estreiaMs = item.estreia ? Date.parse(item.estreia) : 0;
     if (item.id && (Number.isNaN(estreiaMs) || agora >= estreiaMs)) {
-      return { id: item.id, duracao: item.duracao || "", anterior: false };
+      return { id: item.id, duracao: item.duracao || "", resumo: Boolean(item.resumo), anterior: false };
     }
     if (item.anterior) {
-      return { id: item.anterior, duracao: "", anterior: true };
+      return { id: item.anterior, duracao: "", resumo: Boolean(item.resumo), anterior: true };
     }
     return null;
   }
 
+  const mqTelaGrande = window.matchMedia("(min-width: 720px)");
+
   function resolverSlot(entrada, agora) {
     const completo = itemDisponivel(entrada.completo, agora);
     let curto = itemDisponivel(entrada.curto, agora);
-    const telaGrande = window.matchMedia("(min-width: 720px)").matches;
-    // Entre a estreia do vídeo completo e a do Short novo, o computador mostra só o completo
-    // e o celular continua no Short antigo (com botão para o completo).
-    if (completo && curto && curto.anterior && telaGrande) curto = null;
+    const telaGrande = mqTelaGrande.matches;
+    // Entre a estreia do vídeo completo e a do Short novo:
+    // no computador mostra só o completo; no celular mantém o Short antigo (ex.: caminho),
+    // exceto quando o Short novo é um resumo atualizado (ex.: FSRI), caso em que o antigo sai já na estreia do completo.
+    if (completo && curto && curto.anterior && (telaGrande || curto.resumo)) curto = null;
     if (!completo && !curto) return null;
 
     // Computador prioriza o vídeo completo (16:9); celular prioriza o vertical (9:16) quando ambos estão no ar.
@@ -103,7 +147,7 @@
           ? { ...completo, formato: "completo" }
           : { ...curto, formato: "curto" };
 
-    return { completo, curto, principal };
+    return { completo, curto, principal, telaGrande };
   }
 
   const slotsResolvidos = new WeakMap();
@@ -128,11 +172,13 @@
       const sub = link.querySelector("span.suave");
       if (sub) {
         if (res.completo && res.curto) {
-          sub.textContent = T.subAmbos(res.completo.duracao);
+          sub.textContent = res.curto.resumo
+            ? T.subAmbosResumo(res.completo.duracao, res.curto.duracao, res.telaGrande)
+            : T.subAmbos(res.completo.duracao);
         } else if (res.completo) {
           sub.textContent = T.subCompleto(res.completo.duracao);
         } else {
-          sub.textContent = T.subCurto(res.curto.duracao);
+          sub.textContent = T.subCurto(res.curto.duracao, res.curto.resumo);
         }
       }
     });
@@ -164,7 +210,7 @@
     alternar.hidden = false;
     alternar.textContent =
       estadoAtual.outro.formato === "curto"
-        ? T.verCurto(estadoAtual.outro.duracao)
+        ? T.verCurto(estadoAtual.outro.duracao, estadoAtual.outro.resumo)
         : T.verCompleto(estadoAtual.outro.duracao);
   }
 
@@ -240,7 +286,11 @@
     fetch(url)
       .then((r) => (r.ok ? r.json() : null))
       .then((cat) => {
-        if (cat) aplicarCatalogo(cat);
+        if (!cat) return;
+        aplicarCatalogo(cat);
+        if (typeof mqTelaGrande.addEventListener === "function") {
+          mqTelaGrande.addEventListener("change", () => aplicarCatalogo(cat));
+        }
       })
       .catch(() => {});
   }
