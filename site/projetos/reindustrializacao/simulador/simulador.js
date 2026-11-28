@@ -17,6 +17,10 @@
     4: { seguro: 0.10, prazo: '2–25' },
   };
   const MIN_F1 = 0.40;          // Faixa 1 com no mínimo 40% do aporte
+  const MIN_F3 = 0.15;          // Faixa 3 com no mínimo 15% do aporte (escolha do Gabriel, 28/11/2026)
+  // IOF do empréstimo para pessoa física (Decreto 6.306/2007, art. 7º, I, b, 2, e § 15):
+  // 0,0082% ao dia, com teto de 365 dias, mais 0,38% fixo. Cobrado uma vez, na contratação.
+  const IOF_PF = 0.000082 * 365 + 0.0038;
   const TETO_MENOR = 20000;     // R$ 20 mil por ano (Resolução CVM 88/2022)
   const IR = 0.15;              // IR sobre o lucro em aplicação de mais de 2 anos
   // Fundos brasileiros de PE e VC, 1994-2022 (Insper, Spectra e ABVCAP): terminaram,
@@ -113,7 +117,7 @@
       forn: a => `Tirada: fornece para quem atua em ${a.toLowerCase()}.`,
       conflitos: (n, a) => n === 0 ? `Nenhuma empresa tem conflito com a sua área.` : `${n === 1 ? '1 empresa saiu' : n + ' empresas saíram'} da sua lista por conflito de interesse com a sua área (${a.toLowerCase()}).`,
       semArea: 'Escolha a sua área no passo 1 para o sistema tirar as empresas com conflito.',
-      r2: 'Pelo menos uma da Faixa 1 e uma da Faixa 3',
+      r2: p => `Faixa 3 com no mínimo 15% do aporte (agora: ${p})`,
       r3: p => `Faixa 1 com no mínimo 40% do aporte (agora: ${p})`,
       sim: 'Aporte incentivado. Por 5 anos, ele abate parte do imposto de renda. Depois, o lucro fica livre de imposto.',
       nao: 'Ainda sem incentivo: sem desconto no imposto de renda, e o lucro paga 15% de imposto. Cumpra as regras acima.',
@@ -136,8 +140,9 @@
       acoesNota: 'Se repetir o Ibovespa de 2021 a 2025.',
       isentoCurto: 'Isento',
       desconto: v => `Inclui ${v} de desconto no imposto (2% do aporte por ano, por 5 anos, corrigido pelo CDI até o fim do prazo). Só vale inteiro se o seu imposto de renda do ano for pelo menos o dobro desse desconto.`,
-      exemploMargem: v => `Com o banco cobrando 2 pontos a mais que o CDI, o cenário médio ficaria em ${v}. A conta também não inclui o IOF do empréstimo nem o risco de o banco pedir mais garantia se as ações caírem.`,
-      juros: (v, taxa) => `Os juros do empréstimo somam ${v} no prazo (${taxa} ao ano) e já saíram de cada linha. Pegar empréstimo para aplicar em CDB dá prejuízo, porque o banco cobra mais do que o CDB paga.`,
+      exemploMargem: v => `Com o banco cobrando 2 pontos a mais que o CDI, o cenário médio ficaria em ${v}.`,
+      margemChamada: 'Atenção à chamada de margem: se as ações dadas como garantia caírem muito, o banco pede mais garantia ou vende parte delas, mesmo que o FSRI esteja indo bem. A conta não simula isso.',
+      juros: (v, taxa, iof) => `Os juros do empréstimo somam ${v} no prazo (${taxa} ao ano), com ${iof} de IOF, e já saíram de cada linha. Pegar empréstimo para aplicar em CDB dá prejuízo, porque o banco cobra mais do que o CDB paga.`,
       quebraT: 'E se todas as empresas quebrarem?',
       quebra: (perde, volta) => `Você perde pelo menos <b>${perde}</b>. O seguro devolve no máximo <b>${volta}</b>, e só se a falência for comprovada por auditoria.`,
       quebraNota: 'Em startup, perder tudo é comum. Só entre com dinheiro que você não vai precisar numa data certa.',
@@ -190,7 +195,7 @@
       forn: a => `Removed: supplies people in ${a.toLowerCase()}.`,
       conflitos: (n, a) => n === 0 ? `No company conflicts with your field.` : `${n === 1 ? '1 company was' : n + ' companies were'} removed from your list for a conflict of interest with your field (${a.toLowerCase()}).`,
       semArea: 'Pick your field in step 1 so the system removes companies with a conflict.',
-      r2: 'At least one from Tier 1 and one from Tier 3',
+      r2: p => `Tier 3 with at least 15% of the investment (now: ${p})`,
       r3: p => `Tier 1 with at least 40% of the investment (now: ${p})`,
       sim: 'Incentivized investment. For 5 years, it takes part off income tax. After that, the profit is tax-free.',
       nao: 'No incentive yet: no income-tax discount, and the profit pays 15% tax. Meet the rules above.',
@@ -213,8 +218,9 @@
       acoesNota: 'If it repeats the Ibovespa from 2021 to 2025.',
       isentoCurto: 'Tax-exempt',
       desconto: v => `Includes ${v} of tax discount (2% of the investment a year, for 5 years, grown at the CDI to the end of the period). It only applies in full if your yearly income tax is at least twice that discount.`,
-      exemploMargem: v => `If the bank charges 2 points above the CDI, the average scenario would be ${v}. The math also leaves out the loan's IOF tax and the risk of the bank asking for more collateral if the shares fall.`,
-      juros: (v, taxa) => `Loan interest adds up to ${v} over the period (${taxa} a year) and is already taken out of every line. Borrowing to buy a bank CD loses money, because the bank charges more than the CD pays.`,
+      exemploMargem: v => `If the bank charges 2 points above the CDI, the average scenario would be ${v}.`,
+      margemChamada: 'Watch out for margin calls: if the shares pledged as collateral fall sharply, the bank asks for more collateral or sells part of them, even if the FSRI is doing well. The math does not simulate this.',
+      juros: (v, taxa, iof) => `Loan interest adds up to ${v} over the period (${taxa} a year), including ${iof} of IOF tax, and is already taken out of every line. Borrowing to buy a bank CD loses money, because the bank charges more than the CD pays.`,
       quebraT: 'What if every company goes under?',
       quebra: (perde, volta) => `You lose at least <b>${perde}</b>. Insurance pays back at most <b>${volta}</b>, and only if an audit confirms the bankruptcy.`,
       quebraNota: 'Losing everything is common with startups. Only put in money you won\'t need back on a set date.',
@@ -516,16 +522,17 @@
   function analisar() {
     const total = totalPeso();
     const itens = [...estado.sel].map(([id, p]) => ({ e: EMPRESAS.find(x => x.id === id), w: total ? p / total : 0 }));
-    const f1 = itens.filter(i => i.e.f === 1).reduce((s, i) => s + i.w, 0);
-    const r2 = itens.some(i => i.e.f === 1) && itens.some(i => i.e.f === 3);
+    const parte = f => itens.filter(i => i.e.f === f).reduce((s, i) => s + i.w, 0);
+    const f1 = parte(1), f3 = parte(3);
+    const r2 = f3 >= MIN_F3 - 1e-9;
     const r3 = f1 >= MIN_F1 - 1e-9;
-    return { itens, f1, r2, r3, ok: r2 && r3 };
+    return { itens, f1, f3, r2, r3, ok: r2 && r3 };
   }
 
   function desenharRegras() {
     const a = analisar();
     const li = (ok, txt) => `<li class="${ok ? 'ok' : ''}"><span class="marca" aria-hidden="true">${ok ? '✓' : '·'}</span><span><span class="visualmente-oculto">${ok ? (EN ? 'Done: ' : 'Cumprida: ') : (EN ? 'Missing: ' : 'Falta: ')}</span>${esc(txt)}</span></li>`;
-    $('#sim-regras').innerHTML = li(a.r2, T.r2) + li(a.r3, T.r3(fmtParte(Math.floor(a.f1 * 100) / 100)));
+    $('#sim-regras').innerHTML = li(a.r3, T.r3(fmtParte(Math.floor(a.f1 * 100) / 100))) + li(a.r2, T.r2(fmtParte(Math.floor(a.f3 * 100) / 100)));
     const selo = $('#sim-incentivo');
     selo.className = 'selo-incentivo ' + (a.ok ? 'sim' : 'nao');
     selo.textContent = a.ok ? T.sim : T.nao;
@@ -557,7 +564,9 @@
     if (grande && a.ok) for (let k = 1; k <= ANOS_DESCONTO; k++) desconto += V * DESCONTO_ANO * fator(k, n);
     const fJuros = fator(0, n, 1, estado.margem / 100);
     const jurosR = anual(fJuros);
-    const juros = grande ? V * (fJuros - 1) : 0;
+    // O IOF é pago na contratação; supomos que entra no empréstimo e cresce com ele.
+    const iof = grande ? V * IOF_PF * fJuros : 0;
+    const juros = grande ? V * (fJuros - 1) + iof : 0;
     const cdiMedio = anual(fator(0, n)), lcaMedio = anual(fator(0, n, LCA_DO_CDI));
     const lucro = (v, extra = 0) => v + extra - V - juros;
     const ruim = fim(tx.ruim, impF), medio = fim(tx.medio, impF), bom = fim(tx.bom, impF), cdi = fim(cdiMedio, IR);
@@ -568,9 +577,9 @@
       { cls: 'outra', nome: T.acoes, taxa: IBOV_AA, nota: T.acoesNota, imp: T.comIR, lucro: lucro(fim(IBOV_AA, IR)) },
     ];
     const seguro = a.itens.reduce((s, i) => s + V * i.w * FAIXAS[i.e.f].seguro, 0);
-    return { a, V, n, isento, grande, queda, tx, ruim, medio, bom, cdi, cdiR, jurosR, juros, desconto, outras,
+    return { a, V, n, isento, grande, queda, iof, tx, ruim, medio, bom, cdi, cdiR, jurosR, juros, desconto, outras,
       lucros: { ruim: lucro(ruim, desconto), medio: lucro(medio, desconto), bom: lucro(bom, desconto) },
-      medioMargem2: medio + desconto - V - V * (fator(0, n, 1, 0.02) - 1),
+      medioMargem2: medio + desconto - V - V * (fator(0, n, 1, 0.02) * (1 + IOF_PF) - 1),
       seguro, perde: V - seguro };
   }
 
@@ -646,8 +655,9 @@
     const impF = c.isento ? T.isento : T.comIR;
     const notas = [];
     if (c.desconto) notas.push(T.desconto(fmt(c.desconto)));
-    if (c.grande) notas.push(T.juros(fmt(c.juros), fmtPct(c.jurosR)));
+    if (c.grande) notas.push(T.juros(fmt(c.juros), fmtPct(c.jurosR), fmt(c.iof)));
     if (c.grande && estado.margem === 0) notas.push(T.exemploMargem(sinal(c.medioMargem2)));
+    if (c.grande) notas.push(T.margemChamada);
     if (c.queda) notas.push(T.quedaNota);
     alvo.innerHTML = `<p class="pequeno">${esc(c.grande ? T.lucroGrande : T.lucroMenor)}</p>
     <h3 class="grupo">${esc(T.grupoFsri)}</h3>

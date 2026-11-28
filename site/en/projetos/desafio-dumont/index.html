@@ -150,7 +150,7 @@
   <header>
     <span class="selo" style="margin-top: var(--espaco-5)">Under study · FSRI Tier 3</span>
     <h1>A Brazilian car that everyone <span class="destaque">paints their own way</span></h1>
-    <p class="lead">The Dumont Challenge (Desafio Dumont) is a bill proposal. It opens a national competition for teams to create a simple, modular, easy-to-customize car. The starting money comes from people with large fortunes who choose to invest in the challenge instead of paying part of their tax. The repair shop in your neighborhood gets the work.</p>
+    <p class="lead">The Dumont Challenge (Desafio Dumont) is a bill proposal. It opens a national competition for teams to create a simple, modular, easy-to-customize car. The starting money comes from people with large fortunes who choose to invest in the challenge, with a discount on their income tax. The repair shop in your neighborhood gets the work.</p>
 
     <svg class="ilustra carro" viewBox="0 0 640 260" role="img" aria-labelledby="t-capa" data-kit="picape">
       <title id="t-capa">Illustration: a compact car on a shared chassis. The rear is a swappable kit, so the same car becomes a pickup, an SUV or a van.</title>
@@ -338,7 +338,7 @@
       <div class="linha-barra br"><b>Brazil</b><div><div class="trilho"><div class="valor" style="width: 14.5%"></div></div><small>8%</small></div></div>
     </div>
     <p class="pequeno suave" style="margin-top: var(--espaco-3)">Tax Foundation, top inheritance tax rates (updated 2024). From 2027 the ITCMD becomes progressive in every state (Constitutional Amendment 132/2023 and Complementary Law 227/2026), but the cap remains 8%.</p>
-    <p style="margin-top: var(--espaco-4)">The proposal offers a choice: instead of paying part of the tax, the person invests that amount in the fund, in industry in Brazil. See how much that would be.</p>
+    <p style="margin-top: var(--espaco-4)">In the proposal, whoever invests in the fund gets an income-tax discount: 2% of the investment a year, for 5 years. See how much money that puts into industry and how much it costs the government.</p>
     <div class="cartao calc">
       <strong>Wealth</strong>
       <div class="opcoes" role="radiogroup" aria-label="Wealth" id="op-patrimonio">
@@ -347,18 +347,18 @@
         <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="50e9">R$ 50 billion</button>
         <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="1.86e12">All 255 billionaires</button>
       </div>
-      <strong>How much of that tax goes to the fund</strong>
-      <div class="opcoes" role="radiogroup" aria-label="Share for the fund" id="op-parte">
-        <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="0.25">25%</button>
-        <button class="opcao marcada" type="button" role="radio" aria-checked="true" data-valor="0.5">50%</button>
-        <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="0.75">75%</button>
+      <strong>How much of the wealth goes to the fund</strong>
+      <div class="opcoes" role="radiogroup" aria-label="Share of wealth for the fund" id="op-parte">
+        <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="0.01">1%</button>
+        <button class="opcao marcada" type="button" role="radio" aria-checked="true" data-valor="0.05">5%</button>
+        <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="0.1">10%</button>
       </div>
-      <div class="pequeno suave">Reference minimum tax per year</div>
+      <div class="pequeno suave">Investment in the fund</div>
       <div class="total" id="total" aria-live="polite"></div>
       <div class="barra" aria-hidden="true"><div class="b-fundo" id="b-fundo"></div><div class="b-estado" id="b-estado"></div></div>
       <ul class="linhas">
-        <li class="l-fundo"><span>Goes to the fund and comes back with profit</span><b id="v-fundo"></b></li>
-        <li class="l-estado"><span>Stays with the State, as tax</span><b id="v-estado"></b></li>
+        <li class="l-fundo"><span>Comes out of the investor's pocket</span><b id="v-fundo"></b></li>
+        <li class="l-estado"><span>Income-tax discount, over 5 years</span><b id="v-estado"></b></li>
         <li><span>Challenge teams that could be accelerated (R$ 500k each)</span><b id="v-equipes"></b></li>
         <li><span>Factories like BYD's (R$ 5.5 bn each)</span><b id="v-fabrica"></b></li>
       </ul>
@@ -490,31 +490,32 @@
     marcar(botoesCor, b); mostrar();
   }));
 
-  // Calculadora: imposto mínimo de referência sobre o patrimônio
-  const TAXA_REFERENCIA = 0.02; // 2% ao ano, proposta levada ao G20 em 2024
+  // Calculadora: aporte no fundo e desconto no imposto de renda (regra do FSRI:
+  // 2% do aporte por ano, por 5 anos, até metade do imposto de renda do ano).
+  const DESCONTO = 0.02 * 5;
   const EQUIPE = 500000;
   const FABRICA = 5.5e9;
   const real = (v) => {
     if (v >= 1e9) return "R$ " + (v / 1e9).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " bn";
-    if (v >= 1e6) return "R$ " + (v / 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " million";
+    if (v >= 1e6) return "R$ " + (v / 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " m";
     return "R$ " + Math.round(v).toLocaleString("en-US");
   };
   const $ = (id) => document.getElementById(id);
-  let patrimonio = 10e9, parte = 0.5;
+  let patrimonio = 10e9, parte = 0.05;
 
   function calcular() {
-    const imposto = patrimonio * TAXA_REFERENCIA;
-    const fundo = imposto * parte;
-    const estado = imposto - fundo;
-    $("total").textContent = real(imposto) + " per year";
-    $("v-fundo").textContent = real(fundo);
-    $("v-estado").textContent = real(estado);
-    $("v-equipes").textContent = Math.floor(fundo / EQUIPE).toLocaleString("en-US");
-    const fab = fundo / FABRICA;
+    const aporte = patrimonio * parte;
+    const governo = aporte * DESCONTO;
+    const investidor = aporte - governo;
+    $("total").textContent = real(aporte);
+    $("v-fundo").textContent = real(investidor);
+    $("v-estado").textContent = real(governo);
+    $("v-equipes").textContent = Math.floor(aporte / EQUIPE).toLocaleString("en-US");
+    const fab = aporte / FABRICA;
     $("v-fabrica").textContent = fab >= 1 ? fab.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " factories" : Math.round(fab * 100) + "%";
-    $("b-fundo").style.flexBasis = (parte * 100) + "%";
-    $("b-estado").style.flexBasis = ((1 - parte) * 100) + "%";
-    $("frase").textContent = "Instead of paying " + real(fundo) + " in tax, that amount is invested in the fund. If the project succeeds, the person gets it back with profit, and the State keeps a share of the company.";
+    $("b-fundo").style.flexBasis = ((1 - DESCONTO) * 100) + "%";
+    $("b-estado").style.flexBasis = (DESCONTO * 100) + "%";
+    $("frase").textContent = "For every R$ 1 the government gives up in tax, R$ 10 becomes industry in Brazil. If the project succeeds, the investor gets the money back with profit, and the State keeps a share of the company.";
   }
   function grupo(id, aoMudar) {
     const ops = [...document.querySelectorAll("#" + id + " .opcao")];
@@ -525,7 +526,7 @@
   }
   grupo("op-patrimonio", (v) => { patrimonio = v; });
   grupo("op-parte", (v) => { parte = v; });
-  $("nota-calc").textContent = "Illustrative estimate. The 2% annual floor on wealth is the benchmark proposed to the G20 in 2024 and includes tax the person already pays, so the new amount would be smaller. For comparison, the minimum tax of Law 15.270/2025 should raise R$ 25.2 billion in 2026, according to the Ministry of Finance estimate.";
+  $("nota-calc").textContent = "Illustrative estimate. The discount is capped at half of the year's income tax: people who pay little tax get less. Anyone who exits before 5 years pays the discount back. For comparison, the minimum tax of Law 15.270/2025 should raise R$ 25.2 billion in 2026, according to the Ministry of Finance estimate.";
   calcular();
 })();
 </script>

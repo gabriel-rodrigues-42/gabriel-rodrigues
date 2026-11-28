@@ -150,7 +150,7 @@
   <header>
     <span class="selo" style="margin-top: var(--espaco-5)">Em estudo · Faixa 3 do FSRI</span>
     <h1>Um carro brasileiro que cada um <span class="destaque">pinta do seu jeito</span></h1>
-    <p class="lead">O Desafio Dumont é uma proposta de lei. Ela abre uma competição nacional para equipes criarem um carro simples, modular e fácil de personalizar. O dinheiro da largada vem de quem tem patrimônio alto e escolhe investir no desafio em vez de pagar parte do imposto. A oficina do seu bairro ganha trabalho.</p>
+    <p class="lead">O Desafio Dumont é uma proposta de lei. Ela abre uma competição nacional para equipes criarem um carro simples, modular e fácil de personalizar. O dinheiro da largada vem de quem tem patrimônio alto e escolhe investir no desafio, com um desconto no imposto de renda. A oficina do seu bairro ganha trabalho.</p>
 
     <svg class="ilustra carro" viewBox="0 0 640 260" role="img" aria-labelledby="t-capa" data-kit="picape">
       <title id="t-capa">Ilustração: um carro compacto sobre um chassi comum. A parte de trás é um kit que se troca, e o mesmo carro vira picape, SUV ou furgão.</title>
@@ -338,7 +338,7 @@
       <div class="linha-barra br"><b>Brasil</b><div><div class="trilho"><div class="valor" style="width: 14.5%"></div></div><small>8%</small></div></div>
     </div>
     <p class="pequeno suave" style="margin-top: var(--espaco-3)">Tax Foundation, alíquotas máximas de herança (atualizado em 2024). A partir de 2027 o ITCMD passa a ser progressivo em todos os estados (EC 132/2023 e LC 227/2026), mas o teto continua 8%.</p>
-    <p style="margin-top: var(--espaco-4)">A proposta dá uma escolha: em vez de pagar uma parte do imposto, a pessoa investe esse valor no fundo, em indústria no Brasil. Veja quanto isso daria.</p>
+    <p style="margin-top: var(--espaco-4)">Na proposta, quem investe no fundo ganha um desconto no imposto de renda: 2% do aporte por ano, por 5 anos. Veja quanto dinheiro isso põe na indústria e quanto custa ao governo.</p>
     <div class="cartao calc">
       <strong>Patrimônio</strong>
       <div class="opcoes" role="radiogroup" aria-label="Patrimônio" id="op-patrimonio">
@@ -347,18 +347,18 @@
         <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="50e9">R$ 50 bilhões</button>
         <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="1.86e12">Todos os 255 bilionários</button>
       </div>
-      <strong>Quanto desse imposto vai para o fundo</strong>
-      <div class="opcoes" role="radiogroup" aria-label="Parte para o fundo" id="op-parte">
-        <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="0.25">25%</button>
-        <button class="opcao marcada" type="button" role="radio" aria-checked="true" data-valor="0.5">50%</button>
-        <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="0.75">75%</button>
+      <strong>Quanto do patrimônio vai para o fundo</strong>
+      <div class="opcoes" role="radiogroup" aria-label="Parte do patrimônio para o fundo" id="op-parte">
+        <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="0.01">1%</button>
+        <button class="opcao marcada" type="button" role="radio" aria-checked="true" data-valor="0.05">5%</button>
+        <button class="opcao" type="button" role="radio" aria-checked="false" data-valor="0.1">10%</button>
       </div>
-      <div class="pequeno suave">Imposto mínimo de referência por ano</div>
+      <div class="pequeno suave">Aporte no fundo</div>
       <div class="total" id="total" aria-live="polite"></div>
       <div class="barra" aria-hidden="true"><div class="b-fundo" id="b-fundo"></div><div class="b-estado" id="b-estado"></div></div>
       <ul class="linhas">
-        <li class="l-fundo"><span>Vai para o fundo e volta com lucro</span><b id="v-fundo"></b></li>
-        <li class="l-estado"><span>Fica com o Estado, como imposto</span><b id="v-estado"></b></li>
+        <li class="l-fundo"><span>Sai do bolso de quem investe</span><b id="v-fundo"></b></li>
+        <li class="l-estado"><span>Desconto no imposto de renda, em 5 anos</span><b id="v-estado"></b></li>
         <li><span>Equipes do desafio que dá para acelerar (R$ 500 mil cada)</span><b id="v-equipes"></b></li>
         <li><span>Fábricas como a da BYD (R$ 5,5 bi cada)</span><b id="v-fabrica"></b></li>
       </ul>
@@ -490,8 +490,9 @@
     marcar(botoesCor, b); mostrar();
   }));
 
-  // Calculadora: imposto mínimo de referência sobre o patrimônio
-  const TAXA_REFERENCIA = 0.02; // 2% ao ano, proposta levada ao G20 em 2024
+  // Calculadora: aporte no fundo e desconto no imposto de renda (regra do FSRI:
+  // 2% do aporte por ano, por 5 anos, até metade do imposto de renda do ano).
+  const DESCONTO = 0.02 * 5;
   const EQUIPE = 500000;
   const FABRICA = 5.5e9;
   const real = (v) => {
@@ -500,21 +501,21 @@
     return "R$ " + Math.round(v).toLocaleString("pt-BR");
   };
   const $ = (id) => document.getElementById(id);
-  let patrimonio = 10e9, parte = 0.5;
+  let patrimonio = 10e9, parte = 0.05;
 
   function calcular() {
-    const imposto = patrimonio * TAXA_REFERENCIA;
-    const fundo = imposto * parte;
-    const estado = imposto - fundo;
-    $("total").textContent = real(imposto) + " por ano";
-    $("v-fundo").textContent = real(fundo);
-    $("v-estado").textContent = real(estado);
-    $("v-equipes").textContent = Math.floor(fundo / EQUIPE).toLocaleString("pt-BR");
-    const fab = fundo / FABRICA;
+    const aporte = patrimonio * parte;
+    const governo = aporte * DESCONTO;
+    const investidor = aporte - governo;
+    $("total").textContent = real(aporte);
+    $("v-fundo").textContent = real(investidor);
+    $("v-estado").textContent = real(governo);
+    $("v-equipes").textContent = Math.floor(aporte / EQUIPE).toLocaleString("pt-BR");
+    const fab = aporte / FABRICA;
     $("v-fabrica").textContent = fab >= 1 ? fab.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " fábricas" : Math.round(fab * 100) + "%";
-    $("b-fundo").style.flexBasis = (parte * 100) + "%";
-    $("b-estado").style.flexBasis = ((1 - parte) * 100) + "%";
-    $("frase").textContent = "Em vez de pagar " + real(fundo) + " em imposto, esse valor é investido no fundo. Se o projeto der certo, ela recebe de volta com lucro, e o Estado fica com uma parte da empresa.";
+    $("b-fundo").style.flexBasis = ((1 - DESCONTO) * 100) + "%";
+    $("b-estado").style.flexBasis = (DESCONTO * 100) + "%";
+    $("frase").textContent = "Para cada R$ 1 que o governo deixa de arrecadar, R$ 10 viram indústria no Brasil. Se o projeto der certo, quem investiu recebe com lucro, e o Estado fica com uma parte da empresa.";
   }
   function grupo(id, aoMudar) {
     const ops = [...document.querySelectorAll("#" + id + " .opcao")];
@@ -525,7 +526,7 @@
   }
   grupo("op-patrimonio", (v) => { patrimonio = v; });
   grupo("op-parte", (v) => { parte = v; });
-  $("nota-calc").textContent = "Estimativa didática. O piso de 2% ao ano sobre o patrimônio é a referência proposta ao G20 em 2024 e inclui o imposto que a pessoa já paga, então o valor novo seria menor. Para comparar, o imposto mínimo da Lei 15.270/2025 deve render R$ 25,2 bilhões em 2026, pela estimativa da Fazenda.";
+  $("nota-calc").textContent = "Estimativa didática. O desconto não passa de metade do imposto de renda do ano: quem paga pouco imposto recebe menos. Quem sai antes de 5 anos devolve o desconto. Para comparar, o imposto mínimo da Lei 15.270/2025 deve render R$ 25,2 bilhões em 2026, pela estimativa da Fazenda.";
   calcular();
 })();
 </script>
