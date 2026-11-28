@@ -26,14 +26,15 @@
   },
   "reindustrializacao": {
     "completo": {
-      "id": "1yx-Zhk7o1g",
-      "estreia": "2026-12-06T21:00:00Z",
-      "duracao": "7 min 02 s"
+      "id": "12ryYSmMftE",
+      "estreia": "2026-12-06T20:00:00Z",
+      "duracao": "10 min 13 s"
     },
     "curto": {
-      "id": "2omAArGQiIQ",
-      "estreia": "2026-12-08T22:00:00Z",
-      "duracao": "2 min 32 s",
+      "id": "CHSCRBnAnf4",
+      "estreia": "2026-12-08T19:45:00Z",
+      "duracao": "1 min 20 s",
+      "resumo": true,
       "anterior": "6Z7ZIdDEMwk"
     }
   }
