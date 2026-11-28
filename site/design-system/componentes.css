@@ -23,6 +23,15 @@ body {
 /* Destaque de marca-texto amarelo */
 .destaque { font-style: normal; background: linear-gradient(transparent 60%, var(--amarelo) 60%); }
 
+/* Apresentação: foto do Gabriel + texto, no início e no Sobre.
+   Mesma medida e posição nas duas páginas, sem salto ao trocar de uma para a outra. */
+.apresentacao { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); align-items: start; }
+.apresentacao-foto { width: 140px; height: 140px; object-fit: cover; border-radius: var(--forma-bolha-3); box-shadow: var(--sombra-cartao); background: var(--azul-claro); }
+@media (min-width: 720px) {
+  .apresentacao { grid-template-columns: minmax(0, 1fr) 200px; gap: var(--espaco-6); }
+  .apresentacao-foto { width: 200px; height: 200px; grid-column: 2; grid-row: 1; }
+}
+
 /* Cartão */
 .cartao { background: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-5); box-shadow: var(--sombra-cartao); }
 /* Links: sublinhado fino e claro, que fica cheio quando o mouse passa ou o teclado foca.

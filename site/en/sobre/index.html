@@ -62,12 +62,11 @@
   a { color: var(--azul); }
 
   /* Abertura */
-  .abertura { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); align-items: center; }
-  .abertura img { width: 160px; height: 160px; object-fit: cover; border-radius: var(--forma-bolha-3); box-shadow: var(--sombra-cartao); background: var(--azul-claro); }
-  @media (min-width: 720px) {
-    .abertura { grid-template-columns: minmax(0, 1fr) 220px; gap: var(--espaco-6); }
-    .abertura img { width: 220px; height: 220px; grid-column: 2; grid-row: 1; }
-  }
+  /* Foto e grade: .apresentacao em componentes.css (igual ao início). */
+  /* Título em duas linhas fixas. O tamanho acompanha a largura da coluna para cada linha caber inteira. */
+  .abertura > div { container-type: inline-size; }
+  .abertura h1 { font-size: min(var(--tamanho-6), 7.4cqi); }
+  .abertura h1 .linha { display: block; white-space: nowrap; }
 
   /* Capítulos */
   .capitulo { margin-top: var(--espaco-7); }
@@ -97,11 +96,11 @@
 <div class="bolha amarela"></div><div class="bolha verde"></div>
 <main>
 
-  <section class="abertura" aria-labelledby="titulo">
-    <img src="/design-system/img/gabriel-foto.jpg" alt="Photo of Gabriel Rodrigues smiling, in a blue suit and burgundy tie" width="220" height="220">
+  <section class="abertura apresentacao" aria-labelledby="titulo">
+    <img class="apresentacao-foto" src="/design-system/img/gabriel-foto.jpg" alt="Photo of Gabriel Rodrigues smiling, in a blue suit and burgundy tie" width="200" height="200">
     <div>
       <span class="selo">About</span>
-      <h1 id="titulo">From Inhumas to the world. And back to <span class="destaque">Goiás</span>.</h1>
+      <h1 id="titulo"><span class="linha">From Inhumas to the world.</span> <span class="linha">And back to <span class="destaque">Goiás</span>.</span></h1>
       <p class="lead">I'm Gabriel Rodrigues. I was born in Inhumas, Goiás, in 1993, and I've worked in software for more than ten years, eight of them in Europe.</p>
       <p class="lead">I came back to Goiás in 2026 and live in Goiânia. I want to bring into politics what I learned fixing systems: find where they get stuck, measure, and change things carefully.</p>
     </div>

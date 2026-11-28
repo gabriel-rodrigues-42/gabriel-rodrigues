@@ -62,12 +62,11 @@
   a { color: var(--azul); }
 
   /* Abertura */
-  .abertura { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); align-items: center; }
-  .abertura img { width: 160px; height: 160px; object-fit: cover; border-radius: var(--forma-bolha-3); box-shadow: var(--sombra-cartao); background: var(--azul-claro); }
-  @media (min-width: 720px) {
-    .abertura { grid-template-columns: minmax(0, 1fr) 220px; gap: var(--espaco-6); }
-    .abertura img { width: 220px; height: 220px; grid-column: 2; grid-row: 1; }
-  }
+  /* Foto e grade: .apresentacao em componentes.css (igual ao início). */
+  /* Título em duas linhas fixas. O tamanho acompanha a largura da coluna para cada linha caber inteira. */
+  .abertura > div { container-type: inline-size; }
+  .abertura h1 { font-size: min(var(--tamanho-6), 7.6cqi); }
+  .abertura h1 .linha { display: block; white-space: nowrap; }
 
   /* Capítulos */
   .capitulo { margin-top: var(--espaco-7); }
@@ -97,11 +96,11 @@
 <div class="bolha amarela"></div><div class="bolha verde"></div>
 <main>
 
-  <section class="abertura" aria-labelledby="titulo">
-    <img src="/design-system/img/gabriel-foto.jpg" alt="Foto de Gabriel Rodrigues sorrindo, de terno azul e gravata vinho" width="220" height="220">
+  <section class="abertura apresentacao" aria-labelledby="titulo">
+    <img class="apresentacao-foto" src="/design-system/img/gabriel-foto.jpg" alt="Foto de Gabriel Rodrigues sorrindo, de terno azul e gravata vinho" width="200" height="200">
     <div>
       <span class="selo">Sobre</span>
-      <h1 id="titulo">De Inhumas para o mundo. E de volta para <span class="destaque">Goiás</span>.</h1>
+      <h1 id="titulo"><span class="linha">De Inhumas para o mundo.</span> <span class="linha">E de volta para <span class="destaque">Goiás</span>.</span></h1>
       <p class="lead">Sou o Gabriel Rodrigues. Nasci em Inhumas em 1993 e trabalho com software há mais de dez anos, oito deles na Europa.</p>
       <p class="lead">Voltei para Goiás em 2026 e moro em Goiânia. Quero usar na política o que aprendi consertando sistema: achar onde trava, medir e mudar com cuidado.</p>
     </div>
