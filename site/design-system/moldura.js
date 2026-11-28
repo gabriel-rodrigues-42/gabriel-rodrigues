@@ -22,10 +22,11 @@
     rodape: ["Do you think I should try?", "Open source on GitHub", "Privacy", "Cookies", "Design system"],
     aviso: "Personal, informational pre-campaign website. No request for votes. Ideas under construction, open to criticism.",
     cookiesRotulo: "Analytics cookies",
-    cookies: "May I count visits with Google Analytics to learn which ideas interest people most? No ads.",
-    saibaMais: "How cookies are used",
-    recusar: "Decline",
-    aceitar: "Accept",
+    cookies: "May I count visits with Google Analytics? No ads.",
+    cookiesCurto: "May I count visits?",
+    nao: "No",
+    sim: "Yes",
+    saibaMais: "Learn more",
     idiomaRotulo: "Language",
     leitura: "Reading mode",
     leituraTitulo: "Adds a play button to every page and section, to listen with captions",
@@ -41,10 +42,11 @@
     rodape: ["Acredita que eu devo tentar?", "Código aberto no GitHub", "Privacidade", "Cookies", "Design system"],
     aviso: "Site pessoal e informativo de pré-campanha. Não há pedido de voto. Ideias em construção, abertas a crítica.",
     cookiesRotulo: "Cookies de medição",
-    cookies: "Posso contar as visitas com o Google Analytics para saber quais ideias interessam mais? Sem anúncios.",
-    saibaMais: "Como uso cookies",
-    recusar: "Recusar",
-    aceitar: "Aceitar",
+    cookies: "Posso contar as visitas com o Google Analytics? Sem anúncios.",
+    cookiesCurto: "Posso contar as visitas?",
+    nao: "Não",
+    sim: "Sim",
+    saibaMais: "Saiba mais",
     idiomaRotulo: "Idioma",
     leitura: "Modo leitura",
     leituraTitulo: "Coloca um botão de play em cada página e seção, para ouvir com legendas",
@@ -436,17 +438,19 @@
     document.head.appendChild(s);
   }
 
+  // Pílula pequena no canto: só a pergunta, "?" para os detalhes e Não/Sim com o mesmo peso
+  // (mesmo tamanho, mesma cor), como pede o guia de cookies da ANPD. Nunca cobre o painel de apoio.
   function mostrarAviso() {
     if (document.querySelector(".moldura-cookies")) return;
     const aviso = document.createElement("div");
     aviso.className = "moldura-cookies";
-    aviso.setAttribute("role", "dialog");
+    aviso.setAttribute("role", "region");
     aviso.setAttribute("aria-label", T.cookiesRotulo);
     aviso.innerHTML = `
-      <p>${T.cookies} <a href="${RAIZ}privacidade/#cookies">${T.saibaMais}</a></p>
+      <p>${T.cookiesCurto} <a class="moldura-cookies-info" href="${RAIZ}privacidade/#cookies" aria-label="${T.saibaMais}: ${T.cookies}" title="${T.cookies}">?</a></p>
       <div class="moldura-cookies-botoes">
-        <button type="button" data-escolha="recusado">${T.recusar}</button>
-        <button type="button" data-escolha="aceito">${T.aceitar}</button>
+        <button type="button" data-escolha="recusado">${T.nao}</button>
+        <button type="button" data-escolha="aceito">${T.sim}</button>
       </div>`;
     aviso.addEventListener("click", (e) => {
       const b = e.target.closest("[data-escolha]");
