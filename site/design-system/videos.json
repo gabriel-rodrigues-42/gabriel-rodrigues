@@ -1,0 +1,40 @@
+{
+  "sobre": {
+    "completo": {
+      "id": "XrRtshrZSwk",
+      "estreia": "2026-11-28T14:25:00Z",
+      "duracao": "2 min 57 s"
+    },
+    "curto": {
+      "id": "Tt4lUGHrbGM",
+      "estreia": "2026-11-30T22:00:00Z",
+      "duracao": "2 min 57 s"
+    }
+  },
+  "caminho": {
+    "completo": {
+      "id": "_hEHbJGGOi4",
+      "estreia": "2026-12-02T22:00:00Z",
+      "duracao": "2 min 15 s"
+    },
+    "curto": {
+      "id": "yrq_O_JPQXk",
+      "estreia": "2026-12-03T22:00:00Z",
+      "duracao": "2 min 15 s",
+      "anterior": "9jxmUbr48wU"
+    }
+  },
+  "reindustrializacao": {
+    "completo": {
+      "id": "1yx-Zhk7o1g",
+      "estreia": "2026-12-06T21:00:00Z",
+      "duracao": "7 min 02 s"
+    },
+    "curto": {
+      "id": "2omAArGQiIQ",
+      "estreia": "2026-12-08T22:00:00Z",
+      "duracao": "2 min 32 s",
+      "anterior": "6Z7ZIdDEMwk"
+    }
+  }
+}

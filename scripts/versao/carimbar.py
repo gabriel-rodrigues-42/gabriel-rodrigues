@@ -36,6 +36,16 @@ def carimbar_moldura() -> None:
             raise SystemExit(f"moldura.js: não achei a constante {const}")
     moldura.write_text(texto, encoding="utf-8")
 
+    video_js = DS / "video-curto.js"
+    videos_json = DS / "videos.json"
+    if video_js.is_file() and videos_json.is_file():
+        v_texto = video_js.read_text(encoding="utf-8")
+        v_hash = hash_de(videos_json)
+        v_texto, n = re.subn(r'const VERSAO_VIDEOS = "[^"]*";', f'const VERSAO_VIDEOS = "{v_hash}";', v_texto)
+        if n != 1:
+            raise SystemExit("video-curto.js: não achei a constante VERSAO_VIDEOS")
+        video_js.write_text(v_texto, encoding="utf-8")
+
 
 def carimbar_paginas() -> int:
     cache: dict[Path, str] = {}
