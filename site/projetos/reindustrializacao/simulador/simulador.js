@@ -18,6 +18,7 @@
   };
   const MIN_F1 = 0.40;          // Faixa 1 com no mínimo 40% do aporte
   const MIN_F3 = 0.15;          // Faixa 3 com no mínimo 15% do aporte (escolha do Gabriel, 28/11/2026)
+  const MAX_F4 = 0.20;          // Moradia com no máximo 20% do aporte (escolha do Gabriel, 28/11/2026)
   // IOF do empréstimo para pessoa física (Decreto 6.306/2007, art. 7º, I, b, 2, e § 15):
   // 0,0082% ao dia, com teto de 365 dias, mais 0,38% fixo. Cobrado uma vez, na contratação.
   const IOF_PF = 0.000082 * 365 + 0.0038;
@@ -28,8 +29,8 @@
   // separam os melhores dos piores. O cenário médio segue o CDI que a pessoa escolhe
   // (1,1 vez o CDI no fim do prazo); o ruim e o bom ficam a meia distância para cada lado.
   const VEZES_CDI = 1.1, MEIA_DIFERENCA = 0.253 / 2;
-  // Desconto no imposto de renda (parâmetro da proposta): 2% do aporte por ano, por 5 anos,
-  // até metade do IR do ano. Sai do IR total porque o imposto mínimo de muitos ricos fica perto de zero.
+  // Desconto no imposto de renda (parâmetro da proposta): 2% por ano, por 5 anos, só sobre a parte
+  // do aporte nas Faixas 2 e 3 (escolha do Gabriel, 28/11/2026), até metade do IR do ano. Sai do IR total porque o imposto mínimo de muitos ricos fica perto de zero.
   const DESCONTO_ANO = 0.02, ANOS_DESCONTO = 5;
   // Outras aplicações. LCI/LCA: 85% do CDI, isenta, empata com o CDB de 100% do CDI depois
   // dos 15% (suposição, não média de mercado). Ações e fundos imobiliários: repetem o
@@ -110,7 +111,7 @@
     pt: {
       ficticia: 'Empresa fictícia', faixa: n => n === 4 ? 'Trilha Moradia' : `Faixa ${n}`, faixaCurta: n => n === 4 ? 'Moradia' : `Faixa ${n}`,
       retorno: 'Retorno em', anos: a => `${a} anos`, seguro: 'Seguro até',
-      faixaInfo: (f, a, s) => (f === 4 ? 'Fora das faixas. ' : '') + `Retorno em ${a} anos. Seguro até ${s}.` + (f === 1 ? ' Precisa ter pelo menos 40% do aporte.' : '') + (f === 3 ? ' Precisa ter pelo menos uma.' : ''),
+      faixaInfo: (f, a, s) => (f === 4 ? 'Fora das faixas. ' : '') + `Retorno em ${a} anos. Seguro até ${s}.` + (f === 1 ? ' Precisa ter pelo menos 40% do aporte.' : '') + (f === 3 ? ' Precisa ter pelo menos 15% do aporte.' : '') + (f === 4 ? ' No máximo 20% do aporte, sem desconto no imposto.' : ''),
       posicao: (i, n) => `${i} de ${n}`,
       escolher: 'Escolher', escolhida: 'Na carteira ✓', peso: 'Parte do aporte',
       conc: a => `Tirada: concorre com quem atua em ${a.toLowerCase()}.`,
@@ -119,7 +120,8 @@
       semArea: 'Escolha a sua área no passo 1 para o sistema tirar as empresas com conflito.',
       r2: p => `Faixa 3 com no mínimo 15% do aporte (agora: ${p})`,
       r3: p => `Faixa 1 com no mínimo 40% do aporte (agora: ${p})`,
-      sim: 'Aporte incentivado. Por 5 anos, ele abate parte do imposto de renda. Depois, o lucro fica livre de imposto.',
+      r4: p => `Moradia com no máximo 20% do aporte (agora: ${p})`,
+      sim: 'Aporte incentivado. Por 5 anos, a parte nas Faixas 2 e 3 abate parte do imposto de renda. Depois, o lucro fica livre de imposto.',
       nao: 'Ainda sem incentivo: sem desconto no imposto de renda, e o lucro paga 15% de imposto. Cumpra as regras acima.',
       vazio: 'Escolha pelo menos uma empresa no passo 2 para ver a simulação.',
       ruim: 'Cenário ruim', medio: 'Cenário médio', bom: 'Cenário bom', cdi: 'CDI',
@@ -139,7 +141,7 @@
       fiiNota: 'Se repetir o IFIX de 2021 a 2025. Supõe rendimento isento: cotista com menos de 10% do fundo.',
       acoesNota: 'Se repetir o Ibovespa de 2021 a 2025.',
       isentoCurto: 'Isento',
-      desconto: v => `Inclui ${v} de desconto no imposto (2% do aporte por ano, por 5 anos, corrigido pelo CDI até o fim do prazo). Só vale inteiro se o seu imposto de renda do ano for pelo menos o dobro desse desconto.`,
+      desconto: v => `Inclui ${v} de desconto no imposto (2% por ano da parte nas Faixas 2 e 3, por 5 anos, corrigido pelo CDI até o fim do prazo). Só vale inteiro se o seu imposto de renda do ano for pelo menos o dobro desse desconto.`,
       exemploMargem: v => `Com o banco cobrando 2 pontos a mais que o CDI, o cenário médio ficaria em ${v}.`,
       margemChamada: 'Atenção à chamada de margem: se as ações dadas como garantia caírem muito, o banco pede mais garantia ou vende parte delas, mesmo que o FSRI esteja indo bem. A conta não simula isso.',
       juros: (v, taxa, iof) => `Os juros do empréstimo somam ${v} no prazo (${taxa} ao ano), com ${iof} de IOF, e já saíram de cada linha. Pegar empréstimo para aplicar em CDB dá prejuízo, porque o banco cobra mais do que o CDB paga.`,
@@ -151,7 +153,7 @@
       pronta: 'Montamos uma carteira pronta, como faria um gestor. Você pode mudar à vontade.',
       prontaFalta: 'Não sobrou empresa da Faixa 1 e da Faixa 3 sem conflito para montar a carteira pronta.',
       recebida: 'Alguém compartilhou esta carteira com você. Os valores usam o padrão de R$ 10 milhões. Ponha o seu valor e a sua área no passo 1.',
-      deMoradia: 'Você veio da proposta de moradia. A carteira já tem a Morada Viva, uma construtora inventada da Trilha Moradia, mais uma empresa da Faixa 1 e uma da Faixa 3, que as regras exigem. A moradia não conta nos 40% da Faixa 1. Os cenários usam números de fundos de empresas: a moradia tende a render menos, com menos sobe e desce. Os valores usam o padrão de R$ 10 milhões. Ponha o seu valor e a sua área no passo 1.',
+      deMoradia: 'Você veio da proposta de moradia. A carteira já tem a Morada Viva, uma construtora inventada da Trilha Moradia, mais uma empresa da Faixa 1 e uma da Faixa 3, que as regras exigem. A moradia não conta nos 40% da Faixa 1, fica em no máximo 20% e não ganha desconto no imposto. Os cenários usam números de fundos de empresas: a moradia tende a render menos, com menos sobe e desce. Os valores usam o padrão de R$ 10 milhões. Ponha o seu valor e a sua área no passo 1.',
       proposta: 'Ver a proposta',
       linkOk: 'Link copiado.', linkErro: 'Não deu para copiar. O link está na barra do navegador.',
       imgOk: 'Imagem pronta.', baixada: 'Imagem baixada.',
@@ -188,7 +190,7 @@
     en: {
       ficticia: 'Fictional company', faixa: n => n === 4 ? 'Housing track' : `Tier ${n}`, faixaCurta: n => n === 4 ? 'Housing' : `Tier ${n}`,
       retorno: 'Returns in', anos: a => `${a} years`, seguro: 'Insurance up to',
-      faixaInfo: (f, a, s) => (f === 4 ? 'Outside the tiers. ' : '') + `Returns in ${a} years. Insurance up to ${s}.` + (f === 1 ? ' Needs at least 40% of the investment.' : '') + (f === 3 ? ' Needs at least one.' : ''),
+      faixaInfo: (f, a, s) => (f === 4 ? 'Outside the tiers. ' : '') + `Returns in ${a} years. Insurance up to ${s}.` + (f === 1 ? ' Needs at least 40% of the investment.' : '') + (f === 3 ? ' Needs at least 15% of the investment.' : '') + (f === 4 ? ' At most 20% of the investment, with no tax discount.' : ''),
       posicao: (i, n) => `${i} of ${n}`,
       escolher: 'Pick', escolhida: 'In portfolio ✓', peso: 'Share of the investment',
       conc: a => `Removed: competes with people in ${a.toLowerCase()}.`,
@@ -197,7 +199,8 @@
       semArea: 'Pick your field in step 1 so the system removes companies with a conflict.',
       r2: p => `Tier 3 with at least 15% of the investment (now: ${p})`,
       r3: p => `Tier 1 with at least 40% of the investment (now: ${p})`,
-      sim: 'Incentivized investment. For 5 years, it takes part off income tax. After that, the profit is tax-free.',
+      r4: p => `Housing with at most 20% of the investment (now: ${p})`,
+      sim: 'Incentivized investment. For 5 years, the share in Tiers 2 and 3 takes part off income tax. After that, the profit is tax-free.',
       nao: 'No incentive yet: no income-tax discount, and the profit pays 15% tax. Meet the rules above.',
       vazio: 'Pick at least one company in step 2 to see the simulation.',
       ruim: 'Bad scenario', medio: 'Average scenario', bom: 'Good scenario', cdi: 'CDI',
@@ -217,7 +220,7 @@
       fiiNota: 'If it repeats the IFIX from 2021 to 2025. Assumes tax-exempt income: holder with less than 10% of the fund.',
       acoesNota: 'If it repeats the Ibovespa from 2021 to 2025.',
       isentoCurto: 'Tax-exempt',
-      desconto: v => `Includes ${v} of tax discount (2% of the investment a year, for 5 years, grown at the CDI to the end of the period). It only applies in full if your yearly income tax is at least twice that discount.`,
+      desconto: v => `Includes ${v} of tax discount (2% a year of the share in Tiers 2 and 3, for 5 years, grown at the CDI to the end of the period). It only applies in full if your yearly income tax is at least twice that discount.`,
       exemploMargem: v => `If the bank charges 2 points above the CDI, the average scenario would be ${v}.`,
       margemChamada: 'Watch out for margin calls: if the shares pledged as collateral fall sharply, the bank asks for more collateral or sells part of them, even if the FSRI is doing well. The math does not simulate this.',
       juros: (v, taxa, iof) => `Loan interest adds up to ${v} over the period (${taxa} a year), including ${iof} of IOF tax, and is already taken out of every line. Borrowing to buy a bank CD loses money, because the bank charges more than the CD pays.`,
@@ -229,7 +232,7 @@
       pronta: 'We built a ready-made portfolio, the way a manager would. Change it as you like.',
       prontaFalta: 'There is no Tier 1 and Tier 3 company left without a conflict to build the ready-made portfolio.',
       recebida: 'Someone shared this portfolio with you. Amounts use the R$ 10 million default. Enter your own amount and field in step 1.',
-      deMoradia: 'You came from the housing proposal. The portfolio already has Morada Viva, a made-up builder in the Housing track, plus a Tier 1 and a Tier 3 company, as the rules require. Housing does not count toward the 40% in Tier 1. The scenarios use figures from company funds: housing tends to earn less, with fewer ups and downs. Amounts use the R$ 10 million default. Enter your own amount and field in step 1.',
+      deMoradia: 'You came from the housing proposal. The portfolio already has Morada Viva, a made-up builder in the Housing track, plus a Tier 1 and a Tier 3 company, as the rules require. Housing does not count toward the 40% in Tier 1, stays at 20% at most and gets no tax discount. The scenarios use figures from company funds: housing tends to earn less, with fewer ups and downs. Amounts use the R$ 10 million default. Enter your own amount and field in step 1.',
       proposta: 'See the proposal',
       linkOk: 'Link copied.', linkErro: 'Could not copy. The link is in the address bar.',
       imgOk: 'Image ready.', baixada: 'Image downloaded.',
@@ -523,16 +526,18 @@
     const total = totalPeso();
     const itens = [...estado.sel].map(([id, p]) => ({ e: EMPRESAS.find(x => x.id === id), w: total ? p / total : 0 }));
     const parte = f => itens.filter(i => i.e.f === f).reduce((s, i) => s + i.w, 0);
-    const f1 = parte(1), f3 = parte(3);
+    const f1 = parte(1), f2 = parte(2), f3 = parte(3), f4 = parte(4);
     const r2 = f3 >= MIN_F3 - 1e-9;
     const r3 = f1 >= MIN_F1 - 1e-9;
-    return { itens, f1, f3, r2, r3, ok: r2 && r3 };
+    const r4 = f4 <= MAX_F4 + 1e-9;
+    return { itens, f1, f2, f3, f4, r2, r3, r4, ok: r2 && r3 && r4 };
   }
 
   function desenharRegras() {
     const a = analisar();
     const li = (ok, txt) => `<li class="${ok ? 'ok' : ''}"><span class="marca" aria-hidden="true">${ok ? '✓' : '·'}</span><span><span class="visualmente-oculto">${ok ? (EN ? 'Done: ' : 'Cumprida: ') : (EN ? 'Missing: ' : 'Falta: ')}</span>${esc(txt)}</span></li>`;
-    $('#sim-regras').innerHTML = li(a.r3, T.r3(fmtParte(Math.floor(a.f1 * 100) / 100))) + li(a.r2, T.r2(fmtParte(Math.floor(a.f3 * 100) / 100)));
+    $('#sim-regras').innerHTML = li(a.r3, T.r3(fmtParte(Math.floor(a.f1 * 100) / 100))) + li(a.r2, T.r2(fmtParte(Math.floor(a.f3 * 100) / 100)))
+      + (a.f4 > 0 ? li(a.r4, T.r4(fmtParte(Math.ceil(a.f4 * 100) / 100))) : '');
     const selo = $('#sim-incentivo');
     selo.className = 'selo-incentivo ' + (a.ok ? 'sim' : 'nao');
     selo.textContent = a.ok ? T.sim : T.nao;
@@ -561,7 +566,7 @@
     const impF = isento ? 0 : IR;
     // Cada desconto anual vira dinheiro na mão naquele ano; corrigimos pelo CDI até o fim do prazo.
     let desconto = 0;
-    if (grande && a.ok) for (let k = 1; k <= ANOS_DESCONTO; k++) desconto += V * DESCONTO_ANO * fator(k, n);
+    if (grande && a.ok) for (let k = 1; k <= ANOS_DESCONTO; k++) desconto += V * (a.f2 + a.f3) * DESCONTO_ANO * fator(k, n);
     const fJuros = fator(0, n, 1, estado.margem / 100);
     const jurosR = anual(fJuros);
     // O IOF é pago na contratação; supomos que entra no empréstimo e cresce com ele.
