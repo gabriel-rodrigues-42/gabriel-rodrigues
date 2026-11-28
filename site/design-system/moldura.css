@@ -109,7 +109,9 @@ html { scroll-padding-top: var(--espaco-4); }
   width: fit-content; max-width: calc(100vw - 2 * var(--espaco-3)); margin-inline: auto; box-sizing: border-box;
   display: flex; align-items: center; gap: var(--espaco-3); padding: 6px 6px 6px var(--espaco-4);
   font-family: var(--fonte); font-size: var(--tamanho-2); color: var(--texto);
-  background: var(--branco); border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula); box-shadow: var(--sombra-cartao);
+  background: var(--branco); border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula);
+  /* Sombra leve, sem a "base" de cartão (--sombra-cartao), que pesava demais numa pílula pequena. */
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--azul) 18%, transparent);
   animation: moldura-cookies-entra .3s ease-out;
 }
 .moldura-cookies p { margin: 0; max-width: none; white-space: nowrap; }
