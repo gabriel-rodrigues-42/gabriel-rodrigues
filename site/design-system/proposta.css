@@ -42,7 +42,7 @@ p { margin: 0 0 var(--espaco-3); }
 /* Aprofundar: a parte técnica guardada num <details class="aprofundar">, um toque para abrir.
    O título é uma pergunta que dá vontade de abrir; o glossário (.termo + [popover].glossario)
    explica uma palavra difícil sem sair do texto. */
-.aprofundar { margin-top: var(--espaco-4); border: 2px dashed var(--azul-claro); border-radius: var(--forma-opcao); background: var(--creme); }
+.aprofundar { margin: var(--espaco-4) 0 var(--espaco-5); border: 2px dashed var(--azul-claro); border-radius: var(--forma-opcao); background: var(--creme); }
 .aprofundar[open] { border-style: solid; background: var(--branco); }
 .aprofundar > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); padding: var(--espaco-3) var(--espaco-4); min-height: 48px; }
 .aprofundar > summary::-webkit-details-marker { display: none; }

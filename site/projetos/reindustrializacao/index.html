@@ -64,10 +64,6 @@
 <gr-cabecalho></gr-cabecalho>
 <div class="bolha amarela"></div><div class="bolha verde"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-cadeado" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h.5c1.4 0 2.5 1.1 2.5 2.5v6c0 1.4-1.1 2.5-2.5 2.5h-11C5.1 21 4 19.9 4 18.5v-6C4 11.1 5.1 10 6.5 10zm2 0h6V8a3 3 0 0 0-6 0z"/></symbol>
-</svg>
-
 <main>
   <nav><a href="/projetos/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Propostas</a></nav>
 
@@ -93,7 +89,7 @@
       <li><span class="marco" aria-hidden="true">4</span><div><strong>Se der certo, o país ganha junto</strong><p class="frases">Fábrica nova contrata e paga imposto. O governo arrecada mais sem criar imposto novo.</p></div></li>
     </ol>
     <h3 class="trilha-sub">Por que dá para fazer</h3>
-    <ul class="trilha trilha-viavel">
+    <ul class="trilha trilha-icones">
       <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Começa sem lei nova.</strong>O BNDES e a Finep já podem entrar como cotistas de um fundo assim, com as regras que a CVM já tem.</li>
       <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>O custo tem teto.</strong>O desconto no imposto começa limitado a R$&nbsp;1&nbsp;bilhão por ano, fixado no orçamento.</li>
       <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>O incentivo vai só para a indústria.</strong>O lucro de aplicativo e de moradia paga o imposto de sempre.</li>
@@ -243,7 +239,7 @@
     <div class="cartao regras" id="regras">
       <h3>As regras, numa olhada só</h3>
       <strong class="regras-tit">Para o aporte ganhar o incentivo</strong>
-      <ul class="regras-numeros">
+      <ul class="numeros-grandes">
         <li><b>40%</b><span>do aporte, no mínimo, na Faixa 1, de retorno rápido. Moradia não conta.</span></li>
         <li style="--i:1"><b>15%</b><span>no mínimo na Faixa 3, de tecnologia de ponta.</span></li>
         <li style="--i:2"><b>20%</b><span>no máximo em moradia.</span></li>
@@ -283,11 +279,11 @@
     <details class="aprofundar">
       <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Dá para fraudar o seguro?</span></span></summary>
       <div class="aprofundar-corpo">
-    <div class="travas">
-      <div class="cartao trava"><div class="cadeado"><svg><use href="#i-cadeado"/></svg></div><strong>Só falência auditada</strong><p>O seguro só paga em falência comprovada por auditoria, sem má-fé. Não cobre lucro que não veio.</p></div>
-      <div class="cartao trava"><div class="cadeado"><svg><use href="#i-cadeado"/></svg></div><strong>Se der certo, o Estado ganha junto</strong><p>Nos projetos da Faixa 3 que derem certo, o Estado fica com 10% a 15%, que voltam para o fundo de seguros.</p></div>
-      <div class="cartao trava"><div class="cadeado"><svg><use href="#i-cadeado"/></svg></div><strong>O seguro tem fim</strong><p>Ele sai de um fundo garantidor fechado: um valor inicial fixo, os 10% a 15% dos sucessos e um prêmio pago pelo investidor. Acabou o dinheiro, acabam as coberturas novas. O Tesouro sabe o risco máximo desde o primeiro dia.</p></div>
-    </div>
+    <ul class="trilha trilha-icones">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><strong>Só falência auditada</strong>O seguro só paga em falência comprovada por auditoria, sem má-fé. Não cobre lucro que não veio.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><strong>Se der certo, o Estado ganha junto</strong>Nos projetos da Faixa 3 que derem certo, o Estado fica com 10% a 15%, que voltam para o fundo de seguros.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><strong>O seguro tem fim</strong>Ele sai de um fundo garantidor fechado: um valor inicial fixo, os 10% a 15% dos sucessos e um prêmio pago pelo investidor. Acabou o dinheiro, acabam as coberturas novas. O Tesouro sabe o risco máximo desde o primeiro dia.</li>
+    </ul>
       </div>
     </details>
 
@@ -304,10 +300,10 @@
       <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Quem pode investir, e quem escolhe as empresas?</span></span></summary>
       <div class="aprofundar-corpo">
     <h3>Quem entra</h3>
-    <div class="saidas">
-      <div class="cartao saida"><strong>Patrimônio grande</strong><p>Aplica dinheiro ou pega crédito dando ações como garantia. Quem escolhe o empréstimo corre dois riscos a mais. Se o projeto quebrar, a dívida com o banco continua. E se as ações da garantia caírem muito, o banco pede mais garantia ou vende parte delas. O empréstimo ainda paga IOF, até 3,38% do valor na contratação (Decreto 6.306, de 2007).</p></div>
-      <div class="cartao saida"><strong>Patrimônio menor</strong><p>Compra cotas com teto de R$ 20 mil por ano, como a CVM já faz com startups (Resolução CVM 88, de 2022).</p></div>
-    </div>
+    <ul class="trilha trilha-icones">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-5h6v5"/></svg></span><strong>Patrimônio grande</strong>Aplica dinheiro ou pega crédito dando ações como garantia. Quem escolhe o empréstimo corre dois riscos a mais. Se o projeto quebrar, a dívida com o banco continua. E se as ações da garantia caírem muito, o banco pede mais garantia ou vende parte delas. O empréstimo ainda paga IOF, até 3,38% do valor na contratação (Decreto 6.306, de 2007).</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6-1.2 1.4-2.5 1.4-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg></span><strong>Patrimônio menor</strong>Compra cotas com teto de R$ 20 mil por ano, como a CVM já faz com startups (Resolução CVM 88, de 2022).</li>
+    </ul>
     <p>O investidor escolhe as empresas entre as aprovadas, ou compra uma carteira pronta, feita por um gestor fiscalizado pela CVM, que cuida do mercado de ações. Ele recebe quando a empresa divide lucro, abre capital na B3 ou é vendida.</p>
       </div>
     </details>
@@ -351,20 +347,25 @@
     <div class="duas futuros">
       <div class="cartao contra">
         <strong>Se nada mudar</strong>
-        <ul>
-          <li>A dívida do governo passou de 52% do PIB em 2013 para 83% em setembro de 2026 (Banco Central).</li>
-          <li>Em 12 meses, o setor público gastou R$&nbsp;1,2 trilhão só com juros. É 9% de tudo o que o país produz (Banco Central, setembro de 2026).</li>
-          <li>Quanto maior a dívida, mais juro o mercado cobra para emprestar ao Brasil (Banco Central, Relatório de Política Monetária, junho de 2025).</li>
-          <li>O dinheiro grande continua emprestado ao governo. A dívida cresce, os juros ficam altos, e quem paga a conta é quem pega crédito: o cidadão e a pequena empresa.</li>
+        <ul class="numeros-grandes">
+          <li><b>52% → 83%</b><span>do PIB é a dívida do governo, de 2013 a setembro de 2026 (Banco Central).</span></li>
+          <li><b>R$&nbsp;1,2&nbsp;trilhão</b><span>gastos só com juros em 12 meses. É 9% de tudo o que o país produz (Banco Central, setembro de 2026).</span></li>
+        </ul>
+        <ul class="trilha trilha-icones">
+        <li><span class="marco marco-nao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span>Quanto maior a dívida, mais juro o mercado cobra para emprestar ao Brasil (Banco Central, Relatório de Política Monetária, junho de 2025).</li>
+        <li><span class="marco marco-nao" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span>O dinheiro grande continua emprestado ao governo. A dívida cresce, os juros ficam altos, e quem paga a conta é quem pega crédito: o cidadão e a pequena empresa.</li>
         </ul>
       </div>
       <div class="cartao pro">
         <strong>Com o FSRI</strong>
-        <ul>
-          <li>Parte desse dinheiro vira fábrica, patente e plataforma. As empresas são escolhidas em maratona e banca públicas, e o dinheiro sai por metas.</li>
-          <li>A Faixa 1 dá lucro cedo e segura a carteira. A Faixa 3 constrói o que o país ainda não tem.</li>
-          <li>As empresas novas pagam imposto e contratam. O governo arrecada mais sem criar imposto.</li>
-          <li>O mercado já espera a Selic cair de 13,75% para 10,5% até 2029 (Boletim Focus, Banco Central, novembro de 2026). Com a dívida sob controle, ela pode cair mais. Com juros menores, o empréstimo fica mais barato e investir em empresa passa a valer mais.</li>
+        <ul class="numeros-grandes">
+          <li><b>13,75% → 10,5%</b><span>é a queda da Selic que o mercado já espera até 2029 (Boletim Focus, Banco Central, novembro de 2026).</span></li>
+        </ul>
+        <ul class="trilha trilha-icones">
+        <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Parte desse dinheiro vira fábrica, patente e plataforma. As empresas são escolhidas em maratona e banca públicas, e o dinheiro sai por metas.</li>
+        <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>A Faixa 1 dá lucro cedo e segura a carteira. A Faixa 3 constrói o que o país ainda não tem.</li>
+        <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>As empresas novas pagam imposto e contratam. O governo arrecada mais sem criar imposto.</li>
+        <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Com a dívida sob controle, a Selic pode cair mais. Com juros menores, o empréstimo fica mais barato e investir em empresa passa a valer mais.</li>
         </ul>
       </div>
     </div>
@@ -440,13 +441,13 @@
     </details>
 
     <h3 class="subtitulo">Quem ganha</h3>
-    <p>As plataformas da Faixa 1 nascem ligadas ao Gov.br e ao Pix. Isso baixa o custo de cada cliente e deixa cobrar taxas menores. Um exemplo que já existe é o <a href="/projetos/galera-club/">galera.club</a>.</p>
-    <div class="ganhadores">
-      <div class="cartao ganhador"><strong>Quem trabalha</strong><p>O motorista e o produtor cultural ficam com mais de cada corrida e de cada ingresso.</p></div>
-      <div class="cartao ganhador"><strong>O consumidor</strong><p>Paga menos taxa e ganha concorrência.</p></div>
-      <div class="cartao ganhador"><strong>O pesquisador</strong><p>Vê o laboratório virar produto, com patente no Brasil.</p></div>
-      <div class="cartao ganhador"><strong>O país</strong><p>Depende menos de fora.</p></div>
-    </div>
+    <p>As plataformas da Faixa 1 nascem ligadas ao Gov.br e ao Pix. Isso baixa o custo de cada cliente e deixa cobrar taxas menores.</p>
+    <ul class="ganhadores">
+      <li class="ganhador"><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><strong>Quem trabalha</strong><p>O motorista e o produtor cultural ficam com mais de cada corrida e de cada ingresso.</p></li>
+      <li class="ganhador"><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><strong>O consumidor</strong><p>Paga menos taxa e ganha concorrência.</p></li>
+      <li class="ganhador"><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><strong>O pesquisador</strong><p>Vê o laboratório virar produto, com patente no Brasil.</p></li>
+      <li class="ganhador"><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><strong>O país</strong><p>Depende menos de fora.</p></li>
+    </ul>
   </section>
 
   <!-- SIMULADOR -->
@@ -455,13 +456,13 @@
       <span class="ato">Simulador</span>
       <h2>Monte a sua carteira no FSRI</h2>
       <p>Agora que você leu as regras, dá para testar. O simulador usa empresas inventadas e os números de fundos brasileiros reais.</p>
-      <ol>
-        <li>Escolha a porta, patrimônio grande ou menor, e quanto aplicaria.</li>
-        <li>Diga a sua área de atuação. O sistema tira as empresas que concorrem com você ou vendem para você.</li>
-        <li>Monte a carteira seguindo as regras, ou use a carteira pronta.</li>
-        <li>Compare o lucro com CDB, LCA, ações e fundo imobiliário, já sem o imposto e, na porta grande, com os juros do empréstimo.</li>
+      <ol class="trilha trilha-passos">
+        <li><span class="marco" aria-hidden="true">1</span><p>Escolha a porta, patrimônio grande ou menor, e quanto aplicaria.</p></li>
+        <li><span class="marco" aria-hidden="true">2</span><p>Diga a sua área de atuação. O sistema tira as empresas que concorrem com você ou vendem para você.</p></li>
+        <li><span class="marco" aria-hidden="true">3</span><p>Monte a carteira seguindo as regras, ou use a carteira pronta.</p></li>
+        <li><span class="marco" aria-hidden="true">4</span><p>Compare o lucro com CDB, LCA, ações e fundo imobiliário, já sem o imposto e, na porta grande, com os juros do empréstimo.</p></li>
       </ol>
-      <a class="botao verde" href="/projetos/reindustrializacao/simulador/">Abrir o simulador</a>
+      <a class="botao verde" data-estrela href="/projetos/reindustrializacao/simulador/">Abrir o simulador</a>
     </div>
   </section>
 

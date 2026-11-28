@@ -29,9 +29,12 @@ h1 .linha { display: block; }
 .duas .cartao { padding: var(--espaco-4); }
 .duas .contra { background: var(--areia); box-shadow: none; }
 .duas .pro { background: var(--verde-claro); box-shadow: none; }
-.duas ul { margin: var(--espaco-2) 0 0; padding-left: 1.1em; }
-.futuros { margin-bottom: var(--espaco-4); }
-.futuros li + li { margin-top: var(--espaco-2); }
+.futuros { margin-bottom: var(--espaco-4); align-items: start; }
+.futuros .cartao > strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
+.futuros .numeros-grandes { grid-template-columns: 1fr; }
+.futuros .numeros-grandes b { font-size: var(--tamanho-4); }
+.futuros .trilha li::before { background: var(--branco); }
+.futuros .trilha .marco { background: var(--branco); }
 @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
 
 /* Fluxo do dinheiro */
@@ -88,21 +91,22 @@ h1 .linha { display: block; }
 .regras h3 { margin-top: 0; }
 .regras > p { margin: var(--espaco-4) 0 0; }
 .regras-tit { display: block; color: var(--azul); margin-top: var(--espaco-4); }
-.regras-numeros { list-style: none; padding: 0; margin: var(--espaco-3) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
-.regras-numeros li { background: var(--branco); border-radius: var(--forma-opcao); padding: var(--espaco-3); }
-.regras-numeros b { display: block; font-size: var(--tamanho-5); line-height: 1.1; color: var(--verde-escuro); white-space: nowrap; }
-.regras-numeros span { display: block; margin-top: var(--espaco-1); font-size: var(--tamanho-2); line-height: 1.35; }
+/* Números grandes em cartões brancos (regras e dois futuros) */
+.numeros-grandes { list-style: none; padding: 0; margin: var(--espaco-3) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
+.numeros-grandes li { background: var(--branco); border-radius: var(--forma-opcao); padding: var(--espaco-3); }
+.numeros-grandes b { display: block; font-size: var(--tamanho-5); line-height: 1.1; color: var(--verde-escuro); white-space: nowrap; }
+.numeros-grandes span { display: block; margin-top: var(--espaco-1); font-size: var(--tamanho-2); line-height: 1.35; }
 .regras-pontos { margin-top: var(--espaco-3); }
 .regras-pontos li { padding-bottom: var(--espaco-3); font-size: var(--tamanho-2); }
 .trilha.regras-pontos li::before { background: var(--branco); }
 .trilha.regras-pontos .marco { background: var(--branco); color: var(--azul); }
-.trilha.regras-pontos .marco-nao { color: var(--vermelho-fundo); }
+.trilha .marco.marco-nao { color: var(--vermelho-fundo); }
 .trilha.regras-ganhos .marco { background: var(--verde-fundo); color: var(--branco); border-radius: var(--forma-bolha-2); }
 .regras-pontos b { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); line-height: 1.3; }
-@media (min-width: 720px) { .regras-numeros { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 720px) { .regras .numeros-grandes { grid-template-columns: repeat(4, 1fr); } }
 /* As regras entram uma a uma quando o bloco abre */
 @media (prefers-reduced-motion: no-preference) {
-  .aprofundar[open] .regras li { animation: aprofundar-abre .45s ease-out both; animation-delay: calc(var(--i, 0) * .07s); }
+  .aprofundar[open] .regras li, .aprofundar[open] .futuros li { animation: aprofundar-abre .45s ease-out both; animation-delay: calc(var(--i, 0) * .07s); }
 }
 /* Onde o dinheiro grande fica hoje */
 .aplicacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--espaco-3); margin: var(--espaco-4) 0 var(--espaco-3); }
@@ -117,14 +121,6 @@ h1 .linha { display: block; }
 .aplicacao dd { margin: 0; }
 .aplicacao dd b { color: var(--verde-escuro); font-size: var(--tamanho-3); }
 .aplicacao.fsri { outline: 3px solid var(--amarelo); }
-/* Travas */
-.travas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-4); }
-.trava { padding: var(--espaco-4) var(--espaco-5); }
-.trava .cadeado { width: 40px; height: 40px; display: grid; place-items: center; background: var(--verde-claro); color: var(--verde-escuro); border-radius: var(--forma-bolha-2); margin-bottom: var(--espaco-3); }
-.trava .cadeado svg { width: 22px; height: 22px; fill: currentColor; }
-.trava strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
-.trava p { margin: 0; font-size: var(--tamanho-2); }
-
 /* Jornada (história ilustrativa) */
 .historia { background: var(--azul); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); }
 .historia h2, .historia h3 { color: var(--branco); }
@@ -146,11 +142,15 @@ h1 .linha { display: block; }
 @media (max-width: 600px) { .linha-tempo { grid-template-columns: 1fr; } }
 .seta-baixo { text-align: center; font-size: var(--tamanho-5); color: var(--verde); line-height: 1; margin: var(--espaco-4) 0; }
 
-/* Quem ganha */
-.ganhadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
-.ganhador { padding: var(--espaco-4); }
-.ganhador strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); }
+/* Quem ganha: o que a população ganha, em destaque */
+.ganhadores { list-style: none; padding: 0; display: grid; gap: var(--espaco-3); margin-top: var(--espaco-4); }
+.ganhador { position: relative; background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); padding: var(--espaco-4) var(--espaco-4) var(--espaco-4) 76px; min-height: 88px; }
+.ganhador .marco { position: absolute; left: var(--espaco-4); top: var(--espaco-4); width: 44px; height: 44px; display: grid; place-items: center; background: var(--verde-fundo); color: var(--branco); border-radius: var(--forma-bolha-2); }
+.ganhador:nth-child(even) .marco { background: var(--azul); border-radius: var(--forma-bolha-1); }
+.ganhador .marco svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ganhador strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); line-height: 1.25; }
 .ganhador p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+@media (min-width: 600px) { .ganhadores { grid-template-columns: 1fr 1fr; } }
 
 /* Goiás */
 .goias { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
@@ -169,18 +169,17 @@ h1 .linha { display: block; }
 .conversa .capa-acoes { justify-content: center; }
 
 /* A conta do investidor */
-.saidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
-.saida { padding: var(--espaco-4); }
-.saida strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
-.saida p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
-.saidas + p { margin-top: var(--espaco-4); }
+.trilha-icones + p { margin-top: var(--espaco-4); }
 .subtitulo { margin-top: var(--espaco-6); }
 .pior-caso { background: var(--areia); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-5); }
 .pior-caso h3 { margin-top: 0; }
 .pior-caso p:last-child { margin-bottom: 0; }
 .simulador-bloco { background: var(--verde-claro); }
-.simulador-bloco ol { padding-left: var(--espaco-5); margin: var(--espaco-3) 0 var(--espaco-5); }
-.simulador-bloco li + li { margin-top: var(--espaco-2); }
+.simulador-bloco .trilha { margin-bottom: var(--espaco-5); }
+.simulador-bloco .trilha li::before { background: var(--branco); }
+.simulador-bloco .trilha-passos li:last-child { padding-bottom: 0; }
+.simulador-bloco .trilha-passos li:last-child::before { display: none; }
+.simulador-bloco .trilha p { margin: 0; padding-top: 3px; }
 
 /* Em 2 minutos: a ideia como uma trilha, um passo ligado ao outro */
 .resumo { margin-top: var(--espaco-6); padding: var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
@@ -188,8 +187,8 @@ h1 .linha { display: block; }
 .trilha { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; }
 .trilha li { position: relative; padding: 0 0 var(--espaco-4) 40px; }
 .trilha li::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--azul-claro); }
-.trilha-viavel li:last-child, .regras-pontos li:last-child { padding-bottom: 0; }
-.trilha-viavel li:last-child::before, .regras-pontos li:last-child::before { display: none; }
+.trilha-icones li:last-child, .regras-pontos li:last-child { padding-bottom: 0; }
+.trilha-icones li:last-child::before, .regras-pontos li:last-child::before { display: none; }
 .trilha .marco { position: absolute; left: 0; top: 0; width: 29px; height: 29px; display: grid; place-items: center; font-size: var(--tamanho-1); font-weight: var(--peso-forte); background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-1); }
 .trilha-passos li:nth-child(even) .marco { background: var(--verde-fundo); }
 .trilha-passos li:nth-child(2) .marco { border-radius: var(--forma-bolha-2); }
@@ -198,10 +197,10 @@ h1 .linha { display: block; }
 .trilha strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
 .trilha p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
 .trilha-sub { margin: var(--espaco-2) 0 var(--espaco-3) 40px; font-size: var(--tamanho-3); color: var(--verde-escuro); }
-.trilha-viavel .marco { background: var(--verde-claro); color: var(--verde-escuro); }
+.trilha-icones .marco { background: var(--verde-claro); color: var(--verde-escuro); }
 .trilha .marco svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.trilha-viavel li { font-size: var(--tamanho-2); }
-.trilha-viavel strong { font-size: var(--tamanho-2); }
+.trilha-icones li { font-size: var(--tamanho-2); }
+.trilha-icones strong { font-size: var(--tamanho-2); }
 .atalhos-bloco { margin-top: var(--espaco-5); padding-top: var(--espaco-4); border-top: 2px dashed var(--azul-claro); }
 .atalhos-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-bottom: var(--espaco-2); }
 .atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); }
