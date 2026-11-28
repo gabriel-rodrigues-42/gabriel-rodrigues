@@ -40,7 +40,7 @@ p { margin: 0 0 var(--espaco-3); }
 .fontes li + li { margin-top: var(--espaco-2); }
 
 /* Aprofundar: a parte técnica guardada num <details class="aprofundar">, um toque para abrir.
-   O botão .abrir-tudo abre todos de uma vez; o glossário (.termo + [popover].glossario)
+   O título é uma pergunta que dá vontade de abrir; o glossário (.termo + [popover].glossario)
    explica uma palavra difícil sem sair do texto. */
 .aprofundar { margin-top: var(--espaco-4); border: 2px dashed var(--azul-claro); border-radius: var(--forma-opcao); background: var(--creme); }
 .aprofundar[open] { border-style: solid; background: var(--branco); }
@@ -64,9 +64,10 @@ p { margin: 0 0 var(--espaco-3); }
 .glossario strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
 .glossario p { margin: var(--espaco-2) 0 var(--espaco-4); }
 @media (min-width: 720px) { .glossario { bottom: var(--espaco-6); } }
-/* Abrir tudo */
-.abrir-tudo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); margin: var(--espaco-5) 0 var(--espaco-4); padding-top: var(--espaco-4); border-top: 2px dashed var(--azul-claro); }
-.abrir-tudo-linha p { margin: 0; flex: 1 1 180px; font-size: var(--tamanho-2); color: var(--texto-suave); }
-.abrir-tudo { font: inherit; font-weight: var(--peso-forte); cursor: pointer; border: 0; background: var(--azul); color: var(--branco); padding: 10px 18px; border-radius: var(--forma-pilula); min-height: 44px; display: inline-flex; align-items: center; gap: var(--espaco-2); }
-.abrir-tudo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.abrir-tudo:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+/* Ao abrir, o conteúdo desce e aparece, e o + gira até virar − */
+@media (prefers-reduced-motion: no-preference) {
+  .aprofundar[open] > .aprofundar-corpo { animation: aprofundar-abre .4s cubic-bezier(.2, .7, .2, 1); }
+  .aprofundar[open] > summary::after { animation: aprofundar-gira .4s ease-out; }
+  @keyframes aprofundar-abre { from { opacity: 0; transform: translateY(-12px); } }
+  @keyframes aprofundar-gira { from { transform: rotate(-180deg); } }
+}
