@@ -272,6 +272,26 @@
     }, 150);
   });
 
+  // Estrela entre páginas: um link com data-estrela (como o "Abrir o simulador" do FSRI) guarda de onde
+  // a estrela sai, e a página seguinte a faz pousar na palavra em destaque do título (h1 .destaque).
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-estrela]");
+    if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || menosMovimento()) return;
+    const b = link.getBoundingClientRect();
+    try { sessionStorage.setItem("gr-estrela", JSON.stringify({ x: b.left + b.width / 2, y: b.top + b.height / 2, para: link.pathname })); } catch {}
+  });
+  addEventListener("load", () => {
+    let de = null;
+    try { de = JSON.parse(sessionStorage.getItem("gr-estrela")); sessionStorage.removeItem("gr-estrela"); } catch {}
+    const palavra = document.querySelector("h1 .destaque");
+    if (!de || de.para !== location.pathname || !palavra || menosMovimento()) return;
+    setTimeout(() => {
+      const p = palavra.getBoundingClientRect();
+      if (p.bottom < 0 || p.top > innerHeight) return;
+      voarEstrela(Math.min(de.x, innerWidth - 20), Math.min(de.y, innerHeight - 20), p.right + 6, p.top + 4, 750);
+    }, 150);
+  });
+
   // ---------- Revelar ao rolar ----------
   // Todo elemento com .revelar aparece quando entra na tela (o CSS está em componentes.css).
   function revelarAoRolar() {
