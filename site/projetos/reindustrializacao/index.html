@@ -220,27 +220,33 @@
   .simulador-bloco ol { padding-left: var(--espaco-5); margin: var(--espaco-3) 0 var(--espaco-5); }
   .simulador-bloco li + li { margin-top: var(--espaco-2); }
 
-  /* Em 2 minutos: a ideia e por que ela é viável */
+  /* Em 2 minutos: a ideia como uma trilha, um passo ligado ao outro */
   .resumo { margin-top: var(--espaco-6); padding: var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
   .resumo h2 { margin-top: var(--espaco-1); }
-  .resumo-passos { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; display: grid; gap: var(--espaco-4); }
-  .resumo-passos li { display: grid; grid-template-columns: 52px 1fr; gap: var(--espaco-3); align-items: start; }
-  .resumo-passos .icone-bola { width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--forma-bolha-1); background: var(--azul-claro); color: var(--azul); }
-  .resumo-passos li:nth-child(2) .icone-bola { background: var(--verde-claro); color: var(--verde-escuro); border-radius: var(--forma-bolha-2); }
-  .resumo-passos li:nth-child(3) .icone-bola { background: var(--amarelo-claro); color: var(--azul); border-radius: var(--forma-bolha-3); }
-  .resumo-passos li:nth-child(4) .icone-bola { background: var(--verde-fundo); color: var(--branco); }
-  .resumo-passos svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .resumo-passos strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
-  .resumo-passos p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
-  .resumo-nota { margin: var(--espaco-5) 0 var(--espaco-3); font-size: var(--tamanho-2); color: var(--texto-suave); }
-  .atalhos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .atalhos a { text-decoration: none; font-weight: var(--peso-forte); font-size: var(--tamanho-2); color: var(--azul); background: var(--azul-claro); padding: 8px 14px; border-radius: var(--forma-pilula); }
+  .trilha { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; }
+  .trilha li { position: relative; padding: 0 0 var(--espaco-4) 40px; }
+  .trilha li::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--azul-claro); }
+  .trilha-viavel li:last-child { padding-bottom: 0; }
+  .trilha-viavel li:last-child::before { display: none; }
+  .trilha .marco { position: absolute; left: 0; top: 0; width: 29px; height: 29px; display: grid; place-items: center; font-size: var(--tamanho-1); font-weight: var(--peso-forte); background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-1); }
+  .trilha-passos li:nth-child(2) .marco { background: var(--verde-fundo); border-radius: var(--forma-bolha-2); }
+  .trilha-passos li:nth-child(3) .marco { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
+  .trilha-passos li:nth-child(4) .marco { background: var(--verde-fundo); }
+  .trilha-passos li:last-child::before { background: none; border-left: 3px dashed var(--azul-claro); width: 0; border-radius: 0; bottom: calc(-1 * var(--espaco-6)); }
+  .trilha strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+  .trilha p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+  .trilha-sub { margin: var(--espaco-2) 0 var(--espaco-3) 40px; font-size: var(--tamanho-3); color: var(--verde-escuro); }
+  .trilha-viavel .marco { background: var(--verde-claro); color: var(--verde-escuro); }
+  .trilha-viavel .marco svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .trilha-viavel li { font-size: var(--tamanho-2); }
+  .trilha-viavel strong { font-size: var(--tamanho-2); }
+  .atalhos-bloco { margin-top: var(--espaco-5); padding-top: var(--espaco-4); border-top: 2px dashed var(--azul-claro); }
+  .atalhos-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-bottom: var(--espaco-2); }
+  .atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); }
+  .atalhos a { text-decoration: none; text-align: center; white-space: nowrap; font-weight: var(--peso-forte); font-size: var(--tamanho-2); color: var(--azul); background: var(--azul-claro); padding: 10px 4px; border-radius: var(--forma-pilula); }
   .atalhos a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-
-  .resumo-sub { margin: var(--espaco-5) 0 var(--espaco-2); font-size: var(--tamanho-3); }
-  .resumo-viavel { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--espaco-2); }
-  .resumo-viavel li { background: var(--verde-claro); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); font-size: var(--tamanho-2); }
-  .resumo-viavel b { display: block; color: var(--verde-escuro); }
+  @media (max-width: 359px) { .atalhos a { font-size: var(--tamanho-1); } }
+  .atalhos-bloco .abrir-tudo { margin-top: var(--espaco-3); width: 100%; justify-content: center; }
   .aprofundar-corpo .cartao.regras, .aprofundar-corpo .trilha-moradia { margin: 0; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -273,27 +279,25 @@
   <!-- EM 2 MINUTOS: a ideia e por que ela é viável -->
   <section class="resumo" id="resumo" aria-labelledby="resumo-titulo">
     <span class="ato">Em 2 minutos</span>
-    <h2 id="resumo-titulo">A ideia, e por que ela fica de pé</h2>
-    <ol class="resumo-passos">
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a4 4 0 0 1 8 0v2M12 12v3"/></svg></span><div><strong>Hoje o dinheiro grande fica parado</strong><p class="frases">Quem tem muito patrimônio quase não vende ações. Pega empréstimo usando elas como garantia, e esse dinheiro não vira emprego aqui.</p></div></li>
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7l8 4v10zM7 21v-3M12 21v-3M17 21v-3"/></svg></span><div><strong>O FSRI leva esse dinheiro para a indústria</strong><p class="frases">O investidor põe dinheiro em empresas brasileiras de tecnologia e indústria. Elas são escolhidas numa banca pública, transmitida ao vivo, e recebem o dinheiro aos poucos, por meta cumprida.</p></div></li>
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><strong>O risco é dividido</strong><p class="frases">Se a empresa quebrar, um seguro cobre parte do prejuízo. Quem fica 5 anos ganha desconto no imposto de renda na parte que foi para indústria e tecnologia de ponta.</p></div></li>
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l5-6 4 3 7-9"/><path d="M15 8h5v5"/></svg></span><div><strong>Se der certo, o país ganha junto</strong><p class="frases">Fábrica nova contrata e paga imposto. O governo arrecada mais sem criar imposto novo.</p></div></li>
+    <h2 id="resumo-titulo">Do dinheiro parado à fábrica nova</h2>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>Hoje o dinheiro grande fica parado</strong><p class="frases">Quem tem muito patrimônio quase não vende ações. Pega empréstimo usando elas como garantia, e esse dinheiro não vira emprego aqui.</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>O FSRI leva esse dinheiro para a indústria</strong><p class="frases">O investidor põe dinheiro em empresas brasileiras de tecnologia e indústria. Elas são escolhidas numa banca pública, transmitida ao vivo, e recebem o dinheiro aos poucos, por meta cumprida.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>O risco é dividido</strong><p class="frases">Se a empresa quebrar, um seguro cobre parte do prejuízo. Quem fica 5 anos ganha desconto no imposto de renda na parte que foi para indústria e tecnologia de ponta.</p></div></li>
+      <li><span class="marco" aria-hidden="true">4</span><div><strong>Se der certo, o país ganha junto</strong><p class="frases">Fábrica nova contrata e paga imposto. O governo arrecada mais sem criar imposto novo.</p></div></li>
     </ol>
-    <h3 class="resumo-sub">Por que dá para fazer</h3>
-    <ul class="resumo-viavel">
-      <li><b>Começa sem lei nova.</b> O BNDES e a Finep já podem entrar como cotistas de um fundo assim, com as regras que a CVM já tem.</li>
-      <li><b>O custo tem teto.</b> O desconto no imposto começa limitado a R$&nbsp;1&nbsp;bilhão por ano, fixado no orçamento.</li>
-      <li><b>O incentivo vai só para a indústria.</b> O lucro de aplicativo e de moradia paga o imposto de sempre.</li>
-      <li><b>O seguro tem fim.</b> Ele sai de um fundo fechado. Acabou o dinheiro, acabam as coberturas novas.</li>
+    <h3 class="trilha-sub">Por que dá para fazer</h3>
+    <ul class="trilha trilha-viavel">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Começa sem lei nova.</strong>O BNDES e a Finep já podem entrar como cotistas de um fundo assim, com as regras que a CVM já tem.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>O custo tem teto.</strong>O desconto no imposto começa limitado a R$&nbsp;1&nbsp;bilhão por ano, fixado no orçamento.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>O incentivo vai só para a indústria.</strong>O lucro de aplicativo e de moradia paga o imposto de sempre.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>O seguro tem fim.</strong>Ele sai de um fundo fechado. Acabou o dinheiro, acabam as coberturas novas.</li>
     </ul>
-    <div class="abrir-tudo-linha">
-      <p class="frases">Os números, as regras e as leis ficam em 10 blocos "Aprofundar", ao longo da página.</p>
-      <button class="abrir-tudo" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Abrir tudo</span></button>
+    <div class="atalhos-bloco">
+      <span class="atalhos-rotulo" id="atalhos-rotulo">Ir direto para</span>
+      <nav class="atalhos" aria-labelledby="atalhos-rotulo"><a href="#regras">Regras</a><a href="#faixas">Riscos</a><a href="#retorno">Retorno</a><a href="#criticas">Críticas</a><a href="#roteiro">Leis</a><a href="#simulador">Simulador</a></nav>
+      <button class="abrir-tudo" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ver os detalhes técnicos</span></button>
     </div>
-    <nav class="atalhos" aria-label="Ir direto para">
-      <a href="#regras">As regras</a><a href="#faixas">Riscos e seguro</a><a href="#retorno">Quanto rende</a><a href="#criticas">Críticas</a><a href="#roteiro">Leis</a><a href="#simulador">Simulador</a>
-    </nav>
   </section>
 
   <!-- ATO 1 -->
@@ -936,7 +940,7 @@
   function atualizarTudo() {
     const todos = blocos.every((d) => d.open);
     botaoTudo.setAttribute("aria-pressed", String(todos));
-    botaoTudo.querySelector("span").textContent = todos ? "Fechar tudo" : "Abrir tudo";
+    botaoTudo.querySelector("span").textContent = todos ? "Esconder os detalhes" : "Ver os detalhes técnicos";
     botaoTudo.querySelector("path").setAttribute("d", todos ? "M5 12h14" : "M12 5v14M5 12h14");
   }
   botaoTudo.addEventListener("click", () => {

@@ -220,27 +220,33 @@
   .simulador-bloco ol { padding-left: var(--espaco-5); margin: var(--espaco-3) 0 var(--espaco-5); }
   .simulador-bloco li + li { margin-top: var(--espaco-2); }
 
-  /* Em 2 minutos: a ideia e por que ela é viável */
+  /* Em 2 minutos: a ideia como uma trilha, um passo ligado ao outro */
   .resumo { margin-top: var(--espaco-6); padding: var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
   .resumo h2 { margin-top: var(--espaco-1); }
-  .resumo-passos { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; display: grid; gap: var(--espaco-4); }
-  .resumo-passos li { display: grid; grid-template-columns: 52px 1fr; gap: var(--espaco-3); align-items: start; }
-  .resumo-passos .icone-bola { width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--forma-bolha-1); background: var(--azul-claro); color: var(--azul); }
-  .resumo-passos li:nth-child(2) .icone-bola { background: var(--verde-claro); color: var(--verde-escuro); border-radius: var(--forma-bolha-2); }
-  .resumo-passos li:nth-child(3) .icone-bola { background: var(--amarelo-claro); color: var(--azul); border-radius: var(--forma-bolha-3); }
-  .resumo-passos li:nth-child(4) .icone-bola { background: var(--verde-fundo); color: var(--branco); }
-  .resumo-passos svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .resumo-passos strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
-  .resumo-passos p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
-  .resumo-nota { margin: var(--espaco-5) 0 var(--espaco-3); font-size: var(--tamanho-2); color: var(--texto-suave); }
-  .atalhos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .atalhos a { text-decoration: none; font-weight: var(--peso-forte); font-size: var(--tamanho-2); color: var(--azul); background: var(--azul-claro); padding: 8px 14px; border-radius: var(--forma-pilula); }
+  .trilha { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; }
+  .trilha li { position: relative; padding: 0 0 var(--espaco-4) 40px; }
+  .trilha li::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--azul-claro); }
+  .trilha-viavel li:last-child { padding-bottom: 0; }
+  .trilha-viavel li:last-child::before { display: none; }
+  .trilha .marco { position: absolute; left: 0; top: 0; width: 29px; height: 29px; display: grid; place-items: center; font-size: var(--tamanho-1); font-weight: var(--peso-forte); background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-1); }
+  .trilha-passos li:nth-child(2) .marco { background: var(--verde-fundo); border-radius: var(--forma-bolha-2); }
+  .trilha-passos li:nth-child(3) .marco { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
+  .trilha-passos li:nth-child(4) .marco { background: var(--verde-fundo); }
+  .trilha-passos li:last-child::before { background: none; border-left: 3px dashed var(--azul-claro); width: 0; border-radius: 0; bottom: calc(-1 * var(--espaco-6)); }
+  .trilha strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+  .trilha p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+  .trilha-sub { margin: var(--espaco-2) 0 var(--espaco-3) 40px; font-size: var(--tamanho-3); color: var(--verde-escuro); }
+  .trilha-viavel .marco { background: var(--verde-claro); color: var(--verde-escuro); }
+  .trilha-viavel .marco svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .trilha-viavel li { font-size: var(--tamanho-2); }
+  .trilha-viavel strong { font-size: var(--tamanho-2); }
+  .atalhos-bloco { margin-top: var(--espaco-5); padding-top: var(--espaco-4); border-top: 2px dashed var(--azul-claro); }
+  .atalhos-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-bottom: var(--espaco-2); }
+  .atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); }
+  .atalhos a { text-decoration: none; text-align: center; white-space: nowrap; font-weight: var(--peso-forte); font-size: var(--tamanho-2); color: var(--azul); background: var(--azul-claro); padding: 10px 4px; border-radius: var(--forma-pilula); }
   .atalhos a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-
-  .resumo-sub { margin: var(--espaco-5) 0 var(--espaco-2); font-size: var(--tamanho-3); }
-  .resumo-viavel { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--espaco-2); }
-  .resumo-viavel li { background: var(--verde-claro); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); font-size: var(--tamanho-2); }
-  .resumo-viavel b { display: block; color: var(--verde-escuro); }
+  @media (max-width: 359px) { .atalhos a { font-size: var(--tamanho-1); } }
+  .atalhos-bloco .abrir-tudo { margin-top: var(--espaco-3); width: 100%; justify-content: center; }
   .aprofundar-corpo .cartao.regras, .aprofundar-corpo .trilha-moradia { margin: 0; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -273,27 +279,25 @@
   <!-- EM 2 MINUTOS: the idea and why it is viable -->
   <section class="resumo" id="resumo" aria-labelledby="resumo-titulo">
     <span class="ato">In 2 minutes</span>
-    <h2 id="resumo-titulo">The idea, and why it holds up</h2>
-    <ol class="resumo-passos">
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a4 4 0 0 1 8 0v2M12 12v3"/></svg></span><div><strong>Today, big money sits idle</strong><p class="frases">People with large fortunes rarely sell their shares. They borrow against them, and that money doesn't become jobs here.</p></div></li>
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7l8 4v10zM7 21v-3M12 21v-3M17 21v-3"/></svg></span><div><strong>The FSRI points that money at industry</strong><p class="frases">Investors put money into Brazilian technology and industrial companies. They are picked by a public panel, streamed live, and get the money in stages, one goal at a time.</p></div></li>
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><strong>The risk is shared</strong><p class="frases">If the company fails, insurance covers part of the loss. Investors who stay 5 years get an income tax discount on the share that went to industry and cutting-edge technology.</p></div></li>
-      <li><span class="icone-bola" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l5-6 4 3 7-9"/><path d="M15 8h5v5"/></svg></span><div><strong>If it works, the country wins too</strong><p class="frases">New factories hire and pay taxes. The government collects more without creating a new tax.</p></div></li>
+    <h2 id="resumo-titulo">From idle money to new factories</h2>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>Today, big money sits idle</strong><p class="frases">People with large fortunes rarely sell their shares. They borrow against them, and that money doesn't become jobs here.</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>The FSRI points that money at industry</strong><p class="frases">Investors put money into Brazilian technology and industrial companies. They are picked by a public panel, streamed live, and get the money in stages, one goal at a time.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>The risk is shared</strong><p class="frases">If the company fails, insurance covers part of the loss. Investors who stay 5 years get an income tax discount on the share that went to industry and cutting-edge technology.</p></div></li>
+      <li><span class="marco" aria-hidden="true">4</span><div><strong>If it works, the country wins too</strong><p class="frases">New factories hire and pay taxes. The government collects more without creating a new tax.</p></div></li>
     </ol>
-    <h3 class="resumo-sub">Why it can be done</h3>
-    <ul class="resumo-viavel">
-      <li><b>It starts without a new law.</b> BNDES and Finep can already invest in a fund like this, under the CVM's current rules.</li>
-      <li><b>The cost has a cap.</b> The tax discount starts limited to R$&nbsp;1&nbsp;billion a year, set in the budget.</li>
-      <li><b>The incentive only goes to industry.</b> Profit from apps and housing pays the usual tax.</li>
-      <li><b>The insurance has a limit.</b> It comes from a closed fund. When the money runs out, new coverage stops.</li>
+    <h3 class="trilha-sub">Why it can be done</h3>
+    <ul class="trilha trilha-viavel">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>It starts without a new law.</strong>BNDES and Finep can already invest in a fund like this, under the CVM's current rules.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>The cost has a cap.</strong>The tax discount starts limited to R$&nbsp;1&nbsp;billion a year, set in the budget.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>The incentive only goes to industry.</strong>Profit from apps and housing pays the usual tax.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>The insurance has a limit.</strong>It comes from a closed fund. When the money runs out, new coverage stops.</li>
     </ul>
-    <div class="abrir-tudo-linha">
-      <p class="frases">The numbers, rules and laws sit in 10 "Dig deeper" blocks along the page.</p>
-      <button class="abrir-tudo" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Open all</span></button>
+    <div class="atalhos-bloco">
+      <span class="atalhos-rotulo" id="atalhos-rotulo">Jump to</span>
+      <nav class="atalhos" aria-labelledby="atalhos-rotulo"><a href="#rules">Rules</a><a href="#faixas">Risks</a><a href="#return">Returns</a><a href="#criticas">Criticism</a><a href="#roteiro">Laws</a><a href="#simulator">Simulator</a></nav>
+      <button class="abrir-tudo" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Show technical details</span></button>
     </div>
-    <nav class="atalhos" aria-label="Jump to">
-      <a href="#rules">The rules</a><a href="#faixas">Risk and insurance</a><a href="#return">Returns</a><a href="#criticas">Criticism</a><a href="#roteiro">Laws</a><a href="#simulator">Simulator</a>
-    </nav>
   </section>
 
   <!-- ATO 1 -->
@@ -935,7 +939,7 @@
   function atualizarTudo() {
     const todos = blocos.every((d) => d.open);
     botaoTudo.setAttribute("aria-pressed", String(todos));
-    botaoTudo.querySelector("span").textContent = todos ? "Close all" : "Open all";
+    botaoTudo.querySelector("span").textContent = todos ? "Hide technical details" : "Show technical details";
     botaoTudo.querySelector("path").setAttribute("d", todos ? "M5 12h14" : "M12 5v14M5 12h14");
   }
   botaoTudo.addEventListener("click", () => {
