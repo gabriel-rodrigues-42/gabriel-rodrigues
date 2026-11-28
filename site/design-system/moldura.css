@@ -101,69 +101,38 @@ html { scroll-padding-top: var(--espaco-4); }
 @media (min-width: 720px) { .moldura-rodape-dentro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 
 /* ---------- Aviso de cookies ----------
-   Três formatos (moldura.js escolhe; "faixa" é o padrão). Em todos: Aceitar e Recusar com o mesmo peso,
-   nada pré-marcado e o aviso nunca cobre o painel de apoio das propostas. */
-.moldura-cookies { font-family: var(--fonte); font-size: var(--tamanho-2); color: var(--texto); box-sizing: border-box; }
-.moldura-cookies p { margin: 0; max-width: none; }
-.moldura-cookies a { color: var(--azul); font-weight: var(--peso-forte); white-space: nowrap; }
+   Pílula pequena no canto de baixo: a pergunta, o "?" que leva aos detalhes e Não/Sim com o mesmo peso.
+   Nada pré-marcado, e o aviso nunca cobre o painel de apoio das propostas. */
+.moldura-cookies {
+  position: fixed; z-index: 23; left: var(--espaco-3); right: var(--espaco-3);
+  bottom: calc(var(--barra-altura, 0px) + env(safe-area-inset-bottom, 0px) + var(--espaco-3));
+  width: fit-content; max-width: calc(100vw - 2 * var(--espaco-3)); margin-inline: auto; box-sizing: border-box;
+  display: flex; align-items: center; gap: var(--espaco-3); padding: 6px 6px 6px var(--espaco-4);
+  font-family: var(--fonte); font-size: var(--tamanho-2); color: var(--texto);
+  background: var(--branco); border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula); box-shadow: var(--sombra-cartao);
+  animation: moldura-cookies-entra .3s ease-out;
+}
+.moldura-cookies p { margin: 0; max-width: none; white-space: nowrap; }
+.moldura-cookies-info {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: 2px; vertical-align: 1px;
+  border-radius: 50%; background: var(--azul-claro); color: var(--azul); font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-decoration: none;
+}
 .moldura-cookies-botoes { display: flex; gap: var(--espaco-2); flex: none; }
 .moldura-cookies button {
-  font: inherit; font-weight: var(--peso-forte); cursor: pointer; min-height: 40px; min-width: 88px; padding: 6px 16px;
+  font: inherit; font-weight: var(--peso-forte); cursor: pointer; min-width: 60px; min-height: 40px; padding: 6px 14px;
   border-radius: var(--forma-pilula); border: 2px solid var(--azul); background: var(--branco); color: var(--azul);
 }
 .moldura-cookies button:hover { background: var(--azul-claro); }
-.moldura-cookies button:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
-
-/* A: faixa fina colada embaixo (no celular, logo acima da barra de atalhos). */
-.moldura-cookies-faixa, .moldura-cookies-pilula {
-  position: fixed; z-index: 23; bottom: calc(var(--barra-altura, 0px) + env(safe-area-inset-bottom, 0px));
-  animation: moldura-cookies-entra .3s ease-out;
-}
-.moldura-cookies-faixa {
-  left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--espaco-2) var(--espaco-4);
-  padding: var(--espaco-3) var(--espaco-4); background: var(--branco); border-top: 2px solid var(--azul-claro);
-  box-shadow: 0 -6px 18px -12px color-mix(in srgb, var(--azul) 35%, transparent);
-}
-.moldura-cookies-faixa p, .moldura-cookies-topo p { flex: 1 1 260px; max-width: 520px; text-wrap: balance; }
-/* No celular, os dois botões dividem a linha meio a meio. */
-@media (max-width: 719px) {
-  .moldura-cookies-faixa, .moldura-cookies-topo { padding: var(--espaco-3) var(--espaco-4); }
-  :is(.moldura-cookies-faixa, .moldura-cookies-topo) .moldura-cookies-botoes { flex: 1 1 100%; }
-  :is(.moldura-cookies-faixa, .moldura-cookies-topo) button { flex: 1; }
-}
-
-/* B: pílula pequena no canto de baixo, só a pergunta e os dois botões; o "?" leva aos detalhes. */
-.moldura-cookies-pilula {
-  left: var(--espaco-3); right: var(--espaco-3); bottom: calc(var(--barra-altura, 0px) + env(safe-area-inset-bottom, 0px) + var(--espaco-3));
-  width: fit-content; max-width: calc(100vw - 2 * var(--espaco-3)); margin-inline: auto;
-  display: flex; align-items: center; gap: var(--espaco-3); padding: 6px 6px 6px var(--espaco-4);
-  background: var(--branco); border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula); box-shadow: var(--sombra-cartao);
-}
-.moldura-cookies-pilula p { white-space: nowrap; }
-@media (max-width: 359px) { .moldura-cookies-pilula p { white-space: normal; } .moldura-cookies-pilula { gap: var(--espaco-2); } }
-.moldura-cookies-pilula button { min-width: 60px; min-height: 40px; padding-inline: 14px; }
-.moldura-cookies-pilula .moldura-cookies-info {
-  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 2px; vertical-align: 1px;
-  border-radius: 50%; background: var(--azul-claro); font-size: var(--tamanho-1); text-decoration: none;
-}
-
-/* C: faixa no topo, logo abaixo do cabeçalho. Fica no fluxo da página: empurra o conteúdo e não cobre nada. */
-.moldura-cookies-topo {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--espaco-2) var(--espaco-4);
-  padding: var(--espaco-3) var(--espaco-4); background: var(--azul-claro);
-}
-
+.moldura-cookies :is(button, a):focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+/* Telas bem estreitas (até uns 360px): a pergunta quebra em duas linhas para os botões caberem. */
+@media (max-width: 359px) { .moldura-cookies { gap: var(--espaco-2); } .moldura-cookies p { white-space: normal; } }
 @keyframes moldura-cookies-entra { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .moldura-cookies { animation: none; } }
 
 /* Com o painel de apoio aberto, o aviso sai da frente; volta quando o painel fecha. */
-body:has(.apoiar-painel:not([hidden])) :is(.moldura-cookies-faixa, .moldura-cookies-pilula) { visibility: hidden; }
+body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
 /* No computador, o botão "Apoiar" fica no canto direito: a pílula vai para a esquerda. */
-@media (min-width: 720px) {
-  body:has(.apoiar-flutuante) .moldura-cookies-pilula { margin-inline: 0; }
-  /* Com a faixa embaixo, o botão "Apoiar" sobe e fica acima dela. */
-  body:has(.moldura-cookies-faixa) .apoiar-flutuante { bottom: calc(66px + var(--espaco-4)); }
-}
+@media (min-width: 720px) { body:has(.apoiar-flutuante) .moldura-cookies { margin-inline: 0; } }
 
 /* ---------- Lupa da busca (busca.js abre a tela) ---------- */
 .moldura-buscar {
@@ -190,8 +159,7 @@ body:has(.apoiar-painel:not([hidden])) :is(.moldura-cookies-faixa, .moldura-cook
     border-top: 2px solid var(--azul-claro); box-shadow: 0 -6px 18px -12px color-mix(in srgb, var(--azul) 35%, transparent);
   }
   /* O polegar de apoio sobe uns 18px acima da barra: o aviso fica acima dele. */
-  body:has(.apoiar-flutuante) .moldura-cookies-faixa { bottom: calc(var(--barra-altura) + env(safe-area-inset-bottom, 0px) + 20px); }
-  body:has(.apoiar-flutuante) .moldura-cookies-pilula { bottom: calc(var(--barra-altura) + env(safe-area-inset-bottom, 0px) + 28px); }
+  body:has(.apoiar-flutuante) .moldura-cookies { bottom: calc(var(--barra-altura) + env(safe-area-inset-bottom, 0px) + 28px); }
 }
 .moldura-barra a, .moldura-barra button {
   font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--azul); text-decoration: none;

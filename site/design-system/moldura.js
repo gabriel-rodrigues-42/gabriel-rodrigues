@@ -27,8 +27,6 @@
     nao: "No",
     sim: "Yes",
     saibaMais: "Learn more",
-    recusar: "Decline",
-    aceitar: "Accept",
     idiomaRotulo: "Language",
     leitura: "Reading mode",
     leituraTitulo: "Adds a play button to every page and section, to listen with captions",
@@ -49,8 +47,6 @@
     nao: "Não",
     sim: "Sim",
     saibaMais: "Saiba mais",
-    recusar: "Recusar",
-    aceitar: "Aceitar",
     idiomaRotulo: "Idioma",
     leitura: "Modo leitura",
     leituraTitulo: "Coloca um botão de play em cada página e seção, para ouvir com legendas",
@@ -442,27 +438,19 @@
     document.head.appendChild(s);
   }
 
-  // Formato do aviso. "faixa" é o padrão; "?cookies=faixa|pilula|topo" mostra cada formato
-  // na hora (mesmo com a escolha já salva), para comparar na prévia do PR.
-  const FORMATOS = ["faixa", "pilula", "topo"];
-  const pedido = new URLSearchParams(location.search).get("cookies");
-  const FORMATO = FORMATOS.includes(pedido) ? pedido : "faixa";
-
-  // Aceitar e Recusar têm o mesmo peso (mesmo tamanho, mesma cor), como pede o guia de cookies da ANPD.
+  // Pílula pequena no canto: só a pergunta, "?" para os detalhes e Não/Sim com o mesmo peso
+  // (mesmo tamanho, mesma cor), como pede o guia de cookies da ANPD. Nunca cobre o painel de apoio.
   function mostrarAviso() {
     if (document.querySelector(".moldura-cookies")) return;
-    const aviso = document.createElement(FORMATO === "topo" ? "section" : "div");
-    aviso.className = "moldura-cookies moldura-cookies-" + FORMATO;
+    const aviso = document.createElement("div");
+    aviso.className = "moldura-cookies";
     aviso.setAttribute("role", "region");
     aviso.setAttribute("aria-label", T.cookiesRotulo);
-    const saibaMais = `<a href="${RAIZ}privacidade/#cookies">${T.saibaMais}</a>`;
-    const texto = FORMATO === "pilula"
-      ? `<p>${T.cookiesCurto} <a class="moldura-cookies-info" href="${RAIZ}privacidade/#cookies" aria-label="${T.saibaMais}: ${T.cookies}" title="${T.cookies}">?</a></p>`
-      : `<p>${T.cookies} ${saibaMais}</p>`;
-    aviso.innerHTML = `${texto}
+    aviso.innerHTML = `
+      <p>${T.cookiesCurto} <a class="moldura-cookies-info" href="${RAIZ}privacidade/#cookies" aria-label="${T.saibaMais}: ${T.cookies}" title="${T.cookies}">?</a></p>
       <div class="moldura-cookies-botoes">
-        <button type="button" data-escolha="recusado">${FORMATO === "pilula" ? T.nao : T.recusar}</button>
-        <button type="button" data-escolha="aceito">${FORMATO === "pilula" ? T.sim : T.aceitar}</button>
+        <button type="button" data-escolha="recusado">${T.nao}</button>
+        <button type="button" data-escolha="aceito">${T.sim}</button>
       </div>`;
     aviso.addEventListener("click", (e) => {
       const b = e.target.closest("[data-escolha]");
@@ -472,15 +460,12 @@
       else if (gtmCarregado) location.reload(); // recusou depois de aceitar: recarrega sem o GTM
       aviso.remove();
     });
-    // No topo, o aviso entra logo abaixo do cabeçalho e empurra a página (não cobre nada).
-    const cabecalho = document.querySelector("gr-cabecalho");
-    if (FORMATO === "topo" && cabecalho) cabecalho.after(aviso);
-    else document.body.appendChild(aviso);
+    document.body.appendChild(aviso);
   }
 
   const escolha = lerEscolha();
   if (escolha === "aceito") carregarGtm();
-  document.addEventListener("DOMContentLoaded", () => { if (!lerEscolha() || pedido) mostrarAviso(); });
+  document.addEventListener("DOMContentLoaded", () => { if (!lerEscolha()) mostrarAviso(); });
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-buscar]")) { abrirBusca(); return; }
     const botaoLeitura = e.target.closest("[data-modo-leitura-botao]");
