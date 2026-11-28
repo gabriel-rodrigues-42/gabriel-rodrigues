@@ -131,6 +131,25 @@ html { scroll-padding-top: var(--espaco-4); }
 @keyframes moldura-cookies-entra { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .moldura-cookies { animation: none; } }
 
+/* Depois da resposta (Sim ou Não, igual): três mordidas no biscoito, farelos caem e a pílula some. */
+.moldura-cookies-mordida { padding: 6px var(--espaco-4) 6px 8px; min-height: 56px; animation: moldura-cookies-sai .25s ease-in 1.05s forwards; }
+.moldura-cookies-mordida p { font-weight: var(--peso-forte); color: var(--azul); }
+.moldura-biscoito { width: 40px; height: 40px; flex: none; animation: moldura-biscoito-entra .2s ease-out; }
+.moldura-biscoito .massa { fill: var(--biscoito); stroke: var(--biscoito-tostado); stroke-width: 1.5; }
+.moldura-biscoito .gota { fill: var(--chocolate); }
+.moldura-biscoito mask circle { fill: #000; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: moldura-mordida .12s ease-out forwards; }
+.moldura-biscoito .m1 { animation-delay: .2s; }
+.moldura-biscoito .m2 { animation-delay: .45s; }
+.moldura-biscoito .m3 { animation-delay: .7s; }
+.moldura-biscoito .farelo { fill: var(--biscoito-tostado); opacity: 0; animation: moldura-farelo .45s ease-in forwards; }
+.moldura-biscoito .f1 { animation-delay: .22s; }
+.moldura-biscoito .f2 { animation-delay: .47s; }
+.moldura-biscoito .f3 { animation-delay: .72s; }
+@keyframes moldura-mordida { to { transform: scale(1); } }
+@keyframes moldura-farelo { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(3px, 9px); } }
+@keyframes moldura-biscoito-entra { from { transform: scale(.6) rotate(-20deg); opacity: 0; } }
+@keyframes moldura-cookies-sai { to { opacity: 0; transform: translateY(8px); } }
+
 /* Com o painel de apoio aberto, o aviso sai da frente; volta quando o painel fecha. */
 body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
 /* No computador, o botão "Apoiar" fica no canto direito: a pílula vai para a esquerda. */
@@ -191,7 +210,7 @@ body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
 @keyframes logo-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes logo-ergue { 0%, 100% { transform: none; } 50% { transform: translateY(-9%); } }
 @keyframes logo-pisca { 0% { transform: scale(0); } 60% { transform: scale(1.5); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .moldura-logo * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .moldura-logo * { animation: none; } }
 
 /* Estrela-guia do Apoiar (moldura.js): a estrela que voa até o formulário e o sublinhado da palavra em destaque. */
 .moldura-estrela { position: fixed; top: 0; left: 0; z-index: 60; width: 20px; height: 20px; pointer-events: none; will-change: transform; }
