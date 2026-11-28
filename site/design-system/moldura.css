@@ -152,8 +152,9 @@ html { scroll-padding-top: var(--espaco-4); }
 
 /* Com o painel de apoio aberto, o aviso sai da frente; volta quando o painel fecha. */
 body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
-/* No computador, o botão "Apoiar" fica no canto direito: a pílula vai para a esquerda. */
-@media (min-width: 720px) { body:has(.apoiar-flutuante) .moldura-cookies { margin-inline: 0; } }
+/* A pílula fica no centro em todas as páginas. No computador estreito (até 860px), o botão "Apoiar"
+   do canto direito encostaria nela, então ela sobe para ficar acima dele. */
+@media (min-width: 720px) and (max-width: 860px) { body:has(.apoiar-flutuante) .moldura-cookies { bottom: calc(var(--espaco-4) + 72px); } }
 
 /* ---------- Lupa da busca (busca.js abre a tela) ---------- */
 .moldura-buscar {
