@@ -272,23 +272,35 @@
     }, 150);
   });
 
-  // Estrela entre páginas: um link com data-estrela (como o "Abrir o simulador" do FSRI) guarda de onde
-  // a estrela sai, e a página seguinte a faz pousar na palavra em destaque do título (h1 .destaque).
+  // ---------- Estrela entre páginas ----------
+  // Ao tocar num item do menu (Propostas, Caminho, Sobre, no topo ou na barra de baixo) ou num link com
+  // data-estrela (como o "Abrir o simulador" do FSRI), a estrela sai do link e, na página nova, pousa na
+  // palavra em destaque do título (h1 .destaque). O marca-texto amarelo da palavra se desenha quando ela
+  // chega. Quem pediu menos movimento vê a página normal. CSS em moldura.css.
+  const LINKS_ESTRELA = "a[data-estrela], .moldura-menu a, .moldura-barra a";
   document.addEventListener("click", (e) => {
-    const link = e.target.closest("a[data-estrela]");
-    if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || menosMovimento()) return;
+    const link = e.target.closest(LINKS_ESTRELA);
+    if (!link || link.origin !== location.origin || link.pathname === location.pathname || e.defaultPrevented
+      || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || menosMovimento()) return;
     const b = link.getBoundingClientRect();
     try { sessionStorage.setItem("gr-estrela", JSON.stringify({ x: b.left + b.width / 2, y: b.top + b.height / 2, para: link.pathname })); } catch {}
   });
+  let estrelaChegando = null;
+  try { estrelaChegando = JSON.parse(sessionStorage.getItem("gr-estrela")); sessionStorage.removeItem("gr-estrela"); } catch {}
+  if (estrelaChegando?.para !== location.pathname || menosMovimento()) estrelaChegando = null;
+  // Enquanto a estrela não chega, o marca-texto do título fica apagado (sem piscar antes de a página carregar).
+  if (estrelaChegando) document.documentElement.classList.add("estrela-chegando");
   addEventListener("load", () => {
-    let de = null;
-    try { de = JSON.parse(sessionStorage.getItem("gr-estrela")); sessionStorage.removeItem("gr-estrela"); } catch {}
+    if (!estrelaChegando) return;
+    const acender = () => document.documentElement.classList.remove("estrela-chegando");
     const palavra = document.querySelector("h1 .destaque");
-    if (!de || de.para !== location.pathname || !palavra || menosMovimento()) return;
+    if (!palavra) { acender(); return; }
     setTimeout(() => {
       const p = palavra.getBoundingClientRect();
-      if (p.bottom < 0 || p.top > innerHeight) return;
-      voarEstrela(Math.min(de.x, innerWidth - 20), Math.min(de.y, innerHeight - 20), p.right + 6, p.top + 4, 750);
+      if (p.bottom < 0 || p.top > innerHeight) { acender(); return; }
+      const DURACAO = 750;
+      voarEstrela(Math.min(estrelaChegando.x, innerWidth - 20), Math.min(estrelaChegando.y, innerHeight - 20), p.right + 6, p.top + 4, DURACAO);
+      setTimeout(acender, DURACAO);
     }, 150);
   });
 
