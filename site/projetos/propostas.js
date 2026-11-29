@@ -126,12 +126,12 @@ window.PROPOSTAS = [
     href: "/projetos/cidade-esponja/",
     img: "/projetos/img/cidade-esponja.svg",
     cor: "turquesa",
-    tipo: "ferramenta",
+    tipo: "projeto",
     fase: 2,
-    titulo: { pt: "Onde Goiânia alaga e o que dá para fazer", en: "Where Goiânia floods and what can be done" },
+    titulo: { pt: "Onde Goiânia alaga e o que dá para mudar", en: "Where Goiânia floods and what can change" },
     gancho: {
-      pt: "Um mapa dos pontos que alagam em Goiânia. Toque num ponto e veja o que dá para fazer e quanto custa.",
-      en: "A map of the places that flood in Goiânia. Tap a point to see what can be done and what it costs.",
+      pt: "134 pontos de alagamento, quase sempre nos mesmos lugares. O que mudar na lei e na Marginal, com um mapa para buscar o seu CEP.",
+      en: "134 flood points, almost always in the same places. What to change in the law and on the Marginal, with a map to search your street.",
     },
   },
   {
