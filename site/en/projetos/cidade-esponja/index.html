@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flooding in Goiânia: where and what to do · Gabriel Rodrigues</title>
-<meta name="description" content="Map of the places that flood in Goiânia, Brazil. Tap a point to see what can be done, what it costs and which city already solved the same problem.">
+<title>Flooding in Goiânia: sponge city and what to change · Gabriel Rodrigues</title>
+<meta name="description" content="Goiânia went from 20 to 134 flood points. What I propose: open data, Memory Markers, a park that floods on the Marginal, and the Onde alaga map.">
 <link rel="canonical" href="https://gabriel-rodrigues.com/en/projetos/cidade-esponja/">
 <link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/cidade-esponja/">
 <link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/cidade-esponja/">
@@ -20,22 +20,22 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Gabriel Rodrigues">
 <meta property="og:url" content="https://gabriel-rodrigues.com/en/projetos/cidade-esponja/">
-<meta property="og:title" content="Flooding in Goiânia: where and what to do · Gabriel Rodrigues">
-<meta property="og:description" content="Tap a place that floods and see what can be done, what it costs and which city already did it.">
+<meta property="og:title" content="Flooding in Goiânia: sponge city and what to change · Gabriel Rodrigues">
+<meta property="og:description" content="Goiânia went from 20 to 134 flood points. What to change in the law and on the Marginal Botafogo, and the map to search your street.">
 <meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gabriel Rodrigues, software engineering in service of Brazil">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Flooding in Goiânia: where and what to do · Gabriel Rodrigues">
-<meta name="twitter:description" content="Tap a place that floods and see what can be done, what it costs and which city already did it.">
+<meta name="twitter:title" content="Flooding in Goiânia: sponge city and what to change · Gabriel Rodrigues">
+<meta name="twitter:description" content="Goiânia went from 20 to 134 flood points. What to change in the law and on the Marginal Botafogo, and the map to search your street.">
 <meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Where Goiânia floods and what can be done",
- "description": "Map of the places that flood in Goiânia, Brazil. Tap a point to see what can be done, what it costs and which city already solved the same problem.",
+ "headline": "Where Goiânia floods and what can change",
+ "description": "Goiânia went from 20 to 134 flood points. What I propose: open data, Memory Markers, a park that floods on the Marginal, and the Onde alaga map.",
  "inLanguage": "en",
  "image": "https://gabriel-rodrigues.com/og.jpg",
  "author": {
@@ -75,7 +75,7 @@
   {
    "@type": "ListItem",
    "position": 3,
-   "name": "Where Goiânia floods and what can be done",
+   "name": "Where Goiânia floods and what can change",
    "item": "https://gabriel-rodrigues.com/en/projetos/cidade-esponja/"
   }
  ]
@@ -89,12 +89,10 @@
 <script src="/design-system/contribuir.js"></script>
 <link rel="stylesheet" href="/design-system/apoiar.css">
 <script src="/design-system/apoiar.js"></script>
-<link rel="stylesheet" href="/vendor/maplibre-gl-5.24.0/maplibre-gl.css">
 <link rel="stylesheet" href="/design-system/proposta.css">
 <link rel="stylesheet" href="/projetos/cidade-esponja/pagina.css">
-<script src="/vendor/maplibre-gl-5.24.0/maplibre-gl.js" defer></script>
-<script src="/projetos/cidade-esponja/areas.js" defer></script>
-<script src="/projetos/cidade-esponja/mapa.js" defer></script>
+<link rel="stylesheet" href="/design-system/video-curto.css">
+<script src="/design-system/video-curto.js" defer></script>
 </head>
 <body>
 <gr-cabecalho></gr-cabecalho>
@@ -103,29 +101,29 @@
   <div class="topo">
     <nav><a href="/en/projetos/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Proposals</a></nav>
     <span class="selo">In study · Goiânia</span>
-    <h1>Where Goiânia <span class="destaque">floods</span> and what can be done</h1>
-    <p class="lead">Floods hit almost the same places every time. The data exists, but it is scattered across PDFs and news stories. This map brings together what is public. Tap a point to see the options and what each one costs. Goiânia is the example. The idea works for any city in Brazil.</p>
+    <h1>Where Goiânia <span class="destaque">floods</span> and what can change</h1>
+    <p class="lead">Goiânia had 20 flood points in 2010 and 134 in 2025. The water keeps coming back to the same places. These are the changes I propose, with Goiânia as the example for all of Brazil.</p>
   </div>
 
-  <section class="bloco-mapa" aria-label="Map of floods in Goiânia">
-    <div class="chips" role="group" aria-label="Map layers">
-      <button type="button" class="chip" data-camada="pontos" aria-pressed="true"><span class="bola" style="background: var(--livre-coral)"></span>Flood points</button>
-      <button type="button" class="chip" data-camada="risco" aria-pressed="true"><span class="bola" style="background: var(--livre-roxo)"></span>Risk areas</button>
-      <button type="button" class="chip" data-camada="agua" aria-pressed="true"><span class="bola" style="background: var(--azul-medio)"></span>Streams and parks</button>
-      <button type="button" class="chip" data-camada="marcos" aria-pressed="true"><span class="bola marco"></span>Memory Markers</button>
-      <button type="button" class="chip" data-camada="analise" aria-pressed="false"><span class="bola analise"></span>Our own analysis (screening)</button>
+  <section class="ferramenta cartao" aria-labelledby="t-ferramenta">
+    <div class="ferramenta-topo">
+      <svg class="ferramenta-logo" viewBox="2 2 56 56" aria-hidden="true" focusable="false"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="logo-pino" d="M26 54C26 54 8 37 8 23.5a18 18 0 0 1 36 0C44 37 26 54 26 54Z"/><path class="logo-casa" d="M17.5 25.5 26 18l8.5 7.5M19.5 24v6M32.5 24v6"/><g class="logo-agua"><path d="M14 33.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0"/><path d="M18 39.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0 3.2-1.6 4.8 0"/></g></g><g class="logo-gotas"><path d="M50 6c1.8 2.5 2.9 4 2.9 5.4a2.9 2.9 0 0 1-5.8 0c0-1.4 1.1-2.9 2.9-5.4Z"/><path d="M54.5 17c1.2 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .8-2 2-3.7Z"/><path d="M48.5 16c1.2 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .8-2 2-3.7Z"/></g></svg>
+      <div><span class="ferramenta-rotulo">Open map</span><h2 id="t-ferramenta" lang="pt-BR">Onde alaga?</h2></div>
     </div>
-    <div class="mapa-e-ficha">
-      <div id="mapa" role="region" aria-label="Interactive map. The list of areas below the map opens the same cards."></div>
-      <aside id="ficha" class="ficha" aria-live="polite"></aside>
-    </div>
-    <p id="aviso-reserva" class="aviso-reserva" hidden></p>
-    <details class="lista">
-      <summary>See all areas as a list</summary>
-      <ul id="lista-areas"></ul>
-    </details>
-    <p class="fontes">Approximate positions, based on the name of the neighbourhood or street. The official Civil Defense list has no public coordinates. Map: © OpenStreetMap contributors.</p>
+    <p class="frases">Search a postcode (CEP) and see the places nearby that have flooded, the rain forecast and how to get Civil Defense alerts. The map lives on its own open-source site, in Portuguese.</p>
+    <ul class="ferramenta-itens">
+      <li>Search by CEP</li>
+      <li>Who lives nearby</li>
+      <li>Rain in 24 hours</li>
+      <li>Marginal simulator</li>
+    </ul>
+    <a class="botao" href="https://gabriel-rodrigues-42.github.io/onde-alaga/?de=gr-en">Open Onde alaga</a>
   </section>
+
+  <a class="video-curto" data-video="onde-alaga" href="https://youtu.be/tJfKXGFJVY0">
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    <span><strong>Prefer to watch a video?</strong><span class="suave">See how the map works in 3 minutes (in Portuguese).</span></span>
+  </a>
 
   <h2>What we already know</h2>
   <div class="numeros">
@@ -139,22 +137,13 @@
   <section id="cenarios" class="cenarios" aria-labelledby="t-cenarios">
     <h2 id="t-cenarios">The Marginal Botafogo in three scenarios</h2>
     <p>I have seen a car inside the Botafogo stream and people being pulled out by a tow truck. One rainy day, the city's alert made my Uber driver change route. The warning worked. The channel still swallows cars.</p>
-    <div class="chips" role="group" aria-label="Choose the scenario">
-      <button type="button" class="chip" data-cenario="hoje" aria-pressed="true">Today</button>
-      <button type="button" class="chip" data-cenario="piloto" aria-pressed="false">Official plan + pilot park</button>
-      <button type="button" class="chip" data-cenario="elevada" aria-pressed="false">Elevated road</button>
+    <div class="cenarios-lista">
+      <article class="cartao cenario"><span class="etiqueta">Today</span><h3>Deep channel, road right beside it</h3><p>The channel is made of concrete, and the road runs right beside it, on top of the floodplain. It closes with 25 to 35 mm of rain in under an hour (<a href="https://ohoje.com/2025/12/08/marginal-botafogo-problema-cronico/">O Hoje, 2025</a>). Two people died swept away by the current, in 2022 and in 2026.</p></article>
+      <article class="cartao cenario proposto"><span class="etiqueta">What I propose</span><h3>Official plan + pilot park</h3><p>The official plan puts detention basins upstream, for about R$&nbsp;400 million (<a href="https://www.jornalopcao.com.br/ultimas-noticias/marginal-botafogo-pode-custar-400-milhoes-diz-mabel-858641/">Jornal Opção, 2026</a>). The first one promises up to 50% less water at Jamel Cecílio. I would add a pilot stretch: one bank becomes a park that floods, and the road stays on the other side. The pilot has no closed cost yet, because it depends on a traffic study.</p></article>
+      <article class="cartao cenario"><span class="etiqueta">Too expensive</span><h3>Elevated road</h3><p>A road on a viaduct keeps every car. Over 14 km it would cost R$&nbsp;1.6 billion or more, four times the official package. This is our own estimate, based on the Jamel Cecílio viaduct: R$&nbsp;32.5 million for 282 metres (<a href="https://ohoje.com/2022/05/14/apos-dois-anos-de-atraso-complexo-viario-jamel-cecilio-e-inaugurado/">O Hoje, 2022</a>). Seoul did the opposite in 2005: it tore down its elevated road and opened up the stream.</p></article>
     </div>
-    <svg id="palco" class="palco" viewBox="0 0 360 240" role="img" aria-label="A stretch of the Marginal Botafogo in perspective: the channel, the lanes, the cars and the water level"></svg>
-    <div class="controle-chuva">
-      <label for="chuva" id="chuva-rotulo">Rain in one hour: 0 mm</label>
-      <input type="range" id="chuva" min="0" max="80" step="1" value="0">
-      <button type="button" id="chover" class="botao">Make it rain</button>
-    </div>
-    <p id="situacao" class="situacao" aria-live="polite"></p>
-    <p data-legenda="hoje">Today the channel is deep and made of concrete, and the road runs right beside it, on top of the floodplain. It closes with 25 to 35 mm of rain in under an hour (<a href="https://ohoje.com/2025/12/08/marginal-botafogo-problema-cronico/">O Hoje, 2025</a>). Two people died swept away by the current, in 2022 and in 2026.</p>
-    <p data-legenda="piloto" hidden>The official plan puts detention basins upstream, for about R$&nbsp;400 million (<a href="https://www.jornalopcao.com.br/ultimas-noticias/marginal-botafogo-pode-custar-400-milhoes-diz-mabel-858641/">Jornal Opção, 2026</a>). The first one promises up to 50% less water at Jamel Cecílio. I would add a pilot stretch: one bank becomes a park that floods, and the road stays on the other side. The pilot has no closed cost yet, because it depends on a traffic study.</p>
-    <p data-legenda="elevada" hidden>A road on a viaduct keeps every car. Over 14 km it would cost R$&nbsp;1.6 billion or more, four times the official package. This is our own estimate, based on the Jamel Cecílio viaduct: R$&nbsp;32.5 million for 282 metres (<a href="https://ohoje.com/2022/05/14/apos-dois-anos-de-atraso-complexo-viario-jamel-cecilio-e-inaugurado/">O Hoje, 2022</a>). Seoul did the opposite in 2005: it tore down its elevated road and opened up the stream.</p>
-    <p class="fontes">Illustration, not to scale. The block is one stretch of the Marginal: the channel and the lanes keep going both ways, and cars come in and leave at the ends. The 25 to 35 mm limit comes from the press. In the pilot, upstream water drops 40% only as an example of what the basins do.</p>
+    <p><a class="link-seta" href="https://gabriel-rodrigues-42.github.io/onde-alaga/?de=gr-en#cenarios">Make it rain on all three scenarios, on Onde alaga (in Portuguese) →</a></p>
+    <p class="fontes">The 25 to 35 mm limit comes from the press.</p>
   </section>
 
   <h2>Who already did it</h2>
@@ -169,9 +158,9 @@
   <p>Storing water on the surface is cheaper than pipes when there is public space. The Botafogo corridor is almost all public: the streambed, the lanes and eight parks.</p>
 
   <section id="marcos" aria-labelledby="t-marcos">
-    <h2 id="t-marcos">Memory Markers on the map</h2>
+    <h2 id="t-marcos">Memory Markers</h2>
     <p>In <a href="/en/sobre/no-que-acredito/">What I believe</a>, I propose a plaque at the highest level of each disaster, an open map with all the plaques, and a rule. Public works or new subdivisions below the mark must explain in writing why they are safe.</p>
-    <p>The yellow points on the map are the first candidates. At none of them did anyone measure how high the water rose. The press recorded only rainfall in millimetres and reports like "half a metre" on Av. 90.</p>
+    <p>The first candidates are the places that flood in every storm. At none of them did anyone measure how high the water rose. The press recorded only rainfall in millimetres and reports like "half a metre" on Av. 90.</p>
     <p>The first marker I would propose is on the Marginal, at Jamel Cecílio. It shows up in all three confirmed storms, sits on the city's north-south axis and on the stream where two people died. The height would come from the water line in dated photos and videos, on the kerb and the viaduct pillars, checked against the ground height measured by LiDAR. The Civil Defense would measure it, with the UFG team that wrote the drainage plan.</p>
     <p>Each marker would have a risk level, using the same names the Geological Survey already uses:</p>
     <ul class="niveis">
@@ -189,28 +178,11 @@
     <li><strong>Complete the official plan for the Marginal</strong> with a stretch where the stream gets its floodplain back. Before a lane is removed, traffic gets another way out: buses with their own lane on the north-south axis and parallel routes. The stretch would be measured before and after with the rain gauges the city already has.</li>
     <li><strong>A fair drainage fee.</strong> Lots with more paved area pay more. Lots that hold water on site get a discount, and low-income families are exempt. Germany and Philadelphia (USA) charge this way (<a href="https://water.phila.gov/development/stormwater-plan-review/manual/chapter-6/6-3-stormwater-credits/">Philadelphia</a>). In Brazil, the Sanitation Framework already allows it (Law 14,026/2020). The money goes to maintenance.</li>
     <li><strong>Protect the people who already live near the park.</strong> Before announcing the project, the city marks Special Zones of Social Interest (City Statute, Law 10,257/2001) around it. In Washington, the housing plan for the 11th Street Bridge Park came before the park, with a community land trust that bought homes to keep rents low (<a href="https://s3.amazonaws.com/cdn.catalog.results4america.org/content/uploads/Updated-RFA_EMC_Case_Study_35_Washington_DC_R1v1.pdf">case study</a>).</li>
-    <li><strong>A public cost card for every drainage project</strong>, like the ones on this map: what it costs, how much water it holds and who pays.</li>
+    <li><strong>A public cost card for every drainage project</strong>, like the ones on Onde alaga: what it costs, how much water it holds and who pays.</li>
   </ul>
 
-  <section id="metodo" aria-labelledby="t-metodo">
-    <h2 id="t-metodo">How we did our own analysis</h2>
-    <p>The "Our own analysis" layer shows where water arrives first when a stream rises. It is a screening: it points to where to look, it does not say that a street floods.</p>
-    <ol class="propostas">
-      <li><strong>Terrain.</strong> We used Copernicus GLO-30, a terrain height model with a point every 30 metres, open and free (<a href="https://registry.opendata.aws/copernicus-dem/">European Space Agency</a>). It measures the surface, so buildings and trees add height.</li>
-      <li><strong>Streams.</strong> We took the named streams and rivers from OpenStreetMap, in Goiânia and the nearby cities.</li>
-      <li><strong>Height above the stream.</strong> For each point, we worked out how many metres it sits above the nearest stream. Specialists call this HAND. We used the simple version, by straight-line distance.</li>
-      <li><strong>Classes.</strong> Up to 2 metres above the stream is a valley bottom: water gets there first. From 2 to 5 metres is the valley edge. We only count up to 500 metres from a stream and drop patches smaller than 1 hectare.</li>
-    </ol>
-    <p>What this analysis does not see: storm drains and culverts, streets that flood far from a stream, and the effect of the basins. That is why it sits in a separate layer, switched off at first. The code is open at <a href="https://github.com/gabriel-rodrigues-42/gabriel-rodrigues/blob/main/scripts/cidade-esponja/analise_terreno.py">scripts/cidade-esponja/analise_terreno.py</a>.</p>
-  </section>
 
-  <h2>Next steps for the map</h2>
-  <ul class="propostas">
-    <li><strong>The metropolitan area.</strong> Streams do not stop at the city line. Aparecida de Goiânia, Senador Canedo, Trindade and the other nearby cities come in when there is sourced data.</li>
-    <li><strong>Improve our own analysis.</strong> Swap the 30-metre terrain for the city's LiDAR once it is opened, and simulate Goiânia's heavy rain using the Geological Survey's rainfall curve.</li>
-    <li><strong>Residents' reports, only if they are real.</strong> People mark the place, the date and the type of flooding, with no name or photo. A report only shows on the map after it is checked: against another report from the same place, or against news or a Civil Defense record.</li>
-  </ul>
-  <p>This proposal is still being studied. The cards will change when official data arrives.</p>
+  <p>This proposal is still being studied. It will change when official data arrives.</p>
 
   <h2>How to tell if it worked</h2>
   <p>Two public numbers, year by year: how many points are on the Civil Defense list, and how many times the Marginal Botafogo closed.</p>
@@ -223,8 +195,8 @@
     <li><a href="https://www.goiania.go.gov.br/arg/wp-content/uploads/sites/19/2026/04/Apendice_C___Painel_de_acoes_especificas_Botafogo.pdf">Urban Drainage Master Plan, Botafogo actions (Goiânia City Hall and UFG, 2026)</a></li>
     <li><a href="https://ohoje.com/2025/12/07/chuva-alagamento-marginal-botafogo/">Storm of 06/12/2025 (O Hoje, 2025)</a> and <a href="https://ohoje.com/2026/11/10/prefeitura-de-goiania-atua-em-obras-e-limpeza-apos-forte-chuva/">of 09/11/2026 (O Hoje, 2026)</a></li>
     <li><a href="https://ohoje.com/2026/06/24/piscinao-de-r-40-milhoes-tenta-conter-alagamentos-na-bacia-do-botafogo/">Vila Redenção basin (O Hoje, 2026)</a></li>
-    <li>Base map: <a href="https://openfreemap.org">OpenFreeMap</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL licence). Map library: <a href="https://maplibre.org">MapLibre</a>.</li>
-    <li>Foreign-currency values are shown in their original currency. Each map card lists its own sources.</li>
+    <li>Map, flood points and cards: <a href="https://github.com/gabriel-rodrigues-42/onde-alaga">Onde alaga</a>, open source (MIT licence).</li>
+    <li>Foreign-currency values are shown in their original currency.</li>
   </ul>
 </main>
 <gr-apoiar></gr-apoiar>
