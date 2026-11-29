@@ -49,7 +49,7 @@
   "name": "Gabriel Rodrigues",
   "url": "https://gabriel-rodrigues.com/"
  },
- "dateModified": "2026-11-28"
+ "dateModified": "2026-11-29"
 }
 </script>
 <script type="application/ld+json">
@@ -99,8 +99,31 @@
     <span class="selo" style="margin-top: var(--espaco-5)">Idea</span>
     <h1>The rent that becomes <span class="destaque">your home.</span></h1>
     <p class="lead">People who live in a risk area or have nowhere to live get a safe flat near the bus, with a garden and a grocery store on the ground floor. The first year is free. After that, part of the rent buys the flat.</p>
-    <p>This page brings together what Brazil has already tried, what worked in other countries and a first version of a proposal, with Goiânia as the first example. The money comes from two places: the reindustrialization fund (<a href="/en/projetos/reindustrializacao/">FSRI</a>) builds, and a public housing fund pays the social part.</p>
+    <p>This page brings together what Brazil has already tried, what worked in other countries and the proposal, with Goiânia as the first example. The building is made through a <button class="termo" type="button" popovertarget="g-ppp">PPP</button>: an investor from the reindustrialization fund (<a href="/en/projetos/reindustrializacao/">FSRI</a>) builds and maintains it, and the public housing fund pays a monthly fee for each flat delivered.</p>
   </header>
+
+  <!-- IN 2 MINUTES -->
+  <section class="resumo" id="resumo" aria-labelledby="resumo-titulo">
+    <span class="ato">In 2 minutes</span>
+    <h2 id="resumo-titulo">From the risk area to a flat of your own</h2>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>Leave the risk and get a year</strong><p class="frases">The family leaves the stream bank or the street and moves into a building near the BRT. The first year is free.</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>Pay what fits the income</strong><p class="frases">The payment goes from 10% to 30% of income and never exceeds local rent. Half goes into an account in the family's name.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>In 15 years, the flat is theirs</strong><p class="frases">The government's help passes into the family's name bit by bit, a piece each year. If they need to move, they take what is theirs.</p></div></li>
+      <li><span class="marco" aria-hidden="true">4</span><div><strong>Where there was risk, a park grows</strong><p class="frases">The empty area becomes a park that holds rainwater. Flooding drops for the whole neighbourhood.</p></div></li>
+    </ol>
+    <h3 class="trilha-sub">Why it can be done</h3>
+    <ul class="trilha trilha-icones">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>The basis is already in the law.</strong>Minha Casa, Minha Vida already provides for social rent and Housing First (Law 14,620/2023, art. 4).</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>The builder is only paid after delivery.</strong>That is the rule of Brazil's PPP law. And it earns less if the building is poorly kept.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>The pilot's land costs nothing.</strong>It starts on empty public land near the BRT or in an empty downtown building.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Nobody is left without a way out.</strong>Before any eviction come a social review, a new payment and social rent.</li>
+    </ul>
+    <div class="atalhos-bloco">
+      <span class="atalhos-rotulo" id="atalhos-rotulo">Jump to</span>
+      <nav class="atalhos" aria-labelledby="atalhos-rotulo"><a href="#proposta">Rules</a><a href="#conta">Calculator</a><a href="#fila">Queue</a><a href="#onde">Land</a><a href="#dinheiro">Money</a><a href="#criticas">Criticism</a></nav>
+    </div>
+  </section>
 
   <section class="capitulo revelar">
     <span class="ato">Chapter 1 · How it works today</span>
@@ -123,64 +146,93 @@
     </div>
   </section>
 
-  <section class="capitulo revelar">
+  <section class="capitulo revelar" id="proposta">
     <span class="ato">Chapter 3 · The proposal</span>
     <h2>One free year, then rent that turns into a purchase</h2>
     <ol class="fluxo">
-      <li><span class="n">1</span><div><strong>First year without paying</strong>For people leaving a risk area or an occupation without papers. It is time to settle into the new place.</div></li>
-      <li><span class="n">2</span><div><strong>Then a payment that fits the income</strong>From 10% of income, for those who earn least, up to 30%, for those who earn most. Never more than 30%, the same limit used in the United States and Singapore. And never more than the rent of a similar flat in the area.</div></li>
-      <li><span class="n">3</span><div><strong>Half of the payment goes to the purchase</strong>That money is saved in the family's name. The public fund covers the rest of the price, as Minha Casa, Minha Vida already does.</div></li>
-      <li><span class="n">4</span><div><strong>Need to move? Take the money with you</strong>The family takes what it saved to another flat in the program. Before 5 years, it takes 90%. After 5 years, it takes all of it. The discount is there to discourage people who join only to leave.</div></li>
-      <li><span class="n">5</span><div><strong>Stopped paying? The savings cover it first</strong>The saved money pays the instalments until it runs out. Nobody is evicted by surprise. Only when the balance reaches zero does eviction follow today's rules.</div></li>
+      <li><span class="n">1</span><div><strong>First year without paying</strong>For people leaving a risk area or an undocumented settlement. It is time to settle into the new place. The program also pays the building fees that year.</div></li>
+      <li><span class="n">2</span><div><strong>Then, a payment that fits the income</strong>10% of income for those earning up to R$ 3,200. From there it rises gradually, with no steps, to 30% at R$ 9,600. It never exceeds the rent of a similar flat in the area.</div></li>
+      <li><span class="n">3</span><div><strong>Half the payment goes into the family's account</strong>It sits in a <button class="termo" type="button" popovertarget="g-conta">tied account</button> in their name, adjusted for inflation, usable only for housing, like the FGTS.</div></li>
+      <li><span class="n">4</span><div><strong>In 15 years, the flat is all theirs</strong>The government tops up the price of the flat, as Minha Casa, Minha Vida already does. That help passes into the family's name bit by bit: 1/15 each year.</div></li>
+      <li><span class="n">5</span><div><strong>Need to move? Take what is yours</strong>The account and the share of help already theirs go to another flat in the program or become a down payment on another home. Before 5 years, the account goes with a 10% discount.</div></li>
+      <li><span class="n">6</span><div><strong>Stopped paying? Four ways out before eviction</strong>The account covers the payments first. Then comes a social review, the payment is redone for the new income, and if it still does not fit, the family moves to social rent within the program. Eviction only for those who have income and do not pay.</div></li>
     </ol>
 
-    <h3 style="margin-top: var(--espaco-6)">Do the math</h3>
-    <form class="cartao calc" id="calculadora" toolname="calculate_rent_that_becomes_home" tooldescription="Calculates the monthly payment and how much goes to buying the flat in the program The rent that becomes your home, from the family's income and time living there.">
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Can the family sell the flat?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>Yes, but for the first 15 years the fund has the right of first refusal. It pays what is in the family's account and the share of help already in their name, all adjusted for inflation (IPCA), not at market price.</p>
+        <p>That way the government does not pay for the value it created itself by putting the building near the BRT. And the flat goes back to the next family in line.</p>
+        <p>The buyback money comes from a revolving fund: the next family starts paying soon after.</p>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">What contract does the family sign?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>A social rental contract with the tied account. When the family decides to buy, or completes 15 years, it signs the final purchase, with the property as collateral (fiduciary lien) only if there is still a balance to pay.</p>
+        <p>The idea is to avoid the mistake of the old PAR (Law 10,188/2001). There, families paid years of lease without building up equity along the way, and the dispute ended up in court.</p>
+        <p>The Minha Casa, Minha Vida law already provides for a social rental market (Law 14,620/2023, art. 4, IV), but not for the tied account or for help that passes into the family's name. That has to go into the law.</p>
+      </div>
+    </details>
+
+    <h3 style="margin-top: var(--espaco-6)" id="conta">Do the math</h3>
+    <form class="cartao calc" id="calculadora" toolname="calculate_rent_to_own" tooldescription="Calculates the monthly payment, how much goes into the family's account and how much of the flat is already theirs in the program The rent that becomes your home, from income, flat price and years living there.">
       <div class="campos">
         <div>
-          <label for="renda">Family income per month</label>
-          <input id="renda" name="renda" type="text" inputmode="numeric" autocomplete="off" data-dinheiro value="R$ 2,000" toolparamdescription="Family's gross monthly income, in Brazilian reais">
+          <label for="renda">Household income per month</label>
+          <input id="renda" name="renda" type="text" inputmode="numeric" autocomplete="off" data-dinheiro value="R$ 2,000" toolparamdescription="Gross monthly household income, in reais">
         </div>
         <div>
           <label for="preco">Price of the flat</label>
-          <input id="preco" name="preco" type="text" inputmode="numeric" autocomplete="off" data-dinheiro value="R$ 200,000" toolparamdescription="Price of the flat, in Brazilian reais">
+          <input id="preco" name="preco" type="text" inputmode="numeric" autocomplete="off" data-dinheiro value="R$ 200,000" toolparamdescription="Price of the flat, in reais">
         </div>
         <div>
           <label for="aluguel">Rent for a similar flat</label>
-          <input id="aluguel" name="aluguel" type="text" inputmode="numeric" autocomplete="off" data-dinheiro value="R$ 1,200" toolparamdescription="Monthly rent for a similar flat in the same neighbourhood, in Brazilian reais. It caps the payment.">
+          <input id="aluguel" name="aluguel" type="text" inputmode="numeric" autocomplete="off" data-dinheiro value="R$ 1,200" toolparamdescription="Monthly rent for a similar flat in the same area, in reais. It is the cap on the payment.">
         </div>
         <div>
-          <label for="anos">Time living in the flat</label>
-          <select id="anos" name="anos" toolparamdescription="How many years the family lives in the flat, from 1 to 10">
+          <label for="anos">Years living in the flat</label>
+          <select id="anos" name="anos" toolparamdescription="How many years the family lives in the flat, from 1 to 15">
             <option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="4">4 years</option>
-            <option value="5">5 years</option><option value="6">6 years</option><option value="8">8 years</option><option value="10">10 years</option>
+            <option value="5">5 years</option><option value="6">6 years</option><option value="8">8 years</option><option value="10">10 years</option><option value="15">15 years</option>
           </select>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
         <div><span class="rot" data-saida="rotulo"></span><output data-saida="parcela"></output><small></small></div>
-        <div><span class="rot">Goes to the purchase, per month</span><output data-saida="compra"></output><small></small></div>
-        <div><span class="rot">Saved in <output data-saida="anos"></output> years</span><output data-saida="juntou"></output><small>The 1st year is free</small></div>
-        <div><span class="rot">If moving now, takes</span><output data-saida="leva"></output><small data-saida="desconto"></small></div>
-        <div><span class="rot">Already paid of the flat's price</span><output data-saida="parte"></output><small></small></div>
+        <div><span class="rot">Into the account, per month</span><output data-saida="compra"></output><small></small></div>
+        <div><span class="rot">In the account after <output data-saida="anos"></output> years</span><output data-saida="juntou"></output><small>Year 1 is free</small></div>
+        <div><span class="rot">Government help in your name</span><output data-saida="ajuda"></output><small data-saida="ajudaNota"></small></div>
+        <div><span class="rot">Share of the flat already yours</span><output data-saida="parte"></output><small></small></div>
+        <div><span class="rot">If you leave now, you take</span><output data-saida="leva"></output><small data-saida="desconto"></small></div>
       </div>
-      <p class="nota-calc" style="margin: var(--espaco-3) 0 0"><output data-saida="regra"></output> The payment never exceeds the rent of a similar flat in the area: people who earn more pay the market price, and no more. The first year is free and is not counted. The income bands are those of Minha Casa, Minha Vida in 2026: up to R$ 3,200, up to R$ 5,000 and up to R$ 9,600 a month (Ministry of Cities Ordinance 333/2026). The government updates these values. This simulates the proposal; it is not a contract.</p>
+      <p class="nota-calc" style="margin: var(--espaco-3) 0 0"><output data-saida="regra"></output> The payment is 10% of income up to R$ 3,200 and rises in a straight line to 30% at R$ 9,600, the limits of the Minha Casa, Minha Vida income bands in 2026 (Ministry of Cities Ordinance 333/2026). It never exceeds the rent of a similar flat in the area. The calculation does not show the inflation adjustment. It is a simulation of the proposal, not a contract.</p>
     </form>
   </section>
 
-  <section class="capitulo revelar">
+  <section class="capitulo revelar" id="fila">
     <span class="ato">Chapter 4 · Who goes first</span>
     <h2>A queue that starts with lives in danger</h2>
     <ol class="fluxo fila">
-      <li><span class="n">1</span><div><strong>Immediate risk to life</strong>A slope giving way, a house that floods to the ceiling. That is an emergency and jumps any queue.</div></li>
-      <li><span class="n">2</span><div><strong>People living on the street</strong>They come in through a "Housing First" track: the home first, then health and job support. At most 1 in 10 flats in each building, so there is support without concentration.</div></li>
-      <li><span class="n">3</span><div><strong>People with nowhere to live</strong>Families staying with relatives, sharing one room or spending much of their income on rent.</div></li>
+      <li><span class="n">1</span><div><strong>Life at risk now</strong>A slope giving way, a house that floods to the ceiling. This is an emergency and jumps any queue.</div></li>
+      <li><span class="n">2</span><div><strong>People living on the street</strong>They come in through <button class="termo" type="button" popovertarget="g-moradia-primeiro">Housing First</button>, with social rent and support, no purchase and no eviction for an empty balance. At most 1 in every 10 flats in each building.</div></li>
+      <li><span class="n">3</span><div><strong>People with nowhere to live</strong>Families staying with relatives, sharing a room or spending much of their income on rent.</div></li>
       <li><span class="n">4</span><div><strong>Other families in risk areas</strong>In the order of the risk map, from most to least dangerous.</div></li>
     </ol>
-    <p style="margin-top: var(--espaco-4)">Only people already registered before the project is announced can join. Anyone who occupies an area after that does not enter the queue. It is the same logic as the cut-off date in land regularization.</p>
+    <p class="frases" style="margin-top: var(--espaco-4)">Registration for people living on the street or with relatives stays open all the time. The cut-off date applies only to the area that will become a park: whoever occupies it after the works are announced does not join the queue through it.</p>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Can housing movements take part?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>Yes. Housing associations and cooperatives can build and run buildings in the program, as they already do in Minha Casa, Minha Vida Entidades.</p>
+        <p>The queue is the same for everyone. The association does not choose who lives there.</p>
+        <p>People who left the street have a social rental contract with support from social assistance (SUAS) and health care (SUS). Those who settle into a job can switch to the purchase contract later.</p>
+      </div>
+    </details>
   </section>
 
-  <section class="capitulo revelar">
+  <section class="capitulo revelar" id="onde">
     <span class="ato">Chapter 5 · Where to build</span>
     <h2>A yardstick so nobody is pushed far away</h2>
     <p>"Easy access to transport" has to become a number, or cheap, distant land wins again. The yardstick below comes from the international standard for transit-oriented neighbourhoods (ITDP). Land that fails it gets no money from the program.</p>
@@ -192,6 +244,20 @@
       <li><span class="dist">Outside<small>the risk</small></span><div>Never in a risk area on the <a href="/en/projetos/cidade-esponja/">Goiânia map</a> or the Geological Survey of Brazil's.</div></li>
     </ul>
     <p style="margin-top: var(--espaco-4)">It can be a little further from downtown, as long as it passes the yardstick. The ITDP standard also suggests rehousing families within 500 m of where they lived, when there is safe land nearby. That way the child does not change schools and the adult does not change jobs.</p>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Land near the BRT is expensive. Where does it come from?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p><strong>In the Goiânia pilot:</strong> empty public land within 1 km of the North-South BRT or the Eixo Anhanguera, owned by the federal, state or city government. Or an empty downtown building to renovate. That takes the land out of the cost.</p>
+        <p><strong>To grow</strong>, Brazil's City Statute (Law 10,257/2001) already has the tools:</p>
+        <ul>
+          <li>special social-interest zones near the stations;</li>
+          <li>developers who want to build higher pay with flats within the 1 km radius (onerous grant of building rights);</li>
+          <li>whoever donates land for social housing can sell the right to build elsewhere (art. 35);</li>
+          <li>empty land and buildings pay ever-higher property tax and can be expropriated with public debt bonds (arts. 5 to 8). This path takes more than 5 years, so it does not work for the first building.</li>
+        </ul>
+      </div>
+    </details>
   </section>
 
   <section class="capitulo revelar" id="modelos">
@@ -251,23 +317,6 @@
     <h3 style="margin-top: var(--espaco-6)">The ground-floor shops</h3>
     <p class="frases">The shops belong to the fund and are never sold. In Singapore, the government sold more than half of the shops in its housing estates and is now considering buying some back, because rents there rose more.</p>
 
-    <h4>Who rents first</h4>
-    <ol class="fila-lojas">
-      <li><strong>Residents of the building.</strong> Someone who opens a business works one elevator ride from home. Fewer people on the road, lighter traffic.</li>
-      <li><strong>Small local businesses.</strong> Micro and small companies, as defined by Brazil's Complementary Law 123/2006.</li>
-      <li><strong>Large chains.</strong> Only if the neighbourhood still lacks the service, such as a grocery within 500 m.</li>
-    </ol>
-
-    <h4>Fair rent, with a rule you can check</h4>
-    <ul>
-      <li><strong>Small businesses pay less than the local rate.</strong> They can go rent-free for the first months, as Singapore has done since March 2026. The shop opens as soon as families arrive.</li>
-      <li><strong>Large chains pay the local rate.</strong> They get a discount if they sell a list of basics, such as rice, beans, milk and generic medicine, at the city's average price or less.</li>
-      <li><strong>Nobody has to note prices on the shelf.</strong> Every sale already creates an electronic receipt with the price of each item. Through an agreement with the state tax office, the fund compares the shop's list with the city average every month.</li>
-    </ul>
-
-    <h4>A reserve for bad months</h4>
-    <p class="frases">For small businesses, 20% of the rent goes into a reserve in the shop's name. In a weak month, the reserve pays the rent. When it runs out, today's eviction rules apply, and the space goes to the next in line. If the shop leaves with no debt, it takes what is left. It is the same logic as the families' savings.</p>
-
     <h4>What the ground floor should have</h4>
     <p>The goal is to handle daily life on foot, without needing a car.</p>
     <div class="servicos">
@@ -295,6 +344,34 @@
       </div>
     </div>
 
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Who rents the shops, and for how much?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <ol class="fila-lojas">
+          <li><strong>Residents of the building.</strong> Someone who opens a business works one elevator ride from home. Fewer people on the road, lighter traffic.</li>
+          <li><strong>Small local businesses.</strong> Micro and small companies, as defined by Brazil's Complementary Law 123/2006.</li>
+          <li><strong>Large chains.</strong> Only if the neighbourhood still lacks the service, such as a grocery within 500 m.</li>
+        </ol>
+        <p>Small businesses pay less than the local rate. They can go rent-free for the first months, as Singapore has done since March 2026. The shop opens as soon as families arrive.</p>
+        <p>Large chains pay the local rate. They get a discount if they sell a list of basics, such as rice, beans, milk and generic medicine, at the city's average price or less.</p>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">How do we know the grocery charges a fair price?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>Every sale already creates an electronic receipt with the price of each item. A shop that wants the discount sends the files of its own receipts every month. It is a condition of the lease.</p>
+        <p>The fund compares the shop's list with the city average. Nobody has to note prices on the shelf, and tax secrecy stays intact, because the shop itself hands over the data (National Tax Code, art. 198). A shop that does not send them pays the local rate.</p>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">What if the shop has a bad month?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p class="frases">For small businesses, 20% of the rent goes into a reserve in the shop's name. In a weak month, the reserve pays the rent. When it runs out, today's eviction rules apply, and the space goes to the next in line. If the shop leaves with no debt, it takes what is left.</p>
+      </div>
+    </details>
+
     <h3 style="margin-top: var(--espaco-6)">Mixed incomes in the same building</h3>
     <p>The building is not only for low-income families. In Chile, each project in the social integration program reserves at least 25% of the homes for vulnerable families, and the rest go to other incomes. Those who earn more pay more and help pay for the building. Nobody can tell from the door who pays what.</p>
     <p>Did it work? The Catholic University of Chile surveyed 1,170 residents of 19 projects delivered from 2018 to 2020.</p>
@@ -303,39 +380,68 @@
       <div class="cartao"><strong>89%</strong>have no problems getting along with neighbours. <span class="fontes"><a href="https://politicaspublicas.uc.cl/web/content/uploads/2023/07/Informe-Cuantitativo-Evaluacion-de-la-Integracion-Social-y-Territorial-de-Poyectos-DS19_VF.pdf">Centro de Políticas Públicas UC, 2023</a></span></div>
       <div class="cartao"><strong>95%</strong>have never felt uneasy saying where they live. <span class="fontes"><a href="https://politicaspublicas.uc.cl/web/content/uploads/2023/07/Informe-Cuantitativo-Evaluacion-de-la-Integracion-Social-y-Territorial-de-Poyectos-DS19_VF.pdf">Centro de Políticas Públicas UC, 2023</a></span></div>
     </div>
-    <p>The problems were different: noise between flats, damp, rubbish, parking and poorly kept common areas. The researchers found the difficulty lies in dense buildings, not in the mix. That is why the proposal calls for soundproof walls, a professional building manager and a construction warranty.</p>
+    <p>The problems were different: noise between flats, damp, rubbish, parking and poorly kept common areas. The researchers found the difficulty lies in dense buildings, not in the mix. That is why the proposal calls for soundproof walls, a professional building manager and a construction warranty. And the program pays the building fees of the lowest-income families, so the building does not decay for lack of upkeep.</p>
   </section>
 
-  <section class="capitulo revelar">
+  <section class="capitulo revelar" id="dinheiro">
     <span class="ato">Chapter 7 · Where the money comes from</span>
-    <h2>Investors build, the public fund pays the social part</h2>
-    <p>Investors want their money back. The free year and the cheap shop rents return nothing. So the bill has two owners.</p>
+    <h2>A PPP: the investor builds, the government pays per flat delivered</h2>
+    <p class="frases">The free year and the low payments do not pay for the building. That is why it is built through a PPP, like the first downtown housing PPP in São Paulo. The government only starts paying after delivery.</p>
     <div class="dinheiro">
       <div class="cartao">
-        <span class="selo">FSRI</span>
-        <h3 style="margin-top: var(--espaco-3)">Builds and gets paid back</h3>
+        <span class="selo">Investor · FSRI</span>
+        <h3 style="margin-top: var(--espaco-3)">Builds, maintains and gets paid</h3>
         <ul>
-          <li>It goes into its own FSRI track, the Housing track, outside the three tiers. The risk is low, but the horizon is long.</li>
-          <li>It works like an income real estate fund: money comes back every month from year 2, from the instalments and the shop rents.</li>
-          <li>State insurance covers up to 10% of losses, half of Tier 1, because the government already pays the social part.</li>
-          <li>It is repaid by the families' instalments and the shop rents, over a long period.</li>
-          <li>Each investment can put at most 20% into housing, and that share gets no income-tax discount. The incentive goes to industry.</li>
-          <li>If there is a loss, the investor loses first, under the <a href="/en/projetos/reindustrializacao/">FSRI</a> rules.</li>
+          <li>Comes in through the FSRI Housing track and puts up the money for construction, the phase when the PPP receives nothing yet and banks charge more.</li>
+          <li>After delivery, receives a monthly public payment per flat for 20 years, plus the shop rents and the full payments of middle-income families.</li>
+          <li>The auction goes to whoever asks for the lowest monthly payment. The return is not set in advance.</li>
+          <li>If the building is poorly kept, the monthly payment drops.</li>
+          <li>At most 20% of each FSRI investment goes into housing, with no income-tax discount.</li>
         </ul>
       </div>
       <div class="cartao">
-        <span class="selo">Public fund</span>
-        <h3 style="margin-top: var(--espaco-3)">Pays for the social support</h3>
+        <span class="selo">Government · FAR and FNHIS</span>
+        <h3 style="margin-top: var(--espaco-3)">Pays the social part</h3>
         <ul>
-          <li>The free first year.</li>
-          <li>The gap between the family's payment and the cost of the flat.</li>
-          <li>Social work with families and "Housing First" support.</li>
-          <li>It can come from the funds that already pay for Minha Casa, Minha Vida (FAR and FNHIS).</li>
+          <li>The PPP's monthly payment, which covers the free year, the gap left by low payments and the building fees of the lowest-income families.</li>
+          <li>Social work with families and Housing First support.</li>
+          <li>Buying flats back, through a fund that turns over with the next family in line.</li>
+          <li>The money comes from <button class="termo" type="button" popovertarget="g-far">FAR and FNHIS</button>, the funds that already pay for Minha Casa, Minha Vida.</li>
         </ul>
       </div>
     </div>
-    <p style="margin-top: var(--espaco-4)"><a class="link-seta" href="/en/projetos/reindustrializacao/simulador/?c=morada.20-balcao.45-silicio.35&amp;p=10&amp;de=moradia">Simulate an FSRI investment with a housing builder →</a></p>
-    <p style="margin-top: var(--espaco-4)">Brazil has done something similar. In São Paulo's first downtown housing PPP, signed in 2015, the company invested about R$ 900 million in 3,683 homes. The state government pays about R$ 465 million (in 2015 values) over 20 years, and only after each delivery.</p>
+    <p style="margin-top: var(--espaco-4)">Brazil has done something similar. In the first downtown housing PPP in São Paulo, signed in 2015, the company invested about R$ 900 million in 3,683 homes. The state government pays about R$ 465 million (in 2015 values) over 20 years, and only after each delivery.</p>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Won't the building's owner treat the poorest residents badly?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>Brazil's PPP law already allows payment to be tied to performance (Law 11,079/2004, art. 6, § 1). Here, the score that releases the full monthly payment has two parts that do not depend on the company's spreadsheet:</p>
+        <ul>
+          <li>an independent inspection of the building, every six months;</li>
+          <li>a residents' survey, every six months, where the voice of those who pay little counts as much as that of those who pay in full.</li>
+        </ul>
+        <p>Low score, lower monthly payment.</p>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">If the government pays, what is the FSRI for here?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>For construction. The PPP law only lets the government pay once the service is available (Law 11,079/2004, art. 7). Until then, someone has to put up the money for cement, and that is when banks charge the most.</p>
+        <p>The FSRI investor comes in at that stage. After delivery, the building becomes monthly income with few ups and downs.</p>
+        <p>The Housing track does not have the loss insurance of the FSRI tiers. In a PPP, construction and maintenance risk belongs to the private partner (Law 11,079/2004, art. 4, VI). The guarantee is different: a guarantee fund covers the monthly payment if the government pays late (arts. 8 and 16).</p>
+        <p><a class="link-seta" href="/en/projetos/reindustrializacao/simulador/?c=morada.20-balcao.45-silicio.35&amp;p=10&amp;de=moradia">Simulate an FSRI investment with a housing builder →</a></p>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">How much does it cost to build a flat in Goiás?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>One official yardstick is the basic construction cost (CUB), published every month by the Goiás construction industry association. In August 2026, a 4-storey low-income building cost R$ 2,049.62 per square metre (Sinduscon-GO).</p>
+        <p>For a 50 m² flat, that comes to about R$ 102 thousand. The CUB does not include land, foundations, design or taxes, so the real cost is higher. That is why the pilot uses public land or an empty building: the land comes out of the cost.</p>
+        <p>Before asking for money, the pilot needs a budget based on a finished design.</p>
+      </div>
+    </details>
   </section>
 
   <section class="capitulo revelar">
@@ -361,12 +467,14 @@
   <section class="capitulo revelar" id="criticas">
     <span class="ato">Chapter 10 · Criticism</span>
     <h2>The hard questions</h2>
-    <details class="critica"><summary>Doesn't a free year encourage land invasions?</summary><div class="resposta"><p>Only people already registered before the project is announced can join. Anyone who occupies land afterwards does not. And the cleared area becomes a park right after the move, so there is no spot left to occupy again.</p></div></details>
-    <details class="critica"><summary>Why not just give the flat away?</summary><div class="resposta"><p>Minha Casa, Minha Vida almost gives the home away, but forbids selling it, and the family is tied to the address. Here the payment becomes savings in the family's name. If they need to change jobs or cities, they take the money with them, without informal contracts.</p></div></details>
+    <details class="critica"><summary>Doesn't a free year encourage land invasions?</summary><div class="resposta"><p>The area families leave has a cut-off date: whoever occupies it after the works are announced does not join the queue through it. And the area becomes a park right after the move, so there is no space left to occupy again. People living on the street or with relatives come in through registration, which stays open all the time.</p></div></details>
+    <details class="critica"><summary>Why not just give the flat away?</summary><div class="resposta"><p>Minha Casa, Minha Vida almost gives the home away, but forbids selling it, and the family is tied to the address. Here half the payment goes into an account in their name, and the government's help passes into their name bit by bit. If they need to change jobs or cities, they take what is theirs, with no drawer contract.</p></div></details>
+    <details class="critica"><summary>What if the family sells and pockets the government's help?</summary><div class="resposta"><p>For the first 15 years, the fund has the right of first refusal. It pays only what already belongs to the family, adjusted for inflation, and the flat goes back to the queue. The money stays in the tied account and can only be used for another home.</p></div></details>
     <details class="critica"><summary>Isn't this just Minha Casa, Minha Vida under another name?</summary><div class="resposta"><p>It uses the same funds and the same priority for risk areas, which are already in the law. It changes four things: the location yardstick becomes mandatory, the ground floor has shops, families can move without losing what they paid, and the building mixes incomes.</p></div></details>
-    <details class="critica"><summary>Won't mixed-income buildings lead to conflict?</summary><div class="resposta"><p>In Chile, 89% of residents in mixed-income buildings have no problems with their neighbours (UC, 2023). The conflicts that do happen are about noise, rubbish and parking, as in any building. That is why the building rules are the same for everyone, and the manager is a professional.</p></div></details>
-    <details class="critica"><summary>What if families stop paying and the investor loses?</summary><div class="resposta"><p>Each family's savings cover the instalments first. If that is not enough, the FSRI rule applies: the investor loses first, and in the Housing track bears at least 90% of the loss. The public fund does not cover the investor's loss.</p></div></details>
-    <details class="critica"><summary>Won't it push people far away again?</summary><div class="resposta"><p>That is what the yardstick in chapter 5 is for. Land without a station within 1 km, a grocery within 500 m and a school within 1 km gets no money. The rule goes into the law and does not depend on the goodwill of each government.</p></div></details>
+    <details class="critica"><summary>Won't mixed-income buildings lead to conflict?</summary><div class="resposta"><p>In Chile, 89% of residents in mixed buildings have no problems getting along with neighbours (UC, 2023). The fights that do happen are about noise, rubbish and parking, as in any building. That is why building rules are the same for everyone, and the manager is a professional.</p></div></details>
+    <details class="critica"><summary>Will people who left the street be evicted?</summary><div class="resposta"><p>No. People who left the street have social rent with support, and no eviction for an empty balance. For other families, the account covers the payments first. Then come the social review, a payment redone for the new income and social rent within the program. Eviction only for those who have income and do not pay.</p></div></details>
+    <details class="critica"><summary>What if the investor loses money?</summary><div class="resposta"><p>The risk they keep is construction and maintenance, as in any PPP. In return, the income comes mainly from the public monthly payment, which only starts after delivery. If the government pays late, a guarantee fund pays. The government does not cover construction mistakes.</p></div></details>
+    <details class="critica"><summary>Won't it push people far away again?</summary><div class="resposta"><p>That is what the chapter 5 yardstick is for. Land without a station within 1 km, a grocery within 500 m and a school within 1 km gets no money. The rule goes into law and does not depend on the will of each government.</p></div></details>
   </section>
 
   <section class="capitulo revelar">
@@ -376,7 +484,8 @@
       <li>How many flats are within 1 km of a station.</li>
       <li>How long families take to get to work, before and after the move.</li>
       <li>How many families finished buying their flat.</li>
-      <li>How many families fell behind on payments and how many were evicted.</li>
+      <li>How many families fell behind on payments, how many moved to social rent and how many were evicted.</li>
+      <li>Each building's residents' score and inspection score, every six months.</li>
       <li>How many risk areas became parks, and whether anyone moved back in.</li>
       <li>How many ground-floor shops belong to residents and small businesses.</li>
       <li>Whether the list of basics at discounted shops is at the city's average price or less.</li>
@@ -387,9 +496,9 @@
     <span class="ato">Chapter 12 · The road</span>
     <h2>From paper to the first building</h2>
     <ol class="fluxo">
-      <li><span class="n">1</span><div><strong>Change the Minha Casa, Minha Vida law</strong>Create rent that turns into a purchase, with savings the family takes if it moves, and put the location yardstick into law. The law already allows social rent and leasing (Law 14,620/2023, art. 4).</div></li>
-      <li><span class="n">2</span><div><strong>Bring housing into the FSRI</strong>Create the Housing track, with low risk, a long horizon and insurance of up to 10%.</div></li>
-      <li><span class="n">3</span><div><strong>A pilot in Goiânia</strong>One building near the North-South BRT or the Eixo Anhanguera, for families from the risk areas on the sponge city map.</div></li>
+      <li><span class="n">1</span><div><strong>Change the Minha Casa, Minha Vida law</strong>Create the family's tied account, the help that passes into their name over 15 years and the fund's right of first refusal, and put the location yardstick into law. The law already provides for a social rental market and Housing First (Law 14,620/2023, art. 4).</div></li>
+      <li><span class="n">2</span><div><strong>Bring housing into the FSRI</strong>Create the Housing track, for construction money, with long-term income after delivery.</div></li>
+      <li><span class="n">3</span><div><strong>A pilot in Goiânia through a PPP</strong>One building on public land near the North-South BRT or the Eixo Anhanguera, or an empty downtown building, for families from the risk areas on the sponge city map. Auction for the lowest monthly payment (Law 11,079/2004).</div></li>
       <li><span class="n">4</span><div><strong>Publish the numbers and adjust</strong>The chapter 11 indicators open online from the first month.</div></li>
     </ol>
   </section>
@@ -428,9 +537,18 @@
       <li><a href="https://www.minvu.gob.cl/beneficio/vivienda/leasing-habitacional/">Chile's Housing Ministry, housing leasing (in Spanish)</a></li>
       <li><a href="https://world-habitat.org/wp-content/uploads/2016/10/From-Halving-Homelessness-to-Ending-it-REPORT.pdf">World Habitat, From Halving Homelessness to Ending It: Finland (2016)</a></li>
       <li><a href="https://www.everycrsreport.com/reports/R42734.html">CRS, income and rent in US housing programs (2017)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11079.htm">Law 11,079/2004, public-private partnerships: arts. 4, 6, 7, 8 and 16 (Brazilian Presidency, in Portuguese)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm">Law 10,257/2001, City Statute: arts. 5 to 8 and 35 (Brazilian Presidency, in Portuguese)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10188.htm">Law 10,188/2001, Residential Lease Program (PAR) (Brazilian Presidency, in Portuguese)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm">Law 5,172/1966, National Tax Code, art. 198: tax secrecy (Brazilian Presidency, in Portuguese)</a></li>
+      <li><a href="https://www.jornalopcao.com.br/ultimas-noticias/custo-da-construcao-em-goias-sobe-0529-em-agosto-e-chega-a-r-28-mil-por-m%C2%B2-864408/">Jornal Opção, with Sinduscon-GO data: Goiás CUB in August 2026 (02/09/2026, in Portuguese)</a></li>
     </ul>
   </section>
 </main>
+<div class="glossario" id="g-ppp" popover><strong>PPP</strong><p>Public-private partnership. A company builds and runs a public work, and the government pays a monthly fee for many years, only after delivery and according to the quality of the service.</p><button class="botao secundario" type="button" popovertarget="g-ppp" popovertargetaction="hide">Got it</button></div>
+<div class="glossario" id="g-conta" popover><strong>Tied account</strong><p>An account in the family's name, like Brazil's FGTS. The money is adjusted for inflation, cannot be seized and can only be used for housing.</p><button class="botao secundario" type="button" popovertarget="g-conta" popovertargetaction="hide">Got it</button></div>
+<div class="glossario" id="g-moradia-primeiro" popover><strong>Housing First</strong><p>People living on the street get a home first, then health, social and job support. It is already a line of Minha Casa, Minha Vida (Law 14,620/2023, art. 4, VIII).</p><button class="botao secundario" type="button" popovertarget="g-moradia-primeiro" popovertargetaction="hide">Got it</button></div>
+<div class="glossario" id="g-far" popover><strong>FAR and FNHIS</strong><p>The Residential Lease Fund and the National Social Housing Fund. They are the federal funds that already pay for Minha Casa, Minha Vida homes for lower-income families.</p><button class="botao secundario" type="button" popovertarget="g-far" popovertargetaction="hide">Got it</button></div>
 <gr-apoiar></gr-apoiar>
 <gr-contribuir></gr-contribuir>
 <gr-rodape></gr-rodape>

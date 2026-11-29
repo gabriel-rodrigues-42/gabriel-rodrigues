@@ -209,10 +209,14 @@
   const form = document.getElementById("calculadora");
   if (form) {
     const fmt = new Intl.NumberFormat(EN ? "en-US" : "pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-    // Faixas urbanas do Minha Casa, Minha Vida, Portaria MCID 333, de 30/03/2026: até R$ 3.200, 5.000 e 9.600.
-    const pct = (renda) => renda <= 3200 ? .10 : renda <= 5000 ? .15 : renda <= 9600 ? .20 : .30;
+    // Limites das faixas urbanas do Minha Casa, Minha Vida, Portaria MCID 333, de 30/03/2026: R$ 3.200 e R$ 9.600.
+    // Parcela: 10% até R$ 3.200, depois sobe em linha reta até 30% em R$ 9.600, sem degrau (regra da proposta).
+    const PISO = 3200, TETO = 9600;
+    const pct = (renda) => renda <= PISO ? .10 : renda >= TETO ? .30 : .10 + .20 * (renda - PISO) / (TETO - PISO);
+    const ANOS_AJUDA = 15; // a ajuda do governo passa para o nome da família em 1/15 por ano
     const num = (campo) => Number(String(campo.value).replace(/\D/g, "")) || 0;
     const fmtNum = new Intl.NumberFormat(EN ? "en-US" : "pt-BR");
+    const fmtPct = new Intl.NumberFormat(EN ? "en-US" : "pt-BR", { maximumFractionDigits: 1 });
     // Formata os campos de dinheiro enquanto a pessoa digita: "R$ 20.000".
     form.querySelectorAll("[data-dinheiro]").forEach((campo) => {
       campo.addEventListener("input", () => {
@@ -232,26 +236,44 @@
       const parcela = noTeto ? aluguel : pelaRenda;
       saida.rotulo.textContent = noTeto
         ? (EN ? "Payment (capped at the area's rent)" : "Parcela (no teto: o aluguel do bairro)")
-        : (EN ? `Payment (${Math.round(p * 100)}% of income)` : `Parcela (${Math.round(p * 100)}% da renda)`);
+        : (EN ? `Payment (${fmtPct.format(p * 100)}% of income)` : `Parcela (${fmtPct.format(p * 100)}% da renda)`);
       const compra = Math.round(parcela / 2);
       const meses = Math.max(0, (anos - 1) * 12);
-      const juntou = compra * meses;
-      const leva = anos < 5 ? Math.round(juntou * .9) : juntou;
+      const juntou = Math.min(compra * meses, preco || Infinity);
+      const conta = anos < 5 ? Math.round(juntou * .9) : juntou;
+      const falta = Math.max(0, preco - juntou);
+      const ajuda = Math.round(falta * Math.min(anos, ANOS_AJUDA) / ANOS_AJUDA);
       saida.parcela.textContent = fmt.format(parcela);
       saida.compra.textContent = fmt.format(compra);
       saida.juntou.textContent = fmt.format(juntou);
-      saida.leva.textContent = fmt.format(leva);
-      saida.parte.textContent = preco ? fmtNum.format(Math.min(100, Math.round(juntou / preco * 1000) / 10)) + "%" : "–";
+      saida.ajuda.textContent = preco ? fmt.format(ajuda) : "–";
+      saida.ajudaNota.textContent = EN
+        ? `${Math.min(anos, ANOS_AJUDA)}/15 of the government's share`
+        : `${Math.min(anos, ANOS_AJUDA)}/15 da parte do governo`;
+      saida.parte.textContent = preco ? fmtPct.format(Math.min(100, (juntou + ajuda) / preco * 100)) + "%" : "–";
+      saida.leva.textContent = fmt.format(conta + ajuda);
       saida.desconto.textContent = anos < 5
-        ? (EN ? `Leaves ${fmt.format(juntou - leva)} behind (10% before 5 years)` : `Deixa ${fmt.format(juntou - leva)} (10%, antes de 5 anos)`)
-        : (EN ? "No discount: 5 years or more" : "Sem desconto: 5 anos ou mais");
+        ? (EN ? `The account goes with a 10% discount (${fmt.format(juntou - conta)})` : `A conta vai com 10% de desconto (${fmt.format(juntou - conta)})`)
+        : (EN ? "Only for housing, like the FGTS" : "Só para moradia, como o FGTS");
       saida.anos.textContent = anos;
       saida.regra.textContent = anos < 5
-        ? (EN ? "Before 5 years, the family takes 90% to the next home and leaves 10%." : "Antes de 5 anos, a família leva 90% para o próximo apartamento e deixa 10%.")
-        : (EN ? "With 5 years or more, the family takes all of it." : "Com 5 anos ou mais, a família leva tudo.");
+        ? (EN ? "Before 5 years, the family takes 90% of the account and its share of the help." : "Antes de 5 anos, a família leva 90% da conta e a parte da ajuda que já é dela.")
+        : (EN ? "With 5 years or more, the family takes all of the account and its share of the help." : "Com 5 anos ou mais, a família leva toda a conta e a parte da ajuda que já é dela.");
     };
     form.addEventListener("input", calc);
     form.addEventListener("submit", (e) => e.preventDefault());
     calc();
   }
+
+  // Aprofundar: link para algo guardado num bloco abre o bloco antes de rolar
+  function abrirAlvo() {
+    const alvo = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!alvo) return;
+    let d = alvo.closest("details");
+    if (!d) return;
+    while (d) { d.open = true; d = d.parentElement.closest("details"); }
+    alvo.scrollIntoView();
+  }
+  window.addEventListener("hashchange", abrirAlvo);
+  abrirAlvo();
 })();
