@@ -71,3 +71,31 @@ p { margin: 0 0 var(--espaco-3); }
   @keyframes aprofundar-abre { from { opacity: 0; transform: translateY(-12px); } }
   @keyframes aprofundar-gira { from { transform: rotate(-180deg); } }
 }
+
+/* Em 2 minutos (.resumo): a ideia como uma trilha, um passo ligado ao outro, com atalhos para os capítulos.
+   Usado no FSRI e na moradia. */
+.resumo { margin-top: var(--espaco-6); padding: var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
+.resumo h2 { margin-top: var(--espaco-1); }
+.trilha { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; }
+.trilha li { position: relative; padding: 0 0 var(--espaco-4) 40px; }
+.trilha li::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--azul-claro); }
+.trilha-icones li:last-child, .regras-pontos li:last-child { padding-bottom: 0; }
+.trilha-icones li:last-child::before, .regras-pontos li:last-child::before { display: none; }
+.trilha .marco { position: absolute; left: 0; top: 0; width: 29px; height: 29px; display: grid; place-items: center; font-size: var(--tamanho-1); font-weight: var(--peso-forte); background: var(--azul); color: var(--branco); border-radius: var(--forma-bolha-1); }
+.trilha-passos li:nth-child(even) .marco { background: var(--verde-fundo); }
+.trilha-passos li:nth-child(2) .marco { border-radius: var(--forma-bolha-2); }
+.trilha-passos li:nth-child(3) .marco { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
+.trilha-passos li:last-child::before { background: none; border-left: 3px dashed var(--azul-claro); width: 0; border-radius: 0; bottom: calc(-1 * var(--espaco-6)); }
+.trilha strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+.trilha p { margin: var(--espaco-1) 0 0; font-size: var(--tamanho-2); }
+.trilha-sub { margin: var(--espaco-2) 0 var(--espaco-3) 40px; font-size: var(--tamanho-3); color: var(--verde-escuro); }
+.trilha-icones .marco { background: var(--verde-claro); color: var(--verde-escuro); }
+.trilha .marco svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.trilha-icones li { font-size: var(--tamanho-2); }
+.trilha-icones strong { font-size: var(--tamanho-2); }
+.atalhos-bloco { margin-top: var(--espaco-5); padding-top: var(--espaco-4); border-top: 2px dashed var(--azul-claro); }
+.atalhos-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); margin-bottom: var(--espaco-2); }
+.atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); }
+.atalhos a { text-decoration: none; text-align: center; white-space: nowrap; font-weight: var(--peso-forte); font-size: var(--tamanho-2); color: var(--azul); background: var(--azul-claro); padding: 10px 4px; border-radius: var(--forma-pilula); }
+.atalhos a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+@media (max-width: 359px) { .atalhos a { font-size: var(--tamanho-1); } }

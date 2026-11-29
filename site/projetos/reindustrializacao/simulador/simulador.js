@@ -19,9 +19,10 @@
     1: { seguro: 0.20, prazo: '2–4' },
     2: { seguro: 0.35, prazo: '5–8' },
     3: { seguro: 0.50, prazo: '10–15' },
-    // Trilha Moradia: fora das faixas. Risco baixo (o prédio é a garantia e o governo paga a parte social),
-    // prazo longo, renda desde o 2º ano. Não conta nos 40% da Faixa 1.
-    4: { seguro: 0.10, prazo: '2–25' },
+    // Trilha Moradia: fora das faixas. É PPP: o investidor paga a obra e recebe uma mensalidade pública por 20 anos
+    // depois da entrega. Sem seguro contra prejuízo (o risco de obra é do parceiro privado, Lei 11.079/2004, art. 4º, VI);
+    // a garantia é só do pagamento público (escolha do Gabriel, 29/11/2026). Não conta nos 40% da Faixa 1.
+    4: { seguro: 0, prazo: '2–22' },
   };
   const MIN_F1 = 0.40;          // Faixa 1 com no mínimo 40% do aporte
   const MIN_F3 = 0.15;          // Faixa 3 com no mínimo 15% do aporte (escolha do Gabriel, 28/11/2026)
@@ -86,8 +87,8 @@
       en: ['Business software', 'Checkout and stock system for neighborhood stores.'] },
     // Liga com a proposta /projetos/moradia-que-vira-sua/ (prop: link para a proposta)
     { id: 'morada', f: 4, nome: 'Morada Viva', conc: ['imobiliario'], forn: [], prop: 'moradia-que-vira-sua',
-      pt: ['Moradia', 'Prédios perto do BRT, com lojas no térreo. Parte do aluguel vira a compra do apartamento. Funciona como um fundo imobiliário de renda: dinheiro todo mês desde o 2º ano, risco baixo e lucro menor.'],
-      en: ['Housing', 'Buildings near the BRT, with shops on the ground floor. Part of the rent goes toward buying the flat. It works like an income real estate fund: money every month from year 2, low risk and lower profit.'] },
+      pt: ['Moradia', 'Prédios perto do BRT, com lojas no térreo. Parte do aluguel vira a compra do apartamento. É uma PPP: paga a obra e, depois da entrega, recebe uma mensalidade pública por 20 anos. Risco baixo e lucro menor.'],
+      en: ['Housing', 'Buildings near the BRT, with shops on the ground floor. Part of the rent goes toward buying the flat. It is a PPP: it pays for construction and, after delivery, receives a monthly public payment for 20 years. Low risk and lower profit.'] },
     { id: 'pulso', f: 2, nome: 'Pulso Vivo', conc: ['saude'], forn: ['saude'],
       pt: ['Equipamento médico', 'Sensores de monitoramento para leito de hospital.'],
       en: ['Medical equipment', 'Monitoring sensors for hospital beds.'] },
@@ -118,7 +119,7 @@
     pt: {
       ficticia: 'Empresa fictícia', faixa: n => n === 4 ? 'Trilha Moradia' : `Faixa ${n}`, faixaCurta: n => n === 4 ? 'Moradia' : `Faixa ${n}`,
       retorno: 'Retorno em', anos: a => `${a} anos`, seguro: 'Seguro até',
-      faixaInfo: (f, a, s) => (f === 4 ? 'Fora das faixas. ' : '') + `Retorno em ${a} anos. Seguro até ${s}.` + (f === 1 ? ' Precisa ter pelo menos 40% do aporte.' : '') + (f === 3 ? ' Precisa ter pelo menos 15% do aporte.' : '') + (f === 4 ? ' No máximo 20% do aporte, sem desconto no imposto.' : ''),
+      faixaInfo: (f, a, s) => (f === 4 ? 'Fora das faixas. Retorno em ' + a + ' anos. Sem seguro contra prejuízo: a garantia é só do pagamento público.' : `Retorno em ${a} anos. Seguro até ${s}.`) + (f === 1 ? ' Precisa ter pelo menos 40% do aporte.' : '') + (f === 3 ? ' Precisa ter pelo menos 15% do aporte.' : '') + (f === 4 ? ' No máximo 20% do aporte, sem desconto no imposto.' : ''),
       posicao: (i, n) => `${i} de ${n}`,
       escolher: 'Escolher', escolhida: 'Na carteira ✓', peso: 'Parte do aporte',
       conc: a => `Tirada: concorre com quem atua em ${a.toLowerCase()}.`,
@@ -197,7 +198,7 @@
     en: {
       ficticia: 'Fictional company', faixa: n => n === 4 ? 'Housing track' : `Tier ${n}`, faixaCurta: n => n === 4 ? 'Housing' : `Tier ${n}`,
       retorno: 'Returns in', anos: a => `${a} years`, seguro: 'Insurance up to',
-      faixaInfo: (f, a, s) => (f === 4 ? 'Outside the tiers. ' : '') + `Returns in ${a} years. Insurance up to ${s}.` + (f === 1 ? ' Needs at least 40% of the investment.' : '') + (f === 3 ? ' Needs at least 15% of the investment.' : '') + (f === 4 ? ' At most 20% of the investment, with no tax discount.' : ''),
+      faixaInfo: (f, a, s) => (f === 4 ? 'Outside the tiers. Returns in ' + a + ' years. No loss insurance: only the public payment is guaranteed.' : `Returns in ${a} years. Insurance up to ${s}.`) + (f === 1 ? ' Needs at least 40% of the investment.' : '') + (f === 3 ? ' Needs at least 15% of the investment.' : '') + (f === 4 ? ' At most 20% of the investment, with no tax discount.' : ''),
       posicao: (i, n) => `${i} of ${n}`,
       escolher: 'Pick', escolhida: 'In portfolio ✓', peso: 'Share of the investment',
       conc: a => `Removed: competes with people in ${a.toLowerCase()}.`,
