@@ -114,12 +114,12 @@
       this.dataset.pronto = "1";
       // Os mesmos links vão no topo (computador) e na barra de baixo (celular).
       const links = (icone) => MENU.map((m) =>
-        `<a href="${m.href}"${m.ativo(semIdioma) ? ' aria-current="page"' : ""}>${icone ? `<span class="moldura-barra-icone">${svg(m.icone)}</span>` : ""}${m.texto}</a>`
+        `<a href="${m.href}" data-estrela${m.ativo(semIdioma) ? ' aria-current="page"' : ""}>${icone ? `<span class="moldura-barra-icone">${svg(m.icone)}</span>` : ""}${m.texto}</a>`
       ).join("");
       this.innerHTML = `
         <header class="moldura-topo">
           <div class="moldura-topo-dentro">
-            <a class="moldura-marca" href="${RAIZ}" aria-label="${T.marca}">
+            <a class="moldura-marca" href="${RAIZ}" data-estrela aria-label="${T.marca}">
               <svg class="moldura-logo" viewBox="4 5 56 55" aria-hidden="true" focusable="false">${LOGO}</svg>
               <span class="moldura-oculto">Gabriel Rodrigues</span>
             </a>
@@ -141,6 +141,9 @@
   // Ao tocar no logo, o G se desenha em volta das pessoas, a da frente sobe e as estrelas piscam.
   // Depois a página vai para o início. Quem pediu menos movimento não vê animação.
   const menosMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Clique comum: botão principal, sem Ctrl/⌘/Shift (que abrem em outra aba ou janela).
+  const cliqueComum = (e) => e.button === 0 && !(e.ctrlKey || e.metaKey || e.shiftKey);
+  const centro = (b) => [b.left + b.width / 2, b.top + b.height / 2];
 
   function animarLogo(marca) {
     const logo = marca.querySelector(".moldura-logo");
@@ -152,7 +155,7 @@
 
   document.addEventListener("click", (e) => {
     const marca = e.target.closest(".moldura-marca");
-    if (!marca || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || menosMovimento()) return;
+    if (!marca || !cliqueComum(e) || menosMovimento()) return;
     e.preventDefault();
     const noInicio = location.pathname === marca.pathname;
     if (noInicio) scrollTo({ top: 0, behavior: "smooth" });
@@ -234,8 +237,7 @@
   document.addEventListener("click", async (e) => {
     const link = e.target.closest('a[href$="#apoiar"]');
     const secao = document.getElementById("apoiar");
-    if (!link || !secao || link.pathname !== location.pathname || e.defaultPrevented
-      || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    if (!link || !secao || link.pathname !== location.pathname || e.defaultPrevented || !cliqueComum(e)) return;
     e.preventDefault();
     if (estrelaVoando) return;
     history.pushState(null, "", "#apoiar");
@@ -243,17 +245,26 @@
     const palavra = secao.querySelector("h2 .destaque");
     if (menosMovimento() || !palavra) { scrollTo(0, para); focarApoio(secao); return; }
     estrelaVoando = true;
-    const b = link.getBoundingClientRect();
+    const [x0, y0] = centro(link.getBoundingClientRect());
     const p = palavra.getBoundingClientRect();
     const DURACAO = 700;
     // O ponto final é onde a palavra vai estar quando a rolagem acabar: a pontinha de cima, à direita.
     await Promise.all([
-      voarEstrela(b.left + b.width / 2, b.top + b.height / 2, p.right + 6, p.top - (para - scrollY) + 4, DURACAO + 150),
+      voarEstrela(x0, y0, p.right + 6, p.top - (para - scrollY) + 4, DURACAO + 150),
       rolarAte(para, DURACAO).then(() => sublinhar(palavra)),
     ]);
     focarApoio(secao);
     estrelaVoando = false;
   });
+
+  // Leva a estrela de (x0, y0) até a pontinha de cima, à direita, da palavra, e chama depois() quando ela
+  // pousa. Palavra fora da tela: sem voo, depois() na hora.
+  function pousarNa(palavra, x0, y0, duracao, depois) {
+    const p = palavra.getBoundingClientRect();
+    const voa = p.bottom > 0 && p.top < innerHeight;
+    if (voa) voarEstrela(Math.min(x0, innerWidth - 20), Math.min(y0, innerHeight - 20), p.right + 6, p.top + 4, duracao);
+    setTimeout(depois, voa ? duracao : 0);
+  }
 
   // Chegou de outra página pelo Apoiar (/#apoiar): a estrela sai do Apoiar do cabeçalho (ou do canto de cima,
   // se ele estiver fora da tela) e pousa na palavra, que já está na tela.
@@ -262,35 +273,38 @@
     const palavra = document.querySelector("#apoiar h2 .destaque");
     if (!palavra) return;
     setTimeout(() => {
-      const p = palavra.getBoundingClientRect();
-      if (p.bottom < 0 || p.top > innerHeight) return;
       const b = document.querySelector(".moldura-apoiar")?.getBoundingClientRect();
-      const visivel = b && b.bottom > 0 && b.width;
-      const x0 = visivel ? b.left + b.width / 2 : innerWidth - 24, y0 = visivel ? b.top + b.height / 2 : 0;
-      voarEstrela(x0, y0, p.right + 6, p.top + 4, 650);
-      setTimeout(() => sublinhar(palavra), 650);
+      const [x0, y0] = b && b.bottom > 0 && b.width ? centro(b) : [innerWidth - 24, 0];
+      pousarNa(palavra, x0, y0, 650, () => sublinhar(palavra));
     }, 150);
   });
 
-  // Estrela entre páginas: um link com data-estrela (como o "Abrir o simulador" do FSRI) guarda de onde
-  // a estrela sai, e a página seguinte a faz pousar na palavra em destaque do título (h1 .destaque).
+  // ---------- Estrela entre páginas ----------
+  // Todo link com data-estrela (logo, menu, barra de baixo, cartões da galeria, "Abrir o simulador") guarda de
+  // onde a estrela sai: o ponto do toque (ou o meio do link, no teclado). A página seguinte a pousa no
+  // h1 .destaque e acende o marca-texto quando ela chega. CSS em moldura.css.
+  // Fase de captura: roda antes do logo, que cancela o clique para tocar a animação dele.
   document.addEventListener("click", (e) => {
     const link = e.target.closest("a[data-estrela]");
-    if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || menosMovimento()) return;
-    const b = link.getBoundingClientRect();
-    try { sessionStorage.setItem("gr-estrela", JSON.stringify({ x: b.left + b.width / 2, y: b.top + b.height / 2, para: link.pathname })); } catch {}
-  });
-  addEventListener("load", () => {
-    let de = null;
-    try { de = JSON.parse(sessionStorage.getItem("gr-estrela")); sessionStorage.removeItem("gr-estrela"); } catch {}
-    const palavra = document.querySelector("h1 .destaque");
-    if (!de || de.para !== location.pathname || !palavra || menosMovimento()) return;
-    setTimeout(() => {
-      const p = palavra.getBoundingClientRect();
-      if (p.bottom < 0 || p.top > innerHeight) return;
-      voarEstrela(Math.min(de.x, innerWidth - 20), Math.min(de.y, innerHeight - 20), p.right + 6, p.top + 4, 750);
-    }, 150);
-  });
+    if (!link || link.origin !== location.origin || link.pathname === location.pathname
+      || !cliqueComum(e) || menosMovimento()) return;
+    const [x, y] = e.detail ? [e.clientX, e.clientY] : centro(link.getBoundingClientRect());
+    try { sessionStorage.setItem("gr-estrela", JSON.stringify({ x, y, para: link.pathname })); } catch {}
+  }, true);
+  let chegando = null;
+  try { chegando = JSON.parse(sessionStorage.getItem("gr-estrela")); sessionStorage.removeItem("gr-estrela"); } catch {}
+  if (chegando?.para === location.pathname && !menosMovimento()) {
+    // Até a estrela chegar, o marca-texto fica apagado. Espera só o HTML e as fontes (o lugar do título),
+    // não as imagens.
+    const raiz = document.documentElement, acender = () => raiz.classList.remove("estrela-chegando");
+    raiz.classList.add("estrela-chegando");
+    new Promise((ok) => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", ok) : ok())
+      .then(() => document.fonts.ready)
+      .then(() => requestAnimationFrame(() => {
+        const palavra = document.querySelector("h1 .destaque");
+        palavra ? pousarNa(palavra, chegando.x, chegando.y, 750, acender) : acender();
+      }));
+  }
 
   // ---------- Revelar ao rolar ----------
   // Todo elemento com .revelar aparece quando entra na tela (o CSS está em componentes.css).

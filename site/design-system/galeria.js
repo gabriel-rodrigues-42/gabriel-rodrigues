@@ -94,8 +94,10 @@
     } else if (p.acao) {
       corpo.append(el("span", "slot-acao", p.acao + " →"));
     }
-    a.append(palco, corpo, el("span", "slot-ir"));
-    a.lastChild.setAttribute("aria-hidden", "true");
+    const ir = el("span", "slot-ir");
+    ir.setAttribute("aria-hidden", "true");
+    a.dataset.estrela = ""; // a estrela sai do toque e pousa no título da proposta (moldura.js)
+    a.append(palco, corpo, ir);
     li.append(a);
     return li;
   }
