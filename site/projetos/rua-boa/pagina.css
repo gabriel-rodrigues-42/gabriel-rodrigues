@@ -1,0 +1,76 @@
+/* Estilos da página Rua boa, gasto menor, conta aberta (PT e EN usam o mesmo arquivo).
+   O comum das propostas está em /design-system/proposta.css. */
+
+/* Teste um buraco */
+.teste { margin-top: var(--espaco-4); padding: var(--espaco-5); }
+.teste fieldset { border: 0; padding: 0; margin: 0 0 var(--espaco-4); min-width: 0; }
+.teste legend, .teste .rotulo { display: block; font-weight: var(--peso-forte); color: var(--azul); margin-bottom: var(--espaco-2); padding: 0; }
+.segmento { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--espaco-2); }
+.segmento.quatro { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 560px) { .segmento.quatro { grid-template-columns: repeat(4, 1fr); } }
+.segmento label { position: relative; display: grid; place-items: center; text-align: center; min-height: 48px; padding: var(--espaco-2) var(--espaco-3); border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula); background: var(--branco); color: var(--azul); font-weight: var(--peso-forte); font-size: var(--tamanho-2); line-height: 1.2; cursor: pointer; }
+.segmento input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segmento label:has(input:checked) { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+.segmento label:has(input:focus-visible) { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+.regua { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--espaco-3); }
+.regua input[type=range] { width: 100%; accent-color: var(--azul); min-height: 44px; }
+.regua output { min-width: 4.5ch; text-align: right; font-size: var(--tamanho-4); font-weight: var(--peso-forte); color: var(--azul); }
+.marcar { display: flex; gap: var(--espaco-3); align-items: flex-start; font-weight: var(--peso-forte); color: var(--azul); cursor: pointer; }
+.marcar input { width: 24px; height: 24px; flex: none; margin: 2px 0 0; accent-color: var(--azul); }
+.veredito { margin-top: var(--espaco-4); padding: var(--espaco-4) var(--espaco-5); border-radius: var(--forma-opcao); background: var(--creme); }
+.veredito[data-fila="sim"] { background: var(--amarelo-claro); }
+.veredito .titulo { display: block; font-size: var(--tamanho-4); font-weight: var(--peso-forte); color: var(--azul); line-height: 1.2; }
+.veredito dl { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-2) var(--espaco-4); margin: var(--espaco-3) 0 0; }
+.veredito dt { font-size: var(--tamanho-2); color: var(--texto-suave); }
+.veredito dd { margin: 0; font-weight: var(--peso-forte); color: var(--texto); }
+@media (max-width: 420px) {
+  .veredito dl { grid-template-columns: 1fr; gap: 0; }
+  .veredito dd + dt { margin-top: var(--espaco-2); }
+}
+
+/* Barras: tempo de espera e custo */
+.barras { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; display: grid; gap: var(--espaco-3); }
+.barras li { display: grid; gap: var(--espaco-1); }
+.barras .nome { font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--texto); display: flex; justify-content: space-between; gap: var(--espaco-3); }
+.barras .nome b { color: var(--azul); white-space: nowrap; }
+.barras .trilho { height: 18px; background: var(--areia); border-radius: 4px; overflow: hidden; }
+.barras .barra { display: block; height: 100%; width: max(var(--v), 6px); background: var(--azul); border-radius: 0 4px 4px 0; }
+.barras .barra.verde { background: var(--verde-escuro); }
+.barras .barra.faixa { margin-left: var(--de); width: max(calc(var(--v) - var(--de)), 6px); background: var(--verde-escuro); border-radius: 4px; }
+.barras .barra.vazia { width: 100%; background: repeating-linear-gradient(135deg, var(--areia) 0 8px, var(--creme) 8px 16px); }
+.barras small { font-size: var(--tamanho-1); color: var(--texto-suave); }
+@media (prefers-reduced-motion: no-preference) {
+  .revelar .barras .barra { transform-origin: left; animation: barra-cresce .8s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes barra-cresce { from { transform: scaleX(0); } }
+}
+
+/* Prazo por tipo de rua */
+.prazos { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+.prazos .cartao { padding: var(--espaco-4); }
+.prazos strong { display: block; font-size: var(--tamanho-5); color: var(--verde-escuro); line-height: 1.1; }
+.prazos span { display: block; margin-top: var(--espaco-1); font-size: var(--tamanho-2); }
+.prazos .cartao.urgente { background: var(--azul); color: var(--branco); }
+.prazos .cartao.urgente strong { color: var(--amarelo); }
+
+/* Fases */
+.fases { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; display: grid; gap: var(--espaco-3); }
+.fases li { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-3); align-items: start; background: var(--branco); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); padding: var(--espaco-4); }
+.fases .quando { background: var(--amarelo); color: var(--azul); font-weight: var(--peso-forte); font-size: var(--tamanho-1); padding: 4px 10px; border-radius: var(--forma-selo); white-space: nowrap; }
+.fases strong { display: block; color: var(--azul); }
+
+/* Alavancas de gasto, quem faz o quê, países */
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.grade .cartao { padding: var(--espaco-4) var(--espaco-5); }
+.grade .cartao h3 { margin-top: 0; }
+.grade .cartao p:last-child, .grade .cartao ul:last-child { margin-bottom: 0; }
+.grade .cartao ul { padding-left: 1.1em; margin: var(--espaco-2) 0 0; }
+.grade .cartao li + li { margin-top: var(--espaco-1); }
+.grade .selo { margin-bottom: var(--espaco-3); }
+.grade .fontes { font-size: var(--tamanho-1); margin: var(--espaco-2) 0 0; }
+
+/* Painel aberto (exemplo do que mostrar) */
+.painel { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+@media (min-width: 640px) { .painel { grid-template-columns: repeat(3, 1fr); } }
+.painel div { background: var(--branco); border: 2px dashed var(--azul-claro); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); font-size: var(--tamanho-2); }
+.painel b { display: block; color: var(--azul); }
+.campo-regua { margin-bottom: var(--espaco-4); }
