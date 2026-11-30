@@ -122,6 +122,19 @@ window.PROPOSTAS = [
     },
   },
   {
+    id: "rua-boa",
+    href: "/projetos/rua-boa/",
+    img: "/projetos/img/rua-boa.svg",
+    cor: "coral",
+    tipo: "projeto",
+    fase: 2,
+    titulo: { pt: "Rua boa, gasto menor, conta aberta", en: "Good streets, lower costs, open books" },
+    gancho: {
+      pt: "Câmera no caminhão de lixo acha o buraco antes da reclamação. Prazo por tipo de rua e mapa aberto do conserto.",
+      en: "A camera on the garbage truck finds the pothole before anyone complains. Deadlines by street type and an open repair map.",
+    },
+  },
+  {
     id: "cidade-esponja",
     href: "/projetos/cidade-esponja/",
     img: "/projetos/img/cidade-esponja.svg",

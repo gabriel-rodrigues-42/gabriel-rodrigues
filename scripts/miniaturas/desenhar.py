@@ -302,10 +302,26 @@ def moradia_que_vira_sua():
                telhado + corpo + janelas + varandas + terreo + lojas + chao(70, 432, 560) + arvores + onibus + chave)
 
 
+def rua_boa():
+    """Caminhão de lixo com uma câmera que olha o asfalto, o feixe achando um buraco na rua e um pino de mapa com um visto."""
+    rua = cam("M40,420 L660,420 L660,500 L40,500 Z", "azul-medio") + "".join(ret(70 + k * 120, 456, 70, 8, "amarelo", 4) for k in range(5))
+    buraco = cam("M470,440 q30,-12 62,0 q10,12 -4,20 q-28,10 -56,0 q-12,-10 -2,-20 Z", "azul") + traco("M474,446 q26,-8 52,0", "azul-claro", 4)
+    feixe = cam("M318,322 L462,432 L540,432 L330,318 Z", "amarelo", ' fill-opacity=".45"')
+    cacamba = ret(90, 270, 210, 130, "verde-fundo", 10) + "".join(traco(f"M{120 + k * 40},290 v90", "verde", 8) for k in range(4))
+    cabine = cam("M300,300 h70 q22,0 30,22 l18,48 v30 h-118 Z", "verde-fundo") + cam("M314,312 h50 q12,0 16,12 l12,32 h-78 Z", "azul-claro")
+    camera = ret(304, 300, 34, 22, "azul", 5) + circ(330, 311, 7, "amarelo")
+    rodas = circ(150, 410, 26, "azul") + circ(150, 410, 10, "areia") + circ(340, 410, 26, "azul") + circ(340, 410, 10, "areia")
+    pino = (cam("M540,130 a52,52 0 1 1 104,0 c0,44 -52,96 -52,96 c0,0 -52,-52 -52,-96 Z", "livre-coral")
+            + circ(592, 130, 26, "branco") + traco("M580,131 l9,10 l17,-20", "verde-escuro", 7))
+    linha = traco("M592,232 C590,300 540,360 506,430", "livre-coral", 5, ' stroke-dasharray="4 14"')
+    return svg("Caminhão de lixo com uma câmera que mira o asfalto e acha um buraco; ao lado, um pino de mapa com um visto",
+               rua + buraco + feixe + cacamba + cabine + camera + rodas + linha + pino)
+
+
 DESENHOS = {
     "galera-club": galera_club, "reindustrializacao": reindustrializacao, "desafio-dumont": desafio_dumont,
     "cartorio-digital": cartorio_digital, "qual-caminho": qual_caminho, "leis-com-mentalidade-de-software": leis_software,
-    "canal-do-youtube": canal_do_youtube, "brasil-responde": brasil_responde, "pena-do-tamanho-do-dano": pena_do_tamanho_do_dano, "regulacao-da-cannabis": regulacao_da_cannabis, "cidade-esponja": cidade_esponja, "moradia-que-vira-sua": moradia_que_vira_sua, "ideia": ideia, "capa": capa,
+    "canal-do-youtube": canal_do_youtube, "brasil-responde": brasil_responde, "pena-do-tamanho-do-dano": pena_do_tamanho_do_dano, "regulacao-da-cannabis": regulacao_da_cannabis, "cidade-esponja": cidade_esponja, "moradia-que-vira-sua": moradia_que_vira_sua, "rua-boa": rua_boa, "ideia": ideia, "capa": capa,
 }
 
 if __name__ == "__main__":
