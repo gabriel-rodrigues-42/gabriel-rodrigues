@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabriel Rodrigues · Software engineering in Brazil's government</title>
-<meta name="description" content="Gabriel Rodrigues is a software developer in Goiânia, Brazil. He studies in public how to fix Brazil's systems, with proposals, data and sources.">
+<title>Gabriel Rodrigues · Proposals for Brazil, open to your review</title>
+<meta name="description" content="Gabriel Rodrigues, a software developer in Goiânia, Brazil, studies ideas and proposals to improve Brazil with the mindset of software engineering.">
 <link rel="canonical" href="https://gabriel-rodrigues.com/en/">
 <link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/">
 <link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/">
@@ -20,15 +20,15 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Gabriel Rodrigues">
 <meta property="og:url" content="https://gabriel-rodrigues.com/en/">
-<meta property="og:title" content="Gabriel Rodrigues · Software engineering in Brazil's government">
-<meta property="og:description" content="Gabriel Rodrigues: a software developer in Goiânia, Brazil, who studies politics to bring software engineering into government.">
+<meta property="og:title" content="Gabriel Rodrigues · Proposals for Brazil, open to your review">
+<meta property="og:description" content="Ideas and proposals to improve Brazil, studied with the mindset of software engineering: data, sources and a review open to anyone who wants to help.">
 <meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gabriel Rodrigues, software engineering at the service of Brazil">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gabriel Rodrigues · Software engineering in Brazil's government">
-<meta name="twitter:description" content="Gabriel Rodrigues: a software developer in Goiânia, Brazil, who studies politics to bring software engineering into government.">
+<meta name="twitter:title" content="Gabriel Rodrigues · Proposals for Brazil, open to your review">
+<meta name="twitter:description" content="Ideas and proposals to improve Brazil, studied with the mindset of software engineering: data, sources and a review open to anyone who wants to help.">
 <meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
 <script type="application/ld+json">
 {
@@ -41,7 +41,7 @@
    "url": "https://gabriel-rodrigues.com/",
    "image": "https://gabriel-rodrigues.com/design-system/img/gabriel-foto.jpg",
    "jobTitle": "Software developer",
-   "description": "Software developer in Goiânia, Brazil, who studies politics to bring software engineering into government.",
+   "description": "Software developer in Goiânia, Brazil, who studies ideas and proposals to improve Brazil with the mindset of software engineering.",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Goiânia",
@@ -73,6 +73,9 @@
 <link rel="stylesheet" href="/design-system/galeria.css">
 <script src="/projetos/propostas.js"></script>
 <script src="/design-system/galeria.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<link rel="stylesheet" href="/design-system/revisao.css">
+<script src="/design-system/contribuir.js"></script>
 <link rel="stylesheet" href="/design-system/cidade.css">
 <link rel="stylesheet" href="/design-system/ficha.css">
 <script src="/design-system/ficha.js" defer></script>
@@ -101,7 +104,9 @@
 
   /* Propostas */
   #publicacoes { margin-top: var(--espaco-7); }
-  #publicacoes .lead { margin-bottom: var(--espaco-5); }
+  #publicacoes .lead { margin-bottom: var(--espaco-3); }
+  /* O convite a contribuir já fica dentro do <main>, que tem margem própria. */
+  #publicacoes gr-contribuir .contribuir { padding: 0; margin-bottom: 0; }
 
   /* galera.club */
   .galera { margin-top: var(--espaco-7); display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); flex-wrap: wrap; background: var(--amarelo-claro); }
@@ -199,9 +204,9 @@
     <div>
       <span class="selo">Goiânia · Goiás · Brazil</span>
       <h1 id="titulo-sobre">Hi, I'm <span class="destaque">Gabriel</span>.</h1>
-      <p class="objetivo">I want to run for federal representative for Goiás in 2030.<span>If enough people support me, I'll first run for Goiânia's City Council, in 2028. <a class="link-seta" href="#apoiar">Tell me if you believe in it →</a></span></p>
+      <p class="objetivo">I write proposals in public, and I want your help to make each one better.<span>I want to run for federal representative for Goiás in 2030. Until then, every proposal is open to anyone who wants to correct, criticize or suggest. <a class="link-seta" href="/en/projetos/" data-estrela>See how to help →</a></span></p>
       <p class="lead frases">I'm a software developer. I worked in Europe for eight years and came back to Goiás, Brazil, in 2026.</p>
-      <p class="lead">Today I study politics to fix the systems that get in people's way, the way software gets fixed. <a class="sem-quebra link-seta" href="/en/sobre/">Read my story →</a></p>
+      <p class="lead">Today I study politics to fix the systems that get in people's way, the way software gets fixed. <a class="sem-quebra link-seta" href="/en/sobre/" data-estrela>Read my story →</a></p>
     </div>
   </section>
 
@@ -209,14 +214,20 @@
   <ul class="jeito" aria-label="How I work">
     <li><strong>Measure</strong>Know the problem in numbers before changing anything.</li>
     <li><strong>Test</strong>Start small, see if it works, fix it.</li>
-    <li><strong>Open up</strong>Everything in public, with sources and open to criticism.</li>
+    <li><strong>Review</strong>Everything in public, with sources. Anyone can point out a mistake.</li>
   </ul>
 
   <section id="publicacoes" aria-labelledby="titulo-publicacoes">
-    <h2 id="titulo-publicacoes">Proposals in <span class="destaque">progress</span></h2>
-    <p class="lead frases">Ideas I'm studying in public. Each one shows which stage it is at, the numbers with sources and the toughest criticism, with my answer.</p>
+    <h2 id="titulo-publicacoes">Help improve the <span class="destaque">proposals</span></h2>
+    <p class="lead frases">Each one shows which stage it is at, the numbers with sources and the toughest criticism, with my answer.</p>
+    <ol class="revisao revelar" aria-label="How to help improve a proposal">
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg></span><span><strong>You read</strong> the proposal and its sources.</span></li>
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4.5l4.5 4.5L8.5 19H4v-4.5z"/></svg></span><span><strong>You point out</strong> <mark>a mistake or better data</mark> at the end of the page.</span></li>
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>I answer</strong> and the proposal improves.</span></li>
+    </ol>
     <!-- A lista vem de /projetos/propostas.js; as ideias novas de ideias-en.js entram sozinhas no fim. -->
     <gr-propostas></gr-propostas>
+    <gr-contribuir tipo="nova"></gr-contribuir>
   </section>
 
   <a class="cartao galera" href="https://galera.club/gabriel">
@@ -253,7 +264,7 @@
         </label>
         <button class="botao" type="submit">I want you to try</button>
         <p class="resposta" id="resposta" role="status" aria-live="polite"></p>
-        <p class="nota">I'll share how the preparation is going and ask your opinion on the ideas.</p>
+        <p class="nota">I'll send you each new proposal to review and share how the preparation is going.</p>
         <p class="nota frases">I don't ask for CPF (Brazilian tax ID), voter ID or phone number. This is not a request for votes or a petition. Your data is not sold or shared.</p>
       </form>
       <dialog class="ficha" id="ficha" aria-labelledby="ficha-rotulo" data-leitura="pular" data-texto="I told Gabriel he should try. gabriel-rodrigues.com" data-arquivo="support-gabriel-rodrigues.png">

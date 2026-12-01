@@ -15,10 +15,10 @@ MARCA = " · Gabriel Rodrigues"
 
 # caminho: (título completo, descrição)
 PAGINAS = {
-    "/": ("Gabriel Rodrigues · Goiânia (GO): engenharia de software no governo",
-          "Gabriel Rodrigues é desenvolvedor de software em Goiânia (GO). Estuda em público como consertar os sistemas do Brasil, com propostas, dados e fontes."),
-    "/en/": ("Gabriel Rodrigues · Software engineering in Brazil's government",
-             "Gabriel Rodrigues is a software developer in Goiânia, Brazil. He studies in public how to fix Brazil's systems, with proposals, data and sources."),
+    "/": ("Gabriel Rodrigues · Propostas para o Brasil, abertas à sua revisão",
+          "Gabriel Rodrigues, desenvolvedor de software em Goiânia (GO), estuda propostas para melhorar o Brasil com o jeito de trabalhar da engenharia de software."),
+    "/en/": ("Gabriel Rodrigues · Proposals for Brazil, open to your review",
+             "Gabriel Rodrigues, a software developer in Goiânia, Brazil, studies ideas and proposals to improve Brazil with the mindset of software engineering."),
     "/sobre/": ("Quem é Gabriel Rodrigues: de Inhumas para o mundo e de volta",
                 "Nasceu em Inhumas, trabalhou anos na Europa com software, voltou para Goiás e mora em Goiânia. Quer levar a engenharia de software para a política."),
     "/en/sobre/": ("Who is Gabriel Rodrigues: from Inhumas to the world and back",

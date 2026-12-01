@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Propostas para Goiás e para o Brasil · Gabriel Rodrigues</title>
-<meta name="description" content="Propostas que o Gabriel Rodrigues está desenvolvendo em público para melhorar os sistemas do Brasil, cada uma com a fase em que está, dados e fontes.">
+<meta name="description" content="Propostas para melhorar os sistemas do Brasil, escritas em público por Gabriel Rodrigues, com dados e fontes. Achou um erro? Ajude a revisar.">
 <link rel="canonical" href="https://gabriel-rodrigues.com/projetos/">
 <link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/">
 <link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/">
@@ -21,14 +21,14 @@
 <meta property="og:site_name" content="Gabriel Rodrigues">
 <meta property="og:url" content="https://gabriel-rodrigues.com/projetos/">
 <meta property="og:title" content="Propostas para Goiás e para o Brasil · Gabriel Rodrigues">
-<meta property="og:description" content="Propostas que o Gabriel Rodrigues está desenvolvendo em público para melhorar os sistemas do Brasil, cada uma com a fase em que está, dados e fontes.">
+<meta property="og:description" content="Propostas para melhorar os sistemas do Brasil, escritas em público por Gabriel Rodrigues, com dados e fontes. Achou um erro? Ajude a revisar.">
 <meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gabriel Rodrigues, engenharia de software a serviço do Brasil">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Propostas para Goiás e para o Brasil · Gabriel Rodrigues">
-<meta name="twitter:description" content="Propostas que o Gabriel Rodrigues está desenvolvendo em público para melhorar os sistemas do Brasil, cada uma com a fase em que está, dados e fontes.">
+<meta name="twitter:description" content="Propostas para melhorar os sistemas do Brasil, escritas em público por Gabriel Rodrigues, com dados e fontes. Achou um erro? Ajude a revisar.">
 <meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
 <link rel="stylesheet" href="/design-system/tokens.css">
 <link rel="stylesheet" href="/design-system/componentes.css">
@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/design-system/contribuir.css">
 <script src="/design-system/contribuir.js"></script>
 <link rel="stylesheet" href="/design-system/galeria.css">
+<link rel="stylesheet" href="/design-system/revisao.css">
 <script src="/projetos/propostas.js"></script>
 <script src="/design-system/galeria.js"></script>
 <style>
@@ -75,8 +76,13 @@
   <div class="capa">
     <img src="/projetos/img/capa.svg" alt="Ilustração do Congresso Nacional sob o sol, ao lado de uma fábrica, uma árvore e um carro" width="700" height="560" fetchpriority="high">
     <div>
-      <h1>Propostas em <span class="destaque">construção</span></h1>
-      <p class="lead frases">Cada proposta explica um sistema que todo mundo usa, mostra onde ele trava e propõe uma melhoria, com dados e fontes. Estou desenvolvendo todas em público: o medidor mostra em que fase cada uma está.</p>
+      <h1>Propostas <span class="destaque">abertas</span></h1>
+      <p class="lead frases">Cada proposta explica um sistema que todo mundo usa, mostra onde ele trava e propõe uma melhoria, com dados e fontes.</p>
+      <ol class="revisao revelar" aria-label="Como ajudar a melhorar uma proposta">
+        <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg></span><span><strong>Você lê</strong> a proposta e as fontes.</span></li>
+        <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4.5l4.5 4.5L8.5 19H4v-4.5z"/></svg></span><span><strong>Você aponta</strong> <mark>um erro ou um dado melhor</mark> no fim da página.</span></li>
+        <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Eu respondo</strong> e a proposta melhora.</span></li>
+      </ol>
       <div class="fases-linha"><ol class="fases" aria-label="As quatro fases de uma proposta"><li>Ideia</li><li>Estudo</li><li>Proposta</li><li>No ar</li></ol><div id="ordem-propostas"></div></div>
     </div>
   </div>

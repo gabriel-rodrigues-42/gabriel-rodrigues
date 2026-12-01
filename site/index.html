@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabriel Rodrigues · Goiânia (GO): engenharia de software no governo</title>
-<meta name="description" content="Gabriel Rodrigues é desenvolvedor de software em Goiânia (GO). Estuda em público como consertar os sistemas do Brasil, com propostas, dados e fontes.">
+<title>Gabriel Rodrigues · Propostas para o Brasil, abertas à sua revisão</title>
+<meta name="description" content="Gabriel Rodrigues, desenvolvedor de software em Goiânia (GO), estuda propostas para melhorar o Brasil com o jeito de trabalhar da engenharia de software.">
 <link rel="canonical" href="https://gabriel-rodrigues.com/">
 <link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/">
 <link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/">
@@ -20,15 +20,15 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Gabriel Rodrigues">
 <meta property="og:url" content="https://gabriel-rodrigues.com/">
-<meta property="og:title" content="Gabriel Rodrigues · Goiânia (GO): engenharia de software no governo">
-<meta property="og:description" content="Gabriel Rodrigues: desenvolvedor de software em Goiânia (GO) que estuda política para levar a engenharia de software para o governo.">
+<meta property="og:title" content="Gabriel Rodrigues · Propostas para o Brasil, abertas à sua revisão">
+<meta property="og:description" content="Ideias e propostas para melhorar o Brasil, estudadas com o jeito de trabalhar da engenharia de software: dados, fontes e revisão aberta a quem quiser ajudar.">
 <meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gabriel Rodrigues, engenharia de software a serviço do Brasil">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gabriel Rodrigues · Goiânia (GO): engenharia de software no governo">
-<meta name="twitter:description" content="Gabriel Rodrigues: desenvolvedor de software em Goiânia (GO) que estuda política para levar a engenharia de software para o governo.">
+<meta name="twitter:title" content="Gabriel Rodrigues · Propostas para o Brasil, abertas à sua revisão">
+<meta name="twitter:description" content="Ideias e propostas para melhorar o Brasil, estudadas com o jeito de trabalhar da engenharia de software: dados, fontes e revisão aberta a quem quiser ajudar.">
 <meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
 <script type="application/ld+json">
 {
@@ -41,7 +41,7 @@
    "url": "https://gabriel-rodrigues.com/",
    "image": "https://gabriel-rodrigues.com/design-system/img/gabriel-foto.jpg",
    "jobTitle": "Desenvolvedor de software",
-   "description": "Desenvolvedor de software em Goiânia (GO) que estuda política para levar a engenharia de software para o governo.",
+   "description": "Desenvolvedor de software em Goiânia (GO) que estuda ideias e propostas para melhorar o Brasil com o jeito de trabalhar da engenharia de software.",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Goiânia",
@@ -73,6 +73,9 @@
 <link rel="stylesheet" href="/design-system/galeria.css">
 <script src="/projetos/propostas.js"></script>
 <script src="/design-system/galeria.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<link rel="stylesheet" href="/design-system/revisao.css">
+<script src="/design-system/contribuir.js"></script>
 <link rel="stylesheet" href="/design-system/cidade.css">
 <link rel="stylesheet" href="/design-system/ficha.css">
 <script src="/design-system/ficha.js" defer></script>
@@ -101,7 +104,9 @@
 
   /* Propostas */
   #publicacoes { margin-top: var(--espaco-7); }
-  #publicacoes .lead { margin-bottom: var(--espaco-5); }
+  #publicacoes .lead { margin-bottom: var(--espaco-3); }
+  /* O convite a contribuir já fica dentro do <main>, que tem margem própria. */
+  #publicacoes gr-contribuir .contribuir { padding: 0; margin-bottom: 0; }
 
   /* galera.club */
   .galera { margin-top: var(--espaco-7); display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); flex-wrap: wrap; background: var(--amarelo-claro); }
@@ -199,9 +204,9 @@
     <div>
       <span class="selo">Goiânia · Goiás · Brasil</span>
       <h1 id="titulo-sobre">Oi, eu sou o <span class="destaque">Gabriel</span>.</h1>
-      <p class="objetivo">Quero disputar uma vaga de deputado federal por Goiás em 2030.<span>Se muita gente apoiar, tento antes a Câmara de Goiânia, em 2028. <a class="link-seta" href="#apoiar">Diga se você acredita →</a></span></p>
+      <p class="objetivo">Escrevo propostas em público e quero sua ajuda para melhorar cada uma.<span>Quero disputar uma vaga de deputado federal por Goiás em 2030. Até lá, toda proposta fica aberta para quem quiser corrigir, criticar ou sugerir. <a class="link-seta" href="/projetos/" data-estrela>Veja como ajudar →</a></span></p>
       <p class="lead frases">Sou desenvolvedor de software. Trabalhei oito anos na Europa e voltei para Goiás em 2026.</p>
-      <p class="lead">Hoje estudo política para consertar os sistemas que travam a vida das pessoas, do jeito que se conserta software. <a class="sem-quebra link-seta" href="/sobre/">Conheça minha história →</a></p>
+      <p class="lead">Hoje estudo política para consertar os sistemas que travam a vida das pessoas, do jeito que se conserta software. <a class="sem-quebra link-seta" href="/sobre/" data-estrela>Conheça minha história →</a></p>
     </div>
   </section>
 
@@ -209,14 +214,20 @@
   <ul class="jeito" aria-label="Como eu trabalho">
     <li><strong>Medir</strong>Saber o problema em números antes de mudar.</li>
     <li><strong>Testar</strong>Começar pequeno, ver se funciona, corrigir.</li>
-    <li><strong>Abrir</strong>Tudo em público, com fonte e com crítica.</li>
+    <li><strong>Revisar</strong>Tudo em público, com fonte. Qualquer pessoa pode apontar um erro.</li>
   </ul>
 
   <section id="publicacoes" aria-labelledby="titulo-publicacoes">
-    <h2 id="titulo-publicacoes">Propostas em <span class="destaque">construção</span></h2>
-    <p class="lead frases">Ideias que estou estudando em público. Cada uma mostra em que fase está, os números com fonte e as críticas mais duras, com a minha resposta.</p>
+    <h2 id="titulo-publicacoes">Ajude a melhorar as <span class="destaque">propostas</span></h2>
+    <p class="lead frases">Cada uma mostra em que fase está, os números com fonte e as críticas mais duras, com a minha resposta.</p>
+    <ol class="revisao revelar" aria-label="Como ajudar a melhorar uma proposta">
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg></span><span><strong>Você lê</strong> a proposta e as fontes.</span></li>
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4.5l4.5 4.5L8.5 19H4v-4.5z"/></svg></span><span><strong>Você aponta</strong> <mark>um erro ou um dado melhor</mark> no fim da página.</span></li>
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Eu respondo</strong> e a proposta melhora.</span></li>
+    </ol>
     <!-- A lista vem de /projetos/propostas.js; as ideias novas de ideias.js entram sozinhas no fim. -->
     <gr-propostas></gr-propostas>
+    <gr-contribuir tipo="nova"></gr-contribuir>
   </section>
 
   <a class="cartao galera" href="https://galera.club/gabriel">
@@ -252,7 +263,7 @@
         </label>
         <button class="botao" type="submit">Quero que você tente</button>
         <p class="resposta" id="resposta" role="status" aria-live="polite"></p>
-        <p class="nota">Eu conto como vai a preparação e peço sua opinião sobre as ideias.</p>
+        <p class="nota">Mando cada proposta nova para você revisar e conto como vai a preparação.</p>
         <p class="nota frases">Não peço CPF, título de eleitor nem telefone. Não é pedido de voto nem lista de assinaturas. Seus dados não são vendidos nem compartilhados.</p>
       </form>
       <dialog class="ficha" id="ficha" aria-labelledby="ficha-rotulo" data-leitura="pular" data-texto="Eu disse que o Gabriel deve tentar. gabriel-rodrigues.com" data-arquivo="apoio-gabriel-rodrigues.png">

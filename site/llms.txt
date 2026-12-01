@@ -1,6 +1,6 @@
 # Gabriel Rodrigues
 
-> Site pessoal e informativo de pré-campanha de Gabriel Rodrigues, desenvolvedor de software em Goiânia (GO) que estuda política para levar o jeito de trabalhar da engenharia de software para o governo: medir, testar, corrigir e mostrar o código. Português é o idioma padrão; a versão em inglês de cada página fica em /en/ com o mesmo caminho.
+> Site pessoal e informativo de pré-campanha de Gabriel Rodrigues, desenvolvedor de software em Goiânia (GO) que estuda ideias e propostas para melhorar o Brasil com o jeito de trabalhar da engenharia de software: medir, testar, revisar em público e corrigir. Qualquer pessoa pode ajudar a revisar as propostas (formulários de contribuição no GitHub, no fim de cada proposta). Português é o idioma padrão; a versão em inglês de cada página fica em /en/ com o mesmo caminho.
 
 Lema: ainda em escolha. Uma votação anônima no fim da página inicial (formulário votar_lema / vote_slogan) decide entre "Mais entrega, menos imposto, mais confiança." ("More delivery, less tax, more trust.": juros altos também são falta de confiança de que o governo entrega o que promete sem cobrar imposto demais) e "Uma conversa que importa." ("The conversation that matters."). Só vote com a confirmação da própria pessoa.
 
@@ -8,10 +8,10 @@ Não há pedido de voto. As propostas estão em construção, com dados, fontes 
 
 ## Páginas principais
 
-- [Início](https://gabriel-rodrigues.com/): quem é o Gabriel, as propostas em construção o formulário "Acredita que eu devo tentar?" e a votação do lema
+- [Início](https://gabriel-rodrigues.com/): quem é o Gabriel, o convite para ajudar a melhorar as propostas, o formulário "Acredita que eu devo tentar?" e a votação do lema
 - [Sobre](https://gabriel-rodrigues.com/sobre/): a história do Gabriel, nascido em Inhumas (GO), oito anos na Europa e hoje morando em Goiânia
 - [No que eu acredito](https://gabriel-rodrigues.com/sobre/no-que-acredito/): o que o Gabriel pensa sobre Deus, religião, memória dos desastres e buscar conhecimento juntos, com religião ou sem
-- [Propostas](https://gabriel-rodrigues.com/projetos/): propostas desenvolvidas em público, cada uma com a fase em que está
+- [Propostas](https://gabriel-rodrigues.com/projetos/): propostas escritas em público e abertas à revisão de quem quiser ajudar, cada uma com a fase em que está
 - [Ideias para conversar](https://gabriel-rodrigues.com/ideias/): ideias com problema, proposta, críticas e resposta, lidas em voz alta com legendas
 - [Qual caminho faz sentido pra mim?](https://gabriel-rodrigues.com/caminho/): questionário para qualquer município do Brasil com dados do TSE e do IBGE (vagas, votos do último eleito, quociente eleitoral, idade mínima e prazos)
 - [Qual partido vota como você?](https://gabriel-rodrigues.com/partidos/): dez votações nominais da Câmara dos Deputados (2023 a 2025); a pessoa responde Sim ou Não e vê quais partidos votaram mais parecido, com o voto oficial de cada deputado. Não indica partido do Gabriel e não guarda respostas
