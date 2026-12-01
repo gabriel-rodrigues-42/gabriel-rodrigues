@@ -22,3 +22,19 @@ CREATE TABLE IF NOT EXISTS apoios_numero (
   id     INTEGER PRIMARY KEY CHECK (id = 1),
   ultimo INTEGER NOT NULL
 );
+
+-- Freio contra robô: quantos envios cada rede mandou hoje.
+-- A chave é um hash (SHA-256) do IP com o sal do dia. O IP nunca é gravado.
+-- As linhas de dias anteriores são apagadas no primeiro envio do dia seguinte.
+CREATE TABLE IF NOT EXISTS apoios_limite (
+  chave  TEXT PRIMARY KEY,
+  dia    TEXT NOT NULL,              -- AAAA-MM-DD (UTC)
+  usados INTEGER NOT NULL
+);
+
+-- Um sal aleatório por dia. Quando o dia acaba, o sal é apagado e o hash não
+-- pode mais ser ligado a um IP, nem por quem tem acesso ao banco.
+CREATE TABLE IF NOT EXISTS apoios_sal (
+  dia TEXT PRIMARY KEY,
+  sal TEXT NOT NULL
+);

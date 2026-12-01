@@ -3,11 +3,37 @@
 // com o nome DB (Pages > Settings > Bindings). A tabela de db/apoios.sql é criada aqui mesmo
 // se ainda não existir, então não precisa rodar o SQL à mão. Mudou a tabela? Mude os dois.
 // Guarda só o necessário (LGPD, art. 6º, III): email, nome, cidade, UF e quando a pessoa consentiu.
-// Não guarda CPF, telefone nem IP.
+// Não guarda CPF, telefone nem IP junto com o cadastro.
+// Para frear robô, conta quantos envios cada rede manda por dia pela chave SHA-256(sal do dia + IP),
+// como em lema.js e propostas.js: o IP não é gravado e o sal é apagado no dia seguinte.
 
-const VERSAO_PRIVACIDADE = "2026-11-28";
+const VERSAO_PRIVACIDADE = "2026-12-01";
+const LIMITE_POR_REDE = 20;
 const UFS = new Set("AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO EX".split(" "));
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function origemValida(request) {
+  const esperada = new URL(request.url).origin;
+  const origem = request.headers.get("Origin");
+  if (origem) {
+    try { return new URL(origem).origin === esperada; } catch { return false; }
+  }
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try { return new URL(referer).origin === esperada; } catch { return false; }
+  }
+  return true;
+}
+
+async function hash(texto) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function salNovo() {
+  const b = crypto.getRandomValues(new Uint8Array(32));
+  return [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
 
 function responder(request, status, corpo, idioma) {
   const tipo = request.headers.get("Content-Type") || "";
@@ -37,9 +63,24 @@ const CRIAR_NUMERO = `CREATE TABLE IF NOT EXISTS apoios_numero (
   ultimo INTEGER NOT NULL
 )`;
 
+const CRIAR_LIMITE = `CREATE TABLE IF NOT EXISTS apoios_limite (
+  chave TEXT PRIMARY KEY,
+  dia TEXT NOT NULL,
+  usados INTEGER NOT NULL
+)`;
+
+const CRIAR_SAL = `CREATE TABLE IF NOT EXISTS apoios_sal (
+  dia TEXT PRIMARY KEY,
+  sal TEXT NOT NULL
+)`;
+
 const limpar = (v, max) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
 export async function onRequestPost({ request, env }) {
+  if (!origemValida(request)) {
+    return responder(request, 403, { ok: false, erro: "Envio fora do site." });
+  }
+
   let dados;
   try {
     const tipo = request.headers.get("Content-Type") || "";
@@ -68,10 +109,35 @@ export async function onRequestPost({ request, env }) {
 
   if (!env.DB) return responder(request, 503, { ok: false, erro: "O formulário ainda está sendo ligado." });
 
+  const db = env.DB;
+  const dia = new Date().toISOString().slice(0, 10);
   let posicao = null;
   try {
-    // Tudo numa transação só (o batch do D1): cria as tabelas se faltarem, grava o apoio e
-    // pega o número do cartão.
+    await db.batch([
+      db.prepare(CRIAR_TABELA),
+      db.prepare(CRIAR_NUMERO),
+      db.prepare(CRIAR_LIMITE),
+      db.prepare(CRIAR_SAL),
+      // Limpeza do dia anterior: sem o sal antigo, as chaves antigas não dizem mais nada.
+      db.prepare("DELETE FROM apoios_sal WHERE dia <> ?1").bind(dia),
+      db.prepare("DELETE FROM apoios_limite WHERE dia <> ?1").bind(dia),
+      db.prepare("INSERT OR IGNORE INTO apoios_sal (dia, sal) VALUES (?1, ?2)").bind(dia, salNovo()),
+    ]);
+    const { sal } = await db.prepare("SELECT sal FROM apoios_sal WHERE dia = ?1").bind(dia).first();
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    const chave = await hash(sal + "|" + ip);
+    const linha = await db
+      .prepare(
+        `INSERT INTO apoios_limite (chave, dia, usados) VALUES (?1, ?2, 1)
+         ON CONFLICT(chave) DO UPDATE SET usados = usados + 1 RETURNING usados`
+      )
+      .bind(chave, dia)
+      .first();
+    if ((linha?.usados ?? 0) > LIMITE_POR_REDE) {
+      return responder(request, 429, { ok: false, erro: "Recebi envios demais desta rede hoje. Tente amanhã." }, idioma);
+    }
+
+    // Tudo numa transação só (o batch do D1): grava o apoio e pega o número do cartão.
     //
     // Duas contas diferentes, de propósito:
     //
@@ -89,19 +155,17 @@ export async function onRequestPost({ request, env }) {
     //    cidade, UF e o consentimento, e mantém o lugar original da pessoa na ordem (rowid).
     //    O contador público (/api/apoios, "Mais de 1.000 pessoas") e qualquer número que o
     //    Gabriel divulgue vêm de SELECT COUNT(*) FROM apoios, nunca de apoios_numero.
-    const resultados = await env.DB.batch([
-      env.DB.prepare(CRIAR_TABELA),
-      env.DB.prepare(CRIAR_NUMERO),
+    const resultados = await db.batch([
       // Na primeira vez, o contador começa do total de hoje, para não repetir números já mostrados.
-      env.DB.prepare("INSERT OR IGNORE INTO apoios_numero (id, ultimo) SELECT 1, COUNT(*) FROM apoios"),
-      env.DB.prepare(
+      db.prepare("INSERT OR IGNORE INTO apoios_numero (id, ultimo) SELECT 1, COUNT(*) FROM apoios"),
+      db.prepare(
         `INSERT INTO apoios (email, nome, cidade, uf, consentido_em, versao_privacidade)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6)
          ON CONFLICT(email) DO UPDATE SET
            nome = excluded.nome, cidade = excluded.cidade, uf = excluded.uf,
            consentido_em = excluded.consentido_em, versao_privacidade = excluded.versao_privacidade`
       ).bind(email, nome || null, cidade || null, uf || null, new Date().toISOString(), VERSAO_PRIVACIDADE),
-      env.DB.prepare("UPDATE apoios_numero SET ultimo = ultimo + 1 WHERE id = 1 RETURNING ultimo"),
+      db.prepare("UPDATE apoios_numero SET ultimo = ultimo + 1 WHERE id = 1 RETURNING ultimo"),
     ]);
     posicao = resultados.at(-1)?.results?.[0]?.ultimo ?? null;
   } catch (erro) {
