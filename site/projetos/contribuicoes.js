@@ -11,8 +11,9 @@
 // - status: "aplicada" (a página mudou), "estudo" (estou estudando) ou "respondida" (não entrou, e o
 //   motivo fica em resposta).
 // - autor: nome (só o primeiro nome, como a pessoa se apresenta), o @ público e o link do perfil.
-//   credito: true só depois que a pessoa disser sim, por escrito, ao crédito com o @ (LGPD: o @ é dado
-//   pessoal). Sem esse sim, a página mostra só o primeiro nome, sem @ e sem link ("Elida, no Threads").
+//   credito: true quando a pessoa concordou com o crédito: disse sim, ou curtiu a resposta pública em que
+//   o Gabriel avisou que daria o crédito a ela (LGPD: o @ é dado pessoal). Sem isso, a página mostra só o
+//   primeiro nome, sem @ e sem link ("Elida, no Threads"). Quem pedir para sair volta a false na hora.
 //   Sem nome, mostra "uma pessoa".
 // - origem: onde a sugestão foi feita ("Threads", "GitHub", "e-mail"). link: a crítica original, se pública
 //   e com crédito; sem crédito, o link não aparece (ele mostraria o @).
@@ -30,7 +31,7 @@ window.CONTRIBUICOES = [
     status: "aplicada",
     aplicada: "2026-12-01",
     autor: { nome: "Elida", arroba: "@elidalauris", perfil: "https://www.threads.com/@elidalauris" },
-    credito: false,
+    credito: true,
     origem: "Threads",
     link: "https://www.threads.com/@elidalauris/post/DgabWLNmtHV",
     secao: "#renda-informal",
@@ -50,7 +51,7 @@ window.CONTRIBUICOES = [
     status: "aplicada",
     aplicada: "2026-12-01",
     autor: { nome: "Daniel", arroba: "@danielbetcherdomingues", perfil: "https://www.threads.com/@danielbetcherdomingues" },
-    credito: false,
+    credito: true,
     origem: "Threads",
     link: "https://www.threads.com/@danielbetcherdomingues/post/DgVlK4AnwoZ",
     secao: "#faixas",

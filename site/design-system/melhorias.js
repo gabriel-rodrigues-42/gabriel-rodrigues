@@ -39,7 +39,7 @@
     resumo: (n, d) => `${n} ${n === 1 ? "suggestion" : "suggestions"} from readers · latest on ${d}`,
     marca: "Reader suggestion",
     marcaDe: (nome, origem) => `Suggested by ${nome} on ${origem}`,
-    nota: "The username and profile link only appear with the person's permission. Until then, just the first name.",
+    nota: "Usernames only appear with the person's agreement. Want your name removed? Just tell me on the original thread or on GitHub.",
   } : {
     selo: "Proposta viva",
     titulo: "Quem ajudou a melhorar",
@@ -57,7 +57,7 @@
     resumo: (n, d) => `${n} ${n === 1 ? "sugestão" : "sugestões"} do público · a última em ${d}`,
     marca: "Sugestão do público",
     marcaDe: (nome, origem) => `Sugerido por ${nome}, no ${origem}`,
-    nota: "O @ e o link do perfil só aparecem com a permissão da pessoa. Até lá, fica só o primeiro nome.",
+    nota: "O @ só aparece com a concordância da pessoa. Quer tirar seu nome? É só me avisar na conversa original ou no GitHub.",
   };
 
   function el(tag, classe, texto) {
