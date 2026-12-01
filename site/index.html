@@ -75,7 +75,7 @@
 <script src="/design-system/galeria.js"></script>
 <link rel="stylesheet" href="/design-system/contribuir.css">
 <link rel="stylesheet" href="/design-system/revisao.css">
-<script src="/design-system/contribuir.js"></script>
+<script src="/design-system/contribuir.js" defer></script>
 <link rel="stylesheet" href="/design-system/cidade.css">
 <link rel="stylesheet" href="/design-system/ficha.css">
 <script src="/design-system/ficha.js" defer></script>
@@ -105,8 +105,6 @@
   /* Propostas */
   #publicacoes { margin-top: var(--espaco-7); }
   #publicacoes .lead { margin-bottom: var(--espaco-3); }
-  /* O convite a contribuir já fica dentro do <main>, que tem margem própria. */
-  #publicacoes gr-contribuir .contribuir { padding: 0; margin-bottom: 0; }
 
   /* galera.club */
   .galera { margin-top: var(--espaco-7); display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); flex-wrap: wrap; background: var(--amarelo-claro); }
@@ -227,7 +225,7 @@
     </ol>
     <!-- A lista vem de /projetos/propostas.js; as ideias novas de ideias.js entram sozinhas no fim. -->
     <gr-propostas></gr-propostas>
-    <gr-contribuir tipo="nova"></gr-contribuir>
+    <gr-contribuir tipo="nova" embutido></gr-contribuir>
   </section>
 
   <a class="cartao galera" href="https://galera.club/gabriel">

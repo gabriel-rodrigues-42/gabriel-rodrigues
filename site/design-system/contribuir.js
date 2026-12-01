@@ -7,6 +7,7 @@
 // e no corpo, antes de <gr-rodape>:
 //   <gr-contribuir></gr-contribuir>              numa página de proposta: "melhorar esta" + "mandar nova"
 //   <gr-contribuir tipo="nova"></gr-contribuir>  numa listagem: só "mandar nova"
+//   embutido: dentro de uma seção do <main> (como na página inicial), sem margem lateral própria
 // O nome da proposta vem do atributo titulo ou do <title> (o trecho antes de " · "); o link, do <link rel="canonical">.
 // Os formulários ficam em .github/ISSUE_TEMPLATE/ e as regras em CONTRIBUTING.md. Textos pelo lang da página.
 
