@@ -14,13 +14,13 @@
   const semIdioma = location.pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 
   const T = EN ? {
-    missao: "Software developer in Goiânia, Brazil. I study politics to bring the way software engineering works into government: measure, test, fix and show the code.",
+    missao: "Software developer in Goiânia, Brazil. I study ideas and proposals to improve Brazil with the mindset of software engineering: measure, test, review in public and fix.",
     menu: ["Proposals", "Path", "About"],
     menuRotulo: "Main menu",
     apoiar: "Support",
     marca: "Gabriel Rodrigues, home page",
     rodape: ["Do you think I should try?", "Open source on GitHub", "Privacy", "Cookies", "Design system"],
-    aviso: "Personal, informational pre-campaign website. No request for votes. Ideas under construction, open to criticism.",
+    aviso: "Personal, informational pre-campaign website. No request for votes. Proposals under construction, open to your review.",
     cookiesRotulo: "Analytics cookies",
     cookies: "May I count visits with Google Analytics? No ads.",
     cookiesCurto: "May I count visits?",
@@ -35,13 +35,13 @@
     buscarRotulo: "Search the site",
     menuAtalhos: "Shortcuts",
   } : {
-    missao: "Desenvolvedor de software em Goiânia (GO). Estudo política para levar o jeito de trabalhar da engenharia de software para o governo: medir, testar, corrigir e mostrar o código.",
+    missao: "Desenvolvedor de software em Goiânia (GO). Estudo ideias e propostas para melhorar o Brasil com o jeito de trabalhar da engenharia de software: medir, testar, revisar em público e corrigir.",
     menu: ["Propostas", "Caminho", "Sobre"],
     menuRotulo: "Menu principal",
     apoiar: "Apoiar",
     marca: "Gabriel Rodrigues, página inicial",
     rodape: ["Acredita que eu devo tentar?", "Código aberto no GitHub", "Privacidade", "Cookies", "Design system"],
-    aviso: "Site pessoal e informativo de pré-campanha. Não há pedido de voto. Ideias em construção, abertas a crítica.",
+    aviso: "Site pessoal e informativo de pré-campanha. Não há pedido de voto. Propostas em construção, abertas à sua revisão.",
     cookiesRotulo: "Cookies de medição",
     cookies: "Posso contar as visitas com o Google Analytics? Sem anúncios.",
     cookiesCurto: "Posso contar as visitas?",
@@ -280,7 +280,7 @@
   });
 
   // ---------- Estrela entre páginas ----------
-  // Todo link com data-estrela (logo, menu, barra de baixo, cartões da galeria, "Abrir o simulador") guarda de
+  // Todo link com data-estrela (logo, menu, barra de baixo, cartões da galeria, "Abrir o simulador", links da home e do Sobre) guarda de
   // onde a estrela sai: o ponto do toque (ou o meio do link, no teclado). A página seguinte a pousa no
   // h1 .destaque e acende o marca-texto quando ela chega. CSS em moldura.css.
   // Fase de captura: roda antes do logo, que cancela o clique para tocar a animação dele.
