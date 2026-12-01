@@ -49,7 +49,7 @@
   "name": "Gabriel Rodrigues",
   "url": "https://gabriel-rodrigues.com/"
  },
- "dateModified": "2026-11-28"
+ "dateModified": "2026-12-01"
 }
 </script>
 <script type="application/ld+json">
@@ -86,146 +86,242 @@
 <script src="/design-system/contribuir.js"></script>
 <link rel="stylesheet" href="/design-system/apoiar.css">
 <script src="/design-system/apoiar.js"></script>
-<style>
-  main { max-width: 760px; margin: 0 auto; padding: var(--espaco-7) var(--espaco-4); }
-  nav a { font-weight: var(--peso-forte); text-decoration: none; color: var(--azul); }
-  a { color: var(--azul); overflow-wrap: anywhere; }
-  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--azul); margin: var(--espaco-4) 0 var(--espaco-3); }
-  h2 { font-size: var(--tamanho-5); line-height: 1.15; color: var(--azul); margin: var(--espaco-7) 0 var(--espaco-3); }
-  h3 { font-size: var(--tamanho-4); color: var(--azul); margin: 0 0 var(--espaco-2); line-height: 1.25; }
-  p { margin: 0 0 var(--espaco-3); }
-  .lead { font-size: var(--tamanho-3); color: var(--texto-suave); }
-  .acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-4); }
-  .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--espaco-4); }
-  .numeros .cartao { display: flex; flex-direction: column; gap: var(--espaco-1); }
-  .numeros strong { display: block; font-size: var(--tamanho-5); color: var(--verde-escuro); line-height: 1.1; }
-  .fonte { font-size: var(--tamanho-1); color: var(--texto-suave); }
-  .passos { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espaco-3); counter-reset: passo; }
-  .passos li { counter-increment: passo; display: grid; grid-template-columns: 2.4rem 1fr; gap: var(--espaco-3); align-items: start; }
-  .passos li::before { content: counter(passo); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: var(--forma-bolha-1); background: var(--amarelo); color: var(--azul); font-weight: var(--peso-forte); }
-  .lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--espaco-4); }
-  .lados ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--espaco-2); }
-  .lado-bom { border-top: 6px solid var(--verde); }
-  .lado-falta { border-top: 6px solid var(--amarelo); }
-  .critica { margin-bottom: var(--espaco-4); }
-  .critica h3::before { content: "“"; }
-  .critica h3::after { content: "”"; }
-  .ponte { background: var(--azul); color: var(--branco); }
-  .ponte h3, .ponte a { color: var(--branco); }
-  .fontes { font-size: var(--tamanho-2); color: var(--texto-suave); padding-left: 1.2em; display: grid; gap: var(--espaco-2); }
-  .tags { margin-top: var(--espaco-6); font-weight: var(--peso-forte); color: var(--verde-escuro); }
-</style>
+<link rel="stylesheet" href="/design-system/revisao.css">
+<link rel="stylesheet" href="/design-system/proposta.css">
+<link rel="stylesheet" href="/projetos/galera-club/pagina.css">
 </head>
 <body>
 <gr-cabecalho></gr-cabecalho>
 <div class="bolha amarela"></div><div class="bolha verde"></div>
+
 <main>
   <nav><a href="/projetos/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Propostas</a></nav>
-  <span class="selo" style="margin-top: var(--espaco-5)">Projeto · No ar</span>
-  <h1>Uma plataforma brasileira que já está <span class="destaque">no ar</span></h1>
-  <p class="lead">O galera.club é uma plataforma brasileira de link na bio. A página vende com Pix, manda o pedido pronto para o WhatsApp e não cobra nada por venda. Eu construí, e ela está funcionando em galera.club.</p>
-  <div class="acoes">
-    <a class="botao" href="https://galera.club/gabriel">Ver uma página de verdade</a>
-  </div>
 
-  <h2>O problema</h2>
-  <p>Quem vende no Brasil vende pelo Instagram e pelo WhatsApp. O link na bio é a vitrine dessa pessoa. E quase sempre essa vitrine é de uma empresa de fora, cobrada em dólar e pensada para o cartão de crédito.</p>
-  <p>No Linktree, por exemplo, toda venda paga 2,9% mais 30 centavos de dólar ao Stripe, em qualquer plano, além da taxa do próprio Linktree, que muda conforme o plano.</p>
-  <p>Enquanto isso, o Brasil construiu o Pix. Em 2025 ele passou de 80 bilhões de transações e movimentou mais de R$ 35 trilhões. Faz sentido a vitrine do pequeno vendedor brasileiro girar em volta dele.</p>
-
-  <div class="numeros">
-    <div class="cartao"><strong>154 milhões</strong>de pessoas físicas usam Pix, 89% dos adultos <span class="fonte">Banco Central, outubro de 2026</span></div>
-    <div class="cartao"><strong>R$ 35 tri</strong>movimentados por Pix em 2025, alta de 33,8% <span class="fonte">Banco Central, 2026</span></div>
-    <div class="cartao"><strong>2,9% + US$ 0,30</strong>por venda ao Stripe, em todo plano do Linktree <span class="fonte">Central de ajuda do Linktree, outubro de 2026</span></div>
-  </div>
-
-  <h2>Como uma venda acontece</h2>
-  <ol class="passos">
-    <li><div><h3>A pessoa monta a página</h3><p>Um endereço com o próprio nome, com links, produtos e preços. A página serve o Instagram e o TikTok, não compete com eles.</p></div></li>
-    <li><div><h3>O cliente escolhe e recebe o Pix</h3><p>O código Pix é gerado na própria página, no padrão BR Code do Banco Central, com a chave e o valor do vendedor. Nenhuma empresa de pagamento fica no meio.</p></div></li>
-    <li><div><h3>O dinheiro cai direto na conta do vendedor</h3><p>A plataforma não toca no dinheiro e não cobra comissão. O único custo possível é a tarifa que o banco do próprio vendedor cobrar.</p></div></li>
-    <li><div><h3>O pedido chega pronto</h3><p>Vai para o WhatsApp com a mensagem já escrita, ou para um chat próprio da página, onde um mascote responde as perguntas frequentes que o dono escreveu. O dono escolhe o canal.</p></div></li>
-    <li><div><h3>Quem é da cidade encontra</h3><p>No Mercado, as páginas aparecem por cidade. Um link na bio comum é uma ilha. Aqui a vizinhança acha quem vende perto.</p></div></li>
-  </ol>
-
-  <h2>Já está funcionando</h2>
-  <p>Os números abaixo vêm do próprio código do galera.club, na versão 2.60.0, contados em 19 de novembro de 2026.</p>
-  <div class="numeros">
-    <div class="cartao"><strong>67 versões</strong>publicadas entre 22 de agosto e 16 de novembro de 2026</div>
-    <div class="cartao"><strong>~220 mil</strong>linhas de TypeScript, entre o aplicativo e a API</div>
-    <div class="cartao"><strong>530 arquivos</strong>de teste: 443 unitários, 51 de integração com banco real e 36 de navegador</div>
-    <div class="cartao"><strong>71 tabelas</strong>no PostgreSQL, com 129 migrações revisadas</div>
-  </div>
-  <p style="margin-top: var(--espaco-4)">Cada publicação faz backup do banco antes, confere a saúde do sistema depois e volta sozinha para a versão anterior se algo falhar. A versão 2.60.0 entrou no ar em 16 de novembro de 2026 por esse caminho.</p>
-  <ul>
-    <li><b>Tecnologia:</b> Angular 22 com renderização no servidor, Node.js com Express, PostgreSQL e Redis.</li>
-    <li><b>Segurança:</b> segundo fator obrigatório em toda conta, com código no celular ou chave de acesso (passkey).</li>
-    <li><b>LGPD de verdade:</b> apagar a conta apaga tudo numa única operação, inclusive denúncias e arquivos enviados. Rastreamento e marketing começam desligados.</li>
-    <li><b>Idiomas:</b> escrito em português, traduzido para inglês e espanhol.</li>
-    <li><b>Estatísticas:</b> visitas e cliques da página por até 90 dias, de graça.</li>
-    <li><b>Moderação:</b> a inteligência artificial só sinaliza golpe, ódio e spam. Quem decide são pessoas da comunidade, e uma pessoa sozinha não derruba nada de ninguém.</li>
-  </ul>
-
-  <h2>O que já é brasileiro e o que ainda não é</h2>
-  <p>Soberania digital é uma palavra grande. Prefiro mostrar onde o galera.club está de verdade.</p>
-  <div class="lados">
-    <div class="cartao lado-bom">
-      <h3>Já é</h3>
-      <ul>
-        <li>O pagamento: Pix, criado e gerido pelo Banco Central.</li>
-        <li>O dinheiro: vai direto para o vendedor, sem comissão da plataforma.</li>
-        <li>O código e as decisões: feitos no Brasil, por um desenvolvedor de Goiás.</li>
-        <li>A regra de privacidade: a LGPD foi pensada desde o começo do código.</li>
-        <li>O preço: em reais, e o plano grátis tem tudo que ajuda a vender.</li>
-      </ul>
+  <!-- CAPA -->
+  <header>
+    <span class="selo" style="margin-top: var(--espaco-5)">No ar · Faixa 1 do FSRI</span>
+    <h1>Uma plataforma brasileira que já está <span class="destaque">no ar</span></h1>
+    <p class="lead frases">O galera.club é um link na bio brasileiro. A página vende com Pix, manda o pedido pronto para o WhatsApp e não cobra nada por venda. Eu construí, e ela funciona hoje em galera.club.</p>
+    <div class="capa-acoes">
+      <a class="botao" href="https://galera.club/gabriel">Ver uma página de verdade</a>
+      <a class="botao secundario" href="https://galera.club">Abrir o galera.club</a>
     </div>
-    <div class="cartao lado-falta">
-      <h3>Ainda não é</h3>
-      <ul>
-        <li>Os backups do banco ficam na Cloudflare, uma empresa americana.</li>
-        <li>A moderação usa modelos de inteligência artificial de fora: Anthropic, Google e DeepSeek.</li>
-        <li>O pedido pode ir pelo WhatsApp, que é da Meta. O chat próprio existe, mas o cliente ainda mora lá.</li>
-        <li>O pagamento opcional em cripto (USDC na rede Solana) usa infraestrutura estrangeira.</li>
-      </ul>
+  </header>
+
+  <!-- EM 2 MINUTOS -->
+  <section class="resumo" id="resumo" aria-labelledby="resumo-titulo">
+    <span class="ato">Em 2 minutos</span>
+    <h2 id="resumo-titulo">Do Instagram ao Pix, sem ninguém no meio</h2>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>Quem vende monta a página</strong><p class="frases">Um endereço com o próprio nome, com links, produtos e preços. Ele vai na bio do Instagram e do TikTok.</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>O cliente paga com Pix</strong><p class="frases">O código Pix nasce na própria página, com a chave de quem vende. Nenhuma empresa de pagamento fica no meio.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>O dinheiro cai direto na conta</strong><p class="frases">A plataforma não toca no dinheiro. E não cobra comissão por venda.</p></div></li>
+      <li><span class="marco" aria-hidden="true">4</span><div><strong>O pedido chega pronto</strong><p class="frases">A mensagem vai escrita para o WhatsApp de quem vende. Ou para o chat da própria página.</p></div></li>
+    </ol>
+    <h3 class="trilha-sub">Por que isso importa</h3>
+    <ul class="trilha trilha-icones">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Já funciona.</strong>São 67 versões publicadas desde agosto de 2026, com testes e volta automática se algo falhar.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>O Pix já está no bolso.</strong>154 milhões de pessoas usam, 89% dos adultos (Banco Central, outubro de 2026).</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Mostra o que ainda é de fora.</strong>Backup, moderação e WhatsApp ainda dependem de empresas estrangeiras. Está tudo dito mais abaixo.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>É a Faixa 1 do FSRI na prática.</strong>Uma plataforma brasileira, ligada ao Pix, com taxa menor que a das de fora.</li>
+    </ul>
+    <div class="atalhos-bloco">
+      <span class="atalhos-rotulo" id="atalhos-rotulo">Ir direto para</span>
+      <nav class="atalhos" aria-labelledby="atalhos-rotulo"><a href="#problema">Problema</a><a href="#venda">Venda</a><a href="#no-ar">No ar</a><a href="#de-fora">De fora</a><a href="#criticas">Críticas</a><a href="#fontes">Fontes</a></nav>
     </div>
-  </div>
+  </section>
 
-  <h2>Por que investir nisso</h2>
-  <div class="cartao ponte">
-    <h3>A ponte com o Fundo Soberano de Reindustrialização</h3>
-    <p>A primeira faixa do <a href="/projetos/reindustrializacao/">FSRI</a> é justamente para plataformas digitais e infraestrutura, como nuvem nacional. A proposta fala em plataformas integradas ao Pix e ao Gov.br, com taxas menores que as das grandes plataformas de fora.</p>
-    <p>O galera.club mostra que isso é possível, e que dá até para cobrar zero por venda. Para tirar itens da lista do "ainda não é", falta dinheiro: hospedar e guardar os backups no Brasil e usar modelos de inteligência artificial treinados aqui.</p>
-    <p>Uma plataforma brasileira não precisa ser melhor que a gringa em tudo. Precisa existir, funcionar e ter fôlego para crescer.</p>
-  </div>
+  <!-- CAPÍTULO 1 -->
+  <section class="capitulo revelar" id="problema">
+    <span class="ato">Capítulo 1 · O problema</span>
+    <h2>A vitrine de quem vende é de fora</h2>
+    <p>Quem vende no Brasil vende pelo Instagram e pelo WhatsApp. O <button class="termo" type="button" popovertarget="g-link-bio">link na bio</button> é a vitrine dessa pessoa. Quase sempre, essa vitrine é de uma empresa de fora, cobrada em dólar e pensada para o cartão de crédito.</p>
+    <p>No Linktree, o mais conhecido, a venda direta de produto digital paga 2,9% mais 30 centavos de dólar ao <button class="termo" type="button" popovertarget="g-stripe">Stripe</button>, em qualquer plano. A taxa do próprio Linktree vem por cima e depende do plano.</p>
+    <p>Enquanto isso, o Brasil construiu o Pix. Em 2025, ele fez quase 80 bilhões de transações. A vitrine do pequeno vendedor brasileiro pode girar em volta dele.</p>
+    <div class="numeros">
+      <div class="cartao"><strong>154 milhões</strong>de pessoas usam Pix, 89% dos adultos<span class="fontes">Banco Central, outubro de 2026</span></div>
+      <div class="cartao"><strong>R$ 35 tri</strong>passaram pelo Pix em 2025, 33,8% a mais que em 2024<span class="fontes">Banco Central, 2026</span></div>
+      <div class="cartao"><strong>2,9% + US$ 0,30</strong>por venda ao Stripe, em todo plano do Linktree<span class="fontes">Central de ajuda do Linktree, outubro de 2026</span></div>
+    </div>
+  </section>
 
-  <h2>As críticas mais duras</h2>
-  <div class="critica">
-    <h3>Já existe Linktree. Por que mais um?</h3>
-    <p>Porque o centro do produto é o jeito que o brasileiro compra. Pix sem taxa da plataforma, pedido no WhatsApp e descoberta por cidade. Nas ferramentas de fora, isso é extra ou não existe.</p>
-  </div>
-  <div class="critica">
-    <h3>Por que alguém pagaria, se o WhatsApp é de graça?</h3>
-    <p>Hoje ninguém paga. Tudo que ajuda a vender é grátis e vai continuar grátis. O plano pago planejado vende aparência e espaço, como tirar a marca da página. Nunca a ferramenta de ganhar dinheiro.</p>
-  </div>
-  <div class="critica">
-    <h3>Plataforma pronta sem gente usando não prova nada.</h3>
-    <p>Verdade. O código está pronto e no ar, o que falta é gente. A próxima meta é ter muitas páginas numa mesma cidade, começando por Goiânia, e mostrar os números em público.</p>
-  </div>
+  <!-- CAPÍTULO 2 -->
+  <section class="capitulo revelar" id="venda">
+    <span class="ato">Capítulo 2 · Como funciona</span>
+    <h2>Do link na bio ao pedido pronto</h2>
+    <ol class="fluxo">
+      <li><span class="n">1</span><div><strong>A pessoa monta a página</strong><p class="frases">Um endereço com o próprio nome, com links, produtos e preços. A página ajuda o Instagram e o TikTok, não compete com eles.</p></div></li>
+      <li><span class="n">2</span><div><strong>O cliente escolhe e recebe o Pix</strong><p class="frases">O código Pix é gerado na própria página, no padrão <button class="termo" type="button" popovertarget="g-br-code">BR Code</button> do Banco Central. Vai com a chave e o valor de quem vende.</p></div></li>
+      <li><span class="n">3</span><div><strong>O dinheiro cai na conta de quem vende</strong><p class="frases">A plataforma não cobra comissão. O único custo possível é a tarifa que o banco do próprio vendedor cobrar.</p></div></li>
+      <li><span class="n">4</span><div><strong>O pedido chega pronto</strong><p class="frases">Vai para o WhatsApp com a mensagem escrita, ou para o chat da página. Lá, um mascote responde as perguntas que o dono deixou prontas.</p></div></li>
+      <li><span class="n">5</span><div><strong>A vizinhança encontra</strong><p class="frases">No Mercado, as páginas aparecem por cidade. Quem mora perto acha quem vende perto.</p></div></li>
+    </ol>
+  </section>
 
-  <h2>Como medir se deu certo</h2>
-  <p>Três números, que pretendo publicar aqui: quantas páginas estão ativas, quantas cidades têm pelo menos dez páginas no Mercado e quanto dinheiro passou por Pix direto para vendedores, sem nenhuma comissão.</p>
+  <!-- CAPÍTULO 3 -->
+  <section class="capitulo revelar" id="no-ar">
+    <span class="ato">Capítulo 3 · Já está funcionando</span>
+    <h2>67 versões em menos de três meses</h2>
+    <p class="frases">Os números vêm do próprio código do galera.club, na versão 2.60.0. Contei em 19 de novembro de 2026.</p>
+    <div class="numeros pares">
+      <div class="cartao"><strong>67 versões</strong>publicadas de 22 de agosto a 16 de novembro de 2026</div>
+      <div class="cartao"><strong>~220 mil</strong>linhas de código, entre o aplicativo e o servidor</div>
+      <div class="cartao"><strong>530 arquivos</strong>de teste, inclusive com banco de dados e navegador de verdade</div>
+      <div class="cartao"><strong>71 tabelas</strong>no banco de dados, com 129 mudanças revisadas</div>
+    </div>
+    <p class="frases" style="margin-top: var(--espaco-4)">Antes de cada publicação, o sistema faz cópia do banco de dados. Depois, confere se tudo responde. Se algo falhar, volta sozinho para a versão anterior.</p>
 
-  <p class="tags">#GaleraClub #SistemasMelhores</p>
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Do que ele é feito?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <ul>
+          <li><b>Tecnologia:</b> Angular 22 com renderização no servidor, Node.js com Express, PostgreSQL e Redis, tudo em TypeScript.</li>
+          <li><b>Testes:</b> 443 unitários, 51 de integração com banco real e 36 de navegador.</li>
+          <li><b>Idiomas:</b> escrito em português, traduzido para inglês e espanhol.</li>
+          <li><b>Estatísticas:</b> visitas e cliques da página por até 90 dias, de graça.</li>
+        </ul>
+      </div>
+    </details>
 
-  <h2>Fontes</h2>
-  <ul class="fontes">
-    <li><a href="https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil">Pix celebra 6 anos, Banco Central via Agência Gov, 16/11/2026</a> (usuários, transações e volume do Pix)</li>
-    <li><a href="https://linktr.ee/help/en/articles/11410206-understanding-transaction-and-processing-fees-on-linktree">Understanding transaction and processing fees on Linktree, central de ajuda do Linktree, atualizada em 12/10/2026</a></li>
-    <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei nº 13.709/2018, Lei Geral de Proteção de Dados</a></li>
-    <li>Código do galera.club, versão 2.60.0 (repositório do autor), contado em 19/11/2026: changelog, testes, migrações, fluxo de publicação e documentação de segurança.</li>
-    <li><a href="https://galera.club">galera.club</a>, a plataforma no ar.</li>
-  </ul>
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">E os meus dados, ficam seguros?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <ul>
+          <li><b>Segundo fator obrigatório:</b> toda conta entra com um código no celular ou com <button class="termo" type="button" popovertarget="g-passkey">chave de acesso</button>, além da senha.</li>
+          <li><b>Apagar é apagar:</b> quem apaga a conta apaga tudo numa única operação, inclusive denúncias e arquivos enviados. A <button class="termo" type="button" popovertarget="g-lgpd">LGPD</button> pede isso.</li>
+          <li><b>Começa desligado:</b> rastreamento e marketing só ligam se a pessoa quiser.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Quem decide o que sai do ar?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>A inteligência artificial só sinaliza golpe, ódio e spam. Quem decide são pessoas da comunidade.</p>
+        <p>Uma pessoa sozinha não derruba a página de ninguém.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- CAPÍTULO 4 -->
+  <section class="capitulo revelar" id="de-fora">
+    <span class="ato">Capítulo 4 · Soberania digital</span>
+    <h2>O que já é brasileiro, e o que ainda é de fora</h2>
+    <p class="frases">Soberania digital é uma palavra grande. Prefiro mostrar onde o galera.club está de verdade.</p>
+    <div class="duas">
+      <div class="cartao pro">
+        <strong>Já é brasileiro</strong>
+        <ul>
+          <li>O pagamento: Pix, criado e gerido pelo Banco Central.</li>
+          <li>O dinheiro: vai direto para quem vende, sem comissão.</li>
+          <li>O código e as decisões: feitos em Goiás.</li>
+          <li>A privacidade: a LGPD entrou no código desde o começo.</li>
+          <li>O preço: em reais, e o plano grátis tem tudo que ajuda a vender.</li>
+        </ul>
+      </div>
+      <div class="cartao contra">
+        <strong>Ainda depende de fora</strong>
+        <ul>
+          <li>As cópias do banco de dados ficam na Cloudflare, empresa americana.</li>
+          <li>A moderação usa inteligência artificial de fora: Anthropic, Google e DeepSeek.</li>
+          <li>O pedido pode ir pelo WhatsApp, da Meta. O chat próprio existe, mas o cliente ainda está lá.</li>
+          <li>O pagamento opcional em cripto (USDC na rede Solana) usa estrutura estrangeira.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 5 -->
+  <section class="capitulo revelar">
+    <span class="ato">Capítulo 5 · A ponte com o FSRI</span>
+    <h2>Por que investir nisso</h2>
+    <div class="ponte">
+      <h3>A Faixa 1 do Fundo Soberano de Reindustrialização</h3>
+      <p>A primeira faixa do <a href="/projetos/reindustrializacao/">FSRI</a> é para plataformas digitais e infraestrutura, como nuvem nacional. A proposta fala em plataformas ligadas ao Pix e ao Gov.br, com taxas menores que as das grandes plataformas de fora.</p>
+      <p>O galera.club mostra que isso é possível, e que dá até para cobrar zero por venda. Para tirar itens da lista do "ainda depende de fora", falta dinheiro: guardar as cópias do banco no Brasil e usar inteligência artificial treinada aqui.</p>
+      <p>Uma plataforma brasileira não precisa ganhar da gringa em tudo. Precisa existir, funcionar e ter fôlego para crescer.</p>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 6 -->
+  <section class="capitulo revelar" id="criticas">
+    <span class="ato">Capítulo 6 · As críticas</span>
+    <h2>As críticas mais duras, e as respostas</h2>
+    <details class="critica">
+      <summary>Já existe Linktree. Por que mais um?</summary>
+      <div class="resposta">
+        <p>Porque o centro do produto é o jeito que o brasileiro compra: Pix sem taxa da plataforma, pedido no WhatsApp e busca por cidade.</p>
+        <p>Nas ferramentas de fora, isso é extra ou não existe.</p>
+      </div>
+    </details>
+    <details class="critica">
+      <summary>Por que alguém pagaria, se o WhatsApp é de graça?</summary>
+      <div class="resposta">
+        <p>Hoje ninguém paga. Tudo que ajuda a vender é grátis e vai continuar grátis.</p>
+        <p>O plano pago que planejo vende aparência e espaço, como tirar a marca da página. Nunca a ferramenta de ganhar dinheiro.</p>
+      </div>
+    </details>
+    <details class="critica">
+      <summary>Plataforma pronta sem gente usando não prova nada.</summary>
+      <div class="resposta">
+        <p>Verdade. O código está pronto e no ar, o que falta é gente.</p>
+        <p>A próxima meta é ter muitas páginas numa mesma cidade, começando por Goiânia, e mostrar os números em público.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- CAPÍTULO 7 -->
+  <section class="capitulo revelar">
+    <span class="ato">Capítulo 7 · Como medir</span>
+    <h2>Três números para saber se deu certo</h2>
+    <p class="frases">Pretendo publicar os três aqui, começando por Goiânia.</p>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>Páginas ativas</strong><p>Quantas pessoas usam a página para vender.</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>Cidades com dez páginas ou mais</strong><p>Quantas cidades têm vizinhança de verdade no Mercado.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>Dinheiro sem comissão</strong><p>Quanto passou por Pix direto para quem vende.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- FECHO -->
+  <section class="capitulo revelar">
+    <div class="conversa">
+      <span class="ato">Pra conversar</span>
+      <p class="grande">De quem você já comprou pelo Instagram, aqui na sua cidade?</p>
+      <p class="suave">Postou sobre isso? Use as hashtags para a conversa se encontrar:</p>
+      <div class="hashtags"><span class="hashtag">#GaleraClub</span><span class="hashtag">#SistemasMelhores</span></div>
+    </div>
+  </section>
+
+  <section class="revisar" aria-labelledby="revisar-titulo">
+    <h2 id="revisar-titulo">Achou um erro?</h2>
+    <ol class="revisao revelar" aria-label="Como ajudar a melhorar esta página">
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg></span><span><strong>Você lê</strong> a página e as fontes.</span></li>
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4.5l4.5 4.5L8.5 19H4v-4.5z"/></svg></span><span><strong>Você aponta</strong> <mark>um erro ou um dado melhor</mark> no fim da página.</span></li>
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Eu respondo</strong> e a página melhora.</span></li>
+    </ol>
+  </section>
+
+  <section class="capitulo" id="fontes">
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">5 fontes</span><span class="aprofundar-titulo">Fontes e referências</span></span></summary>
+      <div class="aprofundar-corpo">
+    <ul class="fontes">
+      <li><a href="https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil">Pix completa 6 anos como motor de inclusão</a>, Banco Central via Agência Gov, 16/11/2026: 154 milhões de pessoas físicas em outubro de 2026 (89% dos adultos) e, em 2025, quase 80 bilhões de transações e mais de R$ 35 trilhões (alta de 33,8%).</li>
+      <li><a href="https://linktr.ee/help/en/articles/11410206-understanding-transaction-and-processing-fees-on-linktree">About transaction and processing fees</a>, central de ajuda do Linktree, atualizada em 12/10/2026 (em inglês): 2,9% + US$ 0,30 por compra ao Stripe, em todo plano.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei nº 13.709, de 14 de agosto de 2018</a>, a Lei Geral de Proteção de Dados (Planalto).</li>
+      <li>Código do galera.club, versão 2.60.0 (repositório do autor), contado em 19/11/2026: histórico de versões, testes, migrações do banco, fluxo de publicação e documentação de segurança.</li>
+      <li><a href="https://galera.club">galera.club</a>, a plataforma no ar.</li>
+    </ul>
+      </div>
+    </details>
+  </section>
 </main>
+
+<div class="glossario" id="g-link-bio" popover><strong>Link na bio</strong><p>É o único link que o Instagram e o TikTok deixam pôr no perfil. Por isso ele vira uma página com todos os outros links, produtos e contatos.</p><button class="botao secundario" type="button" popovertarget="g-link-bio" popovertargetaction="hide">Entendi</button></div>
+<div class="glossario" id="g-stripe" popover><strong>Stripe</strong><p>Empresa americana que processa pagamentos com cartão para muitos sites. Ela fica com uma parte de cada venda.</p><button class="botao secundario" type="button" popovertarget="g-stripe" popovertargetaction="hide">Entendi</button></div>
+<div class="glossario" id="g-br-code" popover><strong>BR Code</strong><p>É o padrão do Banco Central para o Pix "copia e cola" e o QR Code. Qualquer banco lê o mesmo código.</p><button class="botao secundario" type="button" popovertarget="g-br-code" popovertargetaction="hide">Entendi</button></div>
+<div class="glossario" id="g-passkey" popover><strong>Chave de acesso (passkey)</strong><p>Um jeito de entrar sem digitar senha: o celular confirma que é você pela digital, pelo rosto ou pelo PIN.</p><button class="botao secundario" type="button" popovertarget="g-passkey" popovertargetaction="hide">Entendi</button></div>
+<div class="glossario" id="g-lgpd" popover><strong>LGPD</strong><p>A Lei Geral de Proteção de Dados, de 2018. Ela diz o que um site pode guardar sobre você e dá o direito de pedir para apagar.</p><button class="botao secundario" type="button" popovertarget="g-lgpd" popovertargetaction="hide">Entendi</button></div>
 <gr-apoiar></gr-apoiar>
 <gr-contribuir></gr-contribuir>
 <gr-rodape></gr-rodape>

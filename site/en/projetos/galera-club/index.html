@@ -49,7 +49,7 @@
   "name": "Gabriel Rodrigues",
   "url": "https://gabriel-rodrigues.com/"
  },
- "dateModified": "2026-11-28"
+ "dateModified": "2026-12-01"
 }
 </script>
 <script type="application/ld+json">
@@ -86,146 +86,242 @@
 <script src="/design-system/contribuir.js"></script>
 <link rel="stylesheet" href="/design-system/apoiar.css">
 <script src="/design-system/apoiar.js"></script>
-<style>
-  main { max-width: 760px; margin: 0 auto; padding: var(--espaco-7) var(--espaco-4); }
-  nav a { font-weight: var(--peso-forte); text-decoration: none; color: var(--azul); }
-  a { color: var(--azul); overflow-wrap: anywhere; }
-  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--azul); margin: var(--espaco-4) 0 var(--espaco-3); }
-  h2 { font-size: var(--tamanho-5); line-height: 1.15; color: var(--azul); margin: var(--espaco-7) 0 var(--espaco-3); }
-  h3 { font-size: var(--tamanho-4); color: var(--azul); margin: 0 0 var(--espaco-2); line-height: 1.25; }
-  p { margin: 0 0 var(--espaco-3); }
-  .lead { font-size: var(--tamanho-3); color: var(--texto-suave); }
-  .acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-4); }
-  .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--espaco-4); }
-  .numeros .cartao { display: flex; flex-direction: column; gap: var(--espaco-1); }
-  .numeros strong { display: block; font-size: var(--tamanho-5); color: var(--verde-escuro); line-height: 1.1; }
-  .fonte { font-size: var(--tamanho-1); color: var(--texto-suave); }
-  .passos { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espaco-3); counter-reset: passo; }
-  .passos li { counter-increment: passo; display: grid; grid-template-columns: 2.4rem 1fr; gap: var(--espaco-3); align-items: start; }
-  .passos li::before { content: counter(passo); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: var(--forma-bolha-1); background: var(--amarelo); color: var(--azul); font-weight: var(--peso-forte); }
-  .lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--espaco-4); }
-  .lados ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--espaco-2); }
-  .lado-bom { border-top: 6px solid var(--verde); }
-  .lado-falta { border-top: 6px solid var(--amarelo); }
-  .critica { margin-bottom: var(--espaco-4); }
-  .critica h3::before { content: "“"; }
-  .critica h3::after { content: "”"; }
-  .ponte { background: var(--azul); color: var(--branco); }
-  .ponte h3, .ponte a { color: var(--branco); }
-  .fontes { font-size: var(--tamanho-2); color: var(--texto-suave); padding-left: 1.2em; display: grid; gap: var(--espaco-2); }
-  .tags { margin-top: var(--espaco-6); font-weight: var(--peso-forte); color: var(--verde-escuro); }
-</style>
+<link rel="stylesheet" href="/design-system/revisao.css">
+<link rel="stylesheet" href="/design-system/proposta.css">
+<link rel="stylesheet" href="/projetos/galera-club/pagina.css">
 </head>
 <body>
 <gr-cabecalho></gr-cabecalho>
 <div class="bolha amarela"></div><div class="bolha verde"></div>
+
 <main>
   <nav><a href="/en/projetos/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Proposals</a></nav>
-  <span class="selo" style="margin-top: var(--espaco-5)">Project · Live</span>
-  <h1>A Brazilian platform that is already <span class="destaque">live</span></h1>
-  <p class="lead">galera.club is a Brazilian link-in-bio platform. The page sells with Pix, sends the order ready to WhatsApp and charges nothing per sale. I built it, and it's running at galera.club.</p>
-  <div class="acoes">
-    <a class="botao" href="https://galera.club/gabriel">See a real page</a>
-  </div>
 
-  <h2>The problem</h2>
-  <p>People who sell in Brazil sell through Instagram and WhatsApp. The link in bio is that person's storefront. And that storefront almost always belongs to a foreign company, charged in dollars and designed around credit cards.</p>
-  <p>On Linktree, for example, every sale pays 2.9% plus 30 US cents to Stripe, on any plan, on top of Linktree's own fee, which varies by plan.</p>
-  <p>Meanwhile, Brazil built Pix, the Central Bank's instant payment system. In 2025 it passed 80 billion transactions and moved more than R$ 35 trillion. It makes sense for the small Brazilian seller's storefront to revolve around it.</p>
-
-  <div class="numeros">
-    <div class="cartao"><strong>154 million</strong>individuals use Pix, 89% of adults <span class="fonte">Central Bank of Brazil, October 2026</span></div>
-    <div class="cartao"><strong>R$ 35 tn</strong>moved through Pix in 2025, up 33.8% <span class="fonte">Central Bank of Brazil, 2026</span></div>
-    <div class="cartao"><strong>2.9% + US$ 0.30</strong>per sale to Stripe, on every Linktree plan <span class="fonte">Linktree help center, October 2026</span></div>
-  </div>
-
-  <h2>How a sale happens</h2>
-  <ol class="passos">
-    <li><div><h3>The person sets up the page</h3><p>An address with their own name, with links, products and prices. The page serves Instagram and TikTok, it doesn't compete with them.</p></div></li>
-    <li><div><h3>The customer chooses and gets the Pix code</h3><p>The Pix code is generated on the page itself, following the Central Bank's BR Code standard, with the seller's key and amount. No payment company sits in between.</p></div></li>
-    <li><div><h3>The money lands straight in the seller's account</h3><p>The platform never touches the money and charges no commission. The only possible cost is whatever fee the seller's own bank charges.</p></div></li>
-    <li><div><h3>The order arrives ready</h3><p>It goes to WhatsApp with the message already written, or to the page's own chat, where a mascot answers the frequently asked questions the owner wrote. The owner chooses the channel.</p></div></li>
-    <li><div><h3>People in the city find it</h3><p>In the Market, pages show up by city. A regular link in bio is an island. Here the neighborhood finds who sells nearby.</p></div></li>
-  </ol>
-
-  <h2>It is already running</h2>
-  <p>The numbers below come from galera.club's own code, at version 2.60.0, counted on November 19, 2026.</p>
-  <div class="numeros">
-    <div class="cartao"><strong>67 versions</strong>released between August 22 and November 16, 2026</div>
-    <div class="cartao"><strong>~220 thousand</strong>lines of TypeScript, across the app and the API</div>
-    <div class="cartao"><strong>530 test files</strong>443 unit, 51 integration against a real database and 36 browser tests</div>
-    <div class="cartao"><strong>71 tables</strong>in PostgreSQL, with 129 reviewed migrations</div>
-  </div>
-  <p style="margin-top: var(--espaco-4)">Every release backs up the database first, checks the system's health afterwards and rolls back on its own to the previous version if something fails. Version 2.60.0 went live on November 16, 2026 through that pipeline.</p>
-  <ul>
-    <li><b>Technology:</b> Angular 22 with server-side rendering, Node.js with Express, PostgreSQL and Redis.</li>
-    <li><b>Security:</b> mandatory second factor on every account, with a code on the phone or a passkey.</li>
-    <li><b>Real LGPD compliance:</b> deleting the account deletes everything in a single operation, including reports and uploaded files. Analytics and marketing start switched off.</li>
-    <li><b>Languages:</b> written in Portuguese, translated into English and Spanish.</li>
-    <li><b>Statistics:</b> page visits and clicks for up to 90 days, for free.</li>
-    <li><b>Moderation:</b> artificial intelligence only flags scams, hate and spam. People from the community decide, and no single person can take down anything from anyone.</li>
-  </ul>
-
-  <h2>What is already Brazilian and what isn't yet</h2>
-  <p>Digital sovereignty is a big word. I'd rather show where galera.club really stands.</p>
-  <div class="lados">
-    <div class="cartao lado-bom">
-      <h3>Already is</h3>
-      <ul>
-        <li>The payment: Pix, created and run by the Central Bank of Brazil.</li>
-        <li>The money: goes straight to the seller, with no platform commission.</li>
-        <li>The code and the decisions: made in Brazil, by a developer from Goiás.</li>
-        <li>The privacy rule: LGPD built into the code from the start.</li>
-        <li>The price: in reais, and the free plan has everything that helps you sell.</li>
-      </ul>
+  <!-- COVER -->
+  <header>
+    <span class="selo" style="margin-top: var(--espaco-5)">Live · FSRI Tier 1</span>
+    <h1>A Brazilian platform that is already <span class="destaque">live</span></h1>
+    <p class="lead frases">galera.club is a Brazilian link in bio. The page sells with Pix, sends the order ready to WhatsApp and charges nothing per sale. I built it, and it runs today at galera.club.</p>
+    <div class="capa-acoes">
+      <a class="botao" href="https://galera.club/gabriel">See a real page</a>
+      <a class="botao secundario" href="https://galera.club">Open galera.club</a>
     </div>
-    <div class="cartao lado-falta">
-      <h3>Not yet</h3>
-      <ul>
-        <li>Database backups live on Cloudflare, an American company.</li>
-        <li>Moderation uses foreign artificial intelligence models: Anthropic, Google and DeepSeek.</li>
-        <li>Orders can go through WhatsApp, which belongs to Meta. The page's own chat exists, but customers still live there.</li>
-        <li>The optional crypto payment (USDC on the Solana network) uses foreign infrastructure.</li>
-      </ul>
+  </header>
+
+  <!-- IN 2 MINUTES -->
+  <section class="resumo" id="resumo" aria-labelledby="resumo-titulo">
+    <span class="ato">In 2 minutes</span>
+    <h2 id="resumo-titulo">From Instagram to Pix, with no one in between</h2>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>The seller sets up the page</strong><p class="frases">An address with their own name, with links, products and prices. It goes in the Instagram and TikTok bio.</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>The customer pays with Pix</strong><p class="frases">The Pix code is created on the page itself, with the seller's key. No payment company sits in between.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>The money goes straight to the account</strong><p class="frases">The platform never touches the money. And it charges no commission per sale.</p></div></li>
+      <li><span class="marco" aria-hidden="true">4</span><div><strong>The order arrives ready</strong><p class="frases">The message goes, already written, to the seller's WhatsApp. Or to the page's own chat.</p></div></li>
+    </ol>
+    <h3 class="trilha-sub">Why it matters</h3>
+    <ul class="trilha trilha-icones">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>It already works.</strong>67 versions released since August 2026, with tests and an automatic rollback if something fails.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Pix is already in people's pockets.</strong>154 million people use it, 89% of adults (Central Bank of Brazil, October 2026).</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>It shows what is still foreign.</strong>Backups, moderation and WhatsApp still depend on foreign companies. It's all spelled out below.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>It is FSRI Tier 1 in practice.</strong>A Brazilian platform, tied to Pix, with lower fees than the foreign ones.</li>
+    </ul>
+    <div class="atalhos-bloco">
+      <span class="atalhos-rotulo" id="atalhos-rotulo">Jump to</span>
+      <nav class="atalhos" aria-labelledby="atalhos-rotulo"><a href="#problema">Problem</a><a href="#venda">Sale</a><a href="#no-ar">Live</a><a href="#de-fora">Foreign</a><a href="#criticas">Criticism</a><a href="#fontes">Sources</a></nav>
     </div>
-  </div>
+  </section>
 
-  <h2>Why invest in this</h2>
-  <div class="cartao ponte">
-    <h3>The bridge to the Sovereign Fund for Reindustrialization</h3>
-    <p>The first tier of the <a href="/en/projetos/reindustrializacao/">FSRI</a> is precisely for digital platforms and infrastructure, such as a national cloud. The proposal mentions platforms integrated with Pix and Gov.br, the federal government's digital ID, charging lower fees than the big foreign platforms.</p>
-    <p>galera.club shows that this is possible, and that you can even charge zero per sale. To clear the "not yet" list, what's missing is money: hosting and storing backups in Brazil and using artificial intelligence models trained here.</p>
-    <p>A Brazilian platform doesn't need to beat the foreign one at everything. It needs to exist, work and have the stamina to grow.</p>
-  </div>
+  <!-- CHAPTER 1 -->
+  <section class="capitulo revelar" id="problema">
+    <span class="ato">Chapter 1 · The problem</span>
+    <h2>The seller's storefront belongs to someone abroad</h2>
+    <p>People who sell in Brazil sell through Instagram and WhatsApp. The <button class="termo" type="button" popovertarget="g-link-bio">link in bio</button> is that person's storefront. Almost always, that storefront belongs to a foreign company, charged in dollars and designed around credit cards.</p>
+    <p>On Linktree, the best known, a direct sale of a digital product pays 2.9% plus 30 US cents to <button class="termo" type="button" popovertarget="g-stripe">Stripe</button>, on any plan. Linktree's own fee comes on top and depends on the plan.</p>
+    <p>Meanwhile, Brazil built Pix, the Central Bank's instant payment system. In 2025 it handled almost 80 billion transactions. The small Brazilian seller's storefront can revolve around it.</p>
+    <div class="numeros">
+      <div class="cartao"><strong>154 million</strong>people use Pix, 89% of adults<span class="fontes">Central Bank of Brazil, October 2026</span></div>
+      <div class="cartao"><strong>R$ 35 tn</strong>went through Pix in 2025, 33.8% more than in 2024<span class="fontes">Central Bank of Brazil, 2026</span></div>
+      <div class="cartao"><strong>2.9% + US$ 0.30</strong>per sale to Stripe, on every Linktree plan<span class="fontes">Linktree help center, October 2026</span></div>
+    </div>
+  </section>
 
-  <h2>The toughest criticism</h2>
-  <div class="critica">
-    <h3>Linktree already exists. Why one more?</h3>
-    <p>Because the product is centered on the way Brazilians buy. Pix with no platform fee, orders on WhatsApp and discovery by city. In foreign tools, that's an add-on or doesn't exist.</p>
-  </div>
-  <div class="critica">
-    <h3>Why would anyone pay, if WhatsApp is free?</h3>
-    <p>Today nobody pays. Everything that helps you sell is free and will stay free. The planned paid plan sells looks and space, like removing the brand from the page. Never the tool for making money.</p>
-  </div>
-  <div class="critica">
-    <h3>A finished platform with no users proves nothing.</h3>
-    <p>True. The code is ready and live, what's missing is people. The next goal is to have many pages in a single city, starting with Goiânia, and to show the numbers in public.</p>
-  </div>
+  <!-- CHAPTER 2 -->
+  <section class="capitulo revelar" id="venda">
+    <span class="ato">Chapter 2 · How it works</span>
+    <h2>From the link in bio to a ready order</h2>
+    <ol class="fluxo">
+      <li><span class="n">1</span><div><strong>The person sets up the page</strong><p class="frases">An address with their own name, with links, products and prices. The page helps Instagram and TikTok, it doesn't compete with them.</p></div></li>
+      <li><span class="n">2</span><div><strong>The customer chooses and gets the Pix code</strong><p class="frases">The Pix code is generated on the page itself, in the Central Bank's <button class="termo" type="button" popovertarget="g-br-code">BR Code</button> standard. It carries the seller's key and the amount.</p></div></li>
+      <li><span class="n">3</span><div><strong>The money lands in the seller's account</strong><p class="frases">The platform charges no commission. The only possible cost is whatever fee the seller's own bank charges.</p></div></li>
+      <li><span class="n">4</span><div><strong>The order arrives ready</strong><p class="frases">It goes to WhatsApp with the message written, or to the page's chat. There, a mascot answers the questions the owner left ready.</p></div></li>
+      <li><span class="n">5</span><div><strong>The neighborhood finds it</strong><p class="frases">In the Market, pages show up by city. People who live nearby find who sells nearby.</p></div></li>
+    </ol>
+  </section>
 
-  <h2>How to measure whether it worked</h2>
-  <p>Three numbers, which I plan to publish here: how many pages are active, how many cities have at least ten pages in the Market and how much money went through Pix straight to sellers, with no commission at all.</p>
+  <!-- CHAPTER 3 -->
+  <section class="capitulo revelar" id="no-ar">
+    <span class="ato">Chapter 3 · Already running</span>
+    <h2>67 versions in less than three months</h2>
+    <p class="frases">The numbers come from galera.club's own code, at version 2.60.0. I counted them on November 19, 2026.</p>
+    <div class="numeros pares">
+      <div class="cartao"><strong>67 versions</strong>released from August 22 to November 16, 2026</div>
+      <div class="cartao"><strong>~220 thousand</strong>lines of code, across the app and the server</div>
+      <div class="cartao"><strong>530 files</strong>of tests, including against a real database and browser</div>
+      <div class="cartao"><strong>71 tables</strong>in the database, with 129 reviewed changes</div>
+    </div>
+    <p class="frases" style="margin-top: var(--espaco-4)">Before each release, the system copies the database. Afterwards, it checks that everything responds. If something fails, it rolls back on its own to the previous version.</p>
 
-  <p class="tags">#GaleraClub #SistemasMelhores</p>
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Go deeper · 1 min</span><span class="aprofundar-titulo">What is it made of?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <ul>
+          <li><b>Technology:</b> Angular 22 with server-side rendering, Node.js with Express, PostgreSQL and Redis, all in TypeScript.</li>
+          <li><b>Tests:</b> 443 unit, 51 integration against a real database and 36 browser tests.</li>
+          <li><b>Languages:</b> written in Portuguese, translated into English and Spanish.</li>
+          <li><b>Statistics:</b> page visits and clicks for up to 90 days, for free.</li>
+        </ul>
+      </div>
+    </details>
 
-  <h2>Sources</h2>
-  <ul class="fontes">
-    <li><a href="https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil">Pix turns 6, Central Bank of Brazil via Agência Gov, Nov 16, 2026</a> (Pix users, transactions and volume, in Portuguese)</li>
-    <li><a href="https://linktr.ee/help/en/articles/11410206-understanding-transaction-and-processing-fees-on-linktree">Understanding transaction and processing fees on Linktree, Linktree help center, updated Oct 12, 2026</a></li>
-    <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Law 13.709/2018, Brazil's General Data Protection Law (LGPD)</a> (in Portuguese)</li>
-    <li>galera.club code, version 2.60.0 (author's repository), counted on Nov 19, 2026: changelog, tests, migrations, release pipeline and security documentation.</li>
-    <li><a href="https://galera.club">galera.club</a>, the live platform.</li>
-  </ul>
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Go deeper · 1 min</span><span class="aprofundar-titulo">Is my data safe?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <ul>
+          <li><b>Mandatory second factor:</b> every account signs in with a code on the phone or a <button class="termo" type="button" popovertarget="g-passkey">passkey</button>, on top of the password.</li>
+          <li><b>Delete means delete:</b> deleting the account deletes everything in a single operation, including reports and uploaded files. The <button class="termo" type="button" popovertarget="g-lgpd">LGPD</button> requires it.</li>
+          <li><b>Starts switched off:</b> analytics and marketing only turn on if the person wants.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Go deeper · 1 min</span><span class="aprofundar-titulo">Who decides what gets taken down?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <p>Artificial intelligence only flags scams, hate and spam. People from the community decide.</p>
+        <p>No single person can take down anyone's page.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section class="capitulo revelar" id="de-fora">
+    <span class="ato">Chapter 4 · Digital sovereignty</span>
+    <h2>What is already Brazilian, and what is still foreign</h2>
+    <p class="frases">Digital sovereignty is a big word. I'd rather show where galera.club really stands.</p>
+    <div class="duas">
+      <div class="cartao pro">
+        <strong>Already Brazilian</strong>
+        <ul>
+          <li>The payment: Pix, created and run by the Central Bank of Brazil.</li>
+          <li>The money: goes straight to the seller, with no commission.</li>
+          <li>The code and the decisions: made in Goiás.</li>
+          <li>Privacy: the LGPD was built into the code from the start.</li>
+          <li>The price: in reais, and the free plan has everything that helps you sell.</li>
+        </ul>
+      </div>
+      <div class="cartao contra">
+        <strong>Still depends on abroad</strong>
+        <ul>
+          <li>Database backups live on Cloudflare, an American company.</li>
+          <li>Moderation uses foreign artificial intelligence: Anthropic, Google and DeepSeek.</li>
+          <li>Orders can go through WhatsApp, owned by Meta. The page's own chat exists, but customers are still there.</li>
+          <li>The optional crypto payment (USDC on the Solana network) uses foreign infrastructure.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5 -->
+  <section class="capitulo revelar">
+    <span class="ato">Chapter 5 · The bridge to the FSRI</span>
+    <h2>Why invest in this</h2>
+    <div class="ponte">
+      <h3>Tier 1 of the Sovereign Fund for Reindustrialization</h3>
+      <p>The first tier of the <a href="/en/projetos/reindustrializacao/">FSRI</a> is for digital platforms and infrastructure, such as a national cloud. The proposal mentions platforms tied to Pix and Gov.br, the federal government's digital ID, charging lower fees than the big foreign platforms.</p>
+      <p>galera.club shows that this is possible, and that you can even charge zero per sale. To clear the "still depends on abroad" list, what's missing is money: keeping backups in Brazil and using artificial intelligence trained here.</p>
+      <p>A Brazilian platform doesn't need to beat the foreign one at everything. It needs to exist, work and have the stamina to grow.</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 6 -->
+  <section class="capitulo revelar" id="criticas">
+    <span class="ato">Chapter 6 · The criticism</span>
+    <h2>The toughest criticism, and the answers</h2>
+    <details class="critica">
+      <summary>Linktree already exists. Why one more?</summary>
+      <div class="resposta">
+        <p>Because the product is centered on the way Brazilians buy: Pix with no platform fee, orders on WhatsApp and search by city.</p>
+        <p>In foreign tools, that's an add-on or doesn't exist.</p>
+      </div>
+    </details>
+    <details class="critica">
+      <summary>Why would anyone pay, if WhatsApp is free?</summary>
+      <div class="resposta">
+        <p>Today nobody pays. Everything that helps you sell is free and will stay free.</p>
+        <p>The paid plan I'm planning sells looks and space, like removing the brand from the page. Never the tool for making money.</p>
+      </div>
+    </details>
+    <details class="critica">
+      <summary>A finished platform with no users proves nothing.</summary>
+      <div class="resposta">
+        <p>True. The code is ready and live, what's missing is people.</p>
+        <p>The next goal is to have many pages in a single city, starting with Goiânia, and to show the numbers in public.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- CHAPTER 7 -->
+  <section class="capitulo revelar">
+    <span class="ato">Chapter 7 · How to measure</span>
+    <h2>Three numbers to know if it worked</h2>
+    <p class="frases">I plan to publish all three here, starting with Goiânia.</p>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>Active pages</strong><p>How many people use the page to sell.</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>Cities with ten pages or more</strong><p>How many cities have a real neighborhood in the Market.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>Money with no commission</strong><p>How much went through Pix straight to sellers.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="capitulo revelar">
+    <div class="conversa">
+      <span class="ato">Let's talk</span>
+      <p class="grande">Who have you bought from on Instagram, right in your own city?</p>
+      <p class="suave">Posted about it? Use the hashtags so the conversation can find itself:</p>
+      <div class="hashtags"><span class="hashtag">#GaleraClub</span><span class="hashtag">#SistemasMelhores</span></div>
+    </div>
+  </section>
+
+  <section class="revisar" aria-labelledby="revisar-titulo">
+    <h2 id="revisar-titulo">Found a mistake?</h2>
+    <ol class="revisao revelar" aria-label="How to help improve this page">
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg></span><span><strong>You read</strong> the page and its sources.</span></li>
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4.5l4.5 4.5L8.5 19H4v-4.5z"/></svg></span><span><strong>You point out</strong> <mark>a mistake or better data</mark> at the end of the page.</span></li>
+      <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>I reply</strong> and the page gets better.</span></li>
+    </ol>
+  </section>
+
+  <section class="capitulo" id="fontes">
+    <details class="aprofundar">
+      <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">5 sources</span><span class="aprofundar-titulo">Sources and references</span></span></summary>
+      <div class="aprofundar-corpo">
+    <ul class="fontes">
+      <li><a href="https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil">Pix turns 6 as a driver of inclusion</a>, Central Bank of Brazil via Agência Gov, Nov 16, 2026 (in Portuguese): 154 million individuals in October 2026 (89% of adults) and, in 2025, almost 80 billion transactions and more than R$ 35 trillion (up 33.8%).</li>
+      <li><a href="https://linktr.ee/help/en/articles/11410206-understanding-transaction-and-processing-fees-on-linktree">About transaction and processing fees</a>, Linktree help center, updated Oct 12, 2026: 2.9% + US$ 0.30 per purchase to Stripe, on every plan.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Law 13.709 of August 14, 2018</a>, Brazil's General Data Protection Law (LGPD) (Planalto, in Portuguese).</li>
+      <li>galera.club code, version 2.60.0 (author's repository), counted on Nov 19, 2026: release history, tests, database migrations, release pipeline and security documentation.</li>
+      <li><a href="https://galera.club">galera.club</a>, the live platform.</li>
+    </ul>
+      </div>
+    </details>
+  </section>
 </main>
+
+<div class="glossario" id="g-link-bio" popover><strong>Link in bio</strong><p>It's the only link Instagram and TikTok let you put on your profile. So it becomes a page with all the other links, products and contacts.</p><button class="botao secundario" type="button" popovertarget="g-link-bio" popovertargetaction="hide">Got it</button></div>
+<div class="glossario" id="g-stripe" popover><strong>Stripe</strong><p>An American company that processes card payments for many websites. It keeps a share of each sale.</p><button class="botao secundario" type="button" popovertarget="g-stripe" popovertargetaction="hide">Got it</button></div>
+<div class="glossario" id="g-br-code" popover><strong>BR Code</strong><p>The Central Bank of Brazil's standard for Pix "copy and paste" and QR codes. Any bank reads the same code.</p><button class="botao secundario" type="button" popovertarget="g-br-code" popovertargetaction="hide">Got it</button></div>
+<div class="glossario" id="g-passkey" popover><strong>Passkey</strong><p>A way to sign in without typing a password: the phone confirms it's you with your fingerprint, face or PIN.</p><button class="botao secundario" type="button" popovertarget="g-passkey" popovertargetaction="hide">Got it</button></div>
+<div class="glossario" id="g-lgpd" popover><strong>LGPD</strong><p>Brazil's General Data Protection Law, from 2018. It says what a website may keep about you and gives you the right to ask for deletion.</p><button class="botao secundario" type="button" popovertarget="g-lgpd" popovertargetaction="hide">Got it</button></div>
 <gr-apoiar></gr-apoiar>
 <gr-contribuir></gr-contribuir>
 <gr-rodape></gr-rodape>
