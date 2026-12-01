@@ -148,6 +148,19 @@ window.PROPOSTAS = [
     },
   },
   {
+    id: "ferramentas",
+    href: "/ferramentas/",
+    img: "/projetos/img/ferramentas.svg",
+    cor: "azul",
+    tipo: "ferramenta",
+    fase: 4,
+    titulo: { pt: "Ferramentas que importam: sites cívicos auditados", en: "Tools that matter: audited Brazilian civic tools" },
+    gancho: {
+      pt: "Sites e ideias abertas verificadas com data de auditoria, fontes oficiais e selo de código aberto.",
+      en: "Verified civic websites and open ideas with audit dates, official sources and an open-source seal.",
+    },
+  },
+  {
     id: "qual-caminho",
     href: "/caminho/",
     img: "/projetos/img/qual-caminho.svg",

@@ -21,6 +21,10 @@
     verTodas: "see all proposals",
     achou: (n) => n === 1 ? "1 result" : `${n} results`,
     secao: "Section",
+    nestaPagina: "On this page",
+    noResto: "Elsewhere on the site",
+    soNestaPagina: "Only on this page",
+    todoSite: "Whole site",
     tipos: { proposta: "Proposal", ferramenta: "Tool", ideia: "Idea", pagina: "Page" },
     erro: "The search did not load. Check your connection and try again.",
     ferramentaDescricao: "Searches the pages of gabriel-rodrigues.com (proposals, tools and about) and lists the results.",
@@ -37,6 +41,10 @@
     verTodas: "veja todas as propostas",
     achou: (n) => n === 1 ? "1 resultado" : `${n} resultados`,
     secao: "Seção",
+    nestaPagina: "Nesta página",
+    noResto: "No restante do site",
+    soNestaPagina: "Só nesta página",
+    todoSite: "Todo o site",
     tipos: { proposta: "Proposta", ferramenta: "Ferramenta", ideia: "Ideia", pagina: "Página" },
     erro: "A busca não carregou. Confira a internet e tente de novo.",
     ferramentaDescricao: "Busca nas páginas de gabriel-rodrigues.com (propostas, ferramentas e sobre) e lista os resultados.",
@@ -154,7 +162,38 @@
       </span></a></li>`;
   }
 
-  let dialogo, campo, corpo, aviso;
+  let dialogo, campo, corpo, aviso, barraEscopo;
+  let escopo = "tudo"; // "tudo" (prioriza a página atual) ou "pagina" (só itens da página atual)
+
+  function caminhoAtual() {
+    let p = location.pathname.replace(/index\.html$/, "");
+    if (!p.endsWith("/")) p += "/";
+    return p;
+  }
+
+  function ehDaPagina(it, base) {
+    return it.u.startsWith(base + "#");
+  }
+
+  function itensDaPagina() {
+    if (!indice) return [];
+    const base = caminhoAtual();
+    return indice.filter((it) => ehDaPagina(it, base));
+  }
+
+  function atualizarEscopo() {
+    if (!barraEscopo) return;
+    const locais = itensDaPagina();
+    if (!locais.length) {
+      barraEscopo.hidden = true;
+      escopo = "tudo";
+      return;
+    }
+    barraEscopo.hidden = false;
+    barraEscopo.innerHTML = `
+      <button type="button" class="busca-escopo-btn" data-escopo="pagina" aria-pressed="${escopo === "pagina"}">${T.soNestaPagina} (${locais.length})</button>
+      <button type="button" class="busca-escopo-btn" data-escopo="tudo" aria-pressed="${escopo === "tudo"}">${T.todoSite}</button>`;
+  }
 
   function montar() {
     dialogo = document.createElement("dialog");
@@ -169,12 +208,14 @@
         </label>
         <button type="button" class="busca-fechar" data-fechar>${T.fechar}</button>
       </form>
+      <div class="busca-escopo" data-escopo-barra hidden></div>
       <p class="moldura-oculto" aria-live="polite" data-aviso></p>
       <div class="busca-corpo" data-corpo></div>`;
     document.body.appendChild(dialogo);
     campo = dialogo.querySelector("input");
     corpo = dialogo.querySelector("[data-corpo]");
     aviso = dialogo.querySelector("[data-aviso]");
+    barraEscopo = dialogo.querySelector("[data-escopo-barra]");
 
     let espera;
     campo.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(desenhar, 80); });
@@ -185,6 +226,8 @@
     });
     dialogo.addEventListener("click", (e) => {
       if (e.target === dialogo || e.target.closest("[data-fechar]")) { dialogo.close(); return; }
+      const btnEsc = e.target.closest("[data-escopo]");
+      if (btnEsc) { escopo = btnEsc.dataset.escopo; atualizarEscopo(); desenhar(); campo.focus(); return; }
       const termo = e.target.closest("[data-termo]");
       if (termo) { campo.value = termo.dataset.termo; desenhar(); campo.focus(); return; }
       // Link para a página atual com # só rola: fecha a busca para mostrar.
@@ -206,6 +249,12 @@
     });
   }
 
+  function renderAchado({ it, secao, palavras }) {
+    const sec = secao >= 0 ? `<span class="busca-secao">${T.secao}: ${marcar(it.s[secao][0], palavras)}</span>` : "";
+    const txt = (it.x ? trecho(it.x, it._x, palavras) : trecho(it.d, it._d, palavras)) || esc(it.d || "");
+    return item(it, { palavras, html: sec + `<span class="busca-trecho">${txt}</span>` }, destino(it, secao));
+  }
+
   function desenhar() {
     const q = campo.value.trim();
     if (!indice) {
@@ -213,24 +262,42 @@
       carregar().then(desenhar, () => { corpo.innerHTML = `<p class="busca-vazio">${T.erro}</p>`; });
       return;
     }
+    atualizarEscopo();
     if (!q) { inicial(); aviso.textContent = ""; return; }
-    const achados = buscar(q);
-    aviso.textContent = T.achou(achados.length);
-    if (!achados.length) {
+    const base = caminhoAtual();
+    const todos = buscar(q);
+    const locais = todos.filter((a) => ehDaPagina(a.it, base));
+    const outros = todos.filter((a) => !ehDaPagina(a.it, base));
+    const listaFinal = escopo === "pagina" ? locais : [...locais, ...outros];
+    aviso.textContent = T.achou(listaFinal.length);
+    if (!listaFinal.length) {
       corpo.innerHTML = `<p class="busca-vazio">${esc(T.nada(q))} <a href="${RAIZ}projetos/">${T.verTodas}</a>.</p>`;
       return;
     }
-    corpo.innerHTML = `<p class="busca-contagem">${T.achou(achados.length)}</p><ul class="busca-lista">${achados.map(({ it, secao, palavras }) => {
-      const sec = secao >= 0 ? `<span class="busca-secao">${T.secao}: ${marcar(it.s[secao][0], palavras)}</span>` : "";
-      const txt = (it.x ? trecho(it.x, it._x, palavras) : trecho(it.d, it._d, palavras)) || esc(it.d || "");
-      return item(it, { palavras, html: sec + `<span class="busca-trecho">${txt}</span>` }, destino(it, secao));
-    }).join("")}</ul>`;
+    if (escopo === "tudo" && locais.length && outros.length) {
+      corpo.innerHTML = `
+        <p class="busca-contagem">${T.achou(listaFinal.length)}</p>
+        <p class="busca-subtitulo">${T.nestaPagina}</p>
+        <ul class="busca-lista">${locais.map(renderAchado).join("")}</ul>
+        <p class="busca-subtitulo">${T.noResto}</p>
+        <ul class="busca-lista">${outros.map(renderAchado).join("")}</ul>`;
+      return;
+    }
+    corpo.innerHTML = `<p class="busca-contagem">${T.achou(listaFinal.length)}</p><ul class="busca-lista">${listaFinal.map(renderAchado).join("")}</ul>`;
   }
 
   function inicial() {
+    const locais = itensDaPagina();
+    if (escopo === "pagina" && locais.length) {
+      corpo.innerHTML = `
+        <p class="busca-subtitulo">${T.nestaPagina}</p>
+        <ul class="busca-lista busca-lista-curta">${locais.map((it) => item(it)).join("")}</ul>`;
+      return;
+    }
     const propostas = indice.filter((it) => it.k === "proposta");
-    const ferramentas = indice.filter((it) => it.k === "ferramenta");
+    const ferramentas = indice.filter((it) => it.k === "ferramenta" && !it.u.includes("#"));
     corpo.innerHTML = `
+      ${locais.length ? `<p class="busca-subtitulo">${T.nestaPagina}</p><ul class="busca-lista busca-lista-curta">${locais.map((it) => item(it)).join("")}</ul>` : ""}
       <p class="busca-subtitulo">${T.sugestoes}</p>
       <div class="busca-termos">${T.termos.map((t) => `<button type="button" data-termo="${esc(t)}">${esc(t)}</button>`).join("")}</div>
       <p class="busca-subtitulo">${T.propostas}</p>
@@ -239,9 +306,10 @@
       <ul class="busca-lista busca-lista-curta">${ferramentas.map((it) => item(it)).join("")}</ul>`;
   }
 
-  function abrir(textoInicial) {
+  function abrir(textoInicial, opcoes) {
     if (!dialogo) montar();
     if (typeof textoInicial === "string") campo.value = textoInicial;
+    escopo = opcoes && opcoes.escopo === "pagina" ? "pagina" : "tudo";
     document.documentElement.classList.add("busca-aberta");
     dialogo.showModal();
     document.dispatchEvent(new CustomEvent("gr-busca", { detail: { aberta: true } }));

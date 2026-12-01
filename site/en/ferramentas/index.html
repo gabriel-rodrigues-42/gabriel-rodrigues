@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools that matter: audited Brazilian civic tools</title>
+<meta name="description" content="A directory of verified civic-tech sites in Brazil with audit dates, official sources, clean privacy and an open-source seal. Includes open ideas for builders.">
+<link rel="canonical" href="https://gabriel-rodrigues.com/en/ferramentas/">
+<link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/ferramentas/">
+<link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/ferramentas/">
+<link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/ferramentas/">
+<meta name="author" content="Gabriel Rodrigues">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Gabriel Rodrigues">
+<meta property="og:url" content="https://gabriel-rodrigues.com/en/ferramentas/">
+<meta property="og:title" content="Tools that matter: audited Brazilian civic tools">
+<meta property="og:description" content="A directory of civic websites checked item by item, with audit dates and transparent open-data or open-source seals.">
+<meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Rodrigues, software engineering in service of Brazil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tools that matter: audited Brazilian civic tools">
+<meta name="twitter:description" content="A directory of civic websites checked item by item, with audit dates and transparent open-data or open-source seals.">
+<meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Tools that matter",
+ "description": "A directory of civic websites checked item by item, with audit dates and transparent seals.",
+ "url": "https://gabriel-rodrigues.com/en/ferramentas/",
+ "inLanguage": "en",
+ "author": { "@type": "Person", "name": "Gabriel Rodrigues", "url": "https://gabriel-rodrigues.com/" }
+}
+</script>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/design-system/proposta.css">
+<link rel="stylesheet" href="/ferramentas/ferramentas.css">
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<div class="bolha amarela"></div><div class="bolha verde"></div>
+<main>
+  <nav><a href="/en/projetos/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Proposals</a></nav>
+
+  <header>
+    <span class="selo" style="margin-top: var(--espaco-5)">Audited with date and sources</span>
+    <h1>Tools that <em class="destaque">matter</em></h1>
+    <p class="lead frases">Many people are building great websites to open public data in Brazil, but few citizens ever find them. Here we list only tools verified item by item, with an audit date and honest notes. Tools with public open-source code earn the top seal.</p>
+    <a class="link-seta atalho-topo" href="#como-funciona">How we audit and what the seals mean →</a>
+  </header>
+
+  <section aria-label="Directory of audited civic tools">
+    <div class="barra-acoes">
+      <div class="filtros" id="filtros-selo"></div>
+      <a class="botao btn-indicar" target="_blank" rel="noopener" href="https://github.com/gabriel-rodrigues-42/gabriel-rodrigues/issues/new?template=4-indicar-ferramenta.yml">Suggest a tool ↗</a>
+    </div>
+
+    <div id="lista-ferramentas" class="lista-ferramentas" aria-live="polite">
+      <noscript>This page needs JavaScript enabled to display the filters.</noscript>
+    </div>
+  </section>
+
+  <section class="capitulo revelar" id="ideias-abertas">
+    <span class="ato">Open to build</span>
+    <h2>Open ideas looking for builders</h2>
+    <p class="lead frases">The public data already exists; what is missing is clean software on top of it. Any developer or hackathon team can pick an idea below and build it in the open.</p>
+    <div id="lista-ideias-abertas" class="ideias-grid"></div>
+  </section>
+
+  <section class="resumo revelar" id="como-funciona" aria-labelledby="como-funciona-titulo">
+    <span class="ato">In 1 minute</span>
+    <h2 id="como-funciona-titulo">How we audit every tool</h2>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>Official public sources linked</strong><p class="frases">Every figure points to a public body (TSE, Congress, IBGE, official gazettes or Transparency Portal).</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>Public methodology</strong><p class="frases">The site explains where data comes from, how calculations work and whether AI is used.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>Clean privacy</strong><p class="frases">No selling personal data and no invasive ad tracking.</p></div></li>
+      <li><span class="marco" aria-hidden="true">4</span><div><strong>Non-partisan rules</strong><p class="frases">The same yardstick applies to every party and official, with no vote solicitation.</p></div></li>
+      <li><span class="marco" aria-hidden="true">5</span><div><strong>Auditable open-source code</strong><p class="frases">A public repository under an open-source license anyone can inspect, improve or adapt for another city.</p></div></li>
+    </ol>
+    <h3 class="trilha-sub">The two seals and validity</h3>
+    <ul class="trilha trilha-icones">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Verified · Open Data.</strong>For tools passing the first four criteria, with a transparent note that the code is still closed.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Verified · Open Source.</strong>The top seal, for tools passing all five criteria with a public repository.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>6-month validity.</strong>Every card displays its review date. After 180 days without a fresh check, a re-audit badge lights up automatically.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>No paid listings or bias.</strong>No tool pays to appear here, and anyone can request a correction or re-audit on GitHub.</li>
+    </ul>
+  </section>
+
+  <gr-contribuir tipo="nova"></gr-contribuir>
+</main>
+<gr-rodape></gr-rodape>
+<script src="/ferramentas/catalogo.js"></script>
+<script src="/ferramentas/ferramentas.js"></script>
+</body>
+</html>
