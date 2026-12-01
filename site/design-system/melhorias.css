@@ -1,0 +1,108 @@
+/* Proposta viva <gr-melhorias> (melhorias.js): selo do topo e linha do tempo das sugestões do público.
+   Só variáveis de tokens.css. */
+gr-melhorias { display: block; }
+gr-melhorias[hidden] { display: none; }
+
+/* Selo do topo: leva à lista no fim da página. */
+gr-melhorias[resumo] { margin: var(--espaco-4) 0 0; }
+.melhorias-resumo {
+  display: flex; align-items: center; gap: var(--espaco-3);
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--verde-claro);
+  border-radius: var(--forma-opcao);
+  color: var(--verde-escuro);
+  font-size: var(--tamanho-2);
+  line-height: 1.35;
+  text-decoration: none;
+}
+.melhorias-resumo-texto { display: grid; flex: 1; }
+.melhorias-resumo strong { font-weight: var(--peso-forte); }
+.melhorias-resumo-seta { font-weight: var(--peso-forte); font-size: var(--tamanho-3); }
+.melhorias-resumo:hover, .melhorias-resumo:focus-visible { background: var(--verde-fundo); color: var(--branco); }
+.melhorias-pulso {
+  position: relative; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--verde); flex: none;
+}
+.melhorias-pulso::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--verde);
+  animation: melhorias-pulso 2s ease-out 3; /* pulsa ao chegar e para */
+}
+@keyframes melhorias-pulso { from { transform: scale(1); opacity: .6; } to { transform: scale(2.6); opacity: 0; } }
+
+/* Bloco do fim da página: um .cartao (componentes.css) com a borda verde do convite <gr-contribuir>. */
+.melhorias { max-width: 760px; margin: var(--espaco-7) auto 0; padding: 0 var(--espaco-4); box-sizing: border-box; }
+.melhorias-cartao { border: 2px solid var(--verde-claro); }
+.melhorias-titulo { font-size: var(--tamanho-5); line-height: 1.15; color: var(--azul); margin: var(--espaco-3) 0 var(--espaco-2); }
+.melhorias-texto { font-size: var(--tamanho-3); margin: 0 0 var(--espaco-4); }
+.melhorias-vazio { margin: 0; padding: var(--espaco-4); background: var(--creme); border-radius: var(--forma-opcao); font-weight: var(--peso-forte); }
+
+.melhorias-placar { list-style: none; padding: 0; margin: 0 0 var(--espaco-5); display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.melhorias-placar li {
+  display: flex; align-items: baseline; gap: var(--espaco-1);
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--creme);
+  border-radius: var(--forma-opcao);
+  font-size: var(--tamanho-2);
+}
+.melhorias-placar strong { font-size: var(--tamanho-4); color: var(--azul); line-height: 1; }
+.melhorias-placar .placar-aplicada strong { color: var(--verde-escuro); }
+
+/* Pílula de status: na linha do tempo e no selo "Sugestão do público" do texto. */
+.pilula {
+  display: inline-block; width: fit-content;
+  padding: 2px 10px; border-radius: var(--forma-selo);
+  font-size: var(--tamanho-1); font-weight: var(--peso-forte);
+  background: var(--amarelo-claro); color: var(--azul);
+}
+.pilula.aplicada { background: var(--verde-fundo); color: var(--branco); }
+.pilula.respondida { background: var(--azul-claro); color: var(--azul); }
+
+/* Linha do tempo: um ponto por sugestão, ligados por uma linha. */
+.melhorias-linha { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-5); position: relative; }
+.melhorias-linha::before {
+  content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px;
+  background: var(--azul-claro);
+}
+.melhoria { position: relative; display: grid; gap: var(--espaco-2); padding-left: calc(16px + var(--espaco-4)); }
+.melhoria > p { margin: 0; }
+.melhoria-ponto {
+  position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--branco); border: 3px solid var(--amarelo-escuro); box-sizing: border-box;
+}
+.melhoria.aplicada .melhoria-ponto { background: var(--verde); border-color: var(--verde); }
+.melhoria.respondida .melhoria-ponto { border-color: var(--azul-medio); }
+.melhoria-topo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); }
+.melhoria-data { font-size: var(--tamanho-1); color: var(--texto-suave); font-weight: var(--peso-forte); }
+.melhoria-titulo {
+  font-size: var(--tamanho-3); font-weight: var(--peso-forte); color: var(--azul); line-height: 1.3;
+  padding-left: var(--espaco-3); border-left: 3px solid var(--amarelo);
+}
+.melhoria-quem { font-size: var(--tamanho-1); color: var(--texto-suave); }
+.melhoria-quem a { color: var(--azul); font-weight: var(--peso-forte); }
+.melhoria-mudou { font-size: var(--tamanho-2); }
+.melhoria-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2) var(--espaco-4); font-size: var(--tamanho-2); }
+.melhoria:target { outline: 3px solid var(--amarelo); outline-offset: 6px; border-radius: var(--forma-opcao); }
+.melhorias-nota { font-size: var(--tamanho-1); color: var(--texto-suave); margin: var(--espaco-5) 0 0; }
+
+/* Marca no texto da proposta (data-contribuicao): o bloco que nasceu de uma sugestão do público. */
+.contribuicao { background: var(--verde-claro); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); }
+/* Um <details class="aprofundar"> já tem padding e borda tracejada: só troca o fundo e esconde a borda. */
+details.contribuicao, details.contribuicao[open] { padding: 0; border-color: transparent; background: var(--verde-claro); }
+/* Item solto (data-contribuicao-item): só a estrela. */
+.contribuicao-item::after { content: " ✦"; color: var(--verde-escuro); font-size: .8em; }
+[data-contribuicao-selo] > .pilula { display: block; margin-top: var(--espaco-1); }
+.contribuicao-etiqueta {
+  display: flex; flex-wrap: wrap; gap: 2px var(--espaco-2); align-items: baseline;
+  margin: 0 0 var(--espaco-2); padding: var(--espaco-1) 0;
+  font-size: var(--tamanho-1); line-height: 1.35;
+  color: var(--verde-escuro); text-decoration: none;
+}
+.contribuicao-etiqueta strong { text-transform: uppercase; letter-spacing: .06em; }
+.contribuicao-etiqueta strong::before { content: "✦ "; }
+.contribuicao-etiqueta span { color: var(--texto-suave); font-weight: var(--peso-forte); }
+.contribuicao-etiqueta:hover span, .contribuicao-etiqueta:focus-visible span { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .melhorias-pulso::after { animation: none; opacity: 0; }
+}

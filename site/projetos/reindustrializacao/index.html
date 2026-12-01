@@ -87,6 +87,9 @@
 <script src="/design-system/moldura.js"></script>
 <link rel="stylesheet" href="/design-system/contribuir.css">
 <script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/design-system/melhorias.css">
+<script src="/projetos/contribuicoes.js" defer></script>
+<script src="/design-system/melhorias.js" defer></script>
 <link rel="stylesheet" href="/design-system/apoiar.css">
 <script src="/design-system/apoiar.js"></script>
 <link rel="stylesheet" href="/design-system/video-curto.css">
@@ -110,6 +113,7 @@
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
       <span><strong>Prefere ver em vídeo?</strong><span class="suave">Assista ao vídeo curto do Gabriel.</span></span>
     </a>
+    <gr-melhorias resumo></gr-melhorias>
   </header>
 
   <!-- EM 2 MINUTOS: a ideia e por que ela é viável -->
@@ -230,13 +234,14 @@
     <div class="cartao faixa-painel" role="tabpanel" id="faixa-2" aria-labelledby="aba-2" hidden>
       <span class="selo azul">Médio risco · indústria de base</span>
       <h3>O que o país precisa fabricar</h3>
-      <ul class="setores"><li>Equipamentos médicos e hospitalares</li><li>Baterias e armazenamento de energia</li><li>Drones e automação agrícola</li><li>Refino de minerais estratégicos</li></ul>
+      <ul class="setores"><li>Equipamentos médicos e hospitalares</li><li>Baterias e armazenamento de energia</li><li>Drones e automação agrícola</li><li>Refino de minerais estratégicos</li><li data-contribuicao-item="fsri-insumos-faixa-2">Ímãs de terras raras</li><li data-contribuicao-item="fsri-insumos-faixa-2">Química de base</li><li data-contribuicao-item="fsri-insumos-faixa-2">Aço especial</li></ul>
       <div class="fatos">
         <div class="fato"><small>Tempo até o retorno</small><b>5 a 8 anos</b></div>
         <div class="fato"><small>Seguro estatal</small><b>até 35%</b></div>
         <div class="fato"><small>Contrapartida</small><b>patente no Brasil</b></div>
       </div>
       <p class="pequeno suave">O dinheiro é liberado conforme patentes e propriedade intelectual são registradas aqui. O conhecimento fica no país.</p>
+      <p class="pequeno suave frases" data-contribuicao="fsri-insumos-faixa-2">Os insumos de base entram aqui porque, sem eles, a fábrica nova depende de peça importada. Projeto de refino mineral só vai para a banca com licença ambiental e um plano para o rejeito desde o início. Se o rejeito tiver material radioativo, o plano também passa pela Comissão Nacional de Energia Nuclear (CNEN).</p>
     </div>
     <div class="cartao faixa-painel" role="tabpanel" id="faixa-3" aria-labelledby="aba-3" hidden>
       <span class="selo amarelo">Alto risco · tecnologia de ponta</span>
@@ -609,7 +614,7 @@
     <h2>Goiás como laboratório</h2>
     <p>O FSRI pode ganhar um braço regional, a partir do que Goiás já faz bem.</p>
     <div class="goias">
-      <div class="cartao"><span class="onde">Norte goiano</span><h3>Terras raras com valor agregado</h3><p>Refinar aqui os minerais críticos de Minaçu e região, em vez de exportar minério bruto.</p></div>
+      <div class="cartao"><span class="onde">Norte goiano</span><h3>Terras raras com valor agregado</h3><p>Refinar aqui os minerais críticos de Minaçu e região, em vez de exportar minério bruto, com plano para o rejeito desde o início.</p></div>
       <div class="cartao"><span class="onde">Anápolis · DAIA</span><h3>Remédio e equipamento feito aqui</h3><p>Usar o polo farmoquímico para fabricar insumos de remédio e equipamentos médicos.</p></div>
       <div class="cartao"><span class="onde">Sudoeste goiano</span><h3>Do agro à tecnologia no campo</h3><p>Maratonas de inovação em drones, sensores de solo e bioinsumos, com UFG e IF Goiano.</p></div>
       <div class="cartao"><span class="onde">Todo o estado</span><h3>Tecnologia brasileira em teste</h3><p>Compras públicas de inovação para testar <a href="/projetos/cartorio-digital/">cartórios digitais</a>, mobilidade e gestão pública.</p></div>
@@ -716,6 +721,7 @@
 <div class="glossario" id="g-b3" popover><strong>Bolsa (B3)</strong><p>A B3 é a bolsa de valores do Brasil, onde se compram e vendem ações. Quando uma empresa abre capital lá, qualquer pessoa pode comprar um pedaço dela.</p><button class="botao secundario" type="button" popovertarget="g-b3" popovertargetaction="hide">Entendi</button></div>
 <div class="glossario" id="g-cdi" popover><strong>CDI</strong><p>É quanto rende o dinheiro deixado no banco, sem risco. Serve de régua: um investimento bom precisa ganhar do CDI.</p><button class="botao secundario" type="button" popovertarget="g-cdi" popovertargetaction="hide">Entendi</button></div>
 <gr-apoiar></gr-apoiar>
+<gr-melhorias></gr-melhorias>
 <gr-contribuir></gr-contribuir>
 <gr-rodape></gr-rodape>
 

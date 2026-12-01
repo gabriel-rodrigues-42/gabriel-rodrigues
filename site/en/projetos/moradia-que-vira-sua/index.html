@@ -84,6 +84,9 @@
 <script src="/design-system/moldura.js"></script>
 <link rel="stylesheet" href="/design-system/contribuir.css">
 <script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/design-system/melhorias.css">
+<script src="/projetos/contribuicoes.js" defer></script>
+<script src="/design-system/melhorias.js" defer></script>
 <link rel="stylesheet" href="/design-system/apoiar.css">
 <script src="/design-system/apoiar.js"></script>
 <link rel="stylesheet" href="/design-system/proposta.css">
@@ -100,6 +103,7 @@
     <h1>The rent that becomes <span class="destaque">your home.</span></h1>
     <p class="lead">People who live in a risk area or have nowhere to live get a safe flat near the bus, with a garden and a grocery store on the ground floor. The first year is free. After that, part of the rent buys the flat.</p>
     <p>This page brings together what Brazil has already tried, what worked in other countries and the proposal, with Goiânia as the first example. The building is made through a <button class="termo" type="button" popovertarget="g-ppp">PPP</button>: an investor from the reindustrialization fund (<a href="/en/projetos/reindustrializacao/">FSRI</a>) builds and maintains it, and the public housing fund pays a monthly fee for each flat delivered.</p>
+    <gr-melhorias resumo></gr-melhorias>
   </header>
 
   <!-- IN 2 MINUTES -->
@@ -157,6 +161,18 @@
       <li><span class="n">5</span><div><strong>Need to move? Take what is yours</strong>The account and the share of help already theirs go to another flat in the program or become a down payment on another home. Before 5 years, the account goes with a 10% discount.</div></li>
       <li><span class="n">6</span><div><strong>Stopped paying? Four ways out before eviction</strong>The account covers the payments first. Then comes a social review, the payment is redone for the new income, and if it still does not fit, the family moves to social rent within the program. Eviction only for those who have income and do not pay.</div></li>
     </ol>
+
+    <details class="aprofundar" id="renda-informal" data-contribuicao="moradia-renda-informal">
+      <summary><span class="aprofundar-texto" data-contribuicao-selo><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">How does someone without a formal job prove their income?</span></span></summary>
+      <div class="aprofundar-corpo" data-contribuicao-etiqueta>
+        <p>In Goiás, 36.5% of workers are informal: 1.4 million people (IBGE, Continuous PNAD, 2024). The income rule has to work for them.</p>
+        <p>For most families, income comes from the Single Registry (Cadastro Único), the same entry point as Minha Casa, Minha Vida. It records what the family declares, and the government checks it against the databases it already has (Decree 11,016/2022, arts. 7 and 10). Families who earn more and are not in the registry follow the same rule.</p>
+        <p>A formal work contract is not required. A bank or Pix statement works, only if the family chooses to show it, as does the yearly micro-entrepreneur (MEI) return or a signed statement checked during the social worker's visit.</p>
+        <p>Someone whose income changes every month pays based on the average of the last 12 months. The payment stays the same for a year. If income drops before that, the family asks for a review and the payment is recalculated.</p>
+        <p>The free year helps: it gives time to gather proof of income before the first payment.</p>
+        <p>Once a year, income is checked again. If the family declared less than it earned, the difference comes out of the linked account. Honest mistakes carry no fine.</p>
+      </div>
+    </details>
 
     <details class="aprofundar">
       <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Dig deeper · 1 min</span><span class="aprofundar-titulo">Can the family sell the flat?</span></span></summary>
@@ -513,6 +529,8 @@
     <ul class="fontes">
       <li><a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/institucional/base-juridica/portarias/PORTARIAMCIDN333DE30DEMARODE2026.pdf">Ministry of Cities Ordinance 333, 30/03/2026: Minha Casa, Minha Vida income bands (in Portuguese)</a></li>
       <li><a href="https://www2.camara.leg.br/legin/fed/lei/2023/lei-14620-13-julho-2023-794436-normaatualizada-pl.pdf">Law 14,620/2023, Minha Casa, Minha Vida, updated text (Chamber of Deputies, in Portuguese)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11016.htm">Decree 11,016/2022, Single Registry: declared income and cross-checks with other databases (Presidency, in Portuguese)</a></li>
+      <li><a href="https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/7ecb563572f6812906c83177b53335ef.pdf">IBGE, Continuous PNAD: 2012 to 2024 review, informal work by state (14/02/2025, in Portuguese)</a></li>
       <li><a href="https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2023-09/governo-define-limite-para-prestacoes-do-minha-casa-minha-vida">Agência Brasil, payment limits in Minha Casa, Minha Vida (28/09/2023, in Portuguese)</a></li>
       <li><a href="https://goias.gov.br/imb/wp-content/uploads/sites/29/2025/09/Estudo_006_2025_Deficit_habitacional_2.pdf">Instituto Mauro Borges, Housing shortage in Goiás, 2024 (Study 006/2025, in Portuguese)</a></li>
       <li><a href="https://www.sgb.gov.br/w/mais-de-6-mil-pessoas-vivem-em-areas-de-risco-geologico-e-hidrologico-em-goiania">Geological Survey of Brazil, risk areas in Goiânia (2026, in Portuguese)</a></li>
@@ -550,6 +568,7 @@
 <div class="glossario" id="g-moradia-primeiro" popover><strong>Housing First</strong><p>People living on the street get a home first, then health, social and job support. It is already a line of Minha Casa, Minha Vida (Law 14,620/2023, art. 4, VIII).</p><button class="botao secundario" type="button" popovertarget="g-moradia-primeiro" popovertargetaction="hide">Got it</button></div>
 <div class="glossario" id="g-far" popover><strong>FAR and FNHIS</strong><p>The Residential Lease Fund and the National Social Housing Fund. They are the federal funds that already pay for Minha Casa, Minha Vida homes for lower-income families.</p><button class="botao secundario" type="button" popovertarget="g-far" popovertargetaction="hide">Got it</button></div>
 <gr-apoiar></gr-apoiar>
+<gr-melhorias></gr-melhorias>
 <gr-contribuir></gr-contribuir>
 <gr-rodape></gr-rodape>
 </body>

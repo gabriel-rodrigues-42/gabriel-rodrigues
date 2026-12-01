@@ -84,6 +84,9 @@
 <script src="/design-system/moldura.js"></script>
 <link rel="stylesheet" href="/design-system/contribuir.css">
 <script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/design-system/melhorias.css">
+<script src="/projetos/contribuicoes.js" defer></script>
+<script src="/design-system/melhorias.js" defer></script>
 <link rel="stylesheet" href="/design-system/apoiar.css">
 <script src="/design-system/apoiar.js"></script>
 <link rel="stylesheet" href="/design-system/proposta.css">
@@ -100,6 +103,7 @@
     <h1>O aluguel que vira <span class="destaque">a sua casa.</span></h1>
     <p class="lead">Quem mora em área de risco ou não tem onde morar ganha um apartamento seguro, perto do ônibus, com jardim e mercado no térreo. O primeiro ano é grátis. Depois, parte do aluguel vira a compra do apartamento.</p>
     <p>Esta página junta o que o Brasil já tentou, o que deu certo em outros países e a proposta, com Goiânia como primeiro exemplo. O prédio é feito por <button class="termo" type="button" popovertarget="g-ppp">PPP</button>: o investidor do fundo de reindustrialização (<a href="/projetos/reindustrializacao/">FSRI</a>) constrói e cuida, e o fundo público de moradia paga uma mensalidade por apartamento entregue.</p>
+    <gr-melhorias resumo></gr-melhorias>
   </header>
 
   <!-- EM 2 MINUTOS -->
@@ -157,6 +161,18 @@
       <li><span class="n">5</span><div><strong>Precisa mudar? Leva o que é dela</strong>A conta e a parte da ajuda que já é dela vão para outro apartamento do programa ou viram entrada de outra casa. Antes de 5 anos, a conta vai com 10% de desconto.</div></li>
       <li><span class="n">6</span><div><strong>Parou de pagar? Antes do despejo, quatro saídas</strong>A conta paga as parcelas primeiro. Depois vem uma revisão social, a parcela é refeita pela renda nova, e, se nem assim couber, a família vai para um aluguel social do programa. Despejo só para quem tem renda e não paga.</div></li>
     </ol>
+
+    <details class="aprofundar" id="renda-informal" data-contribuicao="moradia-renda-informal">
+      <summary><span class="aprofundar-texto" data-contribuicao-selo><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">Quem trabalha sem carteira, como prova a renda?</span></span></summary>
+      <div class="aprofundar-corpo" data-contribuicao-etiqueta>
+        <p>Em Goiás, 36,5% de quem trabalha é informal: 1,4 milhão de pessoas (IBGE, PNAD Contínua, 2024). A regra de renda precisa servir para essa gente.</p>
+        <p>Para a maioria das famílias, a renda vem do Cadastro Único, a mesma porta do Minha Casa, Minha Vida. Lá vale o que a família declara, e o governo confere com as bases que já tem (Decreto 11.016/2022, arts. 7º e 10). Quem ganha mais e não está no Cadastro Único segue a mesma regra.</p>
+        <p>Carteira assinada não é exigida. Serve extrato do banco ou do Pix, só se a família quiser mostrar, a declaração anual do MEI ou uma declaração assinada e conferida na visita do trabalho social.</p>
+        <p>Quem ganha um valor diferente a cada mês paga pela média dos últimos 12 meses. A parcela fica igual por um ano. Se a renda cair antes disso, a família pede revisão e a parcela é refeita.</p>
+        <p>O ano grátis ajuda: dá tempo de juntar a prova de renda antes da primeira parcela.</p>
+        <p>Uma vez por ano, a renda é conferida de novo. Se a família declarou menos do que ganhava, a diferença sai da conta vinculada. Erro de boa-fé não leva multa.</p>
+      </div>
+    </details>
 
     <details class="aprofundar">
       <summary><span class="aprofundar-texto"><span class="aprofundar-rotulo">Aprofundar · 1 min</span><span class="aprofundar-titulo">A família pode vender o apartamento?</span></span></summary>
@@ -513,6 +529,8 @@
     <ul class="fontes">
       <li><a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/institucional/base-juridica/portarias/PORTARIAMCIDN333DE30DEMARODE2026.pdf">Portaria MCID 333, de 30/03/2026: faixas de renda do Minha Casa, Minha Vida (Ministério das Cidades)</a></li>
       <li><a href="https://www2.camara.leg.br/legin/fed/lei/2023/lei-14620-13-julho-2023-794436-normaatualizada-pl.pdf">Lei 14.620/2023, Minha Casa, Minha Vida, texto atualizado (Câmara dos Deputados)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11016.htm">Decreto 11.016/2022, Cadastro Único: renda declarada e cruzamento com outras bases (Presidência da República)</a></li>
+      <li><a href="https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/7ecb563572f6812906c83177b53335ef.pdf">IBGE, PNAD Contínua: retrospectiva 2012 a 2024, informalidade por estado (14/02/2025)</a></li>
       <li><a href="https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2023-09/governo-define-limite-para-prestacoes-do-minha-casa-minha-vida">Agência Brasil, limite das prestações do Minha Casa, Minha Vida (28/09/2023)</a></li>
       <li><a href="https://goias.gov.br/imb/wp-content/uploads/sites/29/2025/09/Estudo_006_2025_Deficit_habitacional_2.pdf">Instituto Mauro Borges, Déficit habitacional em Goiás, 2024 (Estudo 006/2025)</a></li>
       <li><a href="https://www.sgb.gov.br/w/mais-de-6-mil-pessoas-vivem-em-areas-de-risco-geologico-e-hidrologico-em-goiania">Serviço Geológico do Brasil, áreas de risco em Goiânia (2026)</a></li>
@@ -550,6 +568,7 @@
 <div class="glossario" id="g-moradia-primeiro" popover><strong>Moradia Primeiro</strong><p>Quem vive na rua recebe primeiro a casa, e depois o apoio de saúde, assistência e trabalho. Já é uma linha do Minha Casa, Minha Vida (Lei 14.620/2023, art. 4º, VIII).</p><button class="botao secundario" type="button" popovertarget="g-moradia-primeiro" popovertargetaction="hide">Entendi</button></div>
 <div class="glossario" id="g-far" popover><strong>FAR e FNHIS</strong><p>O Fundo de Arrendamento Residencial e o Fundo Nacional de Habitação de Interesse Social. São os fundos federais que já pagam as casas do Minha Casa, Minha Vida para quem ganha menos.</p><button class="botao secundario" type="button" popovertarget="g-far" popovertargetaction="hide">Entendi</button></div>
 <gr-apoiar></gr-apoiar>
+<gr-melhorias></gr-melhorias>
 <gr-contribuir></gr-contribuir>
 <gr-rodape></gr-rodape>
 </body>
