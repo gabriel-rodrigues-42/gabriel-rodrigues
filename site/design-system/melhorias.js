@@ -12,7 +12,8 @@
 // Marca no texto (roda sozinha, com ou sem os elementos acima):
 //   data-contribuicao="<id>"       no bloco que nasceu da sugestão: fundo verde-claro e etiqueta
 //                                  "Sugestão do público · Sugerido por ...". O primeiro bloco ganha um id,
-//                                  e o "Ver na página" da linha do tempo leva até ele.
+//                                  e o "Ver na página" da linha do tempo leva até ele: abre a aba (role="tab")
+//                                  ou o <details> onde o trecho está guardado, rola e acende a caixa.
 //   data-contribuicao-item="<id>"  num item solto (um <li>): só um ✦ e o crédito no title.
 //   Dentro do bloco, dois encaixes opcionais: [data-contribuicao-selo] recebe a pílula (ex.: o título de
 //   um <details>, para aparecer fechado) e [data-contribuicao-etiqueta] recebe a etiqueta (senão, o início
@@ -180,6 +181,56 @@
     });
   }
 
+  // Leva até um trecho marcado, mesmo guardado numa aba escondida ou num <details> fechado.
+  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+  function revelar(alvo) {
+    for (let n = alvo; n && n !== document.body; n = n.parentElement) {
+      if (n.tagName === "DETAILS") n.open = true;
+      // Bloco .revelar ainda escondido: aparece já no lugar, senão a rolagem mira 24px abaixo.
+      if (n.classList.contains("revelar") && !n.classList.contains("visivel")) {
+        n.style.transition = "none";
+        n.classList.add("visivel");
+      }
+      if (n.hidden && n.getAttribute("role") === "tabpanel") {
+        const aba = document.querySelector(`[role="tab"][aria-controls="${n.id}"]`);
+        if (aba) aba.click(); // a página troca de aba do jeito dela (aria-selected, as outras somem)
+        if (n.hidden) n.hidden = false;
+      }
+    }
+    // Caixa alta (um <details> aberto) começa no topo; caixa curta fica no meio da tela.
+    const bloco = alvo.offsetHeight > innerHeight * 0.6 ? "start" : "center";
+    alvo.scrollIntoView({ behavior: semMovimento.matches ? "auto" : "smooth", block: bloco });
+    // Imagem que carrega no caminho muda a altura da página: quando a rolagem para, confere e acerta.
+    let antes = -1, voltas = 0;
+    const conferir = () => {
+      if (scrollY !== antes && ++voltas < 40) { antes = scrollY; setTimeout(conferir, 120); return; }
+      const folga = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (bloco === "start" && Math.abs(alvo.getBoundingClientRect().top - folga) > 4) alvo.scrollIntoView({ block: "start" });
+      // Acende a caixa só quando ela já está na tela.
+      alvo.classList.remove("contribuicao-realce");
+      void alvo.offsetWidth; // reinicia a animação num segundo toque
+      alvo.classList.add("contribuicao-realce");
+      clearTimeout(alvo.realce);
+      alvo.realce = setTimeout(() => alvo.classList.remove("contribuicao-realce"), 2400);
+    };
+    setTimeout(conferir, 120);
+    if (!alvo.hasAttribute("tabindex")) alvo.tabIndex = -1;
+    alvo.focus({ preventScroll: true });
+  }
+  const trechoDo = (hash) => {
+    const alvo = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    return alvo && alvo.classList.contains("contribuicao") ? alvo : null;
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    const alvo = a && trechoDo(a.getAttribute("href"));
+    if (!alvo || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    history.pushState(null, "", a.getAttribute("href"));
+    revelar(alvo);
+  });
+  window.addEventListener("popstate", () => { const alvo = trechoDo(location.hash); if (alvo) revelar(alvo); });
+
   let marcado = false;
   function marcarUmaVez() {
     if (marcado) return;
@@ -187,6 +238,9 @@
     // Na proposta, o slug vem do endereço. Fora dela (a vitrine do design system), do atributo proposta.
     const fixo = document.querySelector("gr-melhorias[proposta]");
     marcar(daProposta(slugDaPagina() || (fixo ? fixo.getAttribute("proposta") : "")));
+    // Link de fora direto para o trecho (o id só existe depois de marcar).
+    const alvo = trechoDo(location.hash);
+    if (alvo) revelar(alvo);
   }
 
   class Melhorias extends HTMLElement {
