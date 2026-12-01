@@ -1,0 +1,67 @@
+/* Cartão galera.club/gabriel da página inicial (PT e EN).
+   A plataforma é do Gabriel, então este cartão usa as cores do galera.club (fundo escuro e verde-limão),
+   e só ele: as variáveis --galera-* de tokens.css não valem para o resto do site.
+   Em teste: três versões (?v=a, ?v=b, ?v=c). Sem ?v, aparece a A. */
+.gc { margin-top: var(--espaco-7); position: relative; }
+.gc[hidden] { display: none; }
+.gc a { text-decoration: none; }
+.gc-limao { color: var(--galera-limao); }
+
+/* Botões e links no estilo da plataforma */
+.gc-botao { display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-2); min-height: 48px; padding: 0 var(--espaco-5); border-radius: 12px; background: var(--galera-limao); color: var(--galera-fundo); font-weight: var(--peso-forte); font-size: var(--tamanho-3); }
+.gc-botao:focus-visible, .gc-link:focus-visible { outline: 3px solid var(--galera-texto); outline-offset: 3px; }
+.gc-link { color: var(--galera-limao); font-weight: var(--peso-forte); text-decoration: underline; text-underline-offset: 4px; }
+.gc-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); margin-top: var(--espaco-5); }
+
+/* Prévia do perfil, como na tela do celular */
+.gc-perfil { background: var(--galera-cartao); border: 1px solid var(--galera-borda); border-radius: 26px; padding: var(--espaco-5) var(--espaco-4); color: var(--galera-texto); text-align: center; box-shadow: 0 0 0 8px var(--galera-fundo), 0 0 0 9px var(--galera-borda), 0 24px 60px rgba(0, 0, 0, .35); }
+.gc-perfil img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--galera-limao); }
+.gc-perfil b { display: block; font-size: var(--tamanho-3); margin-top: var(--espaco-2); }
+.gc-perfil small { display: block; color: var(--galera-limao); font-size: var(--tamanho-1); }
+.gc .gc-perfil p { color: var(--galera-suave); font-size: var(--tamanho-1); line-height: 1.4; margin: var(--espaco-2) 0 var(--espaco-4); }
+.gc-linhas { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espaco-2); text-align: left; }
+.gc-linhas li { display: flex; align-items: center; gap: var(--espaco-3); background: var(--galera-fundo); border: 1px solid var(--galera-borda); border-radius: 12px; padding: 10px var(--espaco-3); font-size: var(--tamanho-2); font-weight: var(--peso-forte); }
+.gc-linhas svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--galera-limao); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gc-linhas .gc-zap { background: var(--galera-limao); color: var(--galera-fundo); border-color: var(--galera-limao); justify-content: center; }
+.gc-linhas .gc-zap svg { stroke: var(--galera-fundo); }
+
+/* A · Vitrine escura: texto à esquerda, perfil à direita */
+.gc-a { background: var(--galera-fundo); color: var(--galera-texto); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); display: grid; gap: var(--espaco-6); overflow: hidden; }
+.gc-a::before { content: ""; position: absolute; right: -80px; bottom: -80px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(var(--galera-limao), transparent 70%); opacity: .18; pointer-events: none; }
+.gc-marca { margin: 0 0 var(--espaco-3); font-weight: 900; font-size: var(--tamanho-3); letter-spacing: -.02em; }
+.gc-a h2 { color: var(--galera-texto); font-size: var(--tamanho-5); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 var(--espaco-3); }
+.gc-a p { color: var(--galera-suave); margin: 0; }
+.gc-a .gc-perfil { position: relative; max-width: 300px; width: 100%; justify-self: center; }
+@media (min-width: 720px) { .gc-a { grid-template-columns: minmax(0, 1fr) 280px; align-items: center; padding: var(--espaco-7) var(--espaco-6); } }
+
+/* B · Cartão claro do site, com o celular escuro inclinado ao lado */
+.gc-b { background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); padding: var(--espaco-6) var(--espaco-5); display: grid; gap: var(--espaco-6); }
+.gc-b .selo { margin-bottom: var(--espaco-3); }
+.gc-b .gc-url { display: block; font-size: var(--tamanho-5); font-weight: 900; color: var(--azul); line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.gc-b .gc-url span { color: var(--verde-escuro); }
+.gc-b p { color: var(--texto-suave); margin: var(--espaco-3) 0 0; }
+.gc-b .gc-acoes .link-seta { color: var(--azul); font-weight: var(--peso-forte); }
+.gc-b .gc-perfil { max-width: 270px; width: 100%; justify-self: center; transform: rotate(-3deg); }
+@media (min-width: 720px) { .gc-b { grid-template-columns: minmax(0, 1fr) 260px; align-items: center; padding: var(--espaco-6); } .gc-b .gc-perfil { transform: rotate(4deg); } }
+
+/* C · Faixa escura que vende o produto: campo de link e três fatos */
+.gc-c { background: var(--galera-fundo); color: var(--galera-texto); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); overflow: hidden; }
+.gc-eu { display: inline-flex; align-items: center; gap: var(--espaco-3); background: var(--galera-cartao); border: 1px solid var(--galera-borda); border-radius: var(--forma-pilula); padding: 6px var(--espaco-4) 6px 6px; color: var(--galera-texto); font-size: var(--tamanho-2); font-weight: var(--peso-forte); max-width: 100%; }
+.gc-eu img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--galera-limao); flex: none; }
+.gc-eu span { display: grid; line-height: 1.25; min-width: 0; }
+.gc-eu small { color: var(--galera-limao); font-size: var(--tamanho-1); }
+.gc-c h2 { color: var(--galera-texto); font-size: clamp(34px, 9vw, 56px); line-height: 1; letter-spacing: -.03em; margin: var(--espaco-5) 0 var(--espaco-3); }
+.gc-c > p { color: var(--galera-suave); margin: 0; }
+.gc-campo { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+.gc-campo-falso { flex: 1 1 220px; display: flex; align-items: center; min-height: 52px; padding: 0 var(--espaco-4); background: var(--galera-cartao); border: 1px solid var(--galera-borda); border-radius: 12px; font-size: var(--tamanho-3); font-weight: var(--peso-forte); color: var(--galera-texto); }
+.gc-campo-falso span { color: var(--galera-suave); font-weight: var(--peso-normal); }
+.gc-campo .gc-botao { flex: 1 1 auto; min-height: 52px; }
+.gc-fatos { list-style: none; padding: 0; margin: var(--espaco-5) 0 0; display: grid; gap: var(--espaco-2); }
+.gc-fatos li { display: flex; align-items: center; gap: var(--espaco-2); color: var(--galera-suave); font-size: var(--tamanho-2); }
+.gc-fatos li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--galera-limao); flex: none; }
+@media (min-width: 720px) { .gc-c { padding: var(--espaco-7) var(--espaco-6); } .gc-fatos { grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--espaco-5); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gc-botao { transition: transform .15s ease-out; }
+  .gc-botao:hover { transform: translateY(-2px); }
+}

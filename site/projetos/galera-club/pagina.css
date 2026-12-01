@@ -29,10 +29,6 @@
 /* Lista técnica dentro do Aprofundar */
 .aprofundar-corpo ul { padding-left: 1.2em; display: grid; gap: var(--espaco-2); margin: 0; }
 
-/* Convite para revisar, no fim */
-.revisar { margin-top: var(--espaco-6); }
-.revisar h2 { font-size: var(--tamanho-4); }
-
 /* Números do código: dois por linha também no celular, para não virar uma torre de cartões */
 .numeros.pares { grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
 .numeros.pares .cartao { padding: var(--espaco-4) var(--espaco-3); font-size: var(--tamanho-2); }

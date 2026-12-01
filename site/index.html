@@ -70,6 +70,7 @@
 <link rel="stylesheet" href="/design-system/componentes.css">
 <link rel="stylesheet" href="/design-system/moldura.css">
 <script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/galera-cartao.css">
 <link rel="stylesheet" href="/design-system/galeria.css">
 <script src="/projetos/propostas.js"></script>
 <script src="/design-system/galeria.js"></script>
@@ -106,10 +107,6 @@
   #publicacoes { margin-top: var(--espaco-7); }
   #publicacoes .lead { margin-bottom: var(--espaco-3); }
 
-  /* galera.club */
-  .galera { margin-top: var(--espaco-7); display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); flex-wrap: wrap; background: var(--amarelo-claro); }
-  .galera p { margin: 0; color: var(--texto-suave); }
-  .galera strong { display: block; color: var(--azul); font-size: var(--tamanho-4); }
 
   /* Apoio */
   #apoiar { margin-top: var(--espaco-7); }
@@ -228,13 +225,39 @@
     <gr-contribuir tipo="nova" embutido></gr-contribuir>
   </section>
 
-  <a class="cartao galera" href="https://galera.club/gabriel">
+  <!-- Cartão galera.club/gabriel: três versões em teste (?v=a, ?v=b, ?v=c); sem ?v, aparece a A. -->
+  <section class="gc gc-a" data-gc="a" aria-labelledby="gc-a-titulo">
     <div>
-      <strong>galera.club/gabriel</strong>
-      <p>Todos os meus links e redes num lugar só.</p>
+      <p class="gc-marca">galera<span class="gc-limao">.club</span></p>
+      <h2 id="gc-a-titulo">Todos os meus links num <span class="gc-limao">lugar só</span>.</h2>
+      <p class="frases">Eu construí o galera.club. É brasileiro, recebe por Pix e não cobra taxa por venda.</p>
+      <div class="gc-acoes"><a class="gc-botao" href="https://galera.club/gabriel">Ver meu perfil →</a><a class="gc-link" href="/projetos/galera-club/">Como funciona</a></div>
     </div>
-    <span class="botao">Abrir →</span>
-  </a>
+    <div class="gc-perfil" role="img" aria-label="Prévia do perfil do Gabriel no galera.club"><img src="/design-system/img/gabriel-foto.jpg" alt="" width="72" height="72" loading="lazy"><b>Gabriel Rodrigues</b><small>galera.club/gabriel · Goiânia</small><p>Desenvolvedor, criando o galera.club e estudando leis com lógica de programação.</p><ul class="gc-linhas"><li class="gc-zap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></svg>Falar no WhatsApp</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg>Instagram</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg>Site e propostas</li></ul></div>
+  </section>
+  <section class="gc gc-b" data-gc="b" aria-labelledby="gc-b-titulo" hidden>
+    <div>
+      <span class="selo">Minha plataforma · No ar</span>
+      <h2 id="gc-b-titulo" class="gc-url">galera<span>.club</span>/gabriel</h2>
+      <p class="frases">Todos os meus links e redes num lugar só. Fui eu que construí, com Pix e sem taxa por venda.</p>
+      <div class="gc-acoes"><a class="botao" href="https://galera.club/gabriel">Ver meu perfil →</a><a class="link-seta" href="/projetos/galera-club/">Conheça o galera.club →</a></div>
+    </div>
+    <div class="gc-perfil" role="img" aria-label="Prévia do perfil do Gabriel no galera.club"><img src="/design-system/img/gabriel-foto.jpg" alt="" width="72" height="72" loading="lazy"><b>Gabriel Rodrigues</b><small>galera.club/gabriel · Goiânia</small><p>Desenvolvedor, criando o galera.club e estudando leis com lógica de programação.</p><ul class="gc-linhas"><li class="gc-zap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></svg>Falar no WhatsApp</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg>Instagram</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg>Site e propostas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>GitHub</li></ul></div>
+  </section>
+  <section class="gc gc-c" data-gc="c" aria-labelledby="gc-c-titulo" hidden>
+    <a class="gc-eu" href="https://galera.club/gabriel"><img src="/design-system/img/gabriel-foto.jpg" alt="" width="36" height="36" loading="lazy"><span>Gabriel Rodrigues<small>galera.club/gabriel</small></span></a>
+    <h2 id="gc-c-titulo">Um link que <span class="gc-limao">trabalha</span> por você.</h2>
+    <p class="frases">Eu construí o galera.club para quem vende pelo Instagram e pelo WhatsApp. Grátis, brasileiro e sem taxa por venda.</p>
+    <div class="gc-campo"><span class="gc-campo-falso" aria-hidden="true">galera.club/<span>seunome</span></span><a class="gc-botao" href="https://galera.club/cadastro">Criar o meu grátis</a></div>
+    <ul class="gc-fatos"><li>Recebe por Pix, sem taxa</li><li>Pedido pronto no WhatsApp</li><li>Feito em Goiás</li></ul>
+  </section>
+  <script>
+    (function () {
+      var v = new URLSearchParams(location.search).get("v");
+      if (!/^[abc]$/.test(v || "")) return;
+      document.querySelectorAll("[data-gc]").forEach(function (s) { s.hidden = s.dataset.gc !== v; });
+    })();
+  </script>
 
   <section id="apoiar" aria-labelledby="titulo-apoio">
     <div class="apoio">
