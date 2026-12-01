@@ -1,25 +1,26 @@
 // Contribuições do público: o que cada pessoa apontou numa proposta, o que mudou e quando.
-// Lido por <gr-melhorias> (/design-system/melhorias.js), no fim de cada proposta e no selo
-// "Proposta viva" do topo, e pela galeria <gr-propostas>, que mostra a contagem no cartão.
+// É a fonte única do fluxo "proposta viva". Quem lê os dados: <gr-melhorias> (/design-system/melhorias.js),
+// na proposta, e a galeria <gr-propostas>, no cartão. Os dois perguntam por window.grContribuicoes (no fim).
 //
-// Uma entrada por sugestão, em qualquer ordem (o componente mostra a mais recente primeiro).
+// Fluxo de uma sugestão nova (passo a passo na vitrine, /design-system/#contribuicoes):
+// 1. Chega (Threads, GitHub, e-mail): entra aqui só com data, autor e pt/en.titulo. Fica "Em estudo".
+// 2. É avaliada com fonte oficial e ano. Não entra? Escreva pt/en.resposta: fica "Respondida".
+// 3. Entra na página: escreva pt/en.mudou, a data em aplicada e marque o trecho no HTML com
+//    data-contribuicao="<id>" (um bloco por sugestão). Itens soltos de lista usam data-contribuicao-item="<id>".
+// 4. Crédito: credito: true só quando a pessoa concordou (disse sim, ou curtiu a resposta pública que avisou
+//    do crédito). LGPD: o @ é dado pessoal. Sem isso, só o primeiro nome, sem @ e sem link. Quem pedir para
+//    sair volta a false na hora.
+// Nada mais precisa mudar: selo do topo, marca no texto, linha do tempo e contador da galeria vêm daqui.
+//
 // Campos:
-// - id: nome único da sugestão. O trecho da página que nasceu dela leva data-contribuicao="<id>"
-//   (no <details>, no <p> ou em cada <li>) e ganha a marca "Sugestão do público" (melhorias.js).
+// - id: nome único da sugestão (o mesmo do data-contribuicao).
 // - proposta: o slug de /projetos/<slug>/.
-// - data: dia da sugestão, AAAA-MM-DD. aplicada: dia em que a página mudou (só quando status = "aplicada").
-// - status: "aplicada" (a página mudou), "estudo" (estou estudando) ou "respondida" (não entrou, e o
-//   motivo fica em resposta).
-// - autor: nome (só o primeiro nome, como a pessoa se apresenta), o @ público e o link do perfil.
-//   credito: true quando a pessoa concordou com o crédito: disse sim, ou curtiu a resposta pública em que
-//   o Gabriel avisou que daria o crédito a ela (LGPD: o @ é dado pessoal). Sem isso, a página mostra só o
-//   primeiro nome, sem @ e sem link ("Elida, no Threads"). Quem pedir para sair volta a false na hora.
-//   Sem nome, mostra "uma pessoa".
-// - origem: onde a sugestão foi feita ("Threads", "GitHub", "e-mail"). link: a crítica original, se pública
-//   e com crédito; sem crédito, o link não aparece (ele mostraria o @).
-// - secao: âncora da parte da página que mudou (ex.: "#renda-informal").
-// - pt e en: titulo (o que a pessoa apontou, em uma frase), mudou (o que mudou, ou o que estou estudando)
-//   e resposta (só para "respondida").
+// - data: dia da sugestão, AAAA-MM-DD. aplicada: dia em que a página mudou.
+// - autor: { nome (só o primeiro), arroba, perfil }. credito: ver o passo 4.
+// - origem: onde a sugestão foi feita ("Threads", "GitHub", "e-mail"). link: a crítica original
+//   (só aparece com credito: true, porque mostraria o @).
+// - pt e en: titulo (o que a pessoa apontou, em uma frase), mudou (o que mudou) e resposta (por que não entrou).
+// O status sai sozinho: aplicada (tem a data aplicada), respondida (tem resposta) ou estudo.
 //
 // Nada de nome completo, cidade, contato ou print de perfil aqui. Este arquivo é público.
 
@@ -28,13 +29,11 @@ window.CONTRIBUICOES = [
     id: "moradia-renda-informal",
     proposta: "moradia-que-vira-sua",
     data: "2026-12-01",
-    status: "aplicada",
     aplicada: "2026-12-01",
     autor: { nome: "Elida", arroba: "@elidalauris", perfil: "https://www.threads.com/@elidalauris" },
     credito: true,
     origem: "Threads",
     link: "https://www.threads.com/@elidalauris/post/DgabWLNmtHV",
-    secao: "#renda-informal",
     pt: {
       titulo: "Como o trabalhador informal comprova a renda para fixar a parcela?",
       mudou: "A página ganhou a parte \"Quem trabalha sem carteira, como prova a renda?\": renda declarada e conferida pelo Cadastro Único, outras provas aceitas, média de 12 meses para quem ganha diferente a cada mês e revisão uma vez por ano.",
@@ -48,13 +47,11 @@ window.CONTRIBUICOES = [
     id: "fsri-insumos-faixa-2",
     proposta: "reindustrializacao",
     data: "2026-11-30",
-    status: "aplicada",
     aplicada: "2026-12-01",
     autor: { nome: "Daniel", arroba: "@danielbetcherdomingues", perfil: "https://www.threads.com/@danielbetcherdomingues" },
     credito: true,
     origem: "Threads",
     link: "https://www.threads.com/@danielbetcherdomingues/post/DgVlK4AnwoZ",
-    secao: "#faixas",
     pt: {
       titulo: "A Faixa 2 precisa garantir os insumos de base: ímãs de terras raras, química de base e aço especial.",
       mudou: "A Faixa 2 passou a citar ímãs de terras raras, química de base e aço especial. Projeto de refino mineral agora só vai para a banca com licença ambiental e plano para o rejeito desde o início. Não entrou um piso de porcentagem: a Faixa 2 já ganha o desconto no imposto, e um piso novo apertaria a Faixa 1, que paga os juros.",
@@ -65,3 +62,20 @@ window.CONTRIBUICOES = [
     },
   },
 ];
+
+// Consulta única: as sugestões de uma proposta que têm texto no idioma, a mais recente primeiro.
+// Cada uma ganha status, quando (data que vale para a ordem) e pessoa (o crédito já resolvido).
+(function () {
+  "use strict";
+  const preparadas = window.CONTRIBUICOES.map((c) => {
+    const status = c.aplicada ? "aplicada" : (c.pt.resposta || (c.en && c.en.resposta)) ? "respondida" : "estudo";
+    const autor = c.autor || {};
+    const comCredito = c.credito && autor.arroba;
+    return Object.assign({}, c, {
+      status,
+      quando: c.aplicada || c.data,
+      pessoa: { nome: comCredito ? autor.arroba : autor.nome || "", perfil: comCredito ? autor.perfil : "", link: comCredito ? c.link : "" },
+    });
+  }).sort((a, b) => b.quando.localeCompare(a.quando));
+  window.grContribuicoes = (slug, lang) => preparadas.filter((c) => c.proposta === slug && c[lang]);
+})();

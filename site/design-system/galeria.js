@@ -4,7 +4,7 @@
 // Uso, no <head> (sem defer), depois de tokens.css e componentes.css:
 //   <link rel="stylesheet" href="/design-system/galeria.css">
 //   <script src="/projetos/propostas.js"></script>
-//   <script src="/projetos/contribuicoes.js"></script>   (opcional: mostra as sugestões do público no cartão)
+//   <script src="/projetos/contribuicoes.js" defer></script>   (opcional: mostra as sugestões do público no cartão)
 //   <script src="/design-system/galeria.js"></script>
 // e no corpo: <gr-propostas></gr-propostas>
 // Se a página carregar /ideias/ideias.js (ou ideias-en.js), as ideias que ainda não estão em
@@ -94,7 +94,7 @@
       for (let i = 1; i <= 4; i++) barras.append(el("i", i <= p.fase ? "cheia" : ""));
       fase.append(barras, el("span", "slot-fase-nome", nome));
       // Proposta viva: quantas sugestões do público ela já recebeu (/projetos/contribuicoes.js).
-      const n = (window.CONTRIBUICOES || []).filter((c) => c.proposta === slug(p.href)).length;
+      const n = window.grContribuicoes ? window.grContribuicoes(slug(p.href), L).length : 0;
       if (n) corpo.append(el("span", "slot-melhorias", T.sugestoes(n)));
       corpo.append(fase);
     } else if (p.acao) {

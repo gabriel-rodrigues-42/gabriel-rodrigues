@@ -37,6 +37,9 @@
 <link rel="stylesheet" href="/design-system/cidade.css">
 <link rel="stylesheet" href="/design-system/galeria.css">
 <script src="/design-system/cidade.js" defer></script>
+<link rel="stylesheet" href="/design-system/melhorias.css">
+<script src="/projetos/contribuicoes.js" defer></script>
+<script src="/design-system/melhorias.js" defer></script>
 <style>
   main { max-width: 960px; margin: 0 auto; padding: var(--espaco-7) var(--espaco-4) var(--espaco-7); }
   h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--azul); margin: var(--espaco-4) 0 var(--espaco-3); }
@@ -61,6 +64,11 @@
   .campos-demo label { display: block; font-weight: var(--peso-forte); margin: var(--espaco-3) 0 var(--espaco-1); }
   .campos-demo label:first-child { margin-top: 0; }
   .campos-demo input, .campos-demo select { font: inherit; width: 100%; padding: 12px 14px; color: var(--texto); background-color: var(--creme); border: 2px solid var(--azul-claro); border-radius: var(--forma-opcao); }
+  .fluxo-contrib { list-style: none; padding: 0; margin: var(--espaco-4) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--espaco-3); counter-reset: passo; }
+  .fluxo-contrib li { counter-increment: passo; background: var(--branco); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); padding: var(--espaco-4); font-size: var(--tamanho-2); }
+  .fluxo-contrib li::before { content: counter(passo); display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: var(--espaco-2); border-radius: var(--forma-bolha-2); background: var(--verde-fundo); color: var(--branco); font-weight: var(--peso-forte); }
+  .fluxo-contrib strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+  .demo-contrib gr-melhorias .melhorias { padding: 0; margin-top: var(--espaco-5); }
   code.bloco { display: block; white-space: pre; overflow-x: auto; background: var(--azul); color: var(--branco); padding: var(--espaco-4); border-radius: var(--forma-opcao); font-size: var(--tamanho-2); }
   a { color: var(--azul); }
 </style>
@@ -144,6 +152,49 @@
 &lt;script src="/projetos/propostas.js"&gt;&lt;/script&gt;
 &lt;script src="/design-system/galeria.js"&gt;&lt;/script&gt;
 &lt;gr-propostas&gt;&lt;/gr-propostas&gt;</code>
+
+  <h2 id="contribuicoes">Contribuições do público</h2>
+  <p>Toda proposta mostra que está viva: o que o público apontou, o que mudou, quando e quem ajudou. Uma sugestão nova é só uma entrada em <code>/projetos/contribuicoes.js</code> e um atributo no trecho do texto. O selo do topo, a marca no texto, a linha do tempo e o número no cartão da galeria aparecem sozinhos.</p>
+  <ol class="fluxo-contrib">
+    <li><strong>Chega</strong>A crítica vem do Threads, do GitHub ou por e-mail. Entra em <code>contribuicoes.js</code> com data, primeiro nome e o que a pessoa apontou. Aparece como "Em estudo".</li>
+    <li><strong>É avaliada</strong>Confira o que a página já diz e procure fonte oficial com ano. Se não entrar, escreva a resposta: aparece como "Respondida", com o motivo.</li>
+    <li><strong>Crédito</strong>O @ e o link só aparecem com <code>credito: true</code>, quando a pessoa concordou (disse sim ou curtiu o aviso do crédito). Sem isso, só o primeiro nome. Quem pedir para sair volta a <code>false</code>.</li>
+    <li><strong>Entra na página</strong>Escreva o texto novo em PT e EN, marque o bloco com <code>data-contribuicao="id"</code> e preencha <code>mudou</code> e a data em <code>aplicada</code>.</li>
+    <li><strong>Aparece</strong>Selo "Proposta viva" no topo, bloco verde-claro com "Sugestão do público" no texto, a linha do tempo no fim e "1 sugestão do público" na galeria.</li>
+  </ol>
+  <div class="demo-contrib">
+    <gr-melhorias resumo proposta="moradia-que-vira-sua"></gr-melhorias>
+    <p data-contribuicao="moradia-renda-informal" style="margin-top: var(--espaco-4)">Trecho da proposta que nasceu de uma sugestão. O fundo verde-claro e a etiqueta vêm do componente; a etiqueta leva até o item da linha do tempo.</p>
+    <gr-melhorias proposta="moradia-que-vira-sua"></gr-melhorias>
+  </div>
+  <code class="bloco" style="margin-top: var(--espaco-4)">&lt;!-- no &lt;head&gt; (já está no _modelo) --&gt;
+&lt;link rel="stylesheet" href="/design-system/melhorias.css"&gt;
+&lt;script src="/projetos/contribuicoes.js" defer&gt;&lt;/script&gt;
+&lt;script src="/design-system/melhorias.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- no fim do &lt;header&gt; e antes do &lt;gr-contribuir&gt; (já estão no _modelo) --&gt;
+&lt;gr-melhorias resumo&gt;&lt;/gr-melhorias&gt;
+&lt;gr-melhorias&gt;&lt;/gr-melhorias&gt;
+
+&lt;!-- o bloco que mudou; item solto de lista usa data-contribuicao-item --&gt;
+&lt;p data-contribuicao="moradia-renda-informal"&gt;...&lt;/p&gt;
+&lt;details class="aprofundar" data-contribuicao="..."&gt;
+  &lt;summary&gt;&lt;span class="aprofundar-texto" data-contribuicao-selo&gt;...&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class="aprofundar-corpo" data-contribuicao-etiqueta&gt;...&lt;/div&gt;
+&lt;/details&gt;</code>
+  <code class="bloco" style="margin-top: var(--espaco-4)">// /projetos/contribuicoes.js: uma entrada por sugestão
+{
+  id: "moradia-renda-informal",
+  proposta: "moradia-que-vira-sua",
+  data: "2026-12-01",          // quando chegou
+  aplicada: "2026-12-01",      // sem esta data, fica "Em estudo"
+  autor: { nome: "Elida", arroba: "@elidalauris", perfil: "https://www.threads.com/@elidalauris" },
+  credito: true,               // só com a concordância da pessoa
+  origem: "Threads",
+  link: "https://www.threads.com/@elidalauris/post/...",
+  pt: { titulo: "O que a pessoa apontou", mudou: "O que mudou na página", resposta: "" },
+  en: { titulo: "...", mudou: "...", resposta: "" },
+}</code>
 
   <h2>Questionário com progresso</h2>
   <p>Todo questionário, wizard ou formulário em passos usa <code>&lt;gr-progresso&gt;</code>. A barra gruda no topo da tela enquanto a pessoa rola para responder, e solta no fim do cartão. Role esta vitrine e veja.</p>
