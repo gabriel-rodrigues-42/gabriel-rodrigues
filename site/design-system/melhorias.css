@@ -103,6 +103,17 @@ details.contribuicao, details.contribuicao[open] { padding: 0; border-color: tra
 .contribuicao-etiqueta span { color: var(--texto-suave); font-weight: var(--peso-forte); }
 .contribuicao-etiqueta:hover span, .contribuicao-etiqueta:focus-visible span { text-decoration: underline; }
 
+/* Chegada pelo "Ver na página": a caixa acende em amarelo e apaga devagar. */
+.contribuicao:focus { outline: none; }
+.contribuicao-realce { animation: contribuicao-realce 2.2s ease-out; }
+@keyframes contribuicao-realce {
+  0%   { box-shadow: 0 0 0 0 var(--amarelo); }
+  15%  { box-shadow: 0 0 0 8px var(--amarelo); }
+  70%  { box-shadow: 0 0 0 4px var(--amarelo); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .melhorias-pulso::after { animation: none; opacity: 0; }
+  .contribuicao.contribuicao-realce { animation: none; outline: 3px solid var(--amarelo); outline-offset: 4px; }
 }
