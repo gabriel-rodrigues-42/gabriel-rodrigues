@@ -87,6 +87,9 @@
 <script src="/design-system/moldura.js"></script>
 <link rel="stylesheet" href="/design-system/contribuir.css">
 <script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/design-system/melhorias.css">
+<script src="/projetos/contribuicoes.js"></script>
+<script src="/design-system/melhorias.js"></script>
 <link rel="stylesheet" href="/design-system/apoiar.css">
 <script src="/design-system/apoiar.js"></script>
 <link rel="stylesheet" href="/design-system/video-curto.css">
@@ -110,6 +113,7 @@
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
       <span><strong>Prefer video?</strong><span class="suave">Watch the short video (in&nbsp;Portuguese).</span></span>
     </a>
+    <gr-melhorias resumo></gr-melhorias>
   </header>
 
   <!-- EM 2 MINUTOS: the idea and why it is viable -->
@@ -230,13 +234,14 @@
     <div class="cartao faixa-painel" role="tabpanel" id="faixa-2" aria-labelledby="aba-2" hidden>
       <span class="selo azul">Medium risk · basic industry</span>
       <h3>What the country needs to make</h3>
-      <ul class="setores"><li>Medical and hospital equipment</li><li>Batteries and energy storage</li><li>Drones and farm automation</li><li>Refining of strategic minerals</li></ul>
+      <ul class="setores"><li>Medical and hospital equipment</li><li>Batteries and energy storage</li><li>Drones and farm automation</li><li>Refining of strategic minerals</li><li data-contribuicao="fsri-insumos-faixa-2">Rare-earth magnets</li><li data-contribuicao="fsri-insumos-faixa-2">Basic chemicals</li><li data-contribuicao="fsri-insumos-faixa-2">Special steel</li></ul>
       <div class="fatos">
         <div class="fato"><small>Time to return</small><b>5 to 8 years</b></div>
         <div class="fato"><small>State insurance</small><b>up to 35%</b></div>
         <div class="fato"><small>Condition</small><b>patent in Brazil</b></div>
       </div>
       <p class="pequeno suave">The money is released as patents and intellectual property are registered here. The knowledge stays in the country.</p>
+      <p class="pequeno suave frases" data-contribuicao="fsri-insumos-faixa-2">Basic inputs belong here because, without them, a new factory depends on imported parts. A mineral refining project only goes to the panel with an environmental license and a plan for its waste from the start. If the waste contains radioactive material, the plan also goes through the National Nuclear Energy Commission (CNEN).</p>
     </div>
     <div class="cartao faixa-painel" role="tabpanel" id="faixa-3" aria-labelledby="aba-3" hidden>
       <span class="selo amarelo">High risk · deep tech</span>
@@ -609,7 +614,7 @@
     <h2>Goiás as a laboratory</h2>
     <p>The FSRI can get a regional arm, building on what Goiás already does well.</p>
     <div class="goias">
-      <div class="cartao"><span class="onde">North Goiás</span><h3>Rare earths with added value</h3><p>Refine the critical minerals of Minaçu and the region here, instead of exporting raw ore.</p></div>
+      <div class="cartao"><span class="onde">North Goiás</span><h3>Rare earths with added value</h3><p>Refine the critical minerals of Minaçu and the region here, instead of exporting raw ore, with a waste plan from the start.</p></div>
       <div class="cartao"><span class="onde">Anápolis · DAIA</span><h3>Medicine and equipment made here</h3><p>Use the pharmaceutical cluster to make drug ingredients and medical equipment.</p></div>
       <div class="cartao"><span class="onde">Southwest Goiás</span><h3>From agribusiness to agtech</h3><p>Innovation marathons on drones, soil sensors and bio-inputs, with UFG and IF Goiano.</p></div>
       <div class="cartao"><span class="onde">The whole state</span><h3>Brazilian technology on trial</h3><p>Public procurement of innovation to test <a href="/en/projetos/cartorio-digital/">digital notary offices</a>, mobility and public management.</p></div>
@@ -715,6 +720,7 @@
 <div class="glossario" id="g-faixas" popover><strong>Tiers 1, 2 and 3</strong><p>The FSRI's three risk levels. Tier 1 is digital platforms and pays off in 2 to 4 years. Tier 2 is basic industry. Tier 3 is cutting-edge technology, like chips, and takes 10 to 15 years.</p><button class="botao secundario" type="button" popovertarget="g-faixas" popovertargetaction="hide">Got it</button></div>
 <div class="glossario" id="g-cdi" popover><strong>CDI</strong><p>The rate money earns sitting in a Brazilian bank, with no risk. It works as a yardstick: a good investment has to beat the CDI.</p><button class="botao secundario" type="button" popovertarget="g-cdi" popovertargetaction="hide">Got it</button></div>
 <gr-apoiar></gr-apoiar>
+<gr-melhorias></gr-melhorias>
 <gr-contribuir></gr-contribuir>
 <gr-rodape></gr-rodape>
 

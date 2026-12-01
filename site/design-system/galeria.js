@@ -4,6 +4,7 @@
 // Uso, no <head> (sem defer), depois de tokens.css e componentes.css:
 //   <link rel="stylesheet" href="/design-system/galeria.css">
 //   <script src="/projetos/propostas.js"></script>
+//   <script src="/projetos/contribuicoes.js"></script>   (opcional: mostra as sugestões do público no cartão)
 //   <script src="/design-system/galeria.js"></script>
 // e no corpo: <gr-propostas></gr-propostas>
 // Se a página carregar /ideias/ideias.js (ou ideias-en.js), as ideias que ainda não estão em
@@ -30,6 +31,7 @@
     maisApoiadas: "Most supported",
     destaque: "Featured",
     apoios: (n) => `${n.toLocaleString("en")} supports`,
+    sugestoes: (n) => `${n} ${n === 1 ? "suggestion" : "suggestions"} from readers`,
   } : {
     fases: ["Ideia", "Estudo", "Proposta", "No ar"],
     fase: (n, nome) => `Fase ${n} de 4: ${nome}`,
@@ -40,6 +42,7 @@
     maisApoiadas: "Mais apoiadas",
     destaque: "Em destaque",
     apoios: (n) => `${n.toLocaleString("pt-BR")} apoios`,
+    sugestoes: (n) => `${n} ${n === 1 ? "sugestão" : "sugestões"} do público`,
   };
   const MINIMO_PARA_MOSTRAR = 10; // o mesmo de apoiar.js
   const POLEGAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z"/></svg>';
@@ -90,6 +93,9 @@
       barras.setAttribute("aria-label", T.fase(p.fase, nome));
       for (let i = 1; i <= 4; i++) barras.append(el("i", i <= p.fase ? "cheia" : ""));
       fase.append(barras, el("span", "slot-fase-nome", nome));
+      // Proposta viva: quantas sugestões do público ela já recebeu (/projetos/contribuicoes.js).
+      const n = (window.CONTRIBUICOES || []).filter((c) => c.proposta === slug(p.href)).length;
+      if (n) corpo.append(el("span", "slot-melhorias", T.sugestoes(n)));
       corpo.append(fase);
     } else if (p.acao) {
       corpo.append(el("span", "slot-acao", p.acao + " →"));
