@@ -183,8 +183,29 @@ class Estudio(SimpleHTTPRequestHandler):
             restante -= len(pedaco)
         self._restante = None
 
+    # ---- segurança (só aceita requisições do próprio estúdio local) ----------
+    def _host_local(self):
+        host = (self.headers.get("Host") or "").strip().lower()
+        porta = self.server.server_port
+        validos = {
+            f"localhost:{porta}", f"127.0.0.1:{porta}", f"[::1]:{porta}",
+        }
+        if porta == 80:
+            validos |= {"localhost", "127.0.0.1", "[::1]"}
+        return host in validos
+
+    def _origem_local(self):
+        origem = (self.headers.get("Origin") or "").strip()
+        if not origem:
+            return False
+        u = urlparse(origem)
+        porta = u.port or (80 if u.scheme == "http" else None)
+        return u.scheme == "http" and u.hostname in ("localhost", "127.0.0.1", "::1") and porta == self.server.server_port
+
     # ---- API ----------------------------------------------------------------
     def do_GET(self):
+        if not self._host_local():
+            return self.send_error(HTTPStatus.FORBIDDEN, "Host não permitido.")
         rota = urlparse(self.path).path
         if rota == "/api/estado":
             return self._json(estado())
@@ -193,8 +214,15 @@ class Estudio(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        if not self._host_local() or not self._origem_local():
+            return self.send_error(HTTPStatus.FORBIDDEN, "Origem não permitida.")
         url = urlparse(self.path)
-        tamanho = int(self.headers.get("Content-Length") or 0)
+        try:
+            tamanho = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return self.send_error(HTTPStatus.BAD_REQUEST)
+        if tamanho < 0:
+            return self.send_error(HTTPStatus.BAD_REQUEST)
         if url.path == "/api/gravar":
             q = parse_qs(url.query)
             nome = nome_seguro(q.get("nome", [""])[0])
@@ -214,7 +242,12 @@ class Estudio(SimpleHTTPRequestHandler):
                     etq[nome] = {"lugar": lugar, "camera": "webcam", "trechos": [{"bloco": bloco, "nota": 0}]}
                     gravar_json(ETIQUETAS, etq)
             return self._json({"arquivo": nome})
-        dados = json.loads(self.rfile.read(tamanho) or b"{}")
+        if tamanho > (1 << 20):
+            return self.send_error(HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+        try:
+            dados = json.loads(self.rfile.read(tamanho) or b"{}")
+        except json.JSONDecodeError:
+            return self.send_error(HTTPStatus.BAD_REQUEST, "JSON inválido.")
         if url.path == "/api/etiqueta":
             arquivo = nome_seguro(dados.get("arquivo", ""))
             with _trava_etq:
