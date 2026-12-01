@@ -1,0 +1,35 @@
+/* Página do galera.club (PT e EN). O estilo comum das propostas está em design-system/proposta.css. */
+.capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+
+/* Números com fonte logo embaixo */
+.numeros .cartao { display: flex; flex-direction: column; }
+
+/* Fluxo da venda: cores alternadas, o último passo em amarelo */
+.fluxo .n { background: var(--verde-fundo); }
+.fluxo li:nth-child(even) .n { background: var(--azul); }
+.fluxo li:last-child .n { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
+.fluxo p { margin: var(--espaco-1) 0 0; }
+
+/* O que já é brasileiro e o que ainda depende de fora */
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.duas .cartao { padding: var(--espaco-4) var(--espaco-5); box-shadow: none; }
+.duas .pro { background: var(--verde-claro); }
+.duas .contra { background: var(--areia); }
+.duas strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-2); }
+.duas ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--espaco-2); }
+@media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
+
+/* Ponte com o FSRI */
+.ponte { background: var(--azul); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-4); }
+.ponte h3 { color: var(--amarelo); }
+.ponte p { color: var(--branco); }
+.ponte a { color: var(--branco); }
+.ponte p:last-child { margin-bottom: 0; }
+
+/* Lista técnica dentro do Aprofundar */
+.aprofundar-corpo ul { padding-left: 1.2em; display: grid; gap: var(--espaco-2); margin: 0; }
+
+/* Números do código: dois por linha também no celular, para não virar uma torre de cartões */
+.numeros.pares { grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
+.numeros.pares .cartao { padding: var(--espaco-4) var(--espaco-3); font-size: var(--tamanho-2); }
+.numeros.pares strong { font-size: var(--tamanho-4); }
