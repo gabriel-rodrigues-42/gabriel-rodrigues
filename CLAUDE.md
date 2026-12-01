@@ -33,8 +33,6 @@ Site gabriel-rodrigues.com, design system e vídeos do Gabriel Rodrigues, desenv
 - `functions/api/lema.js`: votação anônima entre os dois lemas no fim da página inicial (`#lema`, PT e EN). Guarda só a contagem por frase (`db/votos_lema.sql`); um voto por aparelho via localStorage e freio contra robô com hash do IP e sal diário apagado no dia seguinte. Mostra só porcentagens, e só depois do voto.
 - `.github/ISSUE_TEMPLATE/`: formulários de contribuição (proposta nova, melhoria, erro no site), com os compromissos inegociáveis em caixas obrigatórias. Regras e revisão em `CONTRIBUTING.md`. Mudou uma regra? Mude nos formulários, no CONTRIBUTING, no README e nos textos de `contribuir.js`.
 - `videos/estudio/`: estúdio local para gravar em blocos (não publicado). Falas e animações reutilizáveis em `blocos.json`, um roteiro por vídeo em `roteiros/`, painel `estudio.py` (teleprompter, etiquetas, montagem) e scripts `tratar.py`, `animar.py`, `montar.py` com ffmpeg. Vídeos em `midia/`, fora do Git. Como usar no `README.md` da pasta.
-- `videos/`: vídeos (não publicado). `blender/gabriel.py` tem o boneco do Gabriel, as cores e o cenário; `blender/cenas/` tem um script por plano; `roteiros/` guarda os roteiros. `out/` e `audio/` ficam fora do Git.
-- `.claude/skills/blender-claymation/`: skill de stop motion no Blender (MIT, de angrypenguinpng/blender-claymation-skill).
 - `.github/workflows/deploy.yml`: publica `site/` no Cloudflare Pages. Cada PR ganha prévia em `<branch>.gabriel-rodrigues.pages.dev`; a `main` vai para produção.
 
 ## Regras
@@ -65,13 +63,12 @@ Para criar ou melhorar uma ideia, edite `site/ideias/ideias.js` (o formato está
 ## Skills
 
 - `escrita-pt-br`: como escrever e revisar qualquer texto do site, dos vídeos e das redes (público de Goiás, linguagem simples, sem cara de texto de IA).
-- `novo-video`: do tema ao MP4, usando `blender-claymation`.
+- `novo-video`: roteiro, gravação em blocos (`videos/estudio/`) ou câmera direta, 16:9 + Short 9:16 e ligação no site via `videos.json`.
 - `pagina-de-projeto`: página de referência em `site/projetos/`.
 
 ## Conferir localmente
 
 ```bash
 python3 -m http.server 8000 -d site
-uv venv -p 3.13 .bpy && VIRTUAL_ENV=.bpy uv pip install bpy==5.2.4   # Blender como módulo, uma vez
-.bpy/bin/python videos/blender/cenas/como_nasce_uma_lei.py -- --still 60 --res 960 540 --samples 24 --out videos/out/renders/teste
+python3 videos/estudio/estudio.py      # estúdio de vídeo local em http://localhost:8010
 ```
