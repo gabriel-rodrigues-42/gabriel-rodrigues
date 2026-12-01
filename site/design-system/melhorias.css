@@ -92,14 +92,15 @@ gr-melhorias[resumo] { margin: var(--espaco-4) 0 0; }
 .melhorias-nota { font-size: var(--tamanho-1); color: var(--texto-suave); margin: var(--espaco-5) 0 0; }
 
 /* Marca no texto da proposta: o trecho que nasceu de uma sugestão do público. */
-.contribuicao:not(li) {
-  border-left: 4px solid var(--verde);
-  padding-left: var(--espaco-3);
-  background: linear-gradient(90deg, var(--verde-claro), transparent 70%);
-  border-radius: 0 var(--forma-opcao-dentro) var(--forma-opcao-dentro) 0;
+.contribuicao:not(li):not(details) {
+  background: var(--verde-claro);
+  border-radius: var(--forma-opcao);
+  padding: var(--espaco-3) var(--espaco-4);
 }
-details.contribuicao { padding-left: 0; background: none; }
-details.contribuicao > summary { padding-left: var(--espaco-3); }
+details.contribuicao, details.contribuicao[open] {
+  background: var(--verde-claro);
+  border: 2px solid var(--verde-claro);
+}
 li.contribuicao::after { content: " ✦"; color: var(--verde-escuro); font-size: .8em; }
 .contribuicao-etiqueta {
   display: flex; flex-wrap: wrap; gap: 2px var(--espaco-2); align-items: baseline;
