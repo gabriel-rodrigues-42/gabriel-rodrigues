@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools that matter: audited Brazilian civic tools</title>
+<meta name="description" content="A directory of verified civic-tech sites in Brazil with audit dates, official sources, clean privacy and an open-source seal. Includes open ideas for builders.">
+<link rel="canonical" href="https://gabriel-rodrigues.com/en/ferramentas/">
+<link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/ferramentas/">
+<link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/ferramentas/">
+<link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/ferramentas/">
+<meta name="author" content="Gabriel Rodrigues">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Gabriel Rodrigues">
+<meta property="og:url" content="https://gabriel-rodrigues.com/en/ferramentas/">
+<meta property="og:title" content="Tools that matter: audited Brazilian civic tools">
+<meta property="og:description" content="A directory of civic websites checked item by item, with audit dates and transparent open-data or open-source seals.">
+<meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Rodrigues, software engineering in service of Brazil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tools that matter: audited Brazilian civic tools">
+<meta name="twitter:description" content="A directory of civic websites checked item by item, with audit dates and transparent open-data or open-source seals.">
+<meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Tools that matter",
+ "description": "A directory of civic websites checked item by item, with audit dates and transparent seals.",
+ "url": "https://gabriel-rodrigues.com/en/ferramentas/",
+ "inLanguage": "en",
+ "author": { "@type": "Person", "name": "Gabriel Rodrigues", "url": "https://gabriel-rodrigues.com/" }
+}
+</script>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/ferramentas/ferramentas.css">
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<div class="bolha amarela"></div><div class="bolha verde"></div>
+<main>
+  <header>
+    <span class="selo">Audited with date and sources</span>
+    <h1>Tools that <em class="destaque">matter</em></h1>
+    <p class="intro frases">Many people are building great websites to open public data in Brazil, but few citizens ever find them. Here we list only tools verified item by item, with an audit date and honest notes. Tools with public open-source code earn the top seal.</p>
+  </header>
+
+  <section aria-label="Directory of audited civic tools">
+    <div class="barra-acoes">
+      <div class="filtros" id="filtros-selo"></div>
+      <a class="botao" target="_blank" rel="noopener" href="https://github.com/gabriel-rodrigues-42/gabriel-rodrigues/issues/new?template=4-indicar-ferramenta.yml">Suggest a tool or idea ↗</a>
+    </div>
+
+    <div class="busca-wrap">
+      <label class="sr-only" for="busca-ferramentas">Search tools</label>
+      <input type="search" id="busca-ferramentas" placeholder="Search by name, official source or topic (e.g. votes, gazettes, TSE)...">
+    </div>
+
+    <div id="lista-ferramentas" class="lista-ferramentas" aria-live="polite">
+      <noscript>This page needs JavaScript enabled to display the filters.</noscript>
+    </div>
+  </section>
+
+  <section class="secao-bloco" id="ideias-abertas">
+    <h2>Open ideas looking for builders</h2>
+    <p class="intro frases">The public data already exists; what is missing is clean software on top of it. Any developer or hackathon team can pick an idea below and build it in the open.</p>
+    <div id="lista-ideias-abertas" class="ideias-grid"></div>
+  </section>
+
+  <section class="secao-bloco" id="como-funciona">
+    <div class="cartao">
+      <h2>How the seal and audit work</h2>
+      <p>Every tool is checked manually before appearing here, always with the audit date shown. No tool pays to be listed and none is excluded over political opinion.</p>
+      <ol class="regras-lista">
+        <li><strong>Official public sources linked:</strong> every figure points to a public body (TSE, Congress, IBGE, official gazettes or Transparency Portal).</li>
+        <li><strong>Public methodology:</strong> the site explains where data comes from, how calculations work and whether AI is used.</li>
+        <li><strong>Clean privacy:</strong> no selling personal data and no invasive ad tracking.</li>
+        <li><strong>Non-partisan rules:</strong> the same yardstick applies to every party and official, with no vote solicitation.</li>
+        <li><strong>Auditable open-source code:</strong> a public repository under an open-source license anyone can inspect and improve.</li>
+      </ol>
+      <p><strong>Two seal levels:</strong> tools passing the first four criteria earn the <strong>Verified · Open Data</strong> seal, with a transparent note on what is missing. Tools passing all five earn the top <strong>Verified · Open Source</strong> seal.</p>
+      <p><strong>6-month validity:</strong> every audit carries a date. After 180 days without a fresh check, the card automatically shows a review-due badge. Found a change or issue? Open an issue on GitHub.</p>
+    </div>
+  </section>
+
+  <gr-contribuir tipo="nova"></gr-contribuir>
+</main>
+<gr-rodape></gr-rodape>
+<script src="/ferramentas/catalogo.js"></script>
+<script src="/ferramentas/ferramentas.js"></script>
+</body>
+</html>

@@ -318,10 +318,25 @@ def rua_boa():
                rua + buraco + feixe + cacamba + cabine + camera + rodas + linha + pino)
 
 
+def ferramentas():
+    """Três cartões de sites abertos numa vitrine, uma lupa de auditoria e um selo verde-amarelo carimbado."""
+    c1 = ret(100, 150, 190, 220, "branco", 18) + ret(100, 150, 190, 34, "azul", 14) + linhas(122, 206, (140, 110, 130), "azul-claro") + ret(122, 310, 92, 26, "verde-claro", 13)
+    c2 = ret(318, 120, 210, 250, "branco", 18) + ret(318, 120, 210, 36, "verde-fundo", 14) + linhas(342, 180, (156, 130, 148, 100), "areia")
+    c3 = ret(170, 240, 210, 172, "creme", 18) + ret(170, 240, 210, 32, "azul-medio", 14) + linhas(194, 294, (150, 120, 140), "azul-claro")
+    selo = (circ(510, 340, 74, "amarelo")
+            + circ(510, 340, 56, "verde-fundo")
+            + traco("M484,340 L503,359 L538,322", "branco", 12))
+    lupa = (circ(200, 190, 44, "amarelo-claro")
+            + circ(200, 190, 44, "azul", ' fill-opacity="0" stroke="#002776" stroke-width="11"')
+            + traco("M232,222 L264,254", "azul", 14))
+    return svg("Cartões de sites cívicos com uma lupa de auditoria e um selo verde e amarelo de verificado",
+               chao(70, 420, 560) + c1 + c2 + c3 + lupa + selo + estrela(560, 150, 18, "amarelo-escuro"))
+
+
 DESENHOS = {
     "galera-club": galera_club, "reindustrializacao": reindustrializacao, "desafio-dumont": desafio_dumont,
     "cartorio-digital": cartorio_digital, "qual-caminho": qual_caminho, "leis-com-mentalidade-de-software": leis_software,
-    "canal-do-youtube": canal_do_youtube, "brasil-responde": brasil_responde, "pena-do-tamanho-do-dano": pena_do_tamanho_do_dano, "regulacao-da-cannabis": regulacao_da_cannabis, "cidade-esponja": cidade_esponja, "moradia-que-vira-sua": moradia_que_vira_sua, "rua-boa": rua_boa, "ideia": ideia, "capa": capa,
+    "canal-do-youtube": canal_do_youtube, "brasil-responde": brasil_responde, "pena-do-tamanho-do-dano": pena_do_tamanho_do_dano, "regulacao-da-cannabis": regulacao_da_cannabis, "cidade-esponja": cidade_esponja, "moradia-que-vira-sua": moradia_que_vira_sua, "rua-boa": rua_boa, "ferramentas": ferramentas, "ideia": ideia, "capa": capa,
 }
 
 if __name__ == "__main__":

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas que importam: sites cívicos auditados</title>
+<meta name="description" content="Catálogo de ferramentas cívicas verificadas com data de auditoria, fontes oficiais, privacidade limpa e selo de código aberto. Inclui ideias abertas para construir.">
+<link rel="canonical" href="https://gabriel-rodrigues.com/ferramentas/">
+<link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/ferramentas/">
+<link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/ferramentas/">
+<link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/ferramentas/">
+<meta name="author" content="Gabriel Rodrigues">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Gabriel Rodrigues">
+<meta property="og:url" content="https://gabriel-rodrigues.com/ferramentas/">
+<meta property="og:title" content="Ferramentas que importam: sites cívicos auditados">
+<meta property="og:description" content="Catálogo de sites e ferramentas cívicas verificadas item por item, com data de auditoria e selo transparente de dados abertos ou código aberto.">
+<meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Rodrigues, engenharia de software a serviço do Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ferramentas que importam: sites cívicos auditados">
+<meta name="twitter:description" content="Catálogo de sites e ferramentas cívicas verificadas item por item, com data de auditoria e selo transparente de dados abertos ou código aberto.">
+<meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Ferramentas que importam",
+ "description": "Catálogo de sites e ferramentas cívicas verificadas item por item, com data de auditoria e selo transparente.",
+ "url": "https://gabriel-rodrigues.com/ferramentas/",
+ "inLanguage": "pt-BR",
+ "author": { "@type": "Person", "name": "Gabriel Rodrigues", "url": "https://gabriel-rodrigues.com/" }
+}
+</script>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/ferramentas/ferramentas.css">
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<div class="bolha amarela"></div><div class="bolha verde"></div>
+<main>
+  <header>
+    <span class="selo">Auditadas com data e fonte</span>
+    <h1>Ferramentas que <em class="destaque">importam</em></h1>
+    <p class="intro frases">Muita gente boa está construindo sites para abrir dados públicos no Brasil, mas quase ninguém encontra essas ferramentas. Aqui reunimos só o que foi conferido item por item, com data de auditoria e crítica honesta. Se abrir o código e passar nos cinco critérios, ganha o selo máximo.</p>
+  </header>
+
+  <section aria-label="Catálogo de ferramentas auditadas">
+    <div class="barra-acoes">
+      <div class="filtros" id="filtros-selo"></div>
+      <a class="botao" target="_blank" rel="noopener" href="https://github.com/gabriel-rodrigues-42/gabriel-rodrigues/issues/new?template=4-indicar-ferramenta.yml">Indicar ferramenta ou ideia ↗</a>
+    </div>
+
+    <div class="busca-wrap">
+      <label class="sr-only" for="busca-ferramentas">Buscar ferramenta</label>
+      <input type="search" id="busca-ferramentas" placeholder="Buscar por nome, fonte oficial ou tema (ex.: votos, diário oficial, TSE)...">
+    </div>
+
+    <div id="lista-ferramentas" class="lista-ferramentas" aria-live="polite">
+      <noscript>Esta página precisa de JavaScript ligado para mostrar os filtros.</noscript>
+    </div>
+  </section>
+
+  <section class="secao-bloco" id="ideias-abertas">
+    <h2>Ideias abertas procurando quem construa</h2>
+    <p class="intro frases">Os dados públicos já existem, só falta software bom em cima deles. Qualquer pessoa desenvolvedora ou equipe de maratona de inovação (hackathon) pode pegar uma ideia abaixo e transformar em ferramenta aberta.</p>
+    <div id="lista-ideias-abertas" class="ideias-grid"></div>
+  </section>
+
+  <section class="secao-bloco" id="como-funciona">
+    <div class="cartao">
+      <h2>Como funciona o selo e a auditoria</h2>
+      <p>Cada ferramenta é conferida manualmente antes de entrar na página, sempre com a data da revisão à mostra. Nenhuma ferramenta paga para aparecer aqui e nenhuma é escondida por opinião política.</p>
+      <ol class="regras-lista">
+        <li><strong>Fonte oficial linkada:</strong> todo número aponta para um órgão público (TSE, Câmara, Senado, IBGE, Diário Oficial ou Portal da Transparência).</li>
+        <li><strong>Metodologia pública:</strong> a página explica de onde puxa os dados, como calcula e se usa inteligência artificial.</li>
+        <li><strong>Privacidade limpa:</strong> sem venda de dados pessoais e sem rastreio invasivo de anúncios.</li>
+        <li><strong>Sem partidarismo:</strong> a mesma régua vale para todos os partidos e políticos, sem pedido de voto.</li>
+        <li><strong>Código aberto auditável:</strong> repositório público com licença livre para qualquer pessoa conferir e melhorar.</li>
+      </ol>
+      <p><strong>Dois níveis de selo:</strong> quem cumpre os quatro primeiros critérios recebe o selo <strong>Verificado · Dados Abertos</strong>, com a observação transparente do que falta. Quem cumpre os cinco recebe o selo máximo <strong>Verificado · Código Aberto</strong>.</p>
+      <p><strong>Validade de 6 meses:</strong> toda auditoria tem data marcada. Se passar de 180 dias sem conferência nova, a ficha avisa sozinha que precisa de revisão. Achou erro ou mudança numa ferramenta listada? Abra uma issue no GitHub.</p>
+    </div>
+  </section>
+
+  <gr-contribuir tipo="nova"></gr-contribuir>
+</main>
+<gr-rodape></gr-rodape>
+<script src="/ferramentas/catalogo.js"></script>
+<script src="/ferramentas/ferramentas.js"></script>
+</body>
+</html>

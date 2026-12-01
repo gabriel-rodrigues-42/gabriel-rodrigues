@@ -1,0 +1,77 @@
+name: Indicar ferramenta ou ideia aberta
+description: Indique um site cívico para auditoria em /ferramentas/ ou sugira uma ideia aberta para pessoas desenvolvedoras construírem.
+title: "[Ferramenta] "
+labels: ["ferramenta", "para revisar"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por indicar uma ferramenta ou ideia para **Ferramentas que importam** (`gabriel-rodrigues.com/ferramentas/`).
+
+        Toda ferramenta passa por conferência manual antes de ganhar o selo (fontes oficiais, metodologia, privacidade, apartidarismo e código aberto).
+
+        **Lembre:** tudo aqui é público. Não escreva email, telefone, endereço, CPF, título de eleitor ou dados pessoais (LGPD).
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: O que você está enviando
+      options:
+        - Site ou ferramenta já no ar para auditoria
+        - Ideia de ferramenta aberta para construir
+        - Pedido de reauditoria ou correção em ferramenta já listada
+    validations:
+      required: true
+
+  - type: input
+    id: nome
+    attributes:
+      label: Nome da ferramenta ou ideia
+      placeholder: Ex.: Fato Carimbado, Querido Diário, Mapa de emendas...
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Link do site (se já estiver no ar)
+      placeholder: https://...
+    validations:
+      required: false
+
+  - type: input
+    id: repositorio
+    attributes:
+      label: Link do código aberto (GitHub, GitLab ou licença, se tiver)
+      description: Ferramentas com código público auditável recebem o selo máximo (Código Aberto).
+      placeholder: https://github.com/...
+    validations:
+      required: false
+
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por que essa ferramenta importa e quais fontes oficiais usa?
+      description: Explique de forma direta que problema ela resolve e de quais órgãos públicos vêm os dados (TSE, Câmara, IBGE, Diário Oficial etc.).
+    validations:
+      required: true
+
+  - type: textarea
+    id: limites
+    attributes:
+      label: O que ainda falta ou precisa melhorar? (opcional)
+      description: Toda ficha mostra também os limites da ferramenta com honestidade.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: compromissos
+    attributes:
+      label: Compromissos (inegociáveis)
+      options:
+        - label: A ferramenta ou ideia usa dados públicos verificáveis, sem propaganda partidária nem pedido de voto.
+          required: true
+        - label: Não escrevi dados pessoais meus ou de outras pessoas (LGPD).
+          required: true
+        - label: Aceito que o resumo seja revisado e publicado em gabriel-rodrigues.com/ferramentas/ com crédito ao meu usuário.
+          required: true
