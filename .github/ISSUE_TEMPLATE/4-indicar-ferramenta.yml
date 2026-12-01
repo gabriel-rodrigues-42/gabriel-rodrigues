@@ -27,7 +27,7 @@ body:
     id: nome
     attributes:
       label: Nome da ferramenta ou ideia
-      placeholder: Ex.: Fato Carimbado, Querido Diário, Mapa de emendas...
+      placeholder: "Ex.: Fato Carimbado, Querido Diário, Mapa de emendas..."
     validations:
       required: true
 
@@ -35,7 +35,7 @@ body:
     id: url
     attributes:
       label: Link do site (se já estiver no ar)
-      placeholder: https://...
+      placeholder: "https://..."
     validations:
       required: false
 
@@ -44,7 +44,7 @@ body:
     attributes:
       label: Link do código aberto (GitHub, GitLab ou licença, se tiver)
       description: Ferramentas com código público auditável recebem o selo máximo (Código Aberto).
-      placeholder: https://github.com/...
+      placeholder: "https://github.com/..."
     validations:
       required: false
 

@@ -8,17 +8,23 @@
 
 .barra-acoes {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--espaco-2);
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--espaco-3);
   margin: var(--espaco-5) 0 var(--espaco-5);
 }
 .filtros {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--espaco-2);
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
+.filtros::-webkit-scrollbar { display: none; }
 .filtro {
   font-family: var(--fonte);
   font-size: var(--tamanho-2);
@@ -30,6 +36,7 @@
   color: var(--azul);
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color .15s, border-color .15s, color .15s;
 }
 .filtro:hover { border-color: var(--azul); }
@@ -41,16 +48,26 @@
 .btn-indicar {
   white-space: nowrap;
   flex-shrink: 0;
-  padding: 10px 16px;
+  width: 100%;
+  text-align: center;
+  padding: 11px 16px;
   font-size: var(--tamanho-2);
 }
 
 @media (min-width: 720px) {
   .barra-acoes {
+    flex-direction: row;
     flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
   }
   .filtros {
-    flex-wrap: nowrap;
+    overflow: visible;
+    padding: 0;
+  }
+  .btn-indicar {
+    width: auto;
+    padding: 10px 16px;
   }
 }
 
