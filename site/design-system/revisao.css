@@ -1,21 +1,22 @@
 /* Convite para revisar as propostas (.revisao): três passos curtos, do tamanho do texto ao redor.
-   Cada passo tem um ícone pequeno; no celular um por linha, do computador em diante numa linha só.
+   Cada passo tem um ícone pequeno; um embaixo do outro, ligados por uma linha.
    Movimento mínimo: o marca-texto amarelo se desenha uma vez sob o passo do meio, quando o bloco
    aparece na tela (.revelar → .visivel, pelo moldura.js) e só depois que a estrela entre páginas pousou.
    Sem animação com prefers-reduced-motion. Usado na página inicial e em /projetos/ (PT e EN).
    Só variáveis de tokens.css. */
 .revisao { list-style: none; margin: var(--espaco-3) 0 var(--espaco-5); padding: 0; display: grid; gap: var(--espaco-2); font-size: var(--tamanho-2); line-height: 1.4; color: var(--texto-suave); }
-.revisao li { display: flex; align-items: center; gap: var(--espaco-2); }
+.revisao li { position: relative; display: flex; align-items: flex-start; gap: var(--espaco-2); }
+.revisao li > span:last-child { padding-top: 2px; }
+/* Linha que liga os ícones, do primeiro ao último: sai do meio de cada ícone e chega ao meio do próximo. */
+.revisao li:not(:last-child)::before { content: ""; position: absolute; left: 12px; top: 13px; bottom: calc(-1 * var(--espaco-2) - 13px); width: 3px; border-radius: var(--forma-pilula); background: var(--azul-claro); }
+.revisao li:nth-child(2)::before { background: linear-gradient(var(--azul-claro), var(--verde-claro)); }
 .revisao strong { color: var(--azul); font-weight: var(--peso-forte); }
-.revisao-icone { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--azul-claro); color: var(--azul); }
+.revisao-icone { position: relative; z-index: 1; flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--azul-claro); color: var(--azul); }
 .revisao li:last-child .revisao-icone { background: var(--verde-claro); color: var(--verde-escuro); }
 .revisao-icone svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .revisao li > span:last-child { text-wrap: pretty; }
 /* Sublinhado amarelo grosso, rente à base das letras (não cobre o texto). */
 .revisao mark { color: inherit; padding-bottom: 1px; background: linear-gradient(var(--amarelo), var(--amarelo)) no-repeat left bottom / 100% .28em; }
-@media (min-width: 720px) {
-  .revisao { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-5); }
-}
 /* O bloco não sobe ao aparecer (só o marca-texto se mexe). */
 .revisao.revelar { opacity: 1; transform: none; transition: none; }
 @media (prefers-reduced-motion: no-preference) {
