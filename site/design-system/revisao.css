@@ -1,45 +1,24 @@
-/* Convite para revisar as propostas (.revisao). Três passos ligados por uma linha:
-   você lê, você aponta, eu respondo. Ao aparecer na tela (.revelar → .visivel, ligado pelo moldura.js),
-   a linha se desenha e cada passo acende em sequência, uma vez só, em pouco mais de 1 s.
+/* Convite para revisar as propostas (.revisao): três passos curtos, do tamanho do texto ao redor.
+   Cada passo tem um ícone pequeno; no celular um por linha, do computador em diante numa linha só.
+   Movimento mínimo: o marca-texto amarelo se desenha uma vez sob o passo do meio, quando o bloco
+   aparece na tela (.revelar → .visivel, pelo moldura.js) e só depois que a estrela entre páginas pousou.
    Sem animação com prefers-reduced-motion. Usado na página inicial e em /projetos/ (PT e EN).
    Só variáveis de tokens.css. */
-.revisao { margin: var(--espaco-4) 0 var(--espaco-5); padding: var(--espaco-4) var(--espaco-3) var(--espaco-3); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); max-width: 640px; }
-.revisao-passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-2); position: relative; }
-/* A linha passa pelo meio dos ícones, do primeiro ao último. */
-.revisao-passos::before, .revisao-passos::after { content: ""; position: absolute; top: 21px; left: calc(100% / 6); right: calc(100% / 6); height: 4px; border-radius: var(--forma-pilula); background: var(--azul-claro); }
-.revisao-passos::after { background: var(--verde-fundo); transform-origin: left center; }
-.revisao-passos li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; font-size: var(--tamanho-1); line-height: 1.35; color: var(--texto-suave); text-wrap: balance; }
-.revisao-icone { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--azul); color: var(--branco); margin-bottom: var(--espaco-1); box-shadow: 0 0 0 5px var(--branco); }
-.revisao-icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.revisao-icone .revisao-risco { stroke: var(--amarelo); }
-.revisao-passos li:last-child .revisao-icone { background: var(--verde-fundo); }
-.revisao-passos strong { display: block; color: var(--azul); font-size: var(--tamanho-2); font-weight: var(--peso-forte); }
-.revisao-nota { margin: var(--espaco-3) 0 0; padding-top: var(--espaco-3); border-top: 1px dashed var(--azul-claro); text-align: center; font-size: var(--tamanho-1); color: var(--texto-suave); }
+.revisao { list-style: none; margin: var(--espaco-3) 0 var(--espaco-5); padding: 0; display: grid; gap: var(--espaco-2); font-size: var(--tamanho-2); line-height: 1.4; color: var(--texto-suave); }
+.revisao li { display: flex; align-items: center; gap: var(--espaco-2); }
+.revisao strong { color: var(--azul); font-weight: var(--peso-forte); }
+.revisao-icone { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--azul-claro); color: var(--azul); }
+.revisao li:last-child .revisao-icone { background: var(--verde-claro); color: var(--verde-escuro); }
+.revisao-icone svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.revisao li > span:last-child { text-wrap: pretty; }
+/* Sublinhado amarelo grosso, rente à base das letras (não cobre o texto). */
+.revisao mark { color: inherit; padding-bottom: 1px; background: linear-gradient(var(--amarelo), var(--amarelo)) no-repeat left bottom / 100% .28em; }
 @media (min-width: 720px) {
-  .revisao { padding: var(--espaco-5) var(--espaco-5) var(--espaco-4); }
-  .revisao-passos li { font-size: var(--tamanho-2); }
-  .revisao-passos strong { font-size: var(--tamanho-3); }
+  .revisao { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-5); }
 }
-
-/* Animação: só depois que o bloco entra na tela. */
+/* O bloco não sobe ao aparecer (só o marca-texto se mexe). */
+.revisao.revelar { opacity: 1; transform: none; transition: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .revisao.revelar { transform: none; }
-  .revisao.revelar .revisao-passos::after { transform: scaleX(0); }
-  .revisao.revelar .revisao-passos li { opacity: .35; }
-  .revisao.revelar .revisao-icone { transform: scale(.7); }
-  .revisao.visivel .revisao-passos::after { animation: revisao-linha 1.1s .2s cubic-bezier(.45, 0, .25, 1) forwards; }
-  .revisao.visivel .revisao-passos li { animation: revisao-acende .35s ease-out forwards; }
-  .revisao.visivel .revisao-icone { animation: revisao-pula .45s cubic-bezier(.3, 1.6, .5, 1) forwards; }
-  .revisao.visivel li:nth-child(2), .revisao.visivel li:nth-child(2) .revisao-icone { animation-delay: .55s; }
-  .revisao.visivel li:nth-child(3), .revisao.visivel li:nth-child(3) .revisao-icone { animation-delay: 1.1s; }
-  /* O lápis risca: um traço amarelo passa por baixo dele quando o passo acende. */
-  .revisao-risco { stroke-dasharray: 12; stroke-dashoffset: 12; }
-  .revisao.visivel .revisao-risco { animation: revisao-risca .4s 1s ease-out forwards; }
-  /* O visto se desenha no último passo. */
-  .revisao-visto { stroke-dasharray: 22; stroke-dashoffset: 22; }
-  .revisao.visivel .revisao-visto { animation: revisao-risca .45s 1.45s ease-out forwards; }
+  .revisao.revelar mark { background-size: 0 .28em; }
+  html:not(.estrela-chegando) .revisao.visivel mark { transition: background-size .7s .5s ease-out; background-size: 100% .28em; }
 }
-@keyframes revisao-linha { to { transform: scaleX(1); } }
-@keyframes revisao-acende { to { opacity: 1; } }
-@keyframes revisao-pula { to { transform: scale(1); } }
-@keyframes revisao-risca { to { stroke-dashoffset: 0; } }
