@@ -23,8 +23,10 @@
 .gc-linhas svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--galera-limao); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .gc-linhas a:hover { border-color: var(--galera-limao); }
 .gc-linhas a:focus-visible { outline: 3px solid var(--galera-limao); outline-offset: 2px; }
-.gc-linhas .gc-zap { background: var(--galera-limao); color: var(--galera-fundo); border-color: var(--galera-limao); justify-content: center; }
+.gc-linhas .gc-zap { background: var(--galera-limao); color: var(--galera-fundo); border-color: var(--galera-limao); }
 .gc-linhas .gc-zap svg { stroke: var(--galera-fundo); }
+.gc-linhas svg .cheio { fill: var(--galera-limao); stroke: none; }
+.gc-linhas .gc-zap svg .cheio { fill: var(--galera-fundo); }
 
 /* Vitrine escura: texto à esquerda, perfil à direita */
 .gc-a { background: var(--galera-fundo); color: var(--galera-texto); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); display: grid; gap: var(--espaco-6); overflow: hidden; }
