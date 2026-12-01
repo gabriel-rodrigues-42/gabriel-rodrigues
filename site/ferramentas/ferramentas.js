@@ -8,25 +8,28 @@
   const T = en
     ? {
         todos: "All",
-        codigoAberto: "Open Source Seal",
-        dadosAbertos: "Open Data Seal",
+        codigoAberto: "Open Source",
+        dadosAbertos: "Open Data",
         seloCodigo: "✓ Verified · Open Source",
         seloDados: "✓ Verified · Open Data",
         primeiroExterno: "1st audited site",
         feitaAqui: "Built here",
         revisaoVencida: "Re-audit due",
         auditadoEm: "Audited on",
+        rotuloAuditoria: (data) => `Audit · ${data}`,
+        tituloAuditoria: "Why it matters, what is missing and the 5 criteria",
         porQueImporta: "Why it matters:",
         oQueFalta: "What is still missing:",
         criador: "Creator:",
         indicadoPor: "Recommended by:",
         fontes: "Official sources:",
         abrirSite: "Open tool ↗",
-        verCodigo: "View source code ↗",
-        verMetodologia: "Read methodology ↗",
+        verCodigo: "Source code ↗",
+        verMetodologia: "Read methodology →",
         indicarBotao: "Suggest a tool or idea ↗",
-        pegarIdeia: "Build or comment on GitHub ↗",
-        dadosPublicos: "Public data needed:",
+        pegarIdeia: "Build or comment ↗",
+        rotuloDados: "Starter data",
+        tituloDados: "Which public sources to use",
         vazio: "No tool matches this filter yet. Know a good one? Suggest it on GitHub.",
         criterios: {
           fonte_oficial: "Official public sources linked",
@@ -38,25 +41,28 @@
       }
     : {
         todos: "Todas",
-        codigoAberto: "Selo Código Aberto",
-        dadosAbertos: "Selo Dados Abertos",
+        codigoAberto: "Código Aberto",
+        dadosAbertos: "Dados Abertos",
         seloCodigo: "✓ Verificado · Código Aberto",
         seloDados: "✓ Verificado · Dados Abertos",
         primeiroExterno: "1º site auditado",
         feitaAqui: "Feita por aqui",
         revisaoVencida: "Revisão pendente",
         auditadoEm: "Auditado em",
+        rotuloAuditoria: (data) => `Auditoria · ${data}`,
+        tituloAuditoria: "Por que importa, o que falta e os 5 critérios",
         porQueImporta: "Por que importa:",
         oQueFalta: "O que ainda falta:",
         criador: "Quem faz:",
         indicadoPor: "Indicado por:",
         fontes: "Fontes oficiais:",
         abrirSite: "Abrir ferramenta ↗",
-        verCodigo: "Ver código aberto ↗",
-        verMetodologia: "Ver metodologia ↗",
-        indicarBotao: "Indicar ferramenta ou ideia ↗",
+        verCodigo: "Código aberto ↗",
+        verMetodologia: "Ler metodologia →",
+        indicarBotao: "Indicar ferramenta ↗",
         pegarIdeia: "Quero construir ou comentar ↗",
-        dadosPublicos: "Dados públicos:",
+        rotuloDados: "Por onde começar",
+        tituloDados: "Quais dados públicos usar",
         vazio: "Nenhuma ferramenta encontrada nesse filtro. Conhece uma boa? Indique no GitHub.",
         criterios: {
           fonte_oficial: "Fonte oficial linkada",
@@ -86,36 +92,29 @@
   }
 
   let filtroSelo = "todos";
-  let buscaTexto = "";
 
   function renderLista() {
     const cont = document.getElementById("lista-ferramentas");
     if (!cont) return;
     const lista = window.FERRAMENTAS || [];
-    const q = buscaTexto.trim().toLowerCase();
-
-    const filtradas = lista.filter((f) => {
-      if (filtroSelo !== "todos" && f.selo !== filtroSelo) return false;
-      if (q) {
-        const texto = [loc(f.nome), loc(f.resumo), loc(f.por_que_importa), f.criador, f.fontes].join(" ").toLowerCase();
-        if (!texto.includes(q)) return false;
-      }
-      return true;
-    });
+    const filtradas = lista.filter((f) => filtroSelo === "todos" || f.selo === filtroSelo);
 
     if (!filtradas.length) {
-      cont.innerHTML = `<div class="vazio"><p>${esc(T.vazio)}</p><a class="botao" target="_blank" rel="noopener" href="${URL_INDICAR}">${esc(T.indicarBotao)}</a></div>`;
+      cont.innerHTML = `<div class="cartao vazio"><p>${esc(T.vazio)}</p><a class="botao" target="_blank" rel="noopener" href="${URL_INDICAR}">${esc(T.indicarBotao)}</a></div>`;
       return;
     }
 
     const ordemCriterios = ["fonte_oficial", "metodologia", "privacidade", "sem_partidarismo", "codigo_aberto"];
+    const alvoHash = (location.hash || "").replace(/^#/, "");
 
     cont.innerHTML = filtradas
       .map((f) => {
         const hrefSite = en && f.url_en ? f.url_en : f.url;
         const externo = /^https?:\/\//.test(hrefSite);
         const seloTexto = f.selo === "codigo-aberto" ? T.seloCodigo : T.seloDados;
+        const dataFmt = fmtData(f.auditado_em);
         const vencido = venceuAuditoria(f.auditado_em);
+        const abrirDetalhes = alvoHash === f.id ? " open" : "";
         const checks = ordemCriterios
           .map((k) => {
             const ok = Boolean(f.criterios && f.criterios[k]);
@@ -124,43 +123,53 @@
           .join("");
 
         return `
-          <article class="cartao ficha ${f.destaque ? "destaque" : ""}" id="${esc(f.id)}" data-leitura-parte>
+          <article class="cartao ficha ${esc(f.selo)} ${f.destaque ? "destaque" : ""}" id="${esc(f.id)}" data-leitura-parte>
             <div class="ficha-topo">
               <div class="selos-linha">
                 <span class="selo-auditoria ${esc(f.selo)}">${esc(seloTexto)}</span>
                 ${f.destaque ? `<span class="selo-aux estreia">${esc(T.primeiroExterno)}</span>` : ""}
                 ${f.feita_aqui ? `<span class="selo-aux">${esc(T.feitaAqui)}</span>` : ""}
-                ${f.licenca ? `<span class="selo-aux">${esc(f.licenca)}</span>` : ""}
                 ${vencido ? `<span class="selo-aux vencido">${esc(T.revisaoVencida)}</span>` : ""}
               </div>
-              <span class="data-auditoria">${esc(T.auditadoEm)} ${esc(fmtData(f.auditado_em))}</span>
+              <span class="data-auditoria">${esc(T.auditadoEm)} ${esc(dataFmt)}</span>
             </div>
 
             <h3 class="ficha-titulo">${esc(loc(f.nome))}</h3>
             <p class="ficha-resumo">${esc(loc(f.resumo))}</p>
 
-            <div class="ficha-bloco importa">
-              <strong>${esc(T.porQueImporta)}</strong> ${esc(loc(f.por_que_importa))}
-            </div>
-            <div class="ficha-bloco falta">
-              <strong>${esc(T.oQueFalta)}</strong> ${esc(loc(f.o_que_falta))}
-            </div>
-
-            <ul class="checklist" aria-label="${esc(T.auditadoEm)} ${esc(fmtData(f.auditado_em))}">
-              ${checks}
-            </ul>
-
-            <div class="ficha-meta">
-              <span><strong>${esc(T.criador)}</strong> ${esc(f.criador)}</span>
-              <span><strong>${esc(T.indicadoPor)}</strong> ${esc(f.indicado_por)}</span>
-              <span><strong>${esc(T.fontes)}</strong> ${esc(f.fontes)}</span>
+            <div class="ficha-placar">
+              <div class="ficha-acoes">
+                <a class="botao" href="${esc(hrefSite)}" ${externo ? 'target="_blank" rel="noopener"' : ""}>${esc(T.abrirSite)}</a>
+                ${f.url_codigo ? `<a class="botao secundario" target="_blank" rel="noopener" href="${esc(f.url_codigo)}">${esc(T.verCodigo)}</a>` : ""}
+              </div>
+              ${f.nota_curta ? `<span class="nota-curta">${esc(loc(f.nota_curta))}</span>` : ""}
             </div>
 
-            <div class="ficha-acoes">
-              <a class="botao" href="${esc(hrefSite)}" ${externo ? 'target="_blank" rel="noopener"' : ""}>${esc(T.abrirSite)}</a>
-              ${f.url_codigo ? `<a class="botao secundario" target="_blank" rel="noopener" href="${esc(f.url_codigo)}">${esc(T.verCodigo)}</a>` : ""}
-              ${f.url_metodologia ? `<a class="botao secundario" ${/^https?:\/\//.test(f.url_metodologia) ? 'target="_blank" rel="noopener"' : ""} href="${esc(f.url_metodologia)}">${esc(T.verMetodologia)}</a>` : ""}
-            </div>
+            <details class="aprofundar"${abrirDetalhes}>
+              <summary>
+                <span class="aprofundar-texto">
+                  <span class="aprofundar-rotulo">${esc(T.rotuloAuditoria(dataFmt))}</span>
+                  <span class="aprofundar-titulo">${esc(T.tituloAuditoria)}</span>
+                </span>
+              </summary>
+              <div class="aprofundar-corpo">
+                <div class="ficha-bloco importa">
+                  <strong>${esc(T.porQueImporta)}</strong> ${esc(loc(f.por_que_importa))}
+                </div>
+                <div class="ficha-bloco falta">
+                  <strong>${esc(T.oQueFalta)}</strong> ${esc(loc(f.o_que_falta))}
+                </div>
+                <ul class="checklist" aria-label="${esc(T.auditadoEm)} ${esc(dataFmt)}">
+                  ${checks}
+                </ul>
+                <div class="ficha-meta">
+                  <span><strong>${esc(T.criador)}</strong> ${esc(f.criador)}</span>
+                  <span><strong>${esc(T.indicadoPor)}</strong> ${esc(f.indicado_por)}</span>
+                  <span><strong>${esc(T.fontes)}</strong> ${esc(f.fontes)}</span>
+                </div>
+                ${f.url_metodologia ? `<a class="link-seta" ${/^https?:\/\//.test(f.url_metodologia) ? 'target="_blank" rel="noopener"' : ""} href="${esc(f.url_metodologia)}">${esc(T.verMetodologia)}</a>` : ""}
+              </div>
+            </details>
           </article>
         `;
       })
@@ -171,21 +180,33 @@
     const cont = document.getElementById("lista-ideias-abertas");
     if (!cont) return;
     const ideias = window.IDEIAS_FERRAMENTAS || [];
+    const alvoHash = (location.hash || "").replace(/^#/, "");
     cont.innerHTML = ideias
       .map((id) => {
         const hrefRef = en && id.link_ref_en ? id.link_ref_en : id.link_ref;
         const ext = hrefRef && /^https?:\/\//.test(hrefRef);
+        const abrir = alvoHash === id.id ? " open" : "";
         const issueUrl =
           URL_INDICAR + "&nome=" + encodeURIComponent(loc(id.titulo)) + "&tipo=" + encodeURIComponent("Ideia de ferramenta aberta para construir");
         return `
-          <article class="ideia-card" data-leitura-parte>
+          <article class="cartao ideia-card" id="${esc(id.id)}" data-leitura-parte>
             <h3>${esc(loc(id.titulo))}</h3>
             <p>${esc(loc(id.descricao))}</p>
-            <div class="ideia-dados"><strong>${esc(T.dadosPublicos)}</strong> ${esc(loc(id.dados))}</div>
             <div class="ficha-acoes">
               <a class="botao secundario" target="_blank" rel="noopener" href="${esc(issueUrl)}">${esc(T.pegarIdeia)}</a>
               ${hrefRef ? `<a class="link-seta" href="${esc(hrefRef)}" ${ext ? 'target="_blank" rel="noopener"' : ""}>${esc(loc(id.link_ref_texto))} →</a>` : ""}
             </div>
+            <details class="aprofundar"${abrir}>
+              <summary>
+                <span class="aprofundar-texto">
+                  <span class="aprofundar-rotulo">${esc(T.rotuloDados)}</span>
+                  <span class="aprofundar-titulo">${esc(T.tituloDados)}</span>
+                </span>
+              </summary>
+              <div class="aprofundar-corpo">
+                <p style="margin:0">${esc(loc(id.dados))}</p>
+              </div>
+            </details>
           </article>
         `;
       })
@@ -214,15 +235,16 @@
         renderLista();
       });
     }
-
-    const inp = document.getElementById("busca-ferramentas");
-    if (inp) {
-      inp.addEventListener("input", () => {
-        buscaTexto = inp.value;
-        renderLista();
-      });
-    }
   }
+
+  window.addEventListener("hashchange", () => {
+    const id = (location.hash || "").replace(/^#/, "");
+    const el = id && document.getElementById(id);
+    if (el) {
+      const det = el.querySelector("details.aprofundar");
+      if (det) det.open = true;
+    }
+  });
 
   montarControles();
   renderLista();

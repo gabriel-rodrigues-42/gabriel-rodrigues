@@ -23,7 +23,7 @@ INICIO = {"pt": "Página inicial", "en": "Home page"}
 LIMITE_TEXTO = 5000
 SUFIXO_TITULO = re.compile(r"\s*[·|–-]\s*Gabriel Rodrigues\s*$")
 PREFIXO_TITULO = re.compile(r"^Gabriel Rodrigues\s*·\s*")
-FERRAMENTAS = ("/caminho/", "/partidos/", "/projetos/reindustrializacao/simulador/")
+FERRAMENTAS = ("/caminho/", "/partidos/", "/ferramentas/", "/projetos/reindustrializacao/simulador/")
 
 
 class Leitor(HTMLParser):
@@ -122,6 +122,17 @@ def ideias(arquivo):
     return saida
 
 
+def catalogo_ferramentas(arquivo):
+    """Lê as ferramentas auditadas e ideias abertas de site/ferramentas/catalogo.js."""
+    js = arquivo.read_text(encoding="utf-8")
+
+    def extrair(nome):
+        m = re.search(rf"/\* JSON:{nome}:INICIO \*/(.*?)/\* JSON:{nome}:FIM \*/", js, re.S)
+        return json.loads(m.group(1)) if m else []
+
+    return extrair("FERRAMENTAS"), extrair("IDEIAS")
+
+
 def main():
     imgs = miniaturas()
     indice = {"pt": [], "en": []}
@@ -162,6 +173,34 @@ def main():
                 "u": f"{base}#{ideia['id']}", "t": ideia["titulo"], "d": ideia["gancho"],
                 "k": "ideia", "s": [], "x": "",
             })
+
+    # Ferramentas auditadas e ideias abertas de /ferramentas/#id entram para busca contextual na lupa.
+    cat_arq = SITE / "ferramentas" / "catalogo.js"
+    if cat_arq.exists():
+        ferrs, ideias_f = catalogo_ferramentas(cat_arq)
+        for idioma, base in (("pt", "/ferramentas/"), ("en", "/en/ferramentas/")):
+            for f in ferrs:
+                nome = f["nome"][idioma] if isinstance(f["nome"], dict) else f["nome"]
+                resumo = f["resumo"][idioma] if isinstance(f["resumo"], dict) else f["resumo"]
+                extra = " ".join([
+                    f.get("por_que_importa", {}).get(idioma, ""),
+                    f.get("o_que_falta", {}).get(idioma, ""),
+                    f.get("fontes", ""),
+                    f.get("criador", ""),
+                    f.get("selo", ""),
+                ])
+                indice[idioma].append({
+                    "u": f"{base}#{f['id']}", "t": nome, "d": resumo,
+                    "k": "ferramenta", "s": [], "x": limpar(extra),
+                })
+            for ide in ideias_f:
+                tit = ide["titulo"][idioma] if isinstance(ide["titulo"], dict) else ide["titulo"]
+                desc = ide["descricao"][idioma] if isinstance(ide["descricao"], dict) else ide["descricao"]
+                dad = ide.get("dados", {}).get(idioma, "") if isinstance(ide.get("dados"), dict) else ""
+                indice[idioma].append({
+                    "u": f"{base}#{ide['id']}", "t": tit, "d": desc,
+                    "k": "ideia", "s": [], "x": limpar(dad),
+                })
 
     SAIDA.mkdir(exist_ok=True)
     for idioma, itens in indice.items():
