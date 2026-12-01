@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/design-system/contribuir.css">
 <script src="/design-system/contribuir.js"></script>
 <link rel="stylesheet" href="/design-system/galeria.css">
+<link rel="stylesheet" href="/design-system/revisao.css">
 <script src="/projetos/propostas.js"></script>
 <script src="/design-system/galeria.js"></script>
 <style>
@@ -76,7 +77,15 @@
     <img src="/projetos/img/capa.svg" alt="Ilustração do Congresso Nacional sob o sol, ao lado de uma fábrica, uma árvore e um carro" width="700" height="560" fetchpriority="high">
     <div>
       <h1>Propostas <span class="destaque">abertas</span></h1>
-      <p class="lead frases">Cada proposta explica um sistema que todo mundo usa, mostra onde ele trava e propõe uma melhoria, com dados e fontes. Escrevo todas em público e reviso com quem quiser ajudar. Achou um erro ou tem um dado melhor? Mande no fim da página da proposta.</p>
+      <p class="lead frases">Cada proposta explica um sistema que todo mundo usa, mostra onde ele trava e propõe uma melhoria, com dados e fontes.</p>
+      <div class="revisao revelar">
+        <ol class="revisao-passos" aria-label="Como ajudar a melhorar uma proposta">
+          <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg></span><strong>Você lê</strong>a proposta e as fontes</li>
+          <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4.5l4.5 4.5L8.5 19H4v-4.5z"/><path class="revisao-risco" d="M12 20.5h9"/></svg></span><strong>Você aponta</strong>um erro ou um dado melhor</li>
+          <li><span class="revisao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="revisao-visto" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Eu respondo</strong>e a proposta fica melhor</li>
+        </ol>
+        <p class="revisao-nota">O botão para mandar sua sugestão fica no fim de cada proposta.</p>
+      </div>
       <div class="fases-linha"><ol class="fases" aria-label="As quatro fases de uma proposta"><li>Ideia</li><li>Estudo</li><li>Proposta</li><li>No ar</li></ol><div id="ordem-propostas"></div></div>
     </div>
   </div>
