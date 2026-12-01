@@ -1,6 +1,8 @@
 /* Convite para contribuir <gr-contribuir> (contribuir.js). Só variáveis de tokens.css. */
 gr-contribuir { display: block; }
 gr-contribuir .contribuir { max-width: 760px; margin: var(--espaco-7) auto var(--espaco-6); padding: 0 var(--espaco-4); box-sizing: border-box; }
+/* Dentro de uma seção do <main> (atributo embutido), o <main> já dá a margem lateral e a de baixo. */
+gr-contribuir[embutido] .contribuir { padding: 0; margin-bottom: 0; }
 gr-contribuir .contribuir-cartao {
   background: var(--branco);
   border: 2px solid var(--verde-claro);
