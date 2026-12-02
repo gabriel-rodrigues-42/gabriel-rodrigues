@@ -22,7 +22,6 @@ h3 { margin: var(--espaco-4) 0 var(--espaco-2); }
 .ferramenta-itens li { background: var(--azul-claro); color: var(--azul); font-size: var(--tamanho-1); font-weight: var(--peso-forte); border-radius: var(--forma-pilula); padding: 6px 12px; }
 .ferramenta .botao { display: flex; justify-content: center; text-decoration: none; }
 @media (min-width: 600px) { .ferramenta .botao { display: inline-flex; } }
-.ferramenta + .video-curto { margin-top: var(--espaco-4); }
 
 /* Números */
 .numeros { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: var(--espaco-4); }

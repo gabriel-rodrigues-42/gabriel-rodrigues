@@ -47,6 +47,8 @@ Se o Gabriel gravar e editar direto fora do estúdio (câmera/iPhone + DaVinci/C
 
 ## 4. Ligar o vídeo no site (`videos.json`)
 
+**Pausado:** desde 2026-12-02 o site não mostra vídeos. Só ligue um vídeo no site quando o Gabriel pedir; o passo a passo e a lista de onde os cartões estavam ficam em `docs/videos-no-site.md`. Toda estreia é às 18:00 de Brasília (`T21:00:00Z`).
+
 1. Cadastre os IDs do YouTube em `site/design-system/videos.json`:
    ```json
    "<slug>": {
