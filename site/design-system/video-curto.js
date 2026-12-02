@@ -1,3 +1,5 @@
+// Hoje sem uso nas páginas: os vídeos estão pausados. Para religar, veja docs/videos-no-site.md.
+//
 // Cartão de vídeo: toca o vídeo completo (16:9) ou o YouTube Short (9:16) dentro da página,
 // sem mandar a pessoa embora e trocando automaticamente na data de estreia definida em videos.json.
 //

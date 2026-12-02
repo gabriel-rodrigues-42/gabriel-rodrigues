@@ -10,7 +10,6 @@ h1 .linha { display: block; }
 /* Capa */
 .capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
 .botao { display: inline-flex; align-items: center; gap: var(--espaco-2); }
-/* Chamada para o vídeo curto (link leve: nada do YouTube carrega na página) */
 .icone { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 /* Três passos do Buy, Borrow, Die */

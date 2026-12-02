@@ -20,7 +20,7 @@ Cada página é uma referência pública: alguém deve conseguir entender o prob
    - **Críticas e respostas**: enfrente as objeções mais duras com honestidade.
    - **Como medir**: indicador público e prazo de revisão.
    - **Fontes**: links oficiais completos.
-   - **Vídeo (opcional):** cadastre o vídeo em `site/design-system/videos.json` e use `<a class="video-curto" data-video="<slug>" href="...">` (com `video-curto.css` e `video-curto.js`). Se não houver vídeo ainda, não inclua o bloco.
+   - **Vídeo:** os vídeos estão pausados no site desde 2026-12-02. Não inclua cartão de vídeo até o Gabriel religar (`docs/videos-no-site.md`).
 5. Regras de pré-campanha (`Lei 9.504/1997, art. 36-A`): sem pedido de voto, sem número de urna, sem ataque a pessoas ou partidos. Critique sistemas.
 6. Integração no site:
    - Adicione a proposta em `site/projetos/propostas.js` (`pt` e `en`, `tipo`, `fase` de 1 a 4).
