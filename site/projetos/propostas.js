@@ -70,6 +70,19 @@ window.PROPOSTAS = [
     },
   },
   {
+    id: "regras-para-bets",
+    href: "/projetos/regras-para-bets/",
+    img: "/projetos/img/regras-para-bets.svg",
+    cor: "amarelo",
+    tipo: "projeto",
+    fase: 3,
+    titulo: { pt: "Bets: nem faroeste, nem proibição cega", en: "Betting rules: neither Wild West nor blind ban" },
+    gancho: {
+      pt: "Como as apostas falharam no Brasil, o que deu certo em seis países e cinco travas de KYC, limite por renda e marketing para proteger famílias.",
+      en: "How betting failed in Brazil, what worked in six countries, and five KYC, income-limit and marketing locks to protect families.",
+    },
+  },
+  {
     id: "cartorio-digital",
     href: "/projetos/cartorio-digital/",
     img: "/projetos/img/cartorio-digital.svg",

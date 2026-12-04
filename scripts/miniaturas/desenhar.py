@@ -355,9 +355,46 @@ def sistema_brasil():
                chao(70, 424, 560) + moldura + barra + c1 + c2 + c3 + escudo + estrela(132, 70, 14, "amarelo-escuro") + estrela(596, 170, 18, "verde"))
 
 
+def regras_para_bets():
+    """Celular com trava de limite e verificação de identidade ao lado de um escudo verde e amarelo e um caça-níquel bloqueado."""
+    # Celular centralizado à esquerda com verificação KYC + barra de teto mensal
+    celular = (ret(154, 76, 234, 344, "azul", 28)
+               + ret(172, 100, 198, 294, "branco", 16)
+               + ret(242, 86, 58, 6, "azul-medio", 3))
+    # Cartão de identidade (KYC) na parte superior da tela
+    kyc = (ret(188, 120, 166, 98, "azul-claro", 14)
+           + circ(228, 158, 18, "azul")
+           + cam("M202,204 C202,186 254,186 254,204 Z", "azul")
+           + linhas(264, 144, (72, 54, 64), "azul-medio", 18, 8))
+    # Barra de limite mensal travada (teto SIGAP)
+    teto = (ret(188, 236, 166, 68, "verde-claro", 14)
+            + ret(204, 258, 134, 16, "branco", 8)
+            + ret(204, 258, 72, 16, "verde-fundo", 8)
+            + circ(276, 266, 12, "azul")
+            + ret(204, 286, 84, 8, "verde-escuro", 4))
+    # Botão de pausa / autoexclusão na base da tela
+    pausa = ret(188, 322, 166, 52, "amarelo-claro", 14) + ret(214, 340, 114, 16, "azul", 8)
+    # Bloco de caça-níquel bloqueado (canto superior direito)
+    slots = (ret(424, 108, 144, 114, "amarelo-claro", 18)
+             + ret(440, 134, 32, 62, "branco", 8)
+             + ret(480, 134, 32, 62, "branco", 8)
+             + ret(520, 134, 32, 62, "branco", 8)
+             + circ(456, 165, 9, "amarelo-escuro")
+             + circ(496, 165, 9, "amarelo-escuro")
+             + circ(536, 165, 9, "amarelo-escuro")
+             + circ(496, 165, 50, "vermelho-fundo", ' fill-opacity="0" stroke="#c62828" stroke-width="11"')
+             + traco("M460,129 L532,201", "vermelho-fundo", 11))
+    # Escudo de proteção com cadeado / visto (canto inferior direito)
+    escudo = (cam("M496,248 L576,278 V346 C576,404 538,438 496,458 C454,438 416,404 416,346 V278 Z", "amarelo")
+              + cam("M496,266 L558,290 V344 C558,390 528,418 496,434 C464,418 434,390 434,344 V290 Z", "verde-fundo")
+              + traco("M468,350 L488,370 L526,328", "branco", 13))
+    return svg("Celular com verificação de identidade e barra de limite mensal, um caça-níquel bloqueado e um escudo verde e amarelo",
+               chao(70, 424, 560) + celular + kyc + teto + pausa + slots + escudo + estrela(118, 128, 16, "amarelo-escuro") + estrela(596, 98, 14, "verde"))
+
+
 DESENHOS = {
     "galera-club": galera_club, "reindustrializacao": reindustrializacao, "desafio-dumont": desafio_dumont,
-    "sistema-brasil": sistema_brasil,
+    "sistema-brasil": sistema_brasil, "regras-para-bets": regras_para_bets,
     "cartorio-digital": cartorio_digital, "qual-caminho": qual_caminho, "leis-com-mentalidade-de-software": leis_software,
     "canal-do-youtube": canal_do_youtube, "brasil-responde": brasil_responde, "pena-do-tamanho-do-dano": pena_do_tamanho_do_dano, "regulacao-da-cannabis": regulacao_da_cannabis, "cidade-esponja": cidade_esponja, "moradia-que-vira-sua": moradia_que_vira_sua, "rua-boa": rua_boa, "ferramentas": ferramentas, "ideia": ideia, "capa": capa,
 }

@@ -1,0 +1,189 @@
+/* Estilos próprios de /projetos/regras-para-bets/ (e /en/projetos/regras-para-bets/).
+   Tudo que é comum às propostas vem de /design-system/proposta.css.
+   Cores, formas e fontes só por variáveis de /design-system/tokens.css. */
+
+.capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+.conversa .capa-acoes { justify-content: center; }
+.suave { color: var(--texto-suave); }
+
+/* Comparador internacional interativo */
+.palco-comp { margin-top: var(--espaco-5); padding: var(--espaco-5); }
+.lentes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); justify-content: center; margin-bottom: var(--espaco-4); }
+.lente-botao {
+  font: inherit;
+  font-size: var(--tamanho-2);
+  font-weight: var(--peso-forte);
+  color: var(--azul);
+  background: var(--branco);
+  border: 2px solid var(--azul-claro);
+  border-radius: var(--forma-pilula);
+  padding: var(--espaco-2) var(--espaco-4);
+  min-height: 44px;
+  cursor: pointer;
+}
+.lente-botao[aria-pressed="true"] {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--branco);
+}
+.lente-botao:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+
+.comp-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+}
+.comp-card {
+  padding: var(--espaco-4);
+  border-radius: var(--forma-opcao);
+  background: var(--creme);
+  border: 1px solid var(--areia);
+}
+.comp-card.alerta-br {
+  background: var(--amarelo-claro);
+  border-color: var(--amarelo);
+}
+.comp-card.proposta-br {
+  grid-column: 1 / -1;
+  background: var(--verde-claro);
+  border-color: var(--verde);
+}
+.comp-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-2);
+}
+.comp-card h3 {
+  font-size: var(--tamanho-3);
+  margin: 0;
+  color: var(--azul);
+}
+.comp-tag {
+  font-size: var(--tamanho-1);
+  font-weight: var(--peso-forte);
+  padding: 2px var(--espaco-2);
+  border-radius: var(--forma-pilula);
+  background: var(--branco);
+  color: var(--azul);
+}
+.comp-card.proposta-br .comp-tag {
+  background: var(--verde-fundo);
+  color: var(--branco);
+}
+.comp-card p {
+  font-size: var(--tamanho-2);
+  margin: 0;
+  line-height: 1.5;
+}
+.comp-licao {
+  margin-top: var(--espaco-4);
+  padding: var(--espaco-3) var(--espaco-4);
+  border-left: 4px solid var(--azul);
+  background: var(--azul-claro);
+  border-radius: var(--forma-opcao-dentro);
+  font-size: var(--tamanho-2);
+}
+.comp-licao strong { color: var(--azul); }
+
+@media (max-width: 640px) {
+  .palco-comp { padding: var(--espaco-4); }
+  .comp-grade { grid-template-columns: 1fr; }
+}
+
+/* Grades de dois blocos (travas, pilares, metas) */
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.duas .cartao { padding: var(--espaco-4); }
+.duas .bloco-suave { background: var(--areia); box-shadow: none; }
+.duas .bloco-verde { background: var(--verde-claro); box-shadow: none; }
+.duas .bloco-amarelo { background: var(--amarelo-claro); box-shadow: none; }
+.duas .bloco-azul { background: var(--azul-claro); box-shadow: none; }
+.duas p { margin: var(--espaco-2) 0 0; font-size: var(--tamanho-2); }
+.duas ul { margin: var(--espaco-2) 0 0; padding-left: 1.15em; font-size: var(--tamanho-2); }
+.duas li + li { margin-top: var(--espaco-1); }
+@media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
+
+/* Caixa de transparência / compromisso ético */
+.compromisso {
+  margin-top: var(--espaco-4);
+  padding: var(--espaco-4) var(--espaco-5);
+  background: var(--verde-claro);
+  border-left: 4px solid var(--verde-escuro);
+  border-radius: var(--forma-opcao);
+}
+.compromisso strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+.compromisso p { margin: 0; font-size: var(--tamanho-2); }
+
+/* Cartão de metas */
+.metas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.meta { padding: var(--espaco-4); }
+.meta strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+.meta p { font-size: var(--tamanho-2); margin: 0; }
+@media (max-width: 560px) { .metas { grid-template-columns: 1fr; } }
+
+/* Sabatina: refino editorial nos cartões .critica (proposta.css) */
+.sabatina-lista .critica {
+  border: 2px solid transparent;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.sabatina-lista .critica[open] {
+  border-color: var(--azul-claro);
+}
+.sabatina-lista .critica summary {
+  align-items: center;
+  gap: var(--espaco-3);
+}
+.sabatina-lista .q-cabeca {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--espaco-3);
+  align-items: baseline;
+  flex: 1;
+}
+.sabatina-lista .q-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--forma-pilula);
+  background: var(--azul-claro);
+  color: var(--azul);
+  font-size: var(--tamanho-1);
+  font-weight: var(--peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+.sabatina-lista .critica[open] .q-num {
+  background: var(--azul);
+  color: var(--branco);
+}
+.sabatina-lista .q-texto {
+  line-height: 1.35;
+}
+.sabatina-lista .critica .resposta {
+  border-top: 2px dashed var(--azul-claro);
+  padding-top: var(--espaco-4);
+}
+@media (max-width: 560px) {
+  .sabatina-lista .critica summary { padding: var(--espaco-4); }
+  .sabatina-lista .critica .resposta { padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); }
+  .sabatina-lista .q-cabeca { gap: var(--espaco-2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sabatina-lista .critica[open] .resposta { animation: sabatina-abre .3s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes sabatina-abre { from { opacity: 0; transform: translateY(-8px); } }
+}
+
+/* Esboço legislativo (LC 95/1998) */
+.minuta { font-size: var(--tamanho-2); }
+.minuta .ementa { font-style: italic; background: var(--creme); padding: var(--espaco-3) var(--espaco-4); border-left: 4px solid var(--azul); border-radius: var(--forma-opcao-dentro); margin-bottom: var(--espaco-4); }
+.minuta p { margin: 0 0 var(--espaco-3); }
+.minuta strong { color: var(--azul); }
+.minuta ol { margin: 0 0 var(--espaco-3); padding-left: 1.3em; }
+.minuta li + li { margin-top: var(--espaco-1); }
+
+/* Fluxo alternando verde */
+.fluxo li:nth-child(even) .n { background: var(--verde-fundo); }
