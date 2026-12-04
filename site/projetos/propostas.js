@@ -57,6 +57,19 @@ window.PROPOSTAS = [
     },
   },
   {
+    id: "sistema-brasil",
+    href: "/projetos/sistema-brasil/",
+    img: "/projetos/img/sistema-brasil.svg",
+    cor: "azul",
+    tipo: "projeto",
+    fase: 3,
+    titulo: { pt: "Sistema Brasil: sistema operacional e loja auditada", en: "Sistema Brasil: Brazilian Linux OS and audited app store" },
+    gancho: {
+      pt: "Um sistema brasileiro baseado em Linux para escola, trabalho e governo, com loja de aplicativos auditada e IA fiscal sem invenção.",
+      en: "A Brazilian Linux operating system for schools, work and government, with an audited app store and rule-checked tax AI.",
+    },
+  },
+  {
     id: "cartorio-digital",
     href: "/projetos/cartorio-digital/",
     img: "/projetos/img/cartorio-digital.svg",

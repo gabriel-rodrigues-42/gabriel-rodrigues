@@ -198,4 +198,39 @@ window.IDEIAS = [
     ],
     pergunta: "Que tema do Brasil você nunca entendeu direito e gostaria que alguém explicasse?",
   },
+
+  {
+    id: "sistema-brasil",
+    hashtag: "#SistemaBrasil",
+    titulo: "Sistema Brasil: um sistema operacional brasileiro e loja auditada",
+    estado: "pronta para postar",
+    gancho: "O setor público gastou mais de R$ 23 bilhões com grandes empresas estrangeiras de tecnologia entre 2014 e 2025. Dá para trocar parte desse aluguel por um sistema brasileiro.",
+    problema: [
+      "Prefeituras, estados e ministérios renovam todo ano licenças em dólar, segundo estudo da USP, da UnB e da FGV de 2025. Só em 12 meses até junho de 2025 foram R$ 10,35 bilhões.",
+      "Com o fim do suporte ao Windows 10 em outubro de 2025, milhões de computadores que funcionam bem ficaram para trás. Enquanto isso, 70% das escolas públicas não têm laboratório de informática, segundo o Censo Escolar do INEP.",
+      "No trabalho, mais de 13 milhões de MEIs se viram no improviso entre caixa, nota fiscal, folha e golpes digitais.",
+    ],
+    proposta: [
+      "Criar o Sistema Brasil em cima de uma base Linux consolidada no mundo todo, em três modos difíceis de quebrar: Escola, Trabalho e Governo. Leve o bastante para reviver computadores antigos.",
+      "Criar a Loja Brasil, auditada por uma comissão independente no molde do CGI.br. Programas públicos e escolares ficam de graça; empresas brasileiras vendem caixa, folha, obra e gestão com Pix e sem taxa de 30%.",
+      "Ligar uma IA certificada sobre motor oficial da Receita e do eSocial: a conta roda em regra exata, e a IA só explica em português simples. Se o erro for da regra oficial, não há multa punitiva.",
+      "Transformar Dinheiro Público, Código Público em lei federal, como a Suíça fez em 2024, e usar campeonatos com 70% do prêmio ligado a 12 meses de manutenção via CPSI.",
+    ],
+    criticas: [
+      {
+        critica: "O Brasil já tentou o Linux Educacional e não pegou.",
+        resposta: "Antes faltou sistema difícil de quebrar em sala de aula, verba carimbada para treinar professores e um mercado privado lucrativo na loja para manter os programas vivos.",
+      },
+      {
+        critica: "Loja do governo pode virar censura.",
+        resposta: "A comissão é multissetorial no molde do CGI.br, a auditoria checa só segurança e privacidade, toda recusa é pública com recurso e o usuário continua livre para instalar programas de fora.",
+      },
+      {
+        critica: "IA falando de imposto vai errar e dar multa.",
+        resposta: "A IA não faz a conta. O cálculo roda no motor oficial determinístico da Receita e do eSocial, e erro da ferramenta oficial isenta de multa punitiva.",
+      },
+    ],
+    pergunta: "Se o seu computador ou a escola do seu bairro rodasse o Sistema Brasil, qual aplicativo de trabalho ou estudo não poderia faltar na Loja Brasil?",
+    links: [{ texto: "Ler a proposta completa e o projeto de lei", url: "/projetos/sistema-brasil/" }],
+  },
 ];
