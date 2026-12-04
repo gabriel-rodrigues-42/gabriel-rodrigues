@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X do caça-níquel: a psicologia e a conta · Gabriel Rodrigues</title>
+<meta name="description" content="Simulador educativo sem dinheiro real que abre o motor de um caça-níquel online: perdas disfarçadas de vitória, quase-ganho, ilusão de controle e lucro por giro.">
+<link rel="canonical" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/simulador/">
+<link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/simulador/">
+<link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/simulador/">
+<link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/simulador/">
+<meta name="author" content="Gabriel Rodrigues">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Gabriel Rodrigues">
+<meta property="og:url" content="https://gabriel-rodrigues.com/projetos/regras-para-bets/simulador/">
+<meta property="og:title" content="Raio-X do caça-níquel: a psicologia e a conta · Gabriel Rodrigues">
+<meta property="og:description" content="Simulador educativo sem dinheiro real que abre o motor de um caça-níquel online: perdas disfarçadas de vitória, quase-ganho, ilusão de controle e lucro por giro.">
+<meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Rodrigues, engenharia de software a serviço do Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raio-X do caça-níquel: a psicologia e a conta · Gabriel Rodrigues">
+<meta name="twitter:description" content="Simulador educativo sem dinheiro real que abre o motor de um caça-níquel online: perdas disfarçadas de vitória, quase-ganho, ilusão de controle e lucro por giro.">
+<meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Início",
+   "item": "https://gabriel-rodrigues.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Propostas",
+   "item": "https://gabriel-rodrigues.com/projetos/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Bets: nem faroeste, nem proibição cega",
+   "item": "https://gabriel-rodrigues.com/projetos/regras-para-bets/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Raio-X do caça-níquel",
+   "item": "https://gabriel-rodrigues.com/projetos/regras-para-bets/simulador/"
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/projetos/regras-para-bets/simulador/simulador.css">
+<script src="/projetos/regras-para-bets/simulador/simulador.js" defer></script>
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<div class="bolha amarela"></div><div class="bolha verde"></div>
+
+<main>
+  <nav class="voltar"><a href="/projetos/regras-para-bets/#travas"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Bets: nem faroeste, nem proibição cega</a></nav>
+
+  <span class="selo" style="margin-top: var(--espaco-5)">Simulador educativo · Psicologia e matemática</span>
+  <h1>Raio-X do <span class="destaque">caça-níquel</span>: o algoritmo por dentro</h1>
+  <p class="lead">Por que jogos de rolo de celular ("tigrinho" e caça-níqueis virtuais) viciam tão rápido e geram a maior parte do lucro das casas de apostas? Teste abaixo com o algoritmo aberto ao lado da tela e veja cada truque psicológico acontecendo ao vivo.</p>
+
+  <div class="aviso-etico" role="note">
+    <p><strong>Simulador educativo sem dinheiro real.</strong> Sem som, sem cadastro e sem enviar nenhum dado. Roda 100% no seu aparelho com RTP exato de 96% (margem de 4% da casa).</p>
+    <span class="ajuda-linha">Apoio gratuito: SUS 136 · CVV 188</span>
+  </div>
+
+  <!-- CONTROLES DE MODO E TRUQUES -->
+  <section aria-label="Controles do simulador">
+    <div class="barra-modos">
+      <div class="presets" role="group" aria-label="Escolher modelo de regulação">
+        <button type="button" class="preset-btn" id="preset-raw" aria-pressed="true">Sem regra (truques ligados)</button>
+        <button type="button" class="preset-btn" id="preset-ukgc" aria-pressed="false">Travas Reino Unido (UKGC)</button>
+      </div>
+      <div class="chaves">
+        <label class="chave"><input type="checkbox" id="opt-turbo" checked> Turbo (0,8s)</label>
+        <label class="chave"><input type="checkbox" id="opt-ldw" checked> Festa em perda (LDW)</label>
+        <label class="chave"><input type="checkbox" id="opt-near" checked> Quase-ganho</label>
+        <label class="chave"><input type="checkbox" id="opt-stop" checked> Parar falso</label>
+      </div>
+    </div>
+
+    <!-- COCKPIT COMPACTO: APARELHO + RAIO-X EM UMA TELA -->
+    <div class="cockpit">
+      <!-- LADO ESQUERDO: APARELHO COM HUD RAIO-X ACOPLADO (VISÍVEL SEM SCROLL NO CELULAR) -->
+      <section class="aparelho" aria-labelledby="t-jogador">
+        <div class="aparelho-topo">
+          <h2 class="aparelho-titulo" id="t-jogador">1. Tela do celular + alerta Raio-X</h2>
+          <span class="badge-estado perigo" id="sim-badge-modo">Sem regra</span>
+        </div>
+
+        <div class="hud-raiox" id="hud-raiox" aria-live="polite">
+          <div class="hud-rng" id="hud-rng">RNG: pronto</div>
+          <div class="hud-alerta" id="hud-alerta"></div>
+        </div>
+
+        <div class="visor-moldura" id="visor-moldura">
+          <div class="linha-pagamento" aria-hidden="true"></div>
+          <div class="visor-rolos" aria-label="Rolos verticais 3 por 3 do simulador educativo">
+            <div class="rolo-janela" id="janela-0"><div class="rolo-faixa" id="faixa-0"></div></div>
+            <div class="rolo-janela" id="janela-1"><div class="rolo-faixa" id="faixa-1"></div></div>
+            <div class="rolo-janela" id="janela-2"><div class="rolo-faixa" id="faixa-2"></div></div>
+          </div>
+          <div class="flutuante-tela" id="flutuante-tela" aria-live="polite"></div>
+        </div>
+
+        <div class="faixa-saldo">
+          <div class="saldo-bloco">
+            <small>Saldo fictício</small>
+            <strong id="sim-saldo">R$ 200,00</strong>
+          </div>
+          <div class="aposta-bloco">
+            <small>Aposta por giro</small>
+            <div class="aposta-opcoes" role="group" aria-label="Valor da aposta fictícia">
+              <button type="button" class="aposta-btn" data-bet="2" aria-pressed="false">R$ 2</button>
+              <button type="button" class="aposta-btn" data-bet="5" aria-pressed="true">R$ 5</button>
+              <button type="button" class="aposta-btn" data-bet="10" aria-pressed="false">R$ 10</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="acoes-principais">
+          <button type="button" class="btn-girar-app" id="btn-girar">Girar 1 vez</button>
+          <button type="button" class="btn-parar-app" id="btn-parar" disabled>Parar agora</button>
+        </div>
+
+        <div class="acoes-auto">
+          <button type="button" class="btn-auto" id="btn-auto">Autoplay 50x</button>
+          <div class="vel-grupo" role="group" aria-label="Velocidade do Autoplay">
+            <button type="button" class="vel-btn" data-vel="1x" aria-pressed="false">1x</button>
+            <button type="button" class="vel-btn" data-vel="5x" aria-pressed="true">5x</button>
+            <button type="button" class="vel-btn" data-vel="skip" aria-pressed="false">Pular</button>
+          </div>
+          <button type="button" class="btn-reset-app" id="btn-reset">Zerar</button>
+        </div>
+      </section>
+
+      <!-- LADO DIREITO: LABORATÓRIO RAIO-X + GRÁFICO AO VIVO -->
+      <section class="lab-raiox" aria-labelledby="t-raiox">
+        <div class="lab-topo">
+          <h2 id="t-raiox">2. Saldo vs. dreno de 4% da casa</h2>
+          <div class="legenda">
+            <span><i class="dot saldo" aria-hidden="true"></i>Seu saldo</span>
+            <span><i class="dot esperado" aria-hidden="true"></i>Tendência −4%</span>
+          </div>
+        </div>
+
+        <svg id="grafico-svg" class="grafico-svg" viewBox="0 0 520 165" role="img" aria-label="Gráfico comparando o saldo fictício ao longo dos giros com a curva matemática de perda esperada"></svg>
+
+        <div class="metricas-grid">
+          <div class="metrica">
+            <small>Giros</small>
+            <strong id="m-spins">0</strong>
+          </div>
+          <div class="metrica">
+            <small>Giro acumulado</small>
+            <strong id="m-giro">R$ 0,00</strong>
+          </div>
+          <div class="metrica destaque-casa">
+            <small>Resultado da casa</small>
+            <strong id="m-casa">+R$ 0,00</strong>
+          </div>
+          <div class="metrica">
+            <small>Vitórias reais</small>
+            <strong id="m-real">0</strong>
+          </div>
+          <div class="metrica destaque-armadilha">
+            <small>Festas falsas (LDW)</small>
+            <strong id="m-ldw">0</strong>
+          </div>
+          <div class="metrica destaque-armadilha">
+            <small>Quase-ganhos</small>
+            <strong id="m-near">0</strong>
+          </div>
+        </div>
+
+        <div class="log-box">
+          <span class="log-titulo">Últimos eventos detectados</span>
+          <ul class="log-lista" id="log-lista" aria-live="polite"></ul>
+        </div>
+
+        <div class="velocidade-barra" id="velocidade-barra"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- BLOCO 0: PADRÃO RNG (GLI-19), PAR SHEET E TESTE DE 100 PESSOAS -->
+  <section class="secao" id="rng">
+    <span class="ato">Engenharia do sorteio · Padrão GLI-19</span>
+    <h2>Como funciona o algoritmo RNG padrão da indústria</h2>
+    <p>Este simulador usa o mesmo fluxo exigido em certificações internacionais de jogos eletrônicos (como o padrão <strong>GLI-19</strong> e as regras técnicas da UKGC): um gerador criptográfico gera um inteiro imprevisível de 32 bits no servidor, remove o viés de resto de divisão e consulta uma tabela de <strong>10.000 paradas virtuais</strong> chamada <strong>PAR Sheet</strong>.</p>
+
+    <div class="rng-passos">
+      <article class="rng-passo">
+        <span class="gancho-num">01</span>
+        <h3>CSPRNG (32 bits)</h3>
+        <p>O servidor usa um gerador criptográfico (como AES-CTR, ChaCha20 ou <code>crypto.getRandomValues</code>) para sortear um inteiro de 0 a 4.294.967.295.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">02</span>
+        <h3>Sem viés de módulo</h3>
+        <p>Aplica amostragem por rejeição (<em>rejection sampling</em>) para converter o inteiro em uma parada uniforme de 0 a 9.999, onde cada número tem chance exata de 1 em 10.000.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">03</span>
+        <h3>Consulta na PAR Sheet</h3>
+        <p>O número sorteado cai em uma faixa fixa da tabela de pesos. É aqui que a margem da casa (4%) e os prêmios ultra-raros ficam travados na matemática.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">04</span>
+        <h3>Animação na tela</h3>
+        <p>Só depois de o resultado estar decidido o aplicativo escolhe os símbolos dos rolos, incluindo quase-ganhos e comemorações falsas (LDW), e roda a animação.</p>
+      </article>
+    </div>
+
+    <div class="rng-mito">
+      <strong>O mito do "RNG certificado = jogo justo":</strong> muita gente acha que um certificado de laboratório garante chance 50/50. Não garante. O certificado prova apenas que o sorteio é imprevisível e obedece à tabela de pesos declarada. A vantagem permanente da casa e a raridade do jackpot já vêm desenhadas dentro da PAR Sheet.
+    </div>
+
+    <div class="rng-duplo">
+      <div class="par-box">
+        <h3>PAR Sheet usada aqui (10.000 paradas = 96,0% RTP)</h3>
+        <p class="par-nota">A linha amarela acompanha ao vivo o seu último giro lá em cima. Repare que 87% das paradas dão prejuízo e 31% do retorno total fica trancado nos 12 números mais raros.</p>
+        <div class="par-tabela-wrap">
+          <table class="par-tabela">
+            <thead>
+              <tr>
+                <th>Faixa (0–9.999)</th>
+                <th>Resultado</th>
+                <th class="par-num">Chance</th>
+                <th class="par-num">Pago</th>
+                <th class="par-num">RTP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-par="loss"><td>0 – 4.999</td><td>Derrota comum</td><td class="par-num">50,00%</td><td class="par-num">0x</td><td class="par-num">0,0%</td></tr>
+              <tr data-par="nearmiss"><td>5.000 – 6.699</td><td>Quase-ganho</td><td class="par-num">17,00%</td><td class="par-num">0x</td><td class="par-num">0,0%</td></tr>
+              <tr data-par="ldw"><td>6.700 – 8.699</td><td>LDW (festa falsa)</td><td class="par-num">20,00%</td><td class="par-num">0,4x</td><td class="par-num">8,0%</td></tr>
+              <tr data-par="win15"><td>8.700 – 9.499</td><td>Micro-vitória</td><td class="par-num">8,00%</td><td class="par-num">1,5x</td><td class="par-num">12,0%</td></tr>
+              <tr data-par="win4"><td>9.500 – 9.849</td><td>Vitória média</td><td class="par-num">3,50%</td><td class="par-num">4x</td><td class="par-num">14,0%</td></tr>
+              <tr data-par="win12"><td>9.850 – 9.949</td><td>Prêmio bom</td><td class="par-num">1,00%</td><td class="par-num">12x</td><td class="par-num">12,0%</td></tr>
+              <tr data-par="win50"><td>9.950 – 9.987</td><td>Prêmio alto</td><td class="par-num">0,38%</td><td class="par-num">50x</td><td class="par-num">19,0%</td></tr>
+              <tr data-par="win210"><td>9.988 – 9.997</td><td>Super prêmio</td><td class="par-num">0,10%</td><td class="par-num">210x</td><td class="par-num">21,0%</td></tr>
+              <tr data-par="jackpot"><td>9.998 – 9.999</td><td>Jackpot máximo</td><td class="par-num">0,02%</td><td class="par-num">500x</td><td class="par-num">10,0%</td></tr>
+              <tr class="par-total"><td colspan="2">Total (10.000 paradas)</td><td class="par-num">100%</td><td class="par-num">Margem 4%</td><td class="par-num">96,0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="codigo-box">
+        <h3>O código real que roda neste simulador</h3>
+        <p class="par-nota">Sem mágica nem segredo: 15 linhas de JavaScript com o CSPRNG nativo do navegador (<code>crypto.getRandomValues</code>) e remoção de viés.</p>
+<pre class="codigo-pre"><code>const STOPS = 10000;
+const LIMIT = Math.floor(2**32 / STOPS) * STOPS;
+const buf = new Uint32Array(1);
+
+function sortearParada() {
+  let u32;
+  do {
+    crypto.getRandomValues(buf);
+    u32 = buf[0];
+  } while (u32 &gt;= LIMIT); // sem viés de módulo
+  return u32 % STOPS;     // 0 .. 9999 exato
+}
+
+// 1º decide a parada -&gt; 2º consulta PAR Sheet
+// 3º só então gira os rolos na tela</code></pre>
+        <div class="codigo-vivo" id="codigo-vivo">Último sorteio CSPRNG: clique em Girar para ver o Uint32 real.</div>
+      </div>
+    </div>
+
+    <!-- SIMULADOR DE 100 PESSOAS (VIÉS DO SOBREVIVENTE) -->
+    <div class="coorte-box">
+      <div class="coorte-topo">
+        <h3>Por que sempre aparece alguém ganhando? Teste com 100 pessoas</h3>
+        <button type="button" class="botao" id="btn-coorte">Sortear 100 pessoas de novo</button>
+      </div>
+      <p class="coorte-sub">Cada quadrado abaixo é uma pessoa que começou com <strong>R$&nbsp;200</strong> e fez até <strong>200 giros de R$&nbsp;5</strong> usando o mesmo CSPRNG e a mesma PAR Sheet de 96% RTP. Poucas pessoas batem um prêmio alto e postam o print na internet, enquanto a maioria sangra ou zera a conta.</p>
+
+      <div class="coorte-grade" id="coorte-grade" aria-label="Grade de 100 pessoas simuladas"></div>
+
+      <div class="coorte-legenda">
+        <span><i class="l-zerou" aria-hidden="true"></i>Zerou tudo (R$&nbsp;0)</span>
+        <span><i class="l-perdeu" aria-hidden="true"></i>Saiu no prejuízo (&lt; R$&nbsp;200)</span>
+        <span><i class="l-lucrou" aria-hidden="true"></i>Saiu no lucro (os prints que viralizam)</span>
+      </div>
+
+      <div class="coorte-stats">
+        <div class="coorte-stat perda">
+          <small>Saíram no prejuízo</small>
+          <strong id="c-perderam">0/100</strong>
+        </div>
+        <div class="coorte-stat perda">
+          <small>Zeraram os R$&nbsp;200</small>
+          <strong id="c-zeraram">0/100</strong>
+        </div>
+        <div class="coorte-stat">
+          <small>Maior print sortudo</small>
+          <strong id="c-pico">R$&nbsp;0,00</strong>
+        </div>
+        <div class="coorte-stat casa">
+          <small>Lucro da casa no grupo</small>
+          <strong id="c-casa">+R$&nbsp;0,00</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCO 1: OS 6 GANCHOS PSICOLÓGICOS -->
+  <section class="secao" id="psicologia">
+    <span class="ato">Ciência do comportamento</span>
+    <h2>Os seis ganchos psicológicos que mantêm o dedo na tela</h2>
+    <p>Caça-níqueis modernos não são apenas jogos de sorte. Pesquisadores de neurociência e psicologia comportamental mapearam seis mecanismos desenhados para prolongar o tempo na tela, mesmo quando a pessoa está perdendo dinheiro em 87% das rodadas.</p>
+
+    <div class="ganchos-grade">
+      <article class="gancho-card">
+        <span class="gancho-num">01</span>
+        <h3>Reforço de razão variável</h3>
+        <p>Quando o prêmio vem em intervalos imprevisíveis, o cérebro libera dopamina na expectativa do próximo giro, não apenas na vitória. É o padrão de condicionamento mais difícil de interromper.</p>
+        <span class="gancho-fonte">B. F. Skinner; revisões sistemáticas em jogos eletrônicos (Barton e outros, 2017)</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">02</span>
+        <h3>Perda Disfarçada de Vitória (LDW)</h3>
+        <p>Você aposta R$&nbsp;5, recebe R$&nbsp;2 de volta e perde R$&nbsp;3 líquidos. Mesmo assim, a tela pisca e comemora. Testes de frequência cardíaca e condutância da pele provam que o corpo reage como se tivesse ganhado.</p>
+        <span class="gancho-fonte">Mike Dixon e colegas, Universidade de Waterloo (estudos psicofisiológicos de LDW)</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">03</span>
+        <h3>Efeito do Quase-Ganho (Near-Miss)</h3>
+        <p>Dois símbolos do prêmio máximo alinham e o terceiro para logo acima da linha. Exames de ressonância magnética (fMRI) mostram que o quase-ganho ativa o circuito de recompensa e aumenta a vontade de girar de novo.</p>
+        <span class="gancho-fonte">Luke Clark, Centro de Pesquisa em Jogos da Universidade da Colúmbia Britânica</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">04</span>
+        <h3>Ilusão de controle (botão "Parar")</h3>
+        <p>Permitir que o jogador clique para parar o rolo cria a sensação de habilidade. Na realidade, o gerador de números aleatórios (RNG) já decidiu o resultado no milissegundo em que o giro começou.</p>
+        <span class="gancho-fonte">Análises técnicas de certificação de RNG e psicologia cognitiva do jogo</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">05</span>
+        <h3>Zona da Máquina (Fluxo Sombrio)</h3>
+        <p>Giros de um segundo, ausência de relógio, botões contínuos e dinheiro convertido em créditos digitais criam um transe dissociativo. A pessoa deixa de jogar para ganhar e passa a jogar para ficar no fluxo e anestesiar a ansiedade.</p>
+        <span class="gancho-fonte">Natasha Dow Schüll, "Addiction by Design" (15 anos de pesquisa de campo)</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">06</span>
+        <h3>A armadilha do "96% de retorno"</h3>
+        <p>Muita gente lê "96% de RTP" e acha que vai perder só R$&nbsp;4 de cada R$&nbsp;100. Mas os 4% incidem sobre cada giro repetido. Re-apostando o mesmo saldo centenas de vezes, o giro acumulado ultrapassa R$&nbsp;2.500 e come os R$&nbsp;100 inteiros.</p>
+        <span class="gancho-fonte">Matemática de valor esperado e Lei dos Grandes Números aplicada a slots</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOCO 2: POR QUE É A MÁQUINA DE LUCRO DO IGAMING -->
+  <section class="secao" id="economia">
+    <span class="ato">Economia das operadoras</span>
+    <h2>Por que o caça-níquel é a maior máquina de dinheiro do setor</h2>
+    <p>A conta de uma operadora de apostas cabe em uma multiplicação simples: <strong>Lucro esperado = Giro acumulado × Margem da casa</strong>. Quanto mais rápido o jogador repete a aposta, mais rápido o dinheiro muda de mãos. É por isso que os caça-níqueis dominam a receita online nos países que medem o mercado em detalhe.</p>
+
+    <div class="numeros">
+      <div class="cartao"><strong>£ 4,8 bilhões</strong>receita bruta gerada só por caça-níqueis online no Reino Unido em 2025–2026, quase 58% de todo o mercado online (£ 8,3 bi) <span class="fonte">UK Gambling Commission, estatísticas oficiais 2025–2026</span></div>
+      <div class="cartao"><strong>Quase 2×</strong>o faturamento de todas as apostas esportivas online somadas no Reino Unido (£ 4,2 bi de slots contra £ 2,6 bi de apostas em 2024–2025) <span class="fonte">UK Gambling Commission, estatísticas 2024–2025</span></div>
+      <div class="cartao"><strong>2,5 segundos</strong>velocidade mínima imposta pelo Reino Unido por giro, junto com o fim do giro automático, das festas de LDW e limite de £ 2 (18–24) ou £ 5 (25+) <span class="fonte">UK Gambling Commission, regras de design de slots</span></div>
+    </div>
+
+    <div class="compara-dois">
+      <div class="cartao bloco-alerta">
+        <h3>Caça-níquel de celular (24h)</h3>
+        <ul>
+          <li>Até 1.800 a 4.500 rodadas por hora sem limite de velocidade.</li>
+          <li>87% das rodadas dão prejuízo, mas 50% simulam vitória ou quase-ganho.</li>
+          <li>Disponível às 3h da manhã, no banheiro ou no ônibus, sem pausa natural.</li>
+          <li>Por isso a nossa proposta proíbe cassinos virtuais e caça-níqueis de vez.</li>
+        </ul>
+      </div>
+      <div class="cartao bloco-verde">
+        <h3>Aposta esportiva (evento real)</h3>
+        <ul>
+          <li>Um jogo de futebol dura 90 minutos, com início, intervalo e fim reais.</li>
+          <li>Não existe tabela artificial de quase-ganho nem comemoração falsa de perda.</li>
+          <li>Com login gov.br, teto de R$&nbsp;300 no SIGAP e fim do Pix ilegal, o dano fica contido.</li>
+          <li>Mantém a demanda existente dentro da lei, auditada e financiando o SUS.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-volta">
+      <h2>Entendeu a engrenagem? Veja a proposta de lei completa</h2>
+      <p>A nossa proposta separa o que é caça-níquel 24h (proibido) do que é aposta esportiva regulada com cinco travas técnicas de KYC, teto por renda e corte do Pix ilegal.</p>
+      <a class="botao" href="/projetos/regras-para-bets/">Ler a proposta e o anteprojeto de lei</a>
+    </div>
+  </section>
+
+  <!-- FONTES -->
+  <section class="secao">
+    <h2>Fontes científicas e regulatórias</h2>
+    <ul class="fontes">
+      <li><a href="https://www.gamblingcommission.gov.uk/statistics-and-research/publication/industry-statistics-november-2025">UK Gambling Commission (UKGC), estatísticas oficiais da indústria de jogos online (2024–2026)</a></li>
+      <li><a href="https://www.gamblingcommission.gov.uk/">UK Gambling Commission (UKGC), regras de design de slots online: velocidade mínima de 2,5s, proibição de autoplay, proibição de celebração de LDWs e limites de aposta (£ 2 e £ 5)</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">Mike J. Dixon e colegas (Universidade de Waterloo), estudos sobre Losses Disguised as Wins (LDWs) e respostas psicofisiológicas em máquinas de múltiplas linhas</a></li>
+      <li><a href="https://cgr.psych.ubc.ca/">Luke Clark (Centre for Gambling Research, UBC), estudos de neuroimagem (fMRI) sobre o efeito Near-Miss e distorções cognitivas</a></li>
+      <li><a href="https://natashadowschull.org/">Natasha Dow Schüll, "Addiction by Design: Machine Gambling in Las Vegas" (Princeton University Press, 2012)</a></li>
+      <li><a href="https://gaminglabs.com/gli-standards/">GLI-19 (Gaming Laboratories International), padrão técnico internacional para sistemas de jogos interativos e certificação de CSPRNG</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/">Barton e colegas (2017), revisão sistemática sobre quase-ganhos e perdas disfarçadas de vitória em jogos eletrônicos</a></li>
+    </ul>
+  </section>
+</main>
+
+<gr-contribuir></gr-contribuir>
+<gr-rodape></gr-rodape>
+</body>
+</html>

@@ -185,5 +185,22 @@
 .minuta ol { margin: 0 0 var(--espaco-3); padding-left: 1.3em; }
 .minuta li + li { margin-top: var(--espaco-1); }
 
+/* Chamada para o Simulador Raio-X do Caça-Níquel */
+.simulador-chamada {
+  margin-top: var(--espaco-5);
+  padding: var(--espaco-5);
+  background: var(--amarelo-claro);
+  border-radius: var(--forma-cartao);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+}
+.simulador-chamada > div { flex: 1 1 320px; }
+.simulador-chamada .selo { margin-bottom: var(--espaco-3); }
+.simulador-chamada h3 { margin: 0 0 var(--espaco-2); }
+.simulador-chamada p { margin: 0; font-size: var(--tamanho-2); }
+
 /* Fluxo alternando verde */
 .fluxo li:nth-child(even) .n { background: var(--verde-fundo); }
