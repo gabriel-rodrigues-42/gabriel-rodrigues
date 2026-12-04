@@ -254,7 +254,7 @@ window.IDEIAS = [
     criticas: [
       {
         critica: "Você trabalhou anos nesse setor na Europa; por que confiar em você?",
-        resposta: "Trabalhei fazendo código de verificação e limite (Betsson Group, 2021–2023) e vi que autorregulação perde para o lucro. Nenhuma casa quer proibir cassino 24h, limitar a R$ 300 entre todas as operadoras ou pagar multa de 10% do GGR.",
+        resposta: "Trabalhei fazendo código de verificação e limite na Europa (2021–2023) e vi que autorregulação perde para o lucro. Nenhuma casa quer proibir cassino 24h, limitar a R$ 300 entre todas as operadoras ou pagar multa de 10% do GGR.",
       },
       {
         critica: "Apertar a regra não vai empurrar todo mundo para o ilegal como na Alemanha?",

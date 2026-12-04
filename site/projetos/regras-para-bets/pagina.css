@@ -124,6 +124,59 @@
 .meta p { font-size: var(--tamanho-2); margin: 0; }
 @media (max-width: 560px) { .metas { grid-template-columns: 1fr; } }
 
+/* Sabatina: refino editorial nos cartões .critica (proposta.css) */
+.sabatina-lista .critica {
+  border: 2px solid transparent;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.sabatina-lista .critica[open] {
+  border-color: var(--azul-claro);
+}
+.sabatina-lista .critica summary {
+  align-items: center;
+  gap: var(--espaco-3);
+}
+.sabatina-lista .q-cabeca {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--espaco-3);
+  align-items: baseline;
+  flex: 1;
+}
+.sabatina-lista .q-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--forma-pilula);
+  background: var(--azul-claro);
+  color: var(--azul);
+  font-size: var(--tamanho-1);
+  font-weight: var(--peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+.sabatina-lista .critica[open] .q-num {
+  background: var(--azul);
+  color: var(--branco);
+}
+.sabatina-lista .q-texto {
+  line-height: 1.35;
+}
+.sabatina-lista .critica .resposta {
+  border-top: 2px dashed var(--azul-claro);
+  padding-top: var(--espaco-4);
+}
+@media (max-width: 560px) {
+  .sabatina-lista .critica summary { padding: var(--espaco-4); }
+  .sabatina-lista .critica .resposta { padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); }
+  .sabatina-lista .q-cabeca { gap: var(--espaco-2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sabatina-lista .critica[open] .resposta { animation: sabatina-abre .3s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes sabatina-abre { from { opacity: 0; transform: translateY(-8px); } }
+}
+
 /* Esboço legislativo (LC 95/1998) */
 .minuta { font-size: var(--tamanho-2); }
 .minuta .ementa { font-style: italic; background: var(--creme); padding: var(--espaco-3) var(--espaco-4); border-left: 4px solid var(--azul); border-radius: var(--forma-opcao-dentro); margin-bottom: var(--espaco-4); }

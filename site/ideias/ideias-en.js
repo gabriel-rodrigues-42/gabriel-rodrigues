@@ -241,7 +241,7 @@ window.IDEIAS = [
     criticas: [
       {
         critica: "You worked for European betting companies for years; why trust you?",
-        resposta: "I built identity and spending-limit tools (Betsson Group, 2021–2023) and saw self-regulation lose whenever profits tighten. No betting lobby wants to ban 24/7 casinos, cap deposits at R$ 300 across all sites or face 10% GGR fines.",
+        resposta: "I built identity and spending-limit tools in Europe (2021–2023) and saw self-regulation lose whenever profits tighten. No betting lobby wants to ban 24/7 casinos, cap deposits at R$ 300 across all sites or face 10% GGR fines.",
       },
       {
         critica: "Won't strict caps push players to illegal sites like in Germany?",
