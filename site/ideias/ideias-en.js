@@ -220,4 +220,39 @@ window.IDEIAS = [
     pergunta: "If your computer or your neighborhood school ran Sistema Brasil, which work or study app should never be missing from Loja Brasil?",
     links: [{ texto: "Read the full proposal and draft bill", url: "/en/projetos/sistema-brasil/" }],
   },
+
+  {
+    id: "regras-para-bets",
+    hashtag: "#BettingRules",
+    titulo: "Betting rules: neither Wild West nor blind ban",
+    estado: "pronta para postar",
+    gancho: "In eight years, Brazil swung from five years with no rules straight to a blanket ban by decree. We can ban 24/7 online slots and strictly regulate sports betting with real locks.",
+    problema: [
+      "In August 2024 alone, 5 million Bolsa Família recipients sent R$ 3 billion via Pix to betting sites, according to Brazil's Central Bank.",
+      "Even after regulation started in 2025, studies (LCA/Locomotiva/IBJR) put 38% to 51% of the market underground, fueled by mule Pix accounts.",
+      "In September 2026, Provisional Measure 1.394/2026 banned online betting altogether (extended to March 2027), risking a mass shift to unregulated offshore sites.",
+    ],
+    proposta: [
+      "Permanently ban virtual casinos, mobile slots ('tigrinho') and 24/7 crash games; regulate only real-event sports betting.",
+      "Enforce four-layer KYC: Silver/Gold gov.br login (like Sweden's BankID), strict same-CPF Pix from a single registered bank account, dynamic liveness checks and COAF anti-fraud alerts.",
+      "Set a single cross-operator cap in SIGAP (R$ 300/month; R$ 150 for ages 18–24), block Bolsa Família/BPC and credit, allow increases only via verified recurring income on Open Finance or tax filings (max 5% of net income) and trigger automatic cooling-off pauses.",
+      "Ban broadcast TV, radio, outdoor and influencer ads, welcome bonuses, fake demo accounts and affiliate loss commissions (RevShare), choke illegal Pix intermediaries via the Central Bank and set a calibrated 15%–18% GGR tax earmarking funds for SUS/CAPS mental health care.",
+    ],
+    criticas: [
+      {
+        critica: "You worked for European betting companies for years; why trust you?",
+        resposta: "I built identity and spending-limit tools (Betsson Group, 2021–2023) and saw self-regulation lose whenever profits tighten. No betting lobby wants to ban 24/7 casinos, cap deposits at R$ 300 across all sites or face 10% GGR fines.",
+      },
+      {
+        critica: "Won't strict caps push players to illegal sites like in Germany?",
+        resposta: "Germany taxed every single stake (turnover), hurting legal odds. In Brazil, almost every bet moves through Pix under Central Bank control, making financial takedowns of illegal payment intermediaries far more effective.",
+      },
+      {
+        critica: "What about football clubs relying on betting sponsors?",
+        resposta: "The proposal gives a 2-year transition to phase out front-of-shirt sponsorships, following England and the Netherlands instead of tearing up budgets overnight.",
+      },
+    ],
+    pergunta: "Should Brazil keep the total ban from MP 1.394/2026, or ban 24/7 online casinos while enforcing strict technical locks on sports betting?",
+    links: [{ texto: "Read the 6-country comparison, interview Q&A and draft bill", url: "/en/projetos/regras-para-bets/" }],
+  },
 ];

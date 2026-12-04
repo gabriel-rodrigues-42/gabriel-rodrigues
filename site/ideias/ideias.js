@@ -233,4 +233,39 @@ window.IDEIAS = [
     pergunta: "Se o seu computador ou a escola do seu bairro rodasse o Sistema Brasil, qual aplicativo de trabalho ou estudo não poderia faltar na Loja Brasil?",
     links: [{ texto: "Ler a proposta completa e o projeto de lei", url: "/projetos/sistema-brasil/" }],
   },
+
+  {
+    id: "regras-para-bets",
+    hashtag: "#RegrasParaBets",
+    titulo: "Bets: nem faroeste, nem proibição cega",
+    estado: "pronta para postar",
+    gancho: "Em oito anos, o Brasil saiu de cinco anos sem regra direto para a proibição total por medida provisória. Dá para proibir cassino 24h e regular aposta esportiva com travas reais.",
+    problema: [
+      "Em agosto de 2024, 5 milhões de beneficiários do Bolsa Família enviaram R$ 3 bilhões via Pix para sites de apostas, segundo o Banco Central.",
+      "Mesmo após a regulação começar em 2025, estudos (LCA/Locomotiva/IBJR) apontaram 38% a 51% do mercado na clandestinidade, com lavagem via contas-laranja no Pix.",
+      "Em setembro de 2026, a MP 1.394/2026 proibiu tudo de uma vez (prorrogada até março de 2027), com risco de empurrar milhões de apostadores para sites offshore sem proteção.",
+    ],
+    proposta: [
+      "Proibir definitivamente cassinos online, caça-níqueis ('tigrinho') e jogos de colisão 24h; manter regulação apenas para aposta esportiva de evento real.",
+      "Exigir KYC em 4 camadas: login gov.br Prata/Ouro (estilo BankID sueco), Pix estritamente CPF-a-CPF em conta única, prova de vida dinâmica e alerta integrado ao COAF.",
+      "Criar teto único somando todas as casas no SIGAP (R$ 300/mês; R$ 150 para 18–24), bloqueio de Bolsa Família/BPC/crédito, aumento só com renda comprovada no Open Finance ou IR (até 5% da renda) e pausa automática contra compulsão.",
+      "Banir propaganda em TV aberta, rádio, rua, influenciadores, bônus de entrada, conta demo enganosa e comissão sobre perda (RevShare), com asfixia financeira do Pix ilegal pelo Banco Central e tributo calibrado (15%–18% sobre GGR) com fatia para o SUS/CAPS.",
+    ],
+    criticas: [
+      {
+        critica: "Você trabalhou anos nesse setor na Europa; por que confiar em você?",
+        resposta: "Trabalhei fazendo código de verificação e limite (Betsson Group, 2021–2023) e vi que autorregulação perde para o lucro. Nenhuma casa quer proibir cassino 24h, limitar a R$ 300 entre todas as operadoras ou pagar multa de 10% do GGR.",
+      },
+      {
+        critica: "Apertar a regra não vai empurrar todo mundo para o ilegal como na Alemanha?",
+        resposta: "A Alemanha tributou cada aposta (giro) e piorou as cotações legais. No Brasil, quase tudo passa pelo Pix, controlado pelo Banco Central: cortar fintechs de conta bolsão seca o ilegal muito mais rápido.",
+      },
+      {
+        critica: "E os clubes de futebol que dependem do patrocínio das bets?",
+        resposta: "A proposta dá transição de 2 anos para encerrar o patrocínio máster na frente das camisas, como fizeram Inglaterra e Holanda, sem quebrar contratos da noite para o dia.",
+      },
+    ],
+    pergunta: "Você acha que o Brasil deveria manter a proibição total da MP 1.394/2026 ou proibir só cassino/tigrinho e colocar travas duras na aposta esportiva?",
+    links: [{ texto: "Ler a comparação com 6 países, a sabatina e o anteprojeto", url: "/projetos/regras-para-bets/" }],
+  },
 ];

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betting rules: neither Wild West nor blind ban · Gabriel Rodrigues</title>
+<meta name="description" content="How online betting unfolded in Brazil, what worked in Europe, and five KYC, income-limit and marketing safeguards to protect low-income families.">
+<link rel="canonical" href="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/">
+<link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/">
+<link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/">
+<link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/">
+<meta name="author" content="Gabriel Rodrigues">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Gabriel Rodrigues">
+<meta property="og:url" content="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/">
+<meta property="og:title" content="Betting rules: neither Wild West nor blind ban · Gabriel Rodrigues">
+<meta property="og:description" content="How online betting unfolded in Brazil, what worked in Europe, and five KYC, income-limit and marketing safeguards to protect low-income families.">
+<meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Rodrigues, software engineering in service of Brazil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Betting rules: neither Wild West nor blind ban · Gabriel Rodrigues">
+<meta name="twitter:description" content="How online betting unfolded in Brazil, what worked in Europe, and five KYC, income-limit and marketing safeguards to protect low-income families.">
+<meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Betting rules: neither Wild West nor blind ban",
+ "description": "How online betting unfolded in Brazil, what worked in Europe, and five KYC, income-limit and marketing safeguards to protect low-income families.",
+ "inLanguage": "en",
+ "image": "https://gabriel-rodrigues.com/og.jpg",
+ "author": {
+  "@type": "Person",
+  "@id": "https://gabriel-rodrigues.com/#gabriel",
+  "name": "Gabriel Rodrigues",
+  "url": "https://gabriel-rodrigues.com/"
+ },
+ "mainEntityOfPage": "https://gabriel-rodrigues.com/en/projetos/regras-para-bets/",
+ "datePublished": "2026-12-04",
+ "publisher": {
+  "@type": "Person",
+  "@id": "https://gabriel-rodrigues.com/#gabriel",
+  "name": "Gabriel Rodrigues",
+  "url": "https://gabriel-rodrigues.com/"
+ },
+ "dateModified": "2026-12-04"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gabriel-rodrigues.com/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Proposals",
+   "item": "https://gabriel-rodrigues.com/en/projetos/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Betting rules: neither Wild West nor blind ban",
+   "item": "https://gabriel-rodrigues.com/en/projetos/regras-para-bets/"
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/design-system/melhorias.css">
+<script src="/projetos/contribuicoes.js" defer></script>
+<script src="/design-system/melhorias.js" defer></script>
+<link rel="stylesheet" href="/design-system/apoiar.css">
+<script src="/design-system/apoiar.js"></script>
+<link rel="stylesheet" href="/design-system/proposta.css">
+<link rel="stylesheet" href="/projetos/regras-para-bets/pagina.css">
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<div class="bolha amarela"></div><div class="bolha verde"></div>
+
+<main>
+  <nav><a href="/en/projetos/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Proposals</a></nav>
+
+  <!-- COVER -->
+  <header>
+    <span class="selo" style="margin-top: var(--espaco-5)">Proposal · Regulation &amp; protection</span>
+    <h1>Betting rules: neither Wild West nor <span class="destaque">blind ban</span></h1>
+    <p class="lead">In eight years, Brazil swung between two broken extremes. First it left five years with no rules, letting mobile slot machines and unchecked ads flood the country. Then it issued Provisional Measure 1.394/2026 banning everything overnight. I spent eight years in Europe building player-protection software inside this industry. Here is the comparison with six European countries and the five technical locks that would have prevented the damage.</p>
+    <gr-melhorias resumo></gr-melhorias>
+  </header>
+
+  <!-- IN 2 MINUTES -->
+  <section class="resumo" id="resumo" aria-labelledby="resumo-titulo">
+    <span class="ato">In 2 minutes</span>
+    <h2 id="resumo-titulo">Separate sports from 24/7 slot machines and cut off illegal Pix</h2>
+    <ol class="trilha trilha-passos">
+      <li><span class="marco" aria-hidden="true">1</span><div><strong>Ban 24/7 online casinos and mobile slots</strong><p class="frases">Rapid-fire screen games ("tigrinho", virtual roulette and crash games) are designed to drain a paycheck in minutes. This proposal bans virtual casinos permanently and regulates only real-event sports betting.</p></div></li>
+      <li><span class="marco" aria-hidden="true">2</span><div><strong>Four-layer KYC anchored in gov.br</strong><p class="frases">Mandatory login with gov.br Silver or Gold (Brazil's equivalent to Sweden's BankID), strict same-CPF Pix from one registered bank account, live biometric checks on withdrawals and device changes, and real-time COAF alerts.</p></div></li>
+      <li><span class="marco" aria-hidden="true">3</span><div><strong>One cap across all sites, tied to real income</strong><p class="frases">Automatic block for Bolsa Família, BPC and credit. Default cross-operator cap in SIGAP across all licensed sites combined (R$&nbsp;300/month; R$&nbsp;150 for ages 18–24). Higher limits require verified recurring income via Open Finance or tax returns.</p></div></li>
+      <li><span class="marco" aria-hidden="true">4</span><div><strong>End predatory marketing and loss commissions</strong><p class="frases">Ban ads on broadcast TV, radio, billboards, public transit, influencers and active athletes, plus front-of-shirt club sponsorships. Ban sign-up bonuses, criminalize fake demo accounts and ban affiliate RevShare paid on player losses.</p></div></li>
+    </ol>
+    <h3 class="trilha-sub">Why the math works</h3>
+    <ul class="trilha trilha-icones">
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Illegal sites die in Pix, not DNS.</strong>Nearly every casual bet in Brazil moves through Pix, run by the Central Bank. Blocking payment intermediaries that serve unlicensed sites starves the black market far faster than blocking web domains.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Calibrated tax that protects channelization.</strong>A 15% to 18% tax strictly on operator gross gaming revenue (GGR), avoiding the mistake made in Germany and the Netherlands where punitive tax rates pushed players back offshore.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Ring-fenced funds for mental health.</strong>A mandatory share of tax revenue funds gambling-addiction care in Brazil's public health system (SUS and CAPS), financial literacy and Federal Police enforcement.</li>
+      <li><span class="marco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong>Full transparency on my own background.</strong>I worked at Betsson Group (2021–2023) building identity verification and spending limits. This page answers the eight toughest TV-interview questions head-on.</li>
+    </ul>
+    <div class="atalhos-bloco">
+      <span class="atalhos-rotulo" id="atalhos-rotulo">Jump to</span>
+      <nav class="atalhos" aria-labelledby="atalhos-rotulo"><a href="#brasil">Brazil</a><a href="#mundo">Countries</a><a href="#travas">5 locks</a><a href="#passado">History</a><a href="#sabatina">Q&amp;A</a><a href="#lei">Bill</a></nav>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1: WHAT HAPPENED IN BRAZIL -->
+  <section class="capitulo revelar" id="brasil">
+    <span class="ato">Chapter 1 · What happened in Brazil</span>
+    <h2>How Brazil jumped from a five-year Wild West straight to a ban by decree</h2>
+    <p>Brazil's betting crisis did not happen by accident. Instead of building technical safeguards before opening the door, the country legalized betting in 2018, left the market unregulated for five years, patched rules after billions had already leaked from household budgets, and finally ordered a total ban in September 2026.</p>
+
+    <div class="numeros">
+      <div class="cartao"><strong>R$ 3 billion</strong>sent via Pix to betting sites by 5 million Bolsa Família beneficiaries in August 2024 alone (21% of the R$&nbsp;14.1 bn paid out that month) <span class="fontes">Central Bank of Brazil technical note to the Senate, Sept 2024</span></div>
+      <div class="cartao"><strong>38% to 51%</strong>estimated illegal market share even after regulation began in 2025, representing R$&nbsp;32.9 bn to R$&nbsp;43.3 bn a year outside the law <span class="fontes">LCA Consultores, Instituto Locomotiva and IBJR, 2025–2026</span></div>
+      <div class="cartao"><strong>5 years</strong>of regulatory vacuum between Law 13.756/2018 and Law 14.790/2023, long enough for addiction and unchecked ads to saturate the country <span class="fontes">Brazilian Federal Laws 13.756/2018 and 14.790/2023</span></div>
+    </div>
+
+    <ol class="fluxo">
+      <li><span class="n">1</span><div><strong>2018 to 2023: five years of Wild West</strong>Law 13.756/2018 legalized fixed-odds sports betting without issuing technical rules. Offshore operators took over football shirts, prime-time TV and social feeds with no KYC, no spending caps and no Brazilian taxes.<br><span class="trava">Mistake 1: opening the market before building the brakes</span></div></li>
+      <li><span class="n">2</span><div><strong>2023 and 2024: mobile slots slipped into the same law</strong>Law 14.790/2023 created a framework but bundled 24/7 online casinos ("tigrinho" and slots) together with sports betting. The licensed market only launched in January 2025, after the damage to low-income households was already massive.<br><span class="trava">Mistake 2: treating a football match the same as a 3-second dopamine slot</span></div></li>
+      <li><span class="n">3</span><div><strong>2025 and H1 2026: patches on a leaking roof</strong>The Finance Ministry introduced .bet.br domains, facial recognition, <button type="button" class="termo" popovertarget="g-sigap">SIGAP</button>, Bolsa Família and BPC blocks (following Supreme Court case ADI 7721) and gov.br self-exclusion. Yet there was still no cross-operator cap, and mule Pix accounts kept feeding illegal sites.<br><span class="trava">Mistake 3: tightening legal sites without cutting off illegal Pix rails</span></div></li>
+      <li><span class="n">4</span><div><strong>September 2026: the pendulum swings to the other extreme</strong>Faced with a public-health crisis, the federal government issued Provisional Measure 1.394/2026 banning all online betting and casinos (extended through March 4, 2027, and challenged at the Supreme Court in ADI 8024). Without choking illegal payment rails, a pure ban pushes millions straight back into unregulated offshore sites.<br><span class="trava">Mistake 4: assuming shutting down legal sites shuts down addiction or offshore apps</span></div></li>
+    </ol>
+  </section>
+
+  <!-- CHAPTER 2: INTERACTIVE INTERNATIONAL COMPARATOR -->
+  <section class="capitulo revelar" id="mundo">
+    <span class="ato">Chapter 2 · International comparison</span>
+    <h2>What six countries tried, what worked and where they overcorrected</h2>
+    <p>No country solved online gambling with slogans. The ones that protected households built national identity and blocking infrastructure before allowing ads. And the ones that overreached on turnover taxes or total brand blackouts proved exactly what pushes players back to the black market. Pick a lens below to compare.</p>
+
+    <div class="cartao palco-comp">
+      <div class="lentes" role="group" aria-label="Choose a theme for the international comparison">
+        <button type="button" class="lente-botao" data-lente="kyc" aria-pressed="true">KYC &amp; fraud</button>
+        <button type="button" class="lente-botao" data-lente="limites" aria-pressed="false">Limits &amp; income</button>
+        <button type="button" class="lente-botao" data-lente="marketing" aria-pressed="false">Marketing</button>
+        <button type="button" class="lente-botao" data-lente="ilegal" aria-pressed="false">Illegal market</button>
+      </div>
+
+      <div class="comp-grade" id="comp-grade" aria-live="polite"></div>
+
+      <div class="comp-licao" id="comp-licao"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: THE 5 TECHNICAL LOCKS -->
+  <section class="capitulo revelar" id="travas">
+    <span class="ato">Chapter 3 · How it should have been built</span>
+    <h2>Five engineering locks to protect families without handing the market to crime</h2>
+    <p>If Congress uses the window of Provisional Measure 1.394/2026 to pass permanent legislation, the debate must shift from speeches to system architecture. Each lock below closes a specific loophole seen in Brazil and Europe.</p>
+
+    <div class="duas">
+      <div class="cartao bloco-amarelo">
+        <span class="selo">Lock 1 · Product</span>
+        <h3>Ban 24/7 online casinos and mobile slots</h3>
+        <p>Sports betting depends on a real match with a scheduled kick-off and a public score. Mobile slots ("tigrinho", virtual roulette and crash games) allow dozens of bets per minute at 3 a.m. with no pause. The law permanently bans virtual casinos and regulates only real-event sports betting.</p>
+      </div>
+      <div class="cartao bloco-azul">
+        <span class="selo">Lock 2 · KYC &amp; anti-fraud</span>
+        <h3>Four layers against mules and underage play</h3>
+        <ul>
+          <li><strong>gov.br Silver or Gold:</strong> single national login modeled on Sweden's BankID, verifying age and CPF at the door.</li>
+          <li><strong>Same-CPF Pix:</strong> deposits and withdrawals restricted to one registered bank account owned by the exact same taxpayer.</li>
+          <li><strong>Dynamic liveness checks:</strong> biometric check at sign-up, device switch, unusual deposit spikes and withdrawals.</li>
+          <li><strong>COAF anti-fraud link:</strong> automated money-laundering alerts and joint liability for <button type="button" class="termo" popovertarget="g-psp">PSPs</button> running pooled mule accounts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="duas">
+      <div class="cartao bloco-verde">
+        <span class="selo">Lock 3 · Income-based caps</span>
+        <h3>One cross-operator cap in SIGAP</h3>
+        <ul>
+          <li><strong>Automatic blocks:</strong> Bolsa Família, BPC, credit cards, overdrafts and payroll loans are blocked at the source.</li>
+          <li><strong>Low default cap across all sites:</strong> R$&nbsp;300 net per month (R$&nbsp;150 for ages 18–24) across every licensed operator combined in SIGAP, modeled on Germany's LUGAS.</li>
+          <li><strong>Higher limit only with real income:</strong> automated check via <button type="button" class="termo" popovertarget="g-openfinance">Open Finance</button>, tax filings or eSocial, capped at 5% of verified recurring monthly net income, excluding savings, property or loans.</li>
+          <li><strong>Compulsion brake:</strong> mandatory 24-hour cooling-off pause when audited algorithms detect loss-chasing or late-night binges, plus one-click gov.br self-exclusion.</li>
+        </ul>
+      </div>
+      <div class="cartao bloco-suave">
+        <span class="selo">Lock 4 · Marketing</span>
+        <h3>Stop ads that hunt low-income households</h3>
+        <ul>
+          <li><strong>No untargeted mass ads:</strong> broadcast TV, radio, billboards, buses, subways, influencers, celebrities and active athletes are banned.</li>
+          <li><strong>Football transition:</strong> two-year phase-out of front-of-shirt sponsorships so clubs can replace contracts without collapsing.</li>
+          <li><strong>No bait or loss commissions:</strong> ban sign-up bonuses, payday push alerts, criminalize fake "demo accounts" and ban affiliate <button type="button" class="termo" popovertarget="g-revshare">RevShare</button> paid on player losses.</li>
+          <li><strong>Sober identification only:</strong> only the .bet.br domain may appear in direct search and verified 18+ opt-in channels, with targeting by low income or loan/credit searches strictly barred.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cartao" style="margin-top: var(--espaco-4); padding: var(--espaco-4) var(--espaco-5);">
+      <span class="selo">Lock 5 · Money, penalties &amp; mental health</span>
+      <h3 style="margin-top: var(--espaco-2);">Choke illegal Pix rails, calibrate tax and hit rule-breakers where it hurts</h3>
+      <p style="margin-top: var(--espaco-2); font-size: var(--tamanho-2);">Blocking a domain takes days while an illegal site spins up a mirror in ten minutes. What works in Brazil is cutting the payment rail: the Central Bank blocks the tax ID and Pix keys of any payment intermediary serving unlicensed sites, while Meta, Google and TikTok face fines for running ads without a valid .bet.br license. On the legal side, tax stays calibrated at <strong>15% to 18% of <button type="button" class="termo" popovertarget="g-ggr">GGR</button></strong> (never on turnover, the mistake that broke <button type="button" class="termo" popovertarget="g-canalizacao">channelization</button> in Germany), with a ring-fenced share funding gambling-addiction care in SUS and CAPS, financial literacy and enforcement. Any licensed operator that breaks <button type="button" class="termo" popovertarget="g-kyc">KYC</button> or self-exclusion rules pays up to <strong>10% of annual GGR</strong>, has new deposits frozen immediately and loses its license on repeat offense.</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4: TRANSPARENCY ON MY BACKGROUND -->
+  <section class="capitulo revelar" id="passado">
+    <span class="ato">Chapter 4 · Upfront transparency</span>
+    <h2>Why someone who worked in this industry is writing this proposal</h2>
+    <p>If I don't say this upfront, every journalist will open the interview with it. In 2017, I was earning R$&nbsp;2,500 a month as a junior developer in Goiânia with more than R$&nbsp;60,000 in student debt. I took a software job in Malta thinking I would work on video games. I ended up in online gambling companies and spent eight years in Europe, including Betsson Group from 2021 to 2023.</p>
+    <p>Inside that industry, I chose the player-protection side: cutting identity verification from days to minutes across more than 28 brands, enforcing deposit and loss limits, locking out people who asked for self-exclusion and flagging suspected money laundering. I saw firsthand something no corporate brochure admits: when a bigger company bought the first one I worked for, player protections were cut piece by piece. Inside a private company, good code loses whenever profit gets tight and nobody is punished.</p>
+    <p>That experience is why I came back to Brazil to work on policy. People who have never seen an operator's back office think a small disclaimer in the footer or a ban on paper solves the problem. Someone who built the locks from inside knows exactly where companies try to bend them and where the law has to bite.</p>
+
+    <div class="compromisso">
+      <strong>Public independence pledge</strong>
+      <p>I publicly commit never to accept sponsorships, paid consulting, funded trips or political donations from betting operators, industry associations, game suppliers or affiliate networks.</p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5: OPEN TV-HOST Q&A -->
+  <section class="capitulo revelar" id="sabatina">
+    <span class="ato">Chapter 5 · Open interview Q&amp;A</span>
+    <h2>The eight tough questions a TV anchor will ask me</h2>
+    <p>When someone with a background in betting software talks about public policy, the questions should be blunt. Instead of waiting for a studio camera to improvise, here are the eight hardest questions with straight, verifiable answers.</p>
+
+    <div class="duvidas">
+      <details open>
+        <summary>1. You worked for European betting companies for years. Why should a mother whose family lost money to gambling trust you?</summary>
+        <div class="resposta">
+          <p>She does not need to trust my word. She can read what this proposal actually bans. No betting lobbyist wants to ban online casinos and slots, which generate the largest share of industry profit. No operator wants a R$&nbsp;300 cross-operator monthly cap, an end to shirt sponsorships, an end to sign-up bonuses and fines up to 10% of GGR with immediate deposit freezes.</p>
+          <p>I built identity verification and player-protection tools. Knowing how the machinery works from inside is precisely how you close real loopholes instead of writing rules that sound tough on TV while leaking billions to illegal sites.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>2. Do you regret working in that industry?</summary>
+        <div class="resposta">
+          <p>I moved to Malta at 24 to pay off my student loan and help my parents, who sell savory snacks at a street market in Inhumas. I did not enter knowing the social damage mobile casinos would cause in Brazil six years later. Once I understood the sector, I chose the only team my conscience could live with: identity verification, spending caps, self-exclusion blocks and anti-money-laundering alerts.</p>
+          <p>I am not proud of the industry and I do not hide my résumé. I own my full history and use what I learned inside to shut down abuses outside.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. The government issued Provisional Measure 1.394/2026 banning everything. Why not support a total ban?</summary>
+        <div class="resposta">
+          <p>Because I do support banning what ruins families in minutes: online casinos, "tigrinho" and 24/7 slot machines. Those should stay banned. Where I disagree with a blanket ban is assuming a decree erases tens of millions of Brazilians who already bet on football.</p>
+          <p>Even before 2025, with zero Brazilian licenses, offshore sites in Curaçao and Malta moved tens of billions of reais a year. Banning sports betting without permanently choking illegal Pix rails simply turns off the lights in the room: bettors move to clandestine sites with no age checks, no self-exclusion, no R$&nbsp;300 cap and zero funding for public addiction care.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. Won't banning casinos, cutting ads and capping deposits at R$&nbsp;300 push everyone to illegal sites like in Germany?</summary>
+        <div class="resposta">
+          <p>Germany made two mistakes we avoid here. First, it taxed every single bet placed (turnover), which made legal odds worse than illegal ones. Second, European bettors can easily move offshore via foreign cards, e-wallets and crypto.</p>
+          <p>Brazil has a structural advantage Europe lacks: almost every local bettor pays via Pix, and the Central Bank controls Pix end to end. Moreover, R$&nbsp;300 is only the default cap for unverified income. Adults with verified higher income via Open Finance or tax filings can raise their limit proportionally (up to 5% of net monthly income) inside the legal system, while low-income households stay protected at the root.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>5. What about Brazilian football clubs that rely on betting sponsorships to pay wages?</summary>
+        <div class="resposta">
+          <p>Serious policy does not pretend clubs haven't signed real contracts. That is why this proposal mirrors the phase-out used in England and the Netherlands: a 2-year transition window to end front-of-shirt sponsorships instead of tearing up budgets overnight.</p>
+          <p>Brazilian football survived a century before betting logos and will thrive with other sponsors. What cannot continue is turning shirts worn by kids at school into billboards for gambling.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>6. Isn't checking income through Open Finance the state acting as a nanny and invading privacy?</summary>
+        <div class="resposta">
+          <p>Nobody is forced to share bank data. Anyone betting within the default R$&nbsp;300 monthly cap across all licensed sites never has to show income to anyone.</p>
+          <p>The automated Open Finance or tax check only runs if an adult actively asks to raise their cap above R$&nbsp;300, and it returns only a yes/no eligibility tier rather than handing bank statements to a betting company. The Netherlands and the UK built this exact guardrail to keep people from losing money they do not have.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>7. What about match-fixing and yellow-card scams in football? How can software catch that?</summary>
+        <div class="resposta">
+          <p>Spot-fixing almost always clusters in side markets: a specific player's yellow card, a first-half corner or an isolated foul, backed by abnormal stakes from newly opened accounts in the same region or time window.</p>
+          <p>This proposal bans bets on easily manipulated individual micro-events in lower divisions and requires every licensed operator to stream real-time anomaly alerts to a joint unit of the Federal Police, the regulator and sports federations.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>8. How do we make sure this law doesn't become dead letter two years from now?</summary>
+        <div class="resposta">
+          <p>By applying <a href="/en/ideias/#leis-com-mentalidade-de-software">laws with a software mindset</a>. The bill launches with four public metrics reported every six months: legal channelization above 85%, falling gambling-debt reports among low-income households, average illegal Pix takedown under 72 hours and 100% enforcement of national self-exclusion.</p>
+          <p>After 36 months, Congress and the federal audit court (TCU) hold a mandatory review using open data. If any lock misses its target or leaks traffic offshore, the numbers get tuned with evidence instead of guesswork.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CHAPTER 6: FOR CONGRESS -->
+  <section class="capitulo revelar" id="lei">
+    <span class="ato">Chapter 6 · For Brazil's Congress</span>
+    <h2>Executive brief and draft bill for the MP 1.394/2026 debate</h2>
+    <p>Provisional Measure 1.394/2026 was extended until <strong>March 4, 2027</strong>. Congress faces a clear choice: let it lapse and drift back into chaos, lock in a pure ban that sends billions underground, or turn this window into permanent technical legislation. Below are the 36-month public targets and a 10-article draft bill structured under Complementary Law 95/1998.</p>
+
+    <div class="metas">
+      <div class="cartao meta"><strong>Over 85% channelization</strong><p>Share of sports betting taking place inside audited .bet.br domains, tracked in an annual independent audit.</p></div>
+      <div class="cartao meta"><strong>Illegal Pix cut within 72h</strong><p>Maximum window between a confirmed report of an illegal payment intermediary and Central Bank account blocking.</p></div>
+      <div class="cartao meta"><strong>100% self-exclusion compliance</strong><p>Zero deposits accepted from gov.br self-excluded taxpayers or Bolsa Família and BPC recipients, checked quarterly.</p></div>
+      <div class="cartao meta"><strong>Mandatory 36-month review</strong><p>Public report on household debt, SUS/CAPS addiction care and tax receipts to tune caps, rates and enforcement.</p></div>
+    </div>
+
+    <div class="duvidas" style="margin-top: var(--espaco-5);">
+      <details>
+        <summary>Read the full 10-article Draft Federal Bill (LC 95/1998 structure)</summary>
+        <div class="resposta minuta">
+          <p class="ementa"><strong>FEDERAL BILL Nº ____ / 2026</strong> — Prohibits virtual casinos and electronic slot machines, establishes technical identity locks, income-based financial limits, advertising restrictions and payment-rail enforcement against the illegal sports-betting market, and provides related measures.</p>
+          <p><strong>Art. 1</strong> The operation, offering, intermediation and advertising of virtual casinos, electronic slot machines, virtual roulette, crash games and any instant or continuous electronic betting format not tied to a real sporting event are prohibited nationwide.</p>
+          <p><strong>Art. 2</strong> Fixed-odds betting exclusively on real sporting events requires federal authorization, a verified .bet.br domain and full compliance with the technical locks in this Act.</p>
+          <p><strong>Art. 3</strong> Know Your Customer (KYC) verification at licensed operators shall enforce four mandatory layers:</p>
+          <ol>
+            <li>initial authentication and taxpayer ID binding via a Silver or Gold gov.br digital identity account;</li>
+            <li>deposits and withdrawals restricted to Pix transfers from a single registered bank account held by the same taxpayer ID;</li>
+            <li>live biometric verification at account opening, upon device changes, for atypical deposits and before withdrawals;</li>
+            <li>automated anti-money-laundering and mule-account monitoring integrated with SIGAP and Brazil's financial intelligence unit (COAF).</li>
+          </ol>
+          <p><strong>Art. 4</strong> The Betting Management System (SIGAP) shall maintain real-time cross-operator tracking of net deposits per taxpayer ID across all licensed sites combined, enforcing:</p>
+          <ol>
+            <li>automatic blocking of minors under 18, individuals enrolled in gov.br national self-exclusion, and active Bolsa Família and BPC beneficiaries;</li>
+            <li>prohibition of credit cards, overdrafts, payroll loans and any credit instrument for funding bets;</li>
+            <li>a default monthly net cap of R$&nbsp;300 for adults aged 25+ and R$&nbsp;150 for adults aged 18–24 across all licensed operators combined;</li>
+            <li>cap increases strictly contingent on automated recurring net income verification via Open Finance, eSocial or income tax filings, up to a ceiling of 5% of verified monthly net income, excluding savings, real estate or borrowed funds;</li>
+            <li>a mandatory 24-hour cooling-off pause whenever audited algorithms detect compulsion or loss-chasing patterns.</li>
+          </ol>
+          <p><strong>Art. 5</strong> Untargeted sports-betting advertising on broadcast television, radio, print, outdoor media, public transit and social networks is prohibited, as is participation by digital influencers, entertainers and active athletes.</p>
+          <p><strong>§ 1</strong> Front-of-shirt sponsorships on sports uniforms shall phase out within 24 months, with any betting branding on youth teams or children's kits prohibited immediately.</p>
+          <p><strong>§ 2</strong> Welcome bonuses, promotional free bets, payday marketing pushes, ad targeting by low-income brackets or credit/debt searches, and affiliate commissions tied to player losses (RevShare) are prohibited.</p>
+          <p><strong>§ 3</strong> Promoting simulated winnings from demo accounts presented to the public as real bets constitutes a consumer-protection criminal offense.</p>
+          <p><strong>§ 4</strong> Only sober technical identification of licensed .bet.br domains is permitted in direct search results and verified 18+ opt-in channels, accompanied by clear risk warnings.</p>
+          <p><strong>Art. 6</strong> The Central Bank of Brazil shall regulate and execute the blocking of Pix keys, accounts and licenses of payment institutions and sub-acquirers that route funds to unlicensed betting or casino platforms, with joint liability for administrative fines.</p>
+          <p><strong>Sole paragraph.</strong> Digital platforms, social networks, search engines and app stores are administratively liable for paid ads or distribution of betting apps lacking active federal authorization.</p>
+          <p><strong>Art. 7</strong> Betting on isolated individual micro-events vulnerable to spot-fixing is prohibited, and licensed operators shall transmit real-time anomaly alerts to the Federal Police and the federal regulator.</p>
+          <p><strong>Art. 8</strong> Taxation shall apply exclusively to operator Gross Gaming Revenue (GGR) at a calibrated rate between 15% and 18%, prohibiting turnover taxes, with a ring-fenced share earmarked for gambling-disorder treatment in SUS and CAPS, financial education, and regulatory and Federal Police enforcement.</p>
+          <p><strong>Art. 9</strong> Breaches of KYC, self-exclusion, social-benefit blocks or spending caps trigger fines up to 10% of annual GGR, immediate suspension of new deposits pending audited remediation, and permanent license revocation upon repeat violation.</p>
+          <p><strong>Art. 10</strong> The Executive Branch shall publish an open semi-annual dashboard tracking channelization, illegal payment takedowns, household debt and SUS addiction care, submitting this Act to mandatory Congressional review after 36 months.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="capitulo">
+    <h2>Sources</h2>
+    <ul class="fontes">
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13756.htm">Brazilian Federal Law 13.756/2018, creating fixed-odds sports betting (Planalto)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14790.htm">Brazilian Federal Law 14.790/2023, regulatory framework for fixed-odds betting and online games (Planalto)</a></li>
+      <li><a href="https://www12.senado.leg.br/radio/1/noticia/2024/09/25/beneficiarios-do-bolsa-familia-enviaram-r-3-bi-para-bets-em-agosto-segundo-o-bc">Central Bank of Brazil technical note on Pix betting flows and Bolsa Família, via Rádio Senado (Sept 25, 2024)</a></li>
+      <li><a href="https://www25.senado.leg.br/web/atividade/materias/-/materia/158009">Brazilian Federal Senate, Bill PL 2.985/2023 on betting advertising restrictions</a></li>
+      <li><a href="https://www.congressonacional.leg.br/">National Congress of Brazil, Provisional Measure 1.394/2026 (online betting ban extended to March 4, 2027) and Supreme Court ADI 8024</a></li>
+      <li><a href="https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas">Ministry of Finance, Secretariat of Prizes and Bets (SPA/MF) and National Self-Exclusion Portal (gov.br/autoexclusaoapostas)</a></li>
+      <li><a href="https://ibjr.org.br/">LCA Consultores, Instituto Locomotiva and IBJR studies on Brazil's illegal betting market share (2025–2026)</a></li>
+      <li><a href="https://www.gamblingcommission.gov.uk/">United Kingdom: UK Gambling Commission (UKGC), upfront KYC, credit-card ban, GAMSTOP and frictionless financial risk checks (2024–2026)</a></li>
+      <li><a href="https://www.government.nl/topics/gambling">Netherlands: Kansspelautoriteit (Ksa) and Dutch Government, €350/€700 deposit caps, untargeted ad ban and sports sponsorship ban (2023–2025)</a></li>
+      <li><a href="https://www.spelinspektionen.se/en/">Sweden: Spelinspektionen, BankID digital verification and Spelpaus national self-exclusion</a></li>
+      <li><a href="https://www.gluecksspiel-behoerde.de/en/">Germany: GGL, LUGAS cross-operator €1,000 monthly cap and OASIS self-exclusion</a></li>
+      <li><a href="https://www.ordenacionjuego.es/">Spain: DGOJ, Royal Decree 958/2020 advertising restrictions and empirical impact on new accounts</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp95.htm">Brazilian Complementary Law 95/1998, legislative drafting rules (Planalto)</a></li>
+    </ul>
+  </section>
+</main>
+
+<!-- GLOSSARY (native popover) -->
+<div id="g-kyc" class="glossario" popover>
+  <strong>KYC (Know Your Customer)</strong>
+  <p>Mandatory verification confirming a person's real identity (taxpayer ID, age, face and bank account) before allowing deposits or withdrawals, stopping minors and mule accounts.</p>
+  <button type="button" class="botao secundario" popovertarget="g-kyc" popovertargetaction="hide">Close</button>
+</div>
+<div id="g-sigap" class="glossario" popover>
+  <strong>SIGAP</strong>
+  <p>Brazil's federal Betting Management System run by the Ministry of Finance. Under this proposal, it adds real-time cross-operator deposit tracking across every licensed site.</p>
+  <button type="button" class="botao secundario" popovertarget="g-sigap" popovertargetaction="hide">Close</button>
+</div>
+<div id="g-ggr" class="glossario" popover>
+  <strong>GGR (Gross Gaming Revenue)</strong>
+  <p>Total stakes minus payouts returned to winners. Taxing GGR rather than every individual bet keeps legal odds competitive against illegal offshore sites.</p>
+  <button type="button" class="botao secundario" popovertarget="g-ggr" popovertargetaction="hide">Close</button>
+</div>
+<div id="g-revshare" class="glossario" popover>
+  <strong>RevShare (revenue share on losses)</strong>
+  <p>An affiliate deal where an influencer earns a cut of the money their followers lose on a betting site, creating a direct financial incentive to drive vulnerable people into debt.</p>
+  <button type="button" class="botao secundario" popovertarget="g-revshare" popovertargetaction="hide">Close</button>
+</div>
+<div id="g-psp" class="glossario" popover>
+  <strong>PSP (payment intermediary / pooled account)</strong>
+  <p>A payment company that collects local Pix transfers in Brazil and forwards funds to an unlicensed offshore betting site. Shutting down these accounts is the fastest way to starve the black market.</p>
+  <button type="button" class="botao secundario" popovertarget="g-psp" popovertargetaction="hide">Close</button>
+</div>
+<div id="g-openfinance" class="glossario" popover>
+  <strong>Open Finance</strong>
+  <p>Brazil's Central Bank-regulated framework letting citizens safely authorize targeted financial checks between banks and accredited services, strictly on request.</p>
+  <button type="button" class="botao secundario" popovertarget="g-openfinance" popovertargetaction="hide">Close</button>
+</div>
+<div id="g-canalizacao" class="glossario" popover>
+  <strong>Channelization</strong>
+  <p>The share of a country's total betting volume that takes place inside licensed, supervised sites instead of leaking to unregulated offshore operators.</p>
+  <button type="button" class="botao secundario" popovertarget="g-canalizacao" popovertargetaction="hide">Close</button>
+</div>
+
+<gr-apoiar></gr-apoiar>
+<gr-melhorias></gr-melhorias>
+<gr-contribuir></gr-contribuir>
+<gr-rodape></gr-rodape>
+
+<script>
+(() => {
+  const LENTES = {
+    kyc: {
+      licao: "Engineering lesson: a one-time selfie at sign-up does not stop borrowed phones or mule accounts. What works in Sweden is state-grade digital ID (BankID) at login, paired with single-owner bank rails and dynamic liveness checks.",
+      cards: [
+        { pais: "Brazil (2018–2026)", tag: "Too late", classe: "alerta-br", texto: "Five years with zero KYC. In 2025 the Finance Ministry required facial checks, CPF and SIGAP lookups, yet teenagers kept betting on parents' phones and mule accounts kept routing Pix to illegal sites." },
+        { pais: "Sweden (Spelinspektionen)", tag: "Benchmark", classe: "", texto: "Instant login and identity check via BankID (national banking ID). Blocks minors at the door and links straight to Spelpaus national self-exclusion with near-zero friction." },
+        { pais: "United Kingdom (UKGC)", tag: "Before play", classe: "", texto: "Since 2019 operators cannot accept a deposit or even offer free-to-play demos before age and identity are verified. Credit cards were banned in 2020 to curb instant debt." },
+        { pais: "Netherlands & Germany", tag: "Bank + registry", classe: "", texto: "The Netherlands pairs bank-verified iDeal payments with the CRUKS register. Germany combines video-KYC, bank checks and the central OASIS exclusion database." },
+        { pais: "Proposal for Brazil", tag: "4 layers", classe: "proposta-br", texto: "Mandatory Silver/Gold gov.br login (Brazil's BankID), strict same-CPF Pix from one registered bank account, dynamic liveness checks on withdrawals and device swaps, and automated COAF alerts." }
+      ]
+    },
+    limites: {
+      licao: "Engineering lesson: single-site caps are easy to bypass by opening accounts on five platforms. Caps work only when tracked across every licensed operator combined (Germany) and tied to verified recurring income (Netherlands & UK).",
+      cards: [
+        { pais: "Brazil (2018–2026)", tag: "No unified cap", classe: "alerta-br", texto: "In August 2024, Bolsa Família recipients sent R$ 3 billion via Pix. Benefit blocks only arrived in 2025 after a Supreme Court order, and Brazil still had no cross-operator spending cap." },
+        { pais: "Netherlands (Ksa)", tag: "Income-linked", classe: "", texto: "Since Oct 2024: default cap of €350/month (€150 for ages 18–24). Above €700 net (€300 for young adults), operators must verify recurring monthly income, excluding savings and home equity." },
+        { pais: "Germany (GGL)", tag: "Cross-operator", classe: "", texto: "The LUGAS central system tracks deposits per person across all licensed operators in real time, enforcing a universal €1,000 monthly ceiling." },
+        { pais: "United Kingdom (UKGC)", tag: "Frictionless", classe: "", texto: "Automated financial vulnerability checks via credit bureaus and Open Banking as net losses climb, plus per-spin stake caps on online slots (£2 for 18–24; £5 for 25+)." },
+        { pais: "Proposal for Brazil", tag: "SIGAP + Open Finance", classe: "proposta-br", texto: "Automatic block for Bolsa Família, BPC and credit. Default cross-operator SIGAP cap of R$ 300/month (R$ 150 for 18–24). Higher limits require automated Open Finance or tax-return verification (max 5% of net income)." }
+      ]
+    },
+    marketing: {
+      licao: "Engineering lesson: Spain proved with regulator data that cutting ads and celebrities sharply reduces new accounts. Italy showed that a 100% blackout with zero legal-brand visibility leaves citizens unable to tell legal sites from scams.",
+      cards: [
+        { pais: "Brazil (2018–2026)", tag: "Unchecked", classe: "alerta-br", texto: "Influencers pitched betting as side income using fake demo accounts while earning commissions on followers' losses (RevShare). Senate Bill PL 2985/2023 tightened rules years after the boom." },
+        { pais: "Netherlands (Ksa)", tag: "No mass ads", classe: "", texto: "Banned untargeted advertising (TV, radio, billboards and role models/influencers) in July 2023 and banned all sports sponsorships in July 2025." },
+        { pais: "Spain (RD 958/2020)", tag: "Proven drop", classe: "", texto: "Restricted TV ads to 1:00–5:00 a.m. and banned celebrity endorsements and club sponsorships. Empirical studies using DGOJ data confirmed a sharp, lasting drop in new accounts." },
+        { pais: "UK & Italy", tag: "Two poles", classe: "", texto: "The UK banned live-match ads and ends Premier League front-of-shirt betting logos in 2026/27. Italy's 2018 blanket ban fueled black-market confusion and is now under parliamentary review." },
+        { pais: "Proposal for Brazil", tag: "Zero predators", classe: "proposta-br", texto: "Ban broadcast TV, radio, outdoor ads, influencers, celebrities, active athletes, sign-up bonuses, fake demo accounts and RevShare; 2-year phase-out of front-of-shirt logos; allow only sober .bet.br listing in direct 18+ search." }
+      ]
+    },
+    ilegal: {
+      licao: "Engineering lesson: blanket bans or turnover taxes (like Germany's) shrink the legal market and hand players to offshore operators. Brazil's decisive weapon is cutting illegal payment intermediaries right inside Pix.",
+      cards: [
+        { pais: "Brazil (2018–2026)", tag: "38% to 51% illegal", classe: "alerta-br", texto: "Even after January 2025, studies (LCA/Locomotiva/IBJR) put up to half the market outside the law. With Provisional Measure 1.394/2026 banning legal sites, the risk is pushing even more volume offshore." },
+        { pais: "Germany (GGL)", tag: "Tax warning", classe: "", texto: "Charged 5.3% on every single stake placed (turnover) alongside rigid product limits. Legal odds became worse than offshore sites and channelization dropped sharply." },
+        { pais: "Sweden (Spelinspektionen)", tag: "High legal share", classe: "", texto: "Kept roughly 85% of the market licensed by combining GGR taxation, fast BankID onboarding and enforcement, though it still fights offshore crypto leakage." },
+        { pais: "Netherlands & Italy", tag: "Delicate balance", classe: "", texto: "Dutch gaming tax hikes above 37% cut legal revenue and sparked black-market warnings. Italy's blanket ad blackout made legal sites indistinguishable from illegal mirrors." },
+        { pais: "Proposal for Brazil", tag: "Pix chokepoint", classe: "proposta-br", texto: "Central Bank blocks tax IDs and Pix keys of fintechs serving unlicensed domains; Meta, Google and TikTok face fines for unlicensed ads; 15%–18% GGR tax keeps channelization above 85%." }
+      ]
+    }
+  };
+
+  const grade = document.getElementById("comp-grade");
+  const licao = document.getElementById("comp-licao");
+  const botoes = [...document.querySelectorAll(".lente-botao")];
+
+  function ativar(chave) {
+    const dados = LENTES[chave];
+    grade.textContent = "";
+    dados.cards.forEach((c) => {
+      const card = document.createElement("article");
+      card.className = "comp-card" + (c.classe ? " " + c.classe : "");
+      const topo = document.createElement("div");
+      topo.className = "comp-topo";
+      const h3 = document.createElement("h3");
+      h3.textContent = c.pais;
+      const tag = document.createElement("span");
+      tag.className = "comp-tag";
+      tag.textContent = c.tag;
+      topo.append(h3, tag);
+      const p = document.createElement("p");
+      p.textContent = c.texto;
+      card.append(topo, p);
+      grade.appendChild(card);
+    });
+    licao.textContent = "";
+    const parts = dados.licao.split(": ");
+    const st = document.createElement("strong");
+    st.textContent = parts[0] + ": ";
+    licao.append(st, document.createTextNode(parts.slice(1).join(": ")));
+    botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lente === chave)));
+  }
+
+  botoes.forEach((b) => b.addEventListener("click", () => ativar(b.dataset.lente)));
+  ativar("kyc");
+})();
+</script>
+</body>
+</html>
