@@ -95,28 +95,43 @@
         <button type="button" class="preset-btn" id="preset-ukgc" aria-pressed="false">UKGC-style locks</button>
       </div>
       <div class="chaves">
-        <label class="chave"><input type="checkbox" id="opt-turbo" checked> Fast spin (0.8s)</label>
+        <label class="chave"><input type="checkbox" id="opt-turbo" checked> Turbo (0.8s)</label>
         <label class="chave"><input type="checkbox" id="opt-ldw" checked> Celebrate loss (LDW)</label>
         <label class="chave"><input type="checkbox" id="opt-near" checked> Near-miss</label>
-        <label class="chave"><input type="checkbox" id="opt-stop" checked> Fake "Stop" button</label>
+        <label class="chave"><input type="checkbox" id="opt-stop" checked> Fake stop</label>
       </div>
     </div>
 
-    <!-- SPLIT SCREEN STAGE -->
-    <div class="palco-duplo">
-      <!-- LEFT SIDE: PLAYER VIEW -->
-      <section class="painel" aria-labelledby="t-jogador">
-        <div class="painel-topo">
-          <h2 id="t-jogador">1. What the screen shows</h2>
-          <span class="badge-estado perigo" id="sim-badge-modo">Unregulated (hooks ON)</span>
+    <!-- COMPACT COCKPIT: DEVICE + X-RAY IN ONE VIEWPORT -->
+    <div class="cockpit">
+      <!-- LEFT: PHONE FRAME WITH ATTACHED X-RAY HUD (VISIBLE WITHOUT SCROLLING ON MOBILE) -->
+      <section class="aparelho" aria-labelledby="t-jogador">
+        <div class="aparelho-topo">
+          <h2 class="aparelho-titulo" id="t-jogador">1. Phone screen + live X-Ray alert</h2>
+          <span class="badge-estado perigo" id="sim-badge-modo">Unregulated</span>
         </div>
 
-        <div class="placar-linha">
-          <div class="placar-box">
+        <div class="hud-raiox" id="hud-raiox" aria-live="polite">
+          <div class="hud-rng" id="hud-rng">RNG: ready</div>
+          <div class="hud-alerta" id="hud-alerta"></div>
+        </div>
+
+        <div class="visor-moldura" id="visor-moldura">
+          <div class="linha-pagamento" aria-hidden="true"></div>
+          <div class="visor-rolos" aria-label="Educational 3 by 3 vertical reels">
+            <div class="rolo-janela" id="janela-0"><div class="rolo-faixa" id="faixa-0"></div></div>
+            <div class="rolo-janela" id="janela-1"><div class="rolo-faixa" id="faixa-1"></div></div>
+            <div class="rolo-janela" id="janela-2"><div class="rolo-faixa" id="faixa-2"></div></div>
+          </div>
+          <div class="flutuante-tela" id="flutuante-tela" aria-live="polite"></div>
+        </div>
+
+        <div class="faixa-saldo">
+          <div class="saldo-bloco">
             <small>Fictional balance</small>
             <strong id="sim-saldo">R$ 200.00</strong>
           </div>
-          <div class="placar-box">
+          <div class="aposta-bloco">
             <small>Bet per spin</small>
             <div class="aposta-opcoes" role="group" aria-label="Fictional bet size">
               <button type="button" class="aposta-btn" data-bet="2" aria-pressed="false">R$ 2</button>
@@ -126,40 +141,37 @@
           </div>
         </div>
 
-        <div class="visor-rolos" aria-label="Educational simulator reels">
-          <div class="rolo" id="rolo-0"></div>
-          <div class="rolo" id="rolo-1"></div>
-          <div class="rolo" id="rolo-2"></div>
+        <div class="acoes-principais">
+          <button type="button" class="btn-girar-app" id="btn-girar">Spin once</button>
+          <button type="button" class="btn-parar-app" id="btn-parar" disabled>Stop now</button>
         </div>
 
-        <div class="tela-msg" id="sim-tela-msg" aria-live="polite"></div>
-
-        <div class="acoes-jogo">
-          <button type="button" class="botao" id="btn-girar">Spin once</button>
-          <button type="button" class="botao-parar" id="btn-parar" disabled>Stop now</button>
-        </div>
-
-        <div class="acoes-secundarias">
-          <button type="button" class="botao secundario" id="btn-50">+50 spins</button>
-          <button type="button" class="botao secundario" id="btn-200">+200 spins</button>
-          <button type="button" class="botao secundario" id="btn-reset">Reset R$ 200</button>
+        <div class="acoes-auto">
+          <button type="button" class="btn-auto" id="btn-auto">Autoplay 50x</button>
+          <div class="vel-grupo" role="group" aria-label="Autoplay speed">
+            <button type="button" class="vel-btn" data-vel="1x" aria-pressed="false">1x</button>
+            <button type="button" class="vel-btn" data-vel="5x" aria-pressed="true">5x</button>
+            <button type="button" class="vel-btn" data-vel="skip" aria-pressed="false">Skip</button>
+          </div>
+          <button type="button" class="btn-reset-app" id="btn-reset">Reset</button>
         </div>
       </section>
 
-      <!-- RIGHT SIDE: ALGORITHM X-RAY -->
-      <section class="painel painel-raiox" aria-labelledby="t-raiox">
-        <div class="painel-topo">
-          <h2 id="t-raiox">2. Algorithm X-Ray</h2>
-          <span class="badge-estado">96% RTP · 4% Edge</span>
+      <!-- RIGHT: X-RAY LAB + LIVE CHART -->
+      <section class="lab-raiox" aria-labelledby="t-raiox">
+        <div class="lab-topo">
+          <h2 id="t-raiox">2. Balance vs. 4% house drain</h2>
+          <div class="legenda">
+            <span><i class="dot saldo" aria-hidden="true"></i>Your balance</span>
+            <span><i class="dot esperado" aria-hidden="true"></i>−4% trend</span>
+          </div>
         </div>
 
-        <div class="raiox-rng" id="raiox-rng" aria-live="polite">RNG: idle</div>
-
-        <div class="raiox-evento" id="raiox-evento" aria-live="polite"></div>
+        <svg id="grafico-svg" class="grafico-svg" viewBox="0 0 520 165" role="img" aria-label="Line chart comparing fictional player balance across spins against the 4% expected house-edge drain"></svg>
 
         <div class="metricas-grid">
           <div class="metrica">
-            <small>Spins played</small>
+            <small>Spins</small>
             <strong id="m-spins">0</strong>
           </div>
           <div class="metrica">
@@ -167,11 +179,11 @@
             <strong id="m-giro">R$ 0.00</strong>
           </div>
           <div class="metrica destaque-casa">
-            <small>House net result</small>
-            <strong id="m-casa">R$ 0.00</strong>
+            <small>House net</small>
+            <strong id="m-casa">+R$ 0.00</strong>
           </div>
           <div class="metrica">
-            <small>Real wins (&gt; bet)</small>
+            <small>Real wins</small>
             <strong id="m-real">0</strong>
           </div>
           <div class="metrica destaque-armadilha">
@@ -183,21 +195,15 @@
             <strong id="m-near">0</strong>
           </div>
         </div>
+
+        <div class="log-box">
+          <span class="log-titulo">Recent detected events</span>
+          <ul class="log-lista" id="log-lista" aria-live="polite"></ul>
+        </div>
+
+        <div class="velocidade-barra" id="velocidade-barra"></div>
       </section>
     </div>
-
-    <!-- LIVE SVG CHART -->
-    <section class="grafico-bloco" aria-labelledby="t-grafico">
-      <div class="grafico-topo">
-        <h2 id="t-grafico">Your balance vs. the house math</h2>
-        <div class="legenda">
-          <span><i class="dot saldo" aria-hidden="true"></i>Your fictional balance</span>
-          <span><i class="dot esperado" aria-hidden="true"></i>Mathematical trend (Start − 4% of turnover)</span>
-        </div>
-      </div>
-      <svg id="grafico-svg" class="grafico-svg" viewBox="0 0 680 220" role="img" aria-label="Line chart comparing fictional player balance across spins against the 4% expected house-edge drain"></svg>
-      <div class="velocidade-barra" id="velocidade-barra"></div>
-    </section>
   </section>
 
   <!-- BLOCK 1: THE 6 PSYCHOLOGICAL HOOKS -->

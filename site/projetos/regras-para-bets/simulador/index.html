@@ -92,31 +92,46 @@
     <div class="barra-modos">
       <div class="presets" role="group" aria-label="Escolher modelo de regulação">
         <button type="button" class="preset-btn" id="preset-raw" aria-pressed="true">Sem regra (truques ligados)</button>
-        <button type="button" class="preset-btn" id="preset-ukgc" aria-pressed="false">Travas estilo Reino Unido</button>
+        <button type="button" class="preset-btn" id="preset-ukgc" aria-pressed="false">Travas Reino Unido (UKGC)</button>
       </div>
       <div class="chaves">
-        <label class="chave"><input type="checkbox" id="opt-turbo" checked> Giro rápido (0,8s)</label>
+        <label class="chave"><input type="checkbox" id="opt-turbo" checked> Turbo (0,8s)</label>
         <label class="chave"><input type="checkbox" id="opt-ldw" checked> Festa em perda (LDW)</label>
         <label class="chave"><input type="checkbox" id="opt-near" checked> Quase-ganho</label>
-        <label class="chave"><input type="checkbox" id="opt-stop" checked> Botão "Parar" falso</label>
+        <label class="chave"><input type="checkbox" id="opt-stop" checked> Parar falso</label>
       </div>
     </div>
 
-    <!-- PALCO EM TELA DIVIDIDA -->
-    <div class="palco-duplo">
-      <!-- LADO ESQUERDO: O QUE O JOGADOR VÊ -->
-      <section class="painel" aria-labelledby="t-jogador">
-        <div class="painel-topo">
-          <h2 id="t-jogador">1. O que a tela mostra</h2>
-          <span class="badge-estado perigo" id="sim-badge-modo">Sem regra (truques ligados)</span>
+    <!-- COCKPIT COMPACTO: APARELHO + RAIO-X EM UMA TELA -->
+    <div class="cockpit">
+      <!-- LADO ESQUERDO: APARELHO COM HUD RAIO-X ACOPLADO (VISÍVEL SEM SCROLL NO CELULAR) -->
+      <section class="aparelho" aria-labelledby="t-jogador">
+        <div class="aparelho-topo">
+          <h2 class="aparelho-titulo" id="t-jogador">1. Tela do celular + alerta Raio-X</h2>
+          <span class="badge-estado perigo" id="sim-badge-modo">Sem regra</span>
         </div>
 
-        <div class="placar-linha">
-          <div class="placar-box">
+        <div class="hud-raiox" id="hud-raiox" aria-live="polite">
+          <div class="hud-rng" id="hud-rng">RNG: pronto</div>
+          <div class="hud-alerta" id="hud-alerta"></div>
+        </div>
+
+        <div class="visor-moldura" id="visor-moldura">
+          <div class="linha-pagamento" aria-hidden="true"></div>
+          <div class="visor-rolos" aria-label="Rolos verticais 3 por 3 do simulador educativo">
+            <div class="rolo-janela" id="janela-0"><div class="rolo-faixa" id="faixa-0"></div></div>
+            <div class="rolo-janela" id="janela-1"><div class="rolo-faixa" id="faixa-1"></div></div>
+            <div class="rolo-janela" id="janela-2"><div class="rolo-faixa" id="faixa-2"></div></div>
+          </div>
+          <div class="flutuante-tela" id="flutuante-tela" aria-live="polite"></div>
+        </div>
+
+        <div class="faixa-saldo">
+          <div class="saldo-bloco">
             <small>Saldo fictício</small>
             <strong id="sim-saldo">R$ 200,00</strong>
           </div>
-          <div class="placar-box">
+          <div class="aposta-bloco">
             <small>Aposta por giro</small>
             <div class="aposta-opcoes" role="group" aria-label="Valor da aposta fictícia">
               <button type="button" class="aposta-btn" data-bet="2" aria-pressed="false">R$ 2</button>
@@ -126,52 +141,49 @@
           </div>
         </div>
 
-        <div class="visor-rolos" aria-label="Rolos do simulador educativo">
-          <div class="rolo" id="rolo-0"></div>
-          <div class="rolo" id="rolo-1"></div>
-          <div class="rolo" id="rolo-2"></div>
+        <div class="acoes-principais">
+          <button type="button" class="btn-girar-app" id="btn-girar">Girar 1 vez</button>
+          <button type="button" class="btn-parar-app" id="btn-parar" disabled>Parar agora</button>
         </div>
 
-        <div class="tela-msg" id="sim-tela-msg" aria-live="polite"></div>
-
-        <div class="acoes-jogo">
-          <button type="button" class="botao" id="btn-girar">Girar 1 vez</button>
-          <button type="button" class="botao-parar" id="btn-parar" disabled>Parar agora</button>
-        </div>
-
-        <div class="acoes-secundarias">
-          <button type="button" class="botao secundario" id="btn-50">+50 giros</button>
-          <button type="button" class="botao secundario" id="btn-200">+200 giros</button>
-          <button type="button" class="botao secundario" id="btn-reset">Zerar R$ 200</button>
+        <div class="acoes-auto">
+          <button type="button" class="btn-auto" id="btn-auto">Autoplay 50x</button>
+          <div class="vel-grupo" role="group" aria-label="Velocidade do Autoplay">
+            <button type="button" class="vel-btn" data-vel="1x" aria-pressed="false">1x</button>
+            <button type="button" class="vel-btn" data-vel="5x" aria-pressed="true">5x</button>
+            <button type="button" class="vel-btn" data-vel="skip" aria-pressed="false">Pular</button>
+          </div>
+          <button type="button" class="btn-reset-app" id="btn-reset">Zerar</button>
         </div>
       </section>
 
-      <!-- LADO DIREITO: O QUE O ALGORITMO FAZ -->
-      <section class="painel painel-raiox" aria-labelledby="t-raiox">
-        <div class="painel-topo">
-          <h2 id="t-raiox">2. Raio-X do algoritmo</h2>
-          <span class="badge-estado">RTP 96% · Margem 4%</span>
+      <!-- LADO DIREITO: LABORATÓRIO RAIO-X + GRÁFICO AO VIVO -->
+      <section class="lab-raiox" aria-labelledby="t-raiox">
+        <div class="lab-topo">
+          <h2 id="t-raiox">2. Saldo vs. dreno de 4% da casa</h2>
+          <div class="legenda">
+            <span><i class="dot saldo" aria-hidden="true"></i>Seu saldo</span>
+            <span><i class="dot esperado" aria-hidden="true"></i>Tendência −4%</span>
+          </div>
         </div>
 
-        <div class="raiox-rng" id="raiox-rng" aria-live="polite">RNG: aguardando</div>
-
-        <div class="raiox-evento" id="raiox-evento" aria-live="polite"></div>
+        <svg id="grafico-svg" class="grafico-svg" viewBox="0 0 520 165" role="img" aria-label="Gráfico comparando o saldo fictício ao longo dos giros com a curva matemática de perda esperada"></svg>
 
         <div class="metricas-grid">
           <div class="metrica">
-            <small>Giros feitos</small>
+            <small>Giros</small>
             <strong id="m-spins">0</strong>
           </div>
           <div class="metrica">
-            <small>Giro acumulado (turnover)</small>
+            <small>Giro acumulado</small>
             <strong id="m-giro">R$ 0,00</strong>
           </div>
           <div class="metrica destaque-casa">
             <small>Resultado da casa</small>
-            <strong id="m-casa">R$ 0,00</strong>
+            <strong id="m-casa">+R$ 0,00</strong>
           </div>
           <div class="metrica">
-            <small>Vitórias reais (&gt; aposta)</small>
+            <small>Vitórias reais</small>
             <strong id="m-real">0</strong>
           </div>
           <div class="metrica destaque-armadilha">
@@ -183,21 +195,15 @@
             <strong id="m-near">0</strong>
           </div>
         </div>
+
+        <div class="log-box">
+          <span class="log-titulo">Últimos eventos detectados</span>
+          <ul class="log-lista" id="log-lista" aria-live="polite"></ul>
+        </div>
+
+        <div class="velocidade-barra" id="velocidade-barra"></div>
       </section>
     </div>
-
-    <!-- GRÁFICO AO VIVO -->
-    <section class="grafico-bloco" aria-labelledby="t-grafico">
-      <div class="grafico-topo">
-        <h2 id="t-grafico">Seu saldo contra a matemática da casa</h2>
-        <div class="legenda">
-          <span><i class="dot saldo" aria-hidden="true"></i>Seu saldo fictício</span>
-          <span><i class="dot esperado" aria-hidden="true"></i>Tendência matemática (Saldo − 4% do giro)</span>
-        </div>
-      </div>
-      <svg id="grafico-svg" class="grafico-svg" viewBox="0 0 680 220" role="img" aria-label="Gráfico comparando o saldo fictício ao longo dos giros com a curva matemática de perda esperada"></svg>
-      <div class="velocidade-barra" id="velocidade-barra"></div>
-    </section>
   </section>
 
   <!-- BLOCO 1: OS 6 GANCHOS PSICOLÓGICOS -->
