@@ -198,7 +198,8 @@
   gap: var(--espaco-4);
 }
 .simulador-chamada > div { flex: 1 1 320px; }
-.simulador-chamada h3 { margin: var(--espaco-1) 0 var(--espaco-2); }
+.simulador-chamada .selo { margin-bottom: var(--espaco-3); }
+.simulador-chamada h3 { margin: 0 0 var(--espaco-2); }
 .simulador-chamada p { margin: 0; font-size: var(--tamanho-2); }
 
 /* Fluxo alternando verde */
