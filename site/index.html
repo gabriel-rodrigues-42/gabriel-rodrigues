@@ -355,6 +355,8 @@
 
   async function enviar() {
     const dados = Object.fromEntries(new FormData(form));
+    // Tempo desde que a página abriu: o servidor descarta envio rápido demais para ser de pessoa.
+    dados.tempo = Math.round(performance.now());
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email || "")) return avisar("Confira o email.");
     if (dados.consentimento !== "sim") return avisar("Marque a autorização para eu poder guardar seu email.");
     botao.disabled = true;

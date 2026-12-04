@@ -76,6 +76,27 @@ const CRIAR_SAL = `CREATE TABLE IF NOT EXISTS apoios_sal (
 
 const limpar = (v, max) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
+// Ninguém escreve endereço de site no próprio nome ou na cidade. Os robôs de spam escrevem
+// (em 2026-12 chegaram cadastros com nome "New message :https://gabriel-rodrigues.com/:").
+const LINK = /https?:|:\/\/|www\.|\.(com|net|org|br|ru|xyz|top|info|io)\b/i;
+
+// Menos que isso entre abrir a página e enviar não dá tempo de uma pessoa ler e preencher.
+const TEMPO_MINIMO_MS = 2500;
+
+function sinalDeRobo(dados) {
+  // 1. Armadilha: campo "site" fora da tela, escondido de leitor de tela e do Tab. Pessoa não preenche.
+  if (limpar(dados.site, 200)) return "armadilha";
+  // 2. Link no nome ou na cidade.
+  if (LINK.test(limpar(dados.nome, 200)) || LINK.test(limpar(dados.cidade, 200))) return "link";
+  // 3. Rápido demais. O script da página manda "tempo" (ms desde que a página abriu). Quem envia
+  //    sem JavaScript não manda o campo e não cai aqui.
+  if (dados.tempo !== undefined && dados.tempo !== "") {
+    const tempo = Number(dados.tempo);
+    if (!Number.isFinite(tempo) || tempo < TEMPO_MINIMO_MS) return "rapido";
+  }
+  return "";
+}
+
 export async function onRequestPost({ request, env }) {
   if (!origemValida(request)) {
     return responder(request, 403, { ok: false, erro: "Envio fora do site." });
@@ -91,10 +112,16 @@ export async function onRequestPost({ request, env }) {
     return responder(request, 400, { ok: false, erro: "Não entendi o envio." });
   }
 
-  // Armadilha para robôs: campo escondido que pessoas não preenchem.
   // A versão em inglês do formulário (/en/) manda idioma=en. Só serve para o redirecionamento; não é guardado.
   const idioma = dados.idioma === "en" ? "en" : "pt";
-  if (limpar(dados.site, 200)) return responder(request, 200, { ok: true }, idioma);
+
+  // Robôs: a resposta é a mesma de um envio que deu certo, mas nada é gravado. Assim o robô não
+  // aprende o que o barrou. Nenhum dado da pessoa vai para o log, só o motivo.
+  const motivo = sinalDeRobo(dados);
+  if (motivo) {
+    console.log("apoio: envio de robô descartado:", motivo);
+    return responder(request, 200, { ok: true, posicao: null }, idioma);
+  }
 
   const email = limpar(dados.email, 254).toLowerCase();
   const nome = limpar(dados.nome, 80);
