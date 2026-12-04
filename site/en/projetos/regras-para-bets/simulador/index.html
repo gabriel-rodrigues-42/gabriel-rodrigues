@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slot Machine X-Ray: the psychology and math · Gabriel Rodrigues</title>
+<meta name="description" content="Educational zero-money simulator opening up an online slot machine engine: losses disguised as wins, near-misses, illusion of control and house profit per spin.">
+<link rel="canonical" href="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/simulador/">
+<link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/simulador/">
+<link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/simulador/">
+<link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/simulador/">
+<meta name="author" content="Gabriel Rodrigues">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Gabriel Rodrigues">
+<meta property="og:url" content="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/simulador/">
+<meta property="og:title" content="Slot Machine X-Ray: the psychology and math · Gabriel Rodrigues">
+<meta property="og:description" content="Educational zero-money simulator opening up an online slot machine engine: losses disguised as wins, near-misses, illusion of control and house profit per spin.">
+<meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Rodrigues, software engineering in service of Brazil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slot Machine X-Ray: the psychology and math · Gabriel Rodrigues">
+<meta name="twitter:description" content="Educational zero-money simulator opening up an online slot machine engine: losses disguised as wins, near-misses, illusion of control and house profit per spin.">
+<meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gabriel-rodrigues.com/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Proposals",
+   "item": "https://gabriel-rodrigues.com/en/projetos/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Betting rules: neither Wild West nor blind ban",
+   "item": "https://gabriel-rodrigues.com/en/projetos/regras-para-bets/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Slot Machine X-Ray",
+   "item": "https://gabriel-rodrigues.com/en/projetos/regras-para-bets/simulador/"
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/projetos/regras-para-bets/simulador/simulador.css">
+<script src="/projetos/regras-para-bets/simulador/simulador.js" defer></script>
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<div class="bolha amarela"></div><div class="bolha verde"></div>
+
+<main>
+  <nav class="voltar"><a href="/en/projetos/regras-para-bets/#travas"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Betting rules: neither Wild West nor blind ban</a></nav>
+
+  <span class="selo" style="margin-top: var(--espaco-5)">Educational simulator · Psychology &amp; math</span>
+  <h1>Slot Machine <span class="destaque">X-Ray</span>: inside the algorithm</h1>
+  <p class="lead">Why do mobile slot games ("tigrinho" and online slots) hook people so fast and generate the largest share of online gambling profits? Test below with the algorithm open beside the screen and watch each psychological hook trigger live.</p>
+
+  <div class="aviso-etico" role="note">
+    <p><strong>Educational simulator with zero real money.</strong> No audio, no sign-up and zero data sent to any server. Runs 100% on your device with exact 96% RTP (4% house edge).</p>
+    <span class="ajuda-linha">Free help in Brazil: SUS 136 · CVV 188</span>
+  </div>
+
+  <!-- MODE & HOOK CONTROLS -->
+  <section aria-label="Simulator controls">
+    <div class="barra-modos">
+      <div class="presets" role="group" aria-label="Choose regulatory preset">
+        <button type="button" class="preset-btn" id="preset-raw" aria-pressed="true">Unregulated (hooks ON)</button>
+        <button type="button" class="preset-btn" id="preset-ukgc" aria-pressed="false">UKGC-style locks</button>
+      </div>
+      <div class="chaves">
+        <label class="chave"><input type="checkbox" id="opt-turbo" checked> Fast spin (0.8s)</label>
+        <label class="chave"><input type="checkbox" id="opt-ldw" checked> Celebrate loss (LDW)</label>
+        <label class="chave"><input type="checkbox" id="opt-near" checked> Near-miss</label>
+        <label class="chave"><input type="checkbox" id="opt-stop" checked> Fake "Stop" button</label>
+      </div>
+    </div>
+
+    <!-- SPLIT SCREEN STAGE -->
+    <div class="palco-duplo">
+      <!-- LEFT SIDE: PLAYER VIEW -->
+      <section class="painel" aria-labelledby="t-jogador">
+        <div class="painel-topo">
+          <h2 id="t-jogador">1. What the screen shows</h2>
+          <span class="badge-estado perigo" id="sim-badge-modo">Unregulated (hooks ON)</span>
+        </div>
+
+        <div class="placar-linha">
+          <div class="placar-box">
+            <small>Fictional balance</small>
+            <strong id="sim-saldo">R$ 200.00</strong>
+          </div>
+          <div class="placar-box">
+            <small>Bet per spin</small>
+            <div class="aposta-opcoes" role="group" aria-label="Fictional bet size">
+              <button type="button" class="aposta-btn" data-bet="2" aria-pressed="false">R$ 2</button>
+              <button type="button" class="aposta-btn" data-bet="5" aria-pressed="true">R$ 5</button>
+              <button type="button" class="aposta-btn" data-bet="10" aria-pressed="false">R$ 10</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="visor-rolos" aria-label="Educational simulator reels">
+          <div class="rolo" id="rolo-0"></div>
+          <div class="rolo" id="rolo-1"></div>
+          <div class="rolo" id="rolo-2"></div>
+        </div>
+
+        <div class="tela-msg" id="sim-tela-msg" aria-live="polite"></div>
+
+        <div class="acoes-jogo">
+          <button type="button" class="botao" id="btn-girar">Spin once</button>
+          <button type="button" class="botao-parar" id="btn-parar" disabled>Stop now</button>
+        </div>
+
+        <div class="acoes-secundarias">
+          <button type="button" class="botao secundario" id="btn-50">+50 spins</button>
+          <button type="button" class="botao secundario" id="btn-200">+200 spins</button>
+          <button type="button" class="botao secundario" id="btn-reset">Reset R$ 200</button>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE: ALGORITHM X-RAY -->
+      <section class="painel painel-raiox" aria-labelledby="t-raiox">
+        <div class="painel-topo">
+          <h2 id="t-raiox">2. Algorithm X-Ray</h2>
+          <span class="badge-estado">96% RTP · 4% Edge</span>
+        </div>
+
+        <div class="raiox-rng" id="raiox-rng" aria-live="polite">RNG: idle</div>
+
+        <div class="raiox-evento" id="raiox-evento" aria-live="polite"></div>
+
+        <div class="metricas-grid">
+          <div class="metrica">
+            <small>Spins played</small>
+            <strong id="m-spins">0</strong>
+          </div>
+          <div class="metrica">
+            <small>Total turnover</small>
+            <strong id="m-giro">R$ 0.00</strong>
+          </div>
+          <div class="metrica destaque-casa">
+            <small>House net result</small>
+            <strong id="m-casa">R$ 0.00</strong>
+          </div>
+          <div class="metrica">
+            <small>Real wins (&gt; bet)</small>
+            <strong id="m-real">0</strong>
+          </div>
+          <div class="metrica destaque-armadilha">
+            <small>Fake wins (LDW)</small>
+            <strong id="m-ldw">0</strong>
+          </div>
+          <div class="metrica destaque-armadilha">
+            <small>Near-misses</small>
+            <strong id="m-near">0</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- LIVE SVG CHART -->
+    <section class="grafico-bloco" aria-labelledby="t-grafico">
+      <div class="grafico-topo">
+        <h2 id="t-grafico">Your balance vs. the house math</h2>
+        <div class="legenda">
+          <span><i class="dot saldo" aria-hidden="true"></i>Your fictional balance</span>
+          <span><i class="dot esperado" aria-hidden="true"></i>Mathematical trend (Start − 4% of turnover)</span>
+        </div>
+      </div>
+      <svg id="grafico-svg" class="grafico-svg" viewBox="0 0 680 220" role="img" aria-label="Line chart comparing fictional player balance across spins against the 4% expected house-edge drain"></svg>
+      <div class="velocidade-barra" id="velocidade-barra"></div>
+    </section>
+  </section>
+
+  <!-- BLOCK 1: THE 6 PSYCHOLOGICAL HOOKS -->
+  <section class="secao" id="psicologia">
+    <span class="ato">Behavioral science</span>
+    <h2>Six psychological hooks engineered to keep fingers tapping</h2>
+    <p>Modern mobile slots are not simple games of chance. Neuroscience and behavioral psychology researchers have documented six mechanisms designed to extend time on device even while 86% of spins lose money.</p>
+
+    <div class="ganchos-grade">
+      <article class="gancho-card">
+        <span class="gancho-num">01</span>
+        <h3>Variable-ratio reinforcement</h3>
+        <p>When rewards arrive on an unpredictable schedule, dopamine spikes in anticipation of the next pull rather than only on winning. It is the reinforcement schedule most resistant to stopping.</p>
+        <span class="gancho-fonte">B. F. Skinner; systematic reviews on electronic gaming machines (Barton et al., 2017)</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">02</span>
+        <h3>Losses Disguised as Wins (LDWs)</h3>
+        <p>You bet R$&nbsp;5, get R$&nbsp;2 back and suffer a net R$&nbsp;3 loss. Yet the screen flashes and celebrates. Heart-rate and skin-conductance lab studies prove the nervous system reacts as if you had won.</p>
+        <span class="gancho-fonte">Mike Dixon and colleagues, University of Waterloo (psychophysiological LDW studies)</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">03</span>
+        <h3>The Near-Miss effect</h3>
+        <p>Two jackpot symbols line up while the third stops one notch above the payline. Brain imaging (fMRI) shows near-misses activate reward pathways and increase the urge to spin again.</p>
+        <span class="gancho-fonte">Luke Clark, Centre for Gambling Research, University of British Columbia</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">04</span>
+        <h3>Illusion of control ("Stop" button)</h3>
+        <p>Letting players tap to stop the reels creates a false feeling of skill. In truth, the Random Number Generator (RNG) already locked the outcome the millisecond the spin button was pressed.</p>
+        <span class="gancho-fonte">RNG technical certification standards and cognitive gambling studies</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">05</span>
+        <h3>The Machine Zone (Dark Flow)</h3>
+        <p>One-second spins, no clock on screen, rapid-fire buttons and cash converted into digital credits induce a dissociative trance. Players stop playing to win and play to stay inside the numbing loop.</p>
+        <span class="gancho-fonte">Natasha Dow Schüll, "Addiction by Design" (15 years of field research)</span>
+      </article>
+
+      <article class="gancho-card">
+        <span class="gancho-num">06</span>
+        <h3>The "96% RTP" illusion</h3>
+        <p>Many players read "96% Return to Player" and assume they will only lose R$&nbsp;4 out of R$&nbsp;100. Because the 4% house edge applies to every recycled spin, hundreds of rapid spins push turnover past R$&nbsp;2,500 and wipe out the R$&nbsp;100.</p>
+        <span class="gancho-fonte">Expected value math and the Law of Large Numbers on high-speed slots</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOCK 2: WHY SLOTS ARE THE PROFIT ENGINE -->
+  <section class="secao" id="economia">
+    <span class="ato">Operator economics</span>
+    <h2>Why slots are the biggest profit engine in iGaming</h2>
+    <p>An operator's math fits in one line: <strong>Expected profit = Total turnover × House edge</strong>. The faster a player cycles bets, the faster money transfers to the operator. That is why slots dominate online revenue in every jurisdiction that reports detailed figures.</p>
+
+    <div class="numeros">
+      <div class="cartao"><strong>£4.8 billion</strong>gross yield generated by online slots alone in Great Britain in 2025–2026, nearly 58% of all online gambling (£8.3 bn) <span class="fonte">UK Gambling Commission, official industry statistics 2025–2026</span></div>
+      <div class="cartao"><strong>Nearly 2×</strong>the revenue of all online sports betting combined in Great Britain (£4.2 bn from slots vs. £2.6 bn from betting in 2024–2025) <span class="fonte">UK Gambling Commission, official statistics 2024–2025</span></div>
+      <div class="cartao"><strong>2.5 seconds</strong>minimum spin cycle mandated by the UK regulator, alongside bans on autoplay, LDW celebrations and £2 (18–24) or £5 (25+) max stakes <span class="fonte">UK Gambling Commission, online slot game-design rules</span></div>
+    </div>
+
+    <div class="compara-dois">
+      <div class="cartao bloco-alerta">
+        <h3>Mobile slot machine (24/7)</h3>
+        <ul>
+          <li>Up to 1,800 to 4,500 spins per hour with no speed floor.</li>
+          <li>86% of spins lose money, yet 52% simulate a win or a near-miss.</li>
+          <li>Available at 3 a.m. in bed or on the bus with no natural pause.</li>
+          <li>That is why our proposal bans virtual casinos and mobile slots permanently.</li>
+        </ul>
+      </div>
+      <div class="cartao bloco-verde">
+        <h3>Sports betting (real event)</h3>
+        <ul>
+          <li>A football match lasts 90 minutes, with a real kick-off, halftime and final whistle.</li>
+          <li>No synthetic near-miss reel weighting and no fake win celebration on a loss.</li>
+          <li>With gov.br KYC, a R$&nbsp;300 cross-operator cap and illegal Pix cutoffs, harm stays contained.</li>
+          <li>Keeps existing demand inside audited channels that fund public addiction care.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-volta">
+      <h2>See how the full bill shuts this down</h2>
+      <p>Our proposal separates 24/7 mobile slots (banned) from regulated real-event sports betting with five technical locks on KYC, income-based caps and illegal Pix rails.</p>
+      <a class="botao" href="/en/projetos/regras-para-bets/">Read the full proposal and draft bill</a>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="secao">
+    <h2>Scientific and regulatory sources</h2>
+    <ul class="fontes">
+      <li><a href="https://www.gamblingcommission.gov.uk/statistics-and-research/publication/industry-statistics-november-2025">UK Gambling Commission (UKGC), official online gambling industry statistics (2024–2026)</a></li>
+      <li><a href="https://www.gamblingcommission.gov.uk/">UK Gambling Commission (UKGC), online slots game-design rules: 2.5-second minimum spin speed, autoplay ban, LDW celebration ban and £2/£5 stake caps</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">Mike J. Dixon and colleagues (University of Waterloo), psychophysiological studies on Losses Disguised as Wins (LDWs) in multi-line slots</a></li>
+      <li><a href="https://cgr.psych.ubc.ca/">Luke Clark (Centre for Gambling Research, UBC), fMRI neuroimaging research on the Near-Miss effect and cognitive distortions</a></li>
+      <li><a href="https://natashadowschull.org/">Natasha Dow Schüll, "Addiction by Design: Machine Gambling in Las Vegas" (Princeton University Press, 2012)</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/">Barton et al. (2017), systematic review of near-misses and losses disguised as wins on electronic gaming machines</a></li>
+    </ul>
+  </section>
+</main>
+
+<gr-contribuir></gr-contribuir>
+<gr-rodape></gr-rodape>
+</body>
+</html>
