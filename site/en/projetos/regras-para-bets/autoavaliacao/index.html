@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PGSI Self-Assessment: private gambling risk screening · Gabriel Rodrigues</title>
+<meta name="description" content="Validated 9-question PGSI screening tool (scored 0–27) to spot gambling harm early, running 100% locally with zero tracking and free confidential support links.">
+<link rel="canonical" href="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/autoavaliacao/">
+<link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/autoavaliacao/">
+<link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/autoavaliacao/">
+<link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/projetos/regras-para-bets/autoavaliacao/">
+<meta name="author" content="Gabriel Rodrigues">
+<meta name="theme-color" content="#fbf8ef">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Gabriel Rodrigues">
+<meta property="og:url" content="https://gabriel-rodrigues.com/en/projetos/regras-para-bets/autoavaliacao/">
+<meta property="og:title" content="PGSI Self-Assessment: private gambling risk screening · Gabriel Rodrigues">
+<meta property="og:description" content="Validated 9-question PGSI screening tool (scored 0–27) to spot gambling harm early, running 100% locally with zero tracking and free confidential support links.">
+<meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Rodrigues, software engineering in service of Brazil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PGSI Self-Assessment: private gambling risk screening · Gabriel Rodrigues">
+<meta name="twitter:description" content="Validated 9-question PGSI screening tool (scored 0–27) to spot gambling harm early, running 100% locally with zero tracking and free confidential support links.">
+<meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "PGSI Gambling Risk Self-Assessment",
+ "description": "Validated 9-question Problem Gambling Severity Index (0–27) screening tool running 100% locally on your device with zero tracking.",
+ "url": "https://gabriel-rodrigues.com/en/projetos/regras-para-bets/autoavaliacao/",
+ "inLanguage": "en",
+ "applicationCategory": "HealthApplication",
+ "isAccessibleForFree": true,
+ "author": { "@type": "Person", "@id": "https://gabriel-rodrigues.com/#gabriel", "name": "Gabriel Rodrigues", "url": "https://gabriel-rodrigues.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gabriel-rodrigues.com/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Proposals",
+   "item": "https://gabriel-rodrigues.com/en/projetos/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Betting rules: neither Wild West nor blind ban",
+   "item": "https://gabriel-rodrigues.com/en/projetos/regras-para-bets/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "PGSI Self-Assessment",
+   "item": "https://gabriel-rodrigues.com/en/projetos/regras-para-bets/autoavaliacao/"
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="/design-system/componentes.css">
+<link rel="stylesheet" href="/design-system/moldura.css">
+<script src="/design-system/moldura.js"></script>
+<link rel="stylesheet" href="/design-system/contribuir.css">
+<script src="/design-system/contribuir.js"></script>
+<link rel="stylesheet" href="/projetos/regras-para-bets/autoavaliacao/autoavaliacao.css">
+<script src="/projetos/regras-para-bets/autoavaliacao/autoavaliacao.js" defer></script>
+</head>
+<body>
+<gr-cabecalho></gr-cabecalho>
+<div class="bolha amarela"></div><div class="bolha verde"></div>
+
+<main>
+  <nav class="voltar"><a href="/en/projetos/regras-para-bets/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Betting rules: neither Wild West nor blind ban</a></nav>
+
+  <span class="selo" style="margin-top: var(--espaco-5)">Private screening · Validated PGSI standard</span>
+  <h1>Gambling <span class="destaque">risk</span> self-assessment (PGSI)</h1>
+  <p class="lead">The Problem Gambling Severity Index (PGSI, Ferris &amp; Wynne, 2001) is the global benchmark screening questionnaire for spotting gambling-related harm before it escalates. Answer 9 short questions about the past 12 months.</p>
+
+  <div class="aviso-sigilo" role="note">
+    <p><strong>Self-reflection tool, not a clinical diagnosis.</strong> Your answers stay strictly in this tab's memory: nothing is saved, logged or sent to any server. Close the tab and it is gone.</p>
+    <span class="selo-sigilo">100% private on device</span>
+  </div>
+
+  <!-- INTERACTIVE PGSI QUESTIONNAIRE -->
+  <section class="pgsi-app" id="pgsi-app" aria-live="polite" aria-label="9-question PGSI self-assessment">
+    <p>Loading questionnaire…</p>
+    <noscript>This screening tool requires JavaScript enabled to calculate your score locally.</noscript>
+  </section>
+
+  <!-- REGULATORY SECTION: HOW UKGC & MGA EMBED PGSI INSIDE OPERATOR ACCOUNTS -->
+  <section class="secao" id="regulacao">
+    <span class="ato">Regulation &amp; compliance · UKGC, MGA &amp; Brazil</span>
+    <h2>How serious regulators embed PGSI inside operator accounts</h2>
+    <p>Under regulators like the UK Gambling Commission (UKGC) and the Malta Gaming Authority (MGA), PGSI-based self-assessments are embedded directly inside player accounts and internal staff wellness portals. They serve three goals: prompting honest reality checks that strip away cognitive biases, triggering timely friction such as deposit caps or time-outs, and routing higher-risk players straight to confidential support without stigma.</p>
+
+    <div class="reg-tabela-wrap">
+      <table class="reg-tabela">
+        <thead>
+          <tr>
+            <th>PGSI Tier</th>
+            <th>What it signals</th>
+            <th>Action the law should require from licensed operators</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="faixa-tag t0">0 points</span></td>
+            <td>No reported gambling harm in the past 12 months.</td>
+            <td>Clear net-spend and time-on-screen reminders with no aggressive retention bonuses.</td>
+          </tr>
+          <tr>
+            <td><span class="faixa-tag t1">1 to 2 points</span></td>
+            <td>Low risk, occasional warning signs.</td>
+            <td>Proactive prompt to set monthly deposit and loss limits, opt-out of promo pushes and an annual profit/loss summary.</td>
+          </tr>
+          <tr>
+            <td><span class="faixa-tag t2">3 to 7 points</span></td>
+            <td>Moderate risk, emerging financial or emotional harm.</td>
+            <td>Mandatory cooling-off time-out, lock against limit increases without verified income (Open Finance) and direct support links.</td>
+          </tr>
+          <tr>
+            <td><span class="faixa-tag t3">8 to 27 points</span></td>
+            <td>High risk (problem gambling), possible loss of control.</td>
+            <td>Mandatory active intervention, immediate marketing freeze and one-click national self-exclusion (gov.br / GAMSTOP) plus clinical care routing.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ALWAYS-VISIBLE FREE CONFIDENTIAL SUPPORT -->
+  <section class="secao" id="apoio">
+    <span class="ato">Free, confidential support</span>
+    <h2>Where to find help without stigma</h2>
+    <p>Whether you are in Brazil or abroad, confidential free support is available for anyone worried about their own betting or a family member's.</p>
+
+    <div class="cards-apoio">
+      <article class="card-apoio">
+        <span class="selo">Brazil · SUS 136</span>
+        <h3>SUS / CAPS &amp; PRO-AMJO (USP)</h3>
+        <p>Brazil's public health network provides free psychological and psychiatric care for gambling disorder at local UBS and CAPS clinics (call <strong>136</strong>), alongside USP's specialized PRO-AMJO outpatient program.</p>
+      </article>
+
+      <article class="card-apoio">
+        <span class="selo">Brazil · 24/7 Free</span>
+        <h3>CVV (188) &amp; Jogadores Anônimos</h3>
+        <p><strong>CVV (dial 188)</strong> offers free, confidential 24/7 emotional support. <strong>Jogadores Anônimos Brasil</strong> runs free anonymous peer meetings nationwide and online.</p>
+      </article>
+
+      <article class="card-apoio">
+        <span class="selo">United Kingdom · Free</span>
+        <h3>GamCare &amp; Gordon Moody</h3>
+        <p><strong>GamCare</strong> runs the free 24/7 National Gambling Helpline (<strong>0808 8020 133</strong>) and live chat. <strong>Gordon Moody</strong> provides specialist therapy and residential treatment pathways.</p>
+      </article>
+
+      <article class="card-apoio">
+        <span class="selo">International · Debt help</span>
+        <h3>1-800-GAMBLER &amp; Debt Relief</h3>
+        <p>In the US, call or text <strong>1-800-GAMBLER</strong>. In Brazil, families facing severe gambling debt can seek free protection under the Over-Indebtedness Law (Law 14.181/2021) via Procon or the Public Defender.</p>
+      </article>
+    </div>
+
+    <div class="triade-cta">
+      <h2>Explore the machine math and the full bill</h2>
+      <p>Understanding how slot algorithms work alongside concrete legal locks helps protect individuals, households and public policy.</p>
+      <div class="triade-botoes">
+        <a class="botao" href="/en/projetos/regras-para-bets/simulador/">Open the Slot Machine X-Ray</a>
+        <a class="botao secundario" href="/en/projetos/regras-para-bets/">Read the full proposal and draft bill</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="secao">
+    <h2>Scientific sources and support organizations</h2>
+    <ul class="fontes">
+      <li><a href="https://www.greo.ca/">Ferris, J. &amp; Wynne, H. (2001), "The Canadian Problem Gambling Index: Final Report" (original PGSI items and 0–27 scoring)</a></li>
+      <li><a href="https://www.gamblingcommission.gov.uk/">UK Gambling Commission (UKGC), customer interaction guidance and self-assessment requirements</a></li>
+      <li><a href="https://www.mga.org.mt/">Malta Gaming Authority (MGA), player protection and responsible gaming directives</a></li>
+      <li><a href="https://www.gamcare.org.uk/">GamCare, UK National Gambling Support Network (0808 8020 133)</a></li>
+      <li><a href="https://gordonmoody.org.uk/">Gordon Moody, specialist gambling addiction therapy and support</a></li>
+      <li><a href="https://ipqhc.org.br/">PRO-AMJO, Gambling Outpatient Program at IPq / HC-FMUSP (Brazil)</a></li>
+      <li><a href="https://jogadoresanonimos.com.br/">Jogadores Anônimos do Brasil (free anonymous peer support)</a></li>
+      <li><a href="https://cvv.org.br/">CVV, Centro de Valorização da Vida (Brazil 24/7 helpline 188)</a></li>
+    </ul>
+  </section>
+</main>
+
+<gr-contribuir></gr-contribuir>
+<gr-rodape></gr-rodape>
+</body>
+</html>

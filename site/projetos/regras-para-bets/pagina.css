@@ -201,6 +201,7 @@
 .simulador-chamada .selo { margin-bottom: var(--espaco-3); }
 .simulador-chamada h3 { margin: 0 0 var(--espaco-2); }
 .simulador-chamada p { margin: 0; font-size: var(--tamanho-2); }
+.simulador-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
 
 /* Fluxo alternando verde */
 .fluxo li:nth-child(even) .n { background: var(--verde-fundo); }
