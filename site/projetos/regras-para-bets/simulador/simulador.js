@@ -1,8 +1,8 @@
 /* Motor educativo do Raio-X do Caça-Níquel (PT-BR e EN).
-   Rolos verticais 3x3 em cascata (1 -> 2 -> 3) com desaceleração de tensão no quase-ganho
-   e Autoplay animado ao vivo (1x / 5x / Pular + Pausar).
-   Zero dinheiro real, zero áudio, zero envio de dados.
-   Modelo matemático exato: RTP = 96,0% (margem da casa = 4,0%). */
+   Usa CSPRNG real do navegador (crypto.getRandomValues + rejection sampling sem viés de módulo),
+   PAR Sheet realista de 10.000 paradas virtuais (RTP exato = 96,00%, margem = 4,00%),
+   rolos 3x3 em cascata, Autoplay ao vivo e simulador de 100 pessoas (viés do sobrevivente).
+   Zero dinheiro real, zero áudio, zero envio de dados. */
 
 (() => {
   const EN = document.documentElement.lang.toLowerCase().startsWith("en");
@@ -13,16 +13,19 @@
     modeRaw: "Unregulated",
     modeUkgc: "UKGC locks",
     modeCustom: "Custom",
-    readyRng: "RNG: ready · 96% RTP · 4% House Edge",
+    readyRng: "CSPRNG: ready · 10,000 virtual stops · 96.0% RTP",
     readyTitle: "X-Ray active: ",
-    readyBody: "Tap Spin or Autoplay 50x. The RNG locks the outcome in <1 ms before the reels stop.",
-    rngLock: (ms, mult, bet, ret) => {
+    readyBody: "Tap Spin or Autoplay 50x. The CSPRNG locks the virtual stop (0–9,999) in <1 ms before the reels move.",
+    rngLock: (u32, stop, mult, bet, ret) => {
       const net = ret - bet;
-      return `RNG locked in ${ms} ms -> ${T.money(ret)} (${mult}x) · real net ${signedMoney(net)}`;
+      return `Uint32 ${u32} -> stop #${stop}/10,000 -> ${T.money(ret)} (${mult}x · ${signedMoney(net)})`;
     },
-    tensionRng: (bet) => `Reels 1 & 2 matched! Reel 3 slowing down artificially (outcome already locked before spin)...`,
+    liveCodeIdle: "Last CSPRNG draw: click Spin to inspect the live Uint32, stop #0–9,999 and PAR Sheet bucket.",
+    liveCodeSpin: (u32, hex, stop, label, mult) =>
+      `Last draw: Uint32=${u32} (0x${hex}) -> stop=${stop}/9999 -> "${label}" (${mult}x)`,
+    tensionRng: () => "Reels 1 & 2 matched! Reel 3 slowing down artificially (virtual stop already locked)...",
     stopIllusionTitle: "ILLUSION OF CONTROL · ",
-    stopIllusionBody: (ms) => `You tapped Stop ${ms} ms AFTER the RNG had already locked this spin. Only the animation skipped.`,
+    stopIllusionBody: (ms) => `You tapped Stop ${ms} ms AFTER the CSPRNG had already locked this spin. Only the animation skipped.`,
     ldwFake: (ret) => `YOU WON ${T.money(ret)}!`,
     ldwHonest: (loss) => `Net loss −${T.money(loss)}`,
     ldwTitle: "LDW TRAP · ",
@@ -33,7 +36,7 @@
     nearOff: "Synthetic near-miss OFF: losing spin shown plainly with no jackpot tease.",
     nearPill: "Almost! 1 notch off",
     lossTitle: "Standard loss (0x) · ",
-    lossBody: (bet) => `Lost ${T.money(bet)}. 86% of spins lose money while turnover compounds the 4% house edge.`,
+    lossBody: (bet) => `Lost ${T.money(bet)}. 87% of virtual stops lose money while turnover compounds the 4% house edge.`,
     winPill: (ret) => `Won ${T.money(ret)}`,
     winTitle: "Real win (Variable Ratio) · ",
     winBody: (profit) => `+${T.money(profit)} net. Unpredictable wins keep the brain chasing the next pull.`,
@@ -58,22 +61,37 @@
       `At ${sec}s/spin (${sph.toLocaleString("en-US")} spins/hr), turnover hits ${T.money(tph)}/hr -> ${T.money(hph)}/hr expected house profit, vs. 1 football match every 90 min.`,
     chartEmpty: "Spin or run Autoplay 50x to watch your balance vs. the 4% drain",
     chartStart: "Start",
-    chartSpins: (n) => `${n} spins`
+    chartSpins: (n) => `${n} spins`,
+    parLabels: {
+      loss: "Standard loss",
+      nearmiss: "Near-miss",
+      ldw: "LDW (fake win)",
+      win15: "Small win",
+      win4: "Medium win",
+      win12: "Good win",
+      win50: "Big win",
+      win210: "Super win",
+      jackpot: "Max jackpot"
+    },
+    cohortTitle: (i, bal) => `Person #${i}: ended with ${T.money(bal)}`
   } : {
     money: (v) => `R$ ${v.toFixed(2).replace(".", ",")}`,
     modeRaw: "Sem regra",
     modeUkgc: "Travas UKGC",
     modeCustom: "Personalizado",
-    readyRng: "RNG: pronto · RTP 96% · Margem da casa 4%",
+    readyRng: "CSPRNG: pronto · 10.000 paradas virtuais · RTP 96,0%",
     readyTitle: "Raio-X ligado: ",
-    readyBody: "Clique em Girar ou Autoplay 50x. O RNG decide o resultado em <1 ms antes dos rolos pararem.",
-    rngLock: (ms, mult, bet, ret) => {
+    readyBody: "Clique em Girar ou Autoplay 50x. O CSPRNG trava a parada virtual (0–9.999) em <1 ms antes dos rolos mexerem.",
+    rngLock: (u32, stop, mult, bet, ret) => {
       const net = ret - bet;
-      return `RNG travou em ${ms} ms -> ${T.money(ret)} (${mult}x) · real ${signedMoney(net)}`;
+      return `Uint32 ${u32} -> parada #${stop}/10.000 -> ${T.money(ret)} (${mult}x · ${signedMoney(net)})`;
     },
-    tensionRng: () => "Rolos 1 e 2 bateram! Rolo 3 freando de propósito (o resultado já estava travado antes do giro)...",
+    liveCodeIdle: "Último sorteio CSPRNG: clique em Girar para ver o Uint32 real, a parada 0–9.999 e a faixa da PAR Sheet.",
+    liveCodeSpin: (u32, hex, stop, label, mult) =>
+      `Último sorteio: Uint32=${u32} (0x${hex}) -> parada=${stop}/9999 -> "${label}" (${mult}x)`,
+    tensionRng: () => "Rolos 1 e 2 bateram! Rolo 3 freando de propósito (a parada virtual já estava travada)...",
     stopIllusionTitle: "ILUSÃO DE CONTROLE · ",
-    stopIllusionBody: (ms) => `Você apertou Parar ${ms} ms DEPOIS que o RNG já tinha travado o giro. Só cortou a animação.`,
+    stopIllusionBody: (ms) => `Você apertou Parar ${ms} ms DEPOIS que o CSPRNG já tinha travado o giro. Só cortou a animação.`,
     ldwFake: (ret) => `GANHOU ${T.money(ret)}!`,
     ldwHonest: (loss) => `Perda real −${T.money(loss)}`,
     ldwTitle: "ARMADILHA LDW · ",
@@ -84,7 +102,7 @@
     nearOff: "Quase-ganho artificial desligado: derrota exibida sem encenar prêmio máximo.",
     nearPill: "Quase! Faltou 1 degrau",
     lossTitle: "Derrota comum (0x) · ",
-    lossBody: (bet) => `Perdeu ${T.money(bet)}. 86% das rodadas dão prejuízo enquanto a margem de 4% acumula no giro.`,
+    lossBody: (bet) => `Perdeu ${T.money(bet)}. 87% das paradas virtuais dão prejuízo enquanto a margem de 4% acumula no giro.`,
     winPill: (ret) => `Ganhou ${T.money(ret)}`,
     winTitle: "Vitória real (Reforço variável) · ",
     winBody: (profit) => `+${T.money(profit)} líquidos. Prêmios imprevisíveis mantêm o cérebro buscando o próximo giro.`,
@@ -109,8 +127,65 @@
       `A ${sec}s/giro (${sph.toLocaleString("pt-BR")} giros/h), o giro bate ${T.money(tph)}/h -> ${T.money(hph)}/h de lucro esperado da casa, contra 1 jogo de futebol a cada 90 min.`,
     chartEmpty: "Gire ou rode o Autoplay 50x para ver a curva cair contra os 4% da casa",
     chartStart: "Início",
-    chartSpins: (n) => `${n} giros`
+    chartSpins: (n) => `${n} giros`,
+    parLabels: {
+      loss: "Derrota comum",
+      nearmiss: "Quase-ganho",
+      ldw: "LDW (festa falsa)",
+      win15: "Micro-vitória",
+      win4: "Vitória média",
+      win12: "Prêmio bom",
+      win50: "Prêmio alto",
+      win210: "Super prêmio",
+      jackpot: "Jackpot máximo"
+    },
+    cohortTitle: (i, bal) => `Pessoa #${i}: terminou com ${T.money(bal)}`
   };
+
+  // PAR Sheet realista: 10.000 paradas virtuais = 96,00% RTP exato (margem da casa = 4,00%)
+  // 87% das paradas dão prejuízo; 31% do RTP fica concentrado nos 12 prêmios ultra-raros (9.988-9.999)
+  const PAR_SHEET = [
+    { id: "loss",     tipo: "loss",     min: 0,    max: 4999, mult: 0   },
+    { id: "nearmiss", tipo: "nearmiss", min: 5000, max: 6699, mult: 0   },
+    { id: "ldw",      tipo: "ldw",      min: 6700, max: 8699, mult: 0.4 },
+    { id: "win15",    tipo: "win",      min: 8700, max: 9499, mult: 1.5 },
+    { id: "win4",     tipo: "win",      min: 9500, max: 9849, mult: 4.0 },
+    { id: "win12",    tipo: "win",      min: 9850, max: 9949, mult: 12  },
+    { id: "win50",    tipo: "win",      min: 9950, max: 9987, mult: 50  },
+    { id: "win210",   tipo: "win",      min: 9988, max: 9997, mult: 210 },
+    { id: "jackpot",  tipo: "jackpot",  min: 9998, max: 9999, mult: 500 }
+  ];
+
+  // CSPRNG padrão GLI-19 com rejection sampling (zero viés de módulo)
+  const MAX_STOPS = 10000;
+  const LIMIT_U32 = Math.floor(0x100000000 / MAX_STOPS) * MAX_STOPS;
+  const u32Buf = new Uint32Array(1);
+
+  function csprngStop() {
+    let u32;
+    if (window.crypto && window.crypto.getRandomValues) {
+      do {
+        window.crypto.getRandomValues(u32Buf);
+        u32 = u32Buf[0];
+      } while (u32 >= LIMIT_U32);
+    } else {
+      u32 = Math.floor(Math.random() * LIMIT_U32);
+    }
+    return { u32, stop: u32 % MAX_STOPS };
+  }
+
+  function sortearCSPRNG() {
+    const { u32, stop } = csprngStop();
+    const faixa = PAR_SHEET.find((f) => stop >= f.min && stop <= f.max) || PAR_SHEET[0];
+    return {
+      u32,
+      hex: u32.toString(16).padStart(8, "0"),
+      stop,
+      id: faixa.id,
+      tipo: faixa.tipo,
+      mult: faixa.mult
+    };
+  }
 
   // 5 símbolos geométricos limpos (sem estética de cassino neon)
   const SYMS = ["estrela", "losango", "escudo", "circulo", "triangulo"];
@@ -135,30 +210,16 @@
     return s;
   }
 
-  // Distribuição exata: RTP = 96.0% (margem da casa = 4.0%)
-  function sortearResultado() {
-    const r = Math.random();
-    if (r < 0.48) return { tipo: "loss", mult: 0 };
-    if (r < 0.65) return { tipo: "nearmiss", mult: 0 };
-    if (r < 0.86) return { tipo: "ldw", mult: 0.4 };
-    if (r < 0.94) return { tipo: "win", mult: 1.2 };
-    if (r < 0.98) return { tipo: "win", mult: 3.0 };
-    if (r < 0.995) return { tipo: "win", mult: 12.0 };
-    return { tipo: "jackpot", mult: 96.0 };
-  }
-
-  // Retorna [topo, meio (payline), base] para cada um dos 3 rolos
   function montarParada3x3(res, nearMissOn) {
     let mid, top = [null, null, null], bot = [null, null, null];
-    if (res.tipo === "jackpot") {
+    if (res.tipo === "jackpot" || res.mult >= 50) {
       mid = ["estrela", "estrela", "estrela"];
     } else if (res.tipo === "win") {
-      const s = res.mult >= 12 ? "losango" : (res.mult >= 3 ? "escudo" : "circulo");
+      const s = res.mult >= 12 ? "losango" : (res.mult >= 4 ? "escudo" : "circulo");
       mid = [s, s, s];
     } else if (res.tipo === "ldw") {
       mid = ["triangulo", "triangulo", "circulo"];
     } else if (res.tipo === "nearmiss" && nearMissOn) {
-      // Dois prêmios máximos na linha e a 3ª estrela parada exatamente 1 degrau acima!
       mid = ["estrela", "estrela", "triangulo"];
       top[2] = "estrela";
     } else {
@@ -199,7 +260,7 @@
     autoActive: false,
     autoTotal: 50,
     autoDone: 0,
-    autoSpeed: "5x", // "1x" | "5x" | "skip"
+    autoSpeed: "5x",
     opts: { turbo: true, ldw: true, nearMiss: true, stopFake: true }
   };
 
@@ -226,6 +287,7 @@
   const elLogLista = $("log-lista");
   const elSvg = $("grafico-svg");
   const elVel = $("velocidade-barra");
+  const elCodigoVivo = $("codigo-vivo");
 
   const ckTurbo = $("opt-turbo");
   const ckLdw = $("opt-ldw");
@@ -235,6 +297,31 @@
   const btnPresetUkgc = $("preset-ukgc");
   const betBtns = [...document.querySelectorAll(".aposta-btn")];
   const velBtns = [...document.querySelectorAll(".vel-btn")];
+
+  // Elementos do simulador de 100 pessoas
+  const elBtnCoorte = $("btn-coorte");
+  const elCoorteGrade = $("coorte-grade");
+  const elCPerderam = $("c-perderam");
+  const elCZeraram = $("c-zeraram");
+  const elCPico = $("c-pico");
+  const elCCasa = $("c-casa");
+
+  function destacarParRow(id) {
+    document.querySelectorAll(".par-tabela tbody tr[data-par]").forEach((tr) => {
+      tr.classList.toggle("ativo", tr.dataset.par === id);
+    });
+  }
+
+  function atualizarCodigoVivo(res) {
+    if (!elCodigoVivo) return;
+    if (!res) {
+      elCodigoVivo.textContent = T.liveCodeIdle;
+      destacarParRow(null);
+      return;
+    }
+    elCodigoVivo.textContent = T.liveCodeSpin(res.u32, res.hex, res.stop, T.parLabels[res.id] || res.id, res.mult);
+    destacarParRow(res.id);
+  }
 
   function cellHeight() {
     const first = elFaixas[0].firstElementChild;
@@ -262,8 +349,6 @@
     targetCols.forEach((col, i) => {
       const faixa = elFaixas[i];
       const fillerCount = 7 + i * 3 + (i === 2 && tensionReel3 ? 4 : 0);
-      // Ordem: [destino topo, destino meio, destino base, ...preenchimento..., atuais topo, meio, base]
-      // Começamos mostrando os atuais embaixo e deslizamos para cima até Y = 0 (rolos caindo para baixo!)
       const items = [...col];
       for (let k = 0; k < fillerCount; k++) items.push(SYMS[(k + i * 2 + Math.floor(Math.random() * 5)) % 5]);
       items.push(...state.current3x3[i]);
@@ -272,7 +357,7 @@
       faixa.innerHTML = items.map((s) => `<div class="rolo-celula">${svgSymbol(s)}</div>`).join("");
       const startOffset = -(items.length - 3) * ch;
       faixa.style.transform = `translateY(${startOffset}px)`;
-      void faixa.offsetHeight; // força reflow para iniciar a transição
+      void faixa.offsetHeight;
 
       const easing = (i === 2 && tensionReel3)
         ? "cubic-bezier(.12, .88, .18, 1)"
@@ -346,7 +431,6 @@
     elBadgeModo.textContent = isUkgc ? T.modeUkgc : (isRaw ? T.modeRaw : T.modeCustom);
     elBtnParar.style.display = o.stopFake ? "" : "none";
 
-    // No modo UKGC estrito, Autoplay é proibido (a menos que usuário mude para Pular/manual)
     if (isUkgc && state.autoActive) pararAutoplay(false);
     if (!state.autoActive) {
       elBtnAuto.disabled = isUkgc;
@@ -438,6 +522,7 @@
     if (silent) return;
 
     elJanelas[2].classList.remove("tensao");
+    atualizarCodigoVivo(res);
 
     if (res.tipo === "ldw") {
       const loss = +(bet - ret).toFixed(2);
@@ -513,9 +598,7 @@
       return;
     }
     const bet = Math.min(state.bet, state.balance);
-    const t0 = performance.now();
-    const res = sortearResultado();
-    const rngMs = Math.max(0.1, +(performance.now() - t0).toFixed(1));
+    const res = sortearCSPRNG();
     const ret = +(bet * res.mult).toFixed(2);
     const cols = montarParada3x3(res, state.opts.nearMiss);
     const isTension = !fromAuto && state.opts.nearMiss && (res.tipo === "nearmiss" || res.tipo === "jackpot");
@@ -527,8 +610,8 @@
     elBtnParar.disabled = !state.opts.stopFake || fromAuto;
     setFlutuante("", "");
 
-    // Raio-X revela a decisão do RNG ANTES dos rolos pararem!
-    elHudRng.textContent = T.rngLock(rngMs, res.mult, bet, ret);
+    // Mostra o Uint32 real e a parada 0..9.999 ANTES dos rolos pararem!
+    elHudRng.textContent = T.rngLock(res.u32, res.stop, res.mult, bet, ret);
 
     let durations;
     if (fromAuto && state.autoSpeed === "5x") {
@@ -545,7 +628,7 @@
       state.pendingTimers.push(setTimeout(() => {
         if (!state.spinning) return;
         elJanelas[2].classList.add("tensao");
-        elHudRng.textContent = T.tensionRng(bet);
+        elHudRng.textContent = T.tensionRng();
       }, durations[1]));
     }
 
@@ -560,7 +643,7 @@
     atualizarBadgePreset();
     if (state.balance > 0 && done > 0) {
       const houseReal = state.totalStaked - state.totalReturned;
-      const pctLose = state.spins > 0 ? Math.round(((state.spins - state.realWins) / state.spins) * 100) : 86;
+      const pctLose = state.spins > 0 ? Math.round(((state.spins - state.realWins) / state.spins) * 100) : 87;
       setHud("armadilha", T.batchDoneTitle(done), T.batchDoneBody(state.totalStaked, houseReal, state.totalStaked * 0.04, pctLose));
     }
   }
@@ -589,7 +672,7 @@
     for (let i = 0; i < qtd; i++) {
       if (state.balance <= 0) break;
       const bet = Math.min(state.bet, state.balance);
-      const res = sortearResultado();
+      const res = sortearCSPRNG();
       const cols = montarParada3x3(res, state.opts.nearMiss);
       lastRes = res;
       lastCols = cols;
@@ -597,9 +680,10 @@
       feitos += 1;
     }
     if (lastCols) renderStaticReels(lastCols);
+    if (lastRes) atualizarCodigoVivo(lastRes);
     const houseReal = state.totalStaked - state.totalReturned;
     const houseExp = state.totalStaked * 0.04;
-    const pctLose = state.spins > 0 ? Math.round(((state.spins - state.realWins) / state.spins) * 100) : 86;
+    const pctLose = state.spins > 0 ? Math.round(((state.spins - state.realWins) / state.spins) * 100) : 87;
     elHudRng.textContent = T.batchDoneTitle(feitos) + T.money(state.totalStaked);
     if (state.balance <= 0) {
       setFlutuante("perda-honesta", T.brokePill);
@@ -629,6 +713,49 @@
     dispararGiro(true);
   }
 
+  // Simulador de 100 pessoas (viés do sobrevivente): 100 pessoas x R$ 200 x até 200 giros de R$ 5
+  function simular100Pessoas() {
+    if (!elCoorteGrade) return;
+    const N = 100, START = 200, BET = 5, MAX_SPINS = 200;
+    const finais = [];
+    let zeraram = 0, perderam = 0, maxSaldo = 0, totalDeposito = N * START, totalFinal = 0;
+
+    for (let p = 0; p < N; p++) {
+      let bal = START;
+      for (let s = 0; s < MAX_SPINS && bal > 0; s++) {
+        const b = Math.min(BET, bal);
+        const res = sortearCSPRNG();
+        bal = Math.max(0, +(bal - b + b * res.mult).toFixed(2));
+      }
+      finais.push(bal);
+      totalFinal += bal;
+      if (bal <= 0) { zeraram += 1; perderam += 1; }
+      else if (bal < START) { perderam += 1; }
+      if (bal > maxSaldo) maxSaldo = bal;
+    }
+
+    // Ordena do pior (R$ 0) ao maior pico para a leitura visual ficar instantânea
+    finais.sort((a, b) => a - b);
+    elCoorteGrade.textContent = "";
+    finais.forEach((bal, idx) => {
+      const cell = document.createElement("span");
+      let cls = "pessoa-cel ";
+      if (bal <= 0) cls += "zerou";
+      else if (bal < START) cls += "perdeu";
+      else if (bal === maxSaldo && bal >= START * 2) cls += "pico";
+      else cls += "lucrou";
+      cell.className = cls;
+      cell.title = T.cohortTitle(idx + 1, bal);
+      elCoorteGrade.appendChild(cell);
+    });
+
+    const lucroCasa = totalDeposito - totalFinal;
+    elCPerderam.textContent = `${perderam}/100`;
+    elCZeraram.textContent = `${zeraram}/100`;
+    elCPico.textContent = T.money(maxSaldo);
+    elCCasa.textContent = signedMoney(lucroCasa);
+  }
+
   function zerar() {
     if (state.autoActive) pararAutoplay(false);
     clearSpinTimers();
@@ -655,6 +782,7 @@
     setFlutuante("", "");
     elHudRng.textContent = T.readyRng;
     setHud("", T.readyTitle, T.readyBody);
+    atualizarCodigoVivo(null);
     atualizarBadgePreset();
     atualizarPlacar();
   }
@@ -713,7 +841,9 @@
   elBtnParar.addEventListener("click", () => finalizarGiro(true));
   elBtnAuto.addEventListener("click", toggleAutoplay);
   elBtnReset.addEventListener("click", zerar);
+  if (elBtnCoorte) elBtnCoorte.addEventListener("click", simular100Pessoas);
 
   syncChecks();
   zerar();
+  simular100Pessoas();
 })();

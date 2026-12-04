@@ -206,11 +206,134 @@
     </div>
   </section>
 
+  <!-- BLOCK 0: RNG STANDARD (GLI-19), PAR SHEET & 100-PLAYER COHORT TEST -->
+  <section class="secao" id="rng">
+    <span class="ato">Draw engineering · GLI-19 standard</span>
+    <h2>How the industry-standard RNG algorithm actually works</h2>
+    <p>This simulator runs the exact pipeline required by international gaming certifications (such as <strong>GLI-19</strong> and UKGC Remote Technical Standards): a cryptographic generator produces an unpredictable 32-bit integer on the server, removes modulo bias and looks up a table of <strong>10,000 virtual stops</strong> called a <strong>PAR Sheet</strong>.</p>
+
+    <div class="rng-passos">
+      <article class="rng-passo">
+        <span class="gancho-num">01</span>
+        <h3>CSPRNG (32-bit)</h3>
+        <p>The server calls a cryptographic RNG (such as AES-CTR, ChaCha20 or <code>crypto.getRandomValues</code>) to draw an integer from 0 to 4,294,967,295.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">02</span>
+        <h3>Zero modulo bias</h3>
+        <p>Rejection sampling scales the integer into a uniform stop from 0 to 9,999, giving every single virtual stop an exact 1-in-10,000 probability.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">03</span>
+        <h3>PAR Sheet lookup</h3>
+        <p>The stop maps to a fixed payout bucket. This is where the 4% house edge and ultra-rare jackpot tail are mathematically locked in.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">04</span>
+        <h3>Visual animation</h3>
+        <p>Only after the payout is locked does the app pick reel symbols (including artificial near-misses and LDW celebrations) and play the spin animation.</p>
+      </article>
+    </div>
+
+    <div class="rng-mito">
+      <strong>The "certified RNG = fair game" myth:</strong> many people assume lab certification means 50/50 odds. It does not. Certification only proves the draw is unpredictable and matches its declared weight table. The house edge and rare jackpot tail are built right into the PAR Sheet.
+    </div>
+
+    <div class="rng-duplo">
+      <div class="par-box">
+        <h3>PAR Sheet used here (10,000 stops = 96.0% RTP)</h3>
+        <p class="par-nota">The yellow row highlights your last spin live. Notice that 87% of all stops lose money and 31% of total RTP sits locked inside the 12 rarest numbers.</p>
+        <div class="par-tabela-wrap">
+          <table class="par-tabela">
+            <thead>
+              <tr>
+                <th>Range (0–9,999)</th>
+                <th>Outcome</th>
+                <th class="par-num">Odds</th>
+                <th class="par-num">Payout</th>
+                <th class="par-num">RTP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-par="loss"><td>0 – 4,999</td><td>Standard loss</td><td class="par-num">50.00%</td><td class="par-num">0x</td><td class="par-num">0.0%</td></tr>
+              <tr data-par="nearmiss"><td>5,000 – 6,699</td><td>Near-miss</td><td class="par-num">17.00%</td><td class="par-num">0x</td><td class="par-num">0.0%</td></tr>
+              <tr data-par="ldw"><td>6,700 – 8,699</td><td>LDW (fake win)</td><td class="par-num">20.00%</td><td class="par-num">0.4x</td><td class="par-num">8.0%</td></tr>
+              <tr data-par="win15"><td>8,700 – 9,499</td><td>Small win</td><td class="par-num">8.00%</td><td class="par-num">1.5x</td><td class="par-num">12.0%</td></tr>
+              <tr data-par="win4"><td>9,500 – 9,849</td><td>Medium win</td><td class="par-num">3.50%</td><td class="par-num">4x</td><td class="par-num">14.0%</td></tr>
+              <tr data-par="win12"><td>9,850 – 9,949</td><td>Good win</td><td class="par-num">1.00%</td><td class="par-num">12x</td><td class="par-num">12.0%</td></tr>
+              <tr data-par="win50"><td>9,950 – 9,987</td><td>Big win</td><td class="par-num">0.38%</td><td class="par-num">50x</td><td class="par-num">19.0%</td></tr>
+              <tr data-par="win210"><td>9,988 – 9,997</td><td>Super win</td><td class="par-num">0.10%</td><td class="par-num">210x</td><td class="par-num">21.0%</td></tr>
+              <tr data-par="jackpot"><td>9,998 – 9,999</td><td>Max jackpot</td><td class="par-num">0.02%</td><td class="par-num">500x</td><td class="par-num">10.0%</td></tr>
+              <tr class="par-total"><td colspan="2">Total (10,000 stops)</td><td class="par-num">100%</td><td class="par-num">4% Edge</td><td class="par-num">96.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="codigo-box">
+        <h3>The actual code running on this page</h3>
+        <p class="par-nota">No black box: 15 lines of JavaScript using the browser's cryptographic RNG (<code>crypto.getRandomValues</code>) with bias rejection.</p>
+<pre class="codigo-pre"><code>const STOPS = 10000;
+const LIMIT = Math.floor(2**32 / STOPS) * STOPS;
+const buf = new Uint32Array(1);
+
+function drawStop() {
+  let u32;
+  do {
+    crypto.getRandomValues(buf);
+    u32 = buf[0];
+  } while (u32 &gt;= LIMIT); // removes modulo bias
+  return u32 % STOPS;     // exact 0 .. 9999
+}
+
+// 1st lock the stop -&gt; 2nd look up PAR Sheet
+// 3rd only then animate the reels on screen</code></pre>
+        <div class="codigo-vivo" id="codigo-vivo">Last CSPRNG draw: click Spin to inspect the live Uint32.</div>
+      </div>
+    </div>
+
+    <!-- 100-PLAYER COHORT TEST (SURVIVORSHIP BIAS) -->
+    <div class="coorte-box">
+      <div class="coorte-topo">
+        <h3>Why do you always see someone winning? Test 100 people</h3>
+        <button type="button" class="botao" id="btn-coorte">Re-run 100 people</button>
+      </div>
+      <p class="coorte-sub">Each tile below is a person starting with <strong>R$&nbsp;200</strong> playing up to <strong>200 spins at R$&nbsp;5</strong> on this exact 96% RTP CSPRNG + PAR Sheet. A handful hit a rare spike and post screenshots online while the vast majority bleed or bust.</p>
+
+      <div class="coorte-grade" id="coorte-grade" aria-label="Grid of 100 simulated players"></div>
+
+      <div class="coorte-legenda">
+        <span><i class="l-zerou" aria-hidden="true"></i>Wiped out (R$&nbsp;0)</span>
+        <span><i class="l-perdeu" aria-hidden="true"></i>Ended at a loss (&lt; R$&nbsp;200)</span>
+        <span><i class="l-lucrou" aria-hidden="true"></i>Ended ahead (the viral screenshots)</span>
+      </div>
+
+      <div class="coorte-stats">
+        <div class="coorte-stat perda">
+          <small>Ended at a loss</small>
+          <strong id="c-perderam">0/100</strong>
+        </div>
+        <div class="coorte-stat perda">
+          <small>Wiped out to R$&nbsp;0</small>
+          <strong id="c-zeraram">0/100</strong>
+        </div>
+        <div class="coorte-stat">
+          <small>Luckiest screenshot</small>
+          <strong id="c-pico">R$&nbsp;0.00</strong>
+        </div>
+        <div class="coorte-stat casa">
+          <small>House net across group</small>
+          <strong id="c-casa">+R$&nbsp;0.00</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- BLOCK 1: THE 6 PSYCHOLOGICAL HOOKS -->
   <section class="secao" id="psicologia">
     <span class="ato">Behavioral science</span>
     <h2>Six psychological hooks engineered to keep fingers tapping</h2>
-    <p>Modern mobile slots are not simple games of chance. Neuroscience and behavioral psychology researchers have documented six mechanisms designed to extend time on device even while 86% of spins lose money.</p>
+    <p>Modern mobile slots are not simple games of chance. Neuroscience and behavioral psychology researchers have documented six mechanisms designed to extend time on device even while 87% of spins lose money.</p>
 
     <div class="ganchos-grade">
       <article class="gancho-card">
@@ -274,7 +397,7 @@
         <h3>Mobile slot machine (24/7)</h3>
         <ul>
           <li>Up to 1,800 to 4,500 spins per hour with no speed floor.</li>
-          <li>86% of spins lose money, yet 52% simulate a win or a near-miss.</li>
+          <li>87% of spins lose money, yet 50% simulate a win or a near-miss.</li>
           <li>Available at 3 a.m. in bed or on the bus with no natural pause.</li>
           <li>That is why our proposal bans virtual casinos and mobile slots permanently.</li>
         </ul>
@@ -306,6 +429,7 @@
       <li><a href="https://pubmed.ncbi.nlm.nih.gov/">Mike J. Dixon and colleagues (University of Waterloo), psychophysiological studies on Losses Disguised as Wins (LDWs) in multi-line slots</a></li>
       <li><a href="https://cgr.psych.ubc.ca/">Luke Clark (Centre for Gambling Research, UBC), fMRI neuroimaging research on the Near-Miss effect and cognitive distortions</a></li>
       <li><a href="https://natashadowschull.org/">Natasha Dow Schüll, "Addiction by Design: Machine Gambling in Las Vegas" (Princeton University Press, 2012)</a></li>
+      <li><a href="https://gaminglabs.com/gli-standards/">GLI-19 (Gaming Laboratories International), international technical standard for interactive gaming systems and CSPRNG certification</a></li>
       <li><a href="https://pmc.ncbi.nlm.nih.gov/">Barton et al. (2017), systematic review of near-misses and losses disguised as wins on electronic gaming machines</a></li>
     </ul>
   </section>

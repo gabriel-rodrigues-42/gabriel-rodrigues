@@ -601,6 +601,177 @@ p { margin: 0 0 var(--espaco-3); }
 }
 .velocidade-barra strong { color: var(--verde-escuro); }
 
+/* Seção RNG (padrão GLI-19), PAR Sheet e Simulador de 100 pessoas */
+.rng-passos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-3);
+  margin: var(--espaco-4) 0;
+}
+.rng-passo {
+  background: var(--branco);
+  border-radius: var(--forma-opcao);
+  box-shadow: var(--sombra-cartao);
+  padding: var(--espaco-3);
+}
+.rng-passo .gancho-num { margin-bottom: 6px; }
+.rng-passo h3 { font-size: var(--tamanho-2); margin: 0 0 4px; }
+.rng-passo p { font-size: var(--tamanho-1); margin: 0; color: var(--texto-suave); line-height: 1.45; }
+
+.rng-mito {
+  margin: var(--espaco-4) 0;
+  padding: var(--espaco-4);
+  background: var(--amarelo-claro);
+  border-left: 4px solid var(--amarelo-escuro);
+  border-radius: var(--forma-opcao);
+  font-size: var(--tamanho-2);
+}
+.rng-mito strong { color: var(--azul); }
+
+.rng-duplo {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--espaco-4);
+  margin-top: var(--espaco-4);
+  align-items: start;
+}
+.par-box,
+.codigo-box {
+  background: var(--branco);
+  border-radius: var(--forma-cartao);
+  box-shadow: var(--sombra-cartao);
+  padding: var(--espaco-4);
+}
+.par-box h3,
+.codigo-box h3 { margin: 0 0 var(--espaco-2); }
+.par-nota { font-size: var(--tamanho-1); color: var(--texto-suave); margin-bottom: var(--espaco-3); }
+
+.par-tabela-wrap { width: 100%; overflow-x: auto; }
+.par-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--tamanho-1);
+  font-variant-numeric: tabular-nums;
+}
+.par-tabela th,
+.par-tabela td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--areia);
+}
+.par-tabela th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--texto-suave);
+  background: var(--creme);
+}
+.par-tabela tr.ativo {
+  background: var(--amarelo-claro);
+  font-weight: var(--peso-forte);
+}
+.par-tabela tr.ativo td { color: var(--azul); }
+.par-tabela tr.par-total td {
+  border-top: 2px solid var(--azul);
+  border-bottom: 0;
+  font-weight: var(--peso-forte);
+  color: var(--azul);
+  background: var(--azul-claro);
+}
+.par-num { text-align: right; white-space: nowrap; }
+
+.codigo-pre {
+  margin: 0;
+  padding: var(--espaco-3);
+  background: var(--azul);
+  color: var(--branco);
+  border-radius: var(--forma-opcao-dentro);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+.codigo-vivo {
+  margin-top: var(--espaco-3);
+  padding: 8px 10px;
+  background: var(--creme);
+  border: 1px solid var(--areia);
+  border-radius: var(--forma-opcao-dentro);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--azul);
+  overflow-wrap: anywhere;
+}
+
+/* Simulador de 100 pessoas (Viés do sobrevivente) */
+.coorte-box {
+  margin-top: var(--espaco-5);
+  background: var(--branco);
+  border-radius: var(--forma-cartao);
+  box-shadow: var(--sombra-cartao);
+  padding: var(--espaco-5);
+}
+.coorte-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-3);
+}
+.coorte-topo h3 { margin: 0; font-size: var(--tamanho-4); }
+.coorte-sub { font-size: var(--tamanho-2); color: var(--texto-suave); margin: 0 0 var(--espaco-4); }
+
+.coorte-grade {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: var(--espaco-4);
+}
+.pessoa-cel {
+  aspect-ratio: 1 / 1;
+  border-radius: 5px;
+  background: var(--areia);
+}
+.pessoa-cel.zerou { background: var(--vermelho-fundo); }
+.pessoa-cel.perdeu { background: var(--amarelo-escuro); }
+.pessoa-cel.lucrou { background: var(--verde-fundo); }
+.pessoa-cel.pico {
+  background: var(--verde);
+  outline: 2px solid var(--azul);
+  outline-offset: -1px;
+}
+
+.coorte-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  font-size: var(--tamanho-1);
+  color: var(--texto-suave);
+  margin-bottom: var(--espaco-4);
+}
+.coorte-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.coorte-legenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.coorte-legenda .l-zerou { background: var(--vermelho-fundo); }
+.coorte-legenda .l-perdeu { background: var(--amarelo-escuro); }
+.coorte-legenda .l-lucrou { background: var(--verde-fundo); }
+
+.coorte-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-3);
+}
+.coorte-stat {
+  background: var(--creme);
+  border-radius: var(--forma-opcao-dentro);
+  padding: var(--espaco-3);
+  border: 1px solid var(--areia);
+}
+.coorte-stat small { display: block; font-size: 11px; color: var(--texto-suave); }
+.coorte-stat strong { display: block; font-size: var(--tamanho-4); color: var(--azul); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.coorte-stat.perda strong { color: var(--vermelho-fundo); }
+.coorte-stat.casa strong { color: var(--verde-escuro); }
+
 /* Blocos de pesquisa abaixo do simulador */
 .secao { margin-top: var(--espaco-7); }
 .ato {
@@ -691,12 +862,18 @@ p { margin: 0 0 var(--espaco-3); }
 
 @media (max-width: 860px) {
   .cockpit { grid-template-columns: 1fr; }
+  .rng-passos { grid-template-columns: 1fr 1fr; }
+  .rng-duplo { grid-template-columns: 1fr; }
+  .coorte-stats { grid-template-columns: 1fr 1fr; }
   .ganchos-grade { grid-template-columns: 1fr; }
   .compara-dois { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   main { padding: var(--espaco-4) var(--espaco-3) var(--espaco-7); }
   .metricas-grid { grid-template-columns: repeat(2, 1fr); }
+  .rng-passos { grid-template-columns: 1fr; }
+  .coorte-grade { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .coorte-box { padding: var(--espaco-4); }
   .rolo-janela { height: 144px; } /* 3 células de 48px no celular para caber tudo acima da dobra */
   .rolo-celula { height: 48px; }
   .rolo-celula svg { width: 34px; height: 34px; }

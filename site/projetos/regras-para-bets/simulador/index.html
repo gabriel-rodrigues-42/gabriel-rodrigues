@@ -206,11 +206,134 @@
     </div>
   </section>
 
+  <!-- BLOCO 0: PADRÃO RNG (GLI-19), PAR SHEET E TESTE DE 100 PESSOAS -->
+  <section class="secao" id="rng">
+    <span class="ato">Engenharia do sorteio · Padrão GLI-19</span>
+    <h2>Como funciona o algoritmo RNG padrão da indústria</h2>
+    <p>Este simulador usa o mesmo fluxo exigido em certificações internacionais de jogos eletrônicos (como o padrão <strong>GLI-19</strong> e as regras técnicas da UKGC): um gerador criptográfico gera um inteiro imprevisível de 32 bits no servidor, remove o viés de resto de divisão e consulta uma tabela de <strong>10.000 paradas virtuais</strong> chamada <strong>PAR Sheet</strong>.</p>
+
+    <div class="rng-passos">
+      <article class="rng-passo">
+        <span class="gancho-num">01</span>
+        <h3>CSPRNG (32 bits)</h3>
+        <p>O servidor usa um gerador criptográfico (como AES-CTR, ChaCha20 ou <code>crypto.getRandomValues</code>) para sortear um inteiro de 0 a 4.294.967.295.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">02</span>
+        <h3>Sem viés de módulo</h3>
+        <p>Aplica amostragem por rejeição (<em>rejection sampling</em>) para converter o inteiro em uma parada uniforme de 0 a 9.999, onde cada número tem chance exata de 1 em 10.000.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">03</span>
+        <h3>Consulta na PAR Sheet</h3>
+        <p>O número sorteado cai em uma faixa fixa da tabela de pesos. É aqui que a margem da casa (4%) e os prêmios ultra-raros ficam travados na matemática.</p>
+      </article>
+      <article class="rng-passo">
+        <span class="gancho-num">04</span>
+        <h3>Animação na tela</h3>
+        <p>Só depois de o resultado estar decidido o aplicativo escolhe os símbolos dos rolos, incluindo quase-ganhos e comemorações falsas (LDW), e roda a animação.</p>
+      </article>
+    </div>
+
+    <div class="rng-mito">
+      <strong>O mito do "RNG certificado = jogo justo":</strong> muita gente acha que um certificado de laboratório garante chance 50/50. Não garante. O certificado prova apenas que o sorteio é imprevisível e obedece à tabela de pesos declarada. A vantagem permanente da casa e a raridade do jackpot já vêm desenhadas dentro da PAR Sheet.
+    </div>
+
+    <div class="rng-duplo">
+      <div class="par-box">
+        <h3>PAR Sheet usada aqui (10.000 paradas = 96,0% RTP)</h3>
+        <p class="par-nota">A linha amarela acompanha ao vivo o seu último giro lá em cima. Repare que 87% das paradas dão prejuízo e 31% do retorno total fica trancado nos 12 números mais raros.</p>
+        <div class="par-tabela-wrap">
+          <table class="par-tabela">
+            <thead>
+              <tr>
+                <th>Faixa (0–9.999)</th>
+                <th>Resultado</th>
+                <th class="par-num">Chance</th>
+                <th class="par-num">Pago</th>
+                <th class="par-num">RTP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-par="loss"><td>0 – 4.999</td><td>Derrota comum</td><td class="par-num">50,00%</td><td class="par-num">0x</td><td class="par-num">0,0%</td></tr>
+              <tr data-par="nearmiss"><td>5.000 – 6.699</td><td>Quase-ganho</td><td class="par-num">17,00%</td><td class="par-num">0x</td><td class="par-num">0,0%</td></tr>
+              <tr data-par="ldw"><td>6.700 – 8.699</td><td>LDW (festa falsa)</td><td class="par-num">20,00%</td><td class="par-num">0,4x</td><td class="par-num">8,0%</td></tr>
+              <tr data-par="win15"><td>8.700 – 9.499</td><td>Micro-vitória</td><td class="par-num">8,00%</td><td class="par-num">1,5x</td><td class="par-num">12,0%</td></tr>
+              <tr data-par="win4"><td>9.500 – 9.849</td><td>Vitória média</td><td class="par-num">3,50%</td><td class="par-num">4x</td><td class="par-num">14,0%</td></tr>
+              <tr data-par="win12"><td>9.850 – 9.949</td><td>Prêmio bom</td><td class="par-num">1,00%</td><td class="par-num">12x</td><td class="par-num">12,0%</td></tr>
+              <tr data-par="win50"><td>9.950 – 9.987</td><td>Prêmio alto</td><td class="par-num">0,38%</td><td class="par-num">50x</td><td class="par-num">19,0%</td></tr>
+              <tr data-par="win210"><td>9.988 – 9.997</td><td>Super prêmio</td><td class="par-num">0,10%</td><td class="par-num">210x</td><td class="par-num">21,0%</td></tr>
+              <tr data-par="jackpot"><td>9.998 – 9.999</td><td>Jackpot máximo</td><td class="par-num">0,02%</td><td class="par-num">500x</td><td class="par-num">10,0%</td></tr>
+              <tr class="par-total"><td colspan="2">Total (10.000 paradas)</td><td class="par-num">100%</td><td class="par-num">Margem 4%</td><td class="par-num">96,0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="codigo-box">
+        <h3>O código real que roda neste simulador</h3>
+        <p class="par-nota">Sem mágica nem segredo: 15 linhas de JavaScript com o CSPRNG nativo do navegador (<code>crypto.getRandomValues</code>) e remoção de viés.</p>
+<pre class="codigo-pre"><code>const STOPS = 10000;
+const LIMIT = Math.floor(2**32 / STOPS) * STOPS;
+const buf = new Uint32Array(1);
+
+function sortearParada() {
+  let u32;
+  do {
+    crypto.getRandomValues(buf);
+    u32 = buf[0];
+  } while (u32 &gt;= LIMIT); // sem viés de módulo
+  return u32 % STOPS;     // 0 .. 9999 exato
+}
+
+// 1º decide a parada -&gt; 2º consulta PAR Sheet
+// 3º só então gira os rolos na tela</code></pre>
+        <div class="codigo-vivo" id="codigo-vivo">Último sorteio CSPRNG: clique em Girar para ver o Uint32 real.</div>
+      </div>
+    </div>
+
+    <!-- SIMULADOR DE 100 PESSOAS (VIÉS DO SOBREVIVENTE) -->
+    <div class="coorte-box">
+      <div class="coorte-topo">
+        <h3>Por que sempre aparece alguém ganhando? Teste com 100 pessoas</h3>
+        <button type="button" class="botao" id="btn-coorte">Sortear 100 pessoas de novo</button>
+      </div>
+      <p class="coorte-sub">Cada quadrado abaixo é uma pessoa que começou com <strong>R$&nbsp;200</strong> e fez até <strong>200 giros de R$&nbsp;5</strong> usando o mesmo CSPRNG e a mesma PAR Sheet de 96% RTP. Poucas pessoas batem um prêmio alto e postam o print na internet, enquanto a maioria sangra ou zera a conta.</p>
+
+      <div class="coorte-grade" id="coorte-grade" aria-label="Grade de 100 pessoas simuladas"></div>
+
+      <div class="coorte-legenda">
+        <span><i class="l-zerou" aria-hidden="true"></i>Zerou tudo (R$&nbsp;0)</span>
+        <span><i class="l-perdeu" aria-hidden="true"></i>Saiu no prejuízo (&lt; R$&nbsp;200)</span>
+        <span><i class="l-lucrou" aria-hidden="true"></i>Saiu no lucro (os prints que viralizam)</span>
+      </div>
+
+      <div class="coorte-stats">
+        <div class="coorte-stat perda">
+          <small>Saíram no prejuízo</small>
+          <strong id="c-perderam">0/100</strong>
+        </div>
+        <div class="coorte-stat perda">
+          <small>Zeraram os R$&nbsp;200</small>
+          <strong id="c-zeraram">0/100</strong>
+        </div>
+        <div class="coorte-stat">
+          <small>Maior print sortudo</small>
+          <strong id="c-pico">R$&nbsp;0,00</strong>
+        </div>
+        <div class="coorte-stat casa">
+          <small>Lucro da casa no grupo</small>
+          <strong id="c-casa">+R$&nbsp;0,00</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- BLOCO 1: OS 6 GANCHOS PSICOLÓGICOS -->
   <section class="secao" id="psicologia">
     <span class="ato">Ciência do comportamento</span>
     <h2>Os seis ganchos psicológicos que mantêm o dedo na tela</h2>
-    <p>Caça-níqueis modernos não são apenas jogos de sorte. Pesquisadores de neurociência e psicologia comportamental mapearam seis mecanismos desenhados para prolongar o tempo na tela, mesmo quando a pessoa está perdendo dinheiro em 86% das rodadas.</p>
+    <p>Caça-níqueis modernos não são apenas jogos de sorte. Pesquisadores de neurociência e psicologia comportamental mapearam seis mecanismos desenhados para prolongar o tempo na tela, mesmo quando a pessoa está perdendo dinheiro em 87% das rodadas.</p>
 
     <div class="ganchos-grade">
       <article class="gancho-card">
@@ -274,7 +397,7 @@
         <h3>Caça-níquel de celular (24h)</h3>
         <ul>
           <li>Até 1.800 a 4.500 rodadas por hora sem limite de velocidade.</li>
-          <li>86% das rodadas dão prejuízo, mas 52% simulam vitória ou quase-ganho.</li>
+          <li>87% das rodadas dão prejuízo, mas 50% simulam vitória ou quase-ganho.</li>
           <li>Disponível às 3h da manhã, no banheiro ou no ônibus, sem pausa natural.</li>
           <li>Por isso a nossa proposta proíbe cassinos virtuais e caça-níqueis de vez.</li>
         </ul>
@@ -306,6 +429,7 @@
       <li><a href="https://pubmed.ncbi.nlm.nih.gov/">Mike J. Dixon e colegas (Universidade de Waterloo), estudos sobre Losses Disguised as Wins (LDWs) e respostas psicofisiológicas em máquinas de múltiplas linhas</a></li>
       <li><a href="https://cgr.psych.ubc.ca/">Luke Clark (Centre for Gambling Research, UBC), estudos de neuroimagem (fMRI) sobre o efeito Near-Miss e distorções cognitivas</a></li>
       <li><a href="https://natashadowschull.org/">Natasha Dow Schüll, "Addiction by Design: Machine Gambling in Las Vegas" (Princeton University Press, 2012)</a></li>
+      <li><a href="https://gaminglabs.com/gli-standards/">GLI-19 (Gaming Laboratories International), padrão técnico internacional para sistemas de jogos interativos e certificação de CSPRNG</a></li>
       <li><a href="https://pmc.ncbi.nlm.nih.gov/">Barton e colegas (2017), revisão sistemática sobre quase-ganhos e perdas disfarçadas de vitória em jogos eletrônicos</a></li>
     </ul>
   </section>
