@@ -1,0 +1,86 @@
+/* Estilos próprios de /projetos/sistema-brasil/ (e /en/projetos/sistema-brasil/).
+   Tudo que é comum às propostas vem de /design-system/proposta.css.
+   Cores, formas e fontes só por variáveis de /design-system/tokens.css. */
+
+.capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+.conversa .capa-acoes { justify-content: center; }
+.suave { color: var(--texto-suave); }
+
+/* Seletor interativo dos 3 modos do Sistema Brasil */
+.palco-so { margin-top: var(--espaco-5); padding: var(--espaco-5); }
+.modos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); justify-content: center; margin-bottom: var(--espaco-4); }
+.modo-botao {
+  font: inherit;
+  font-size: var(--tamanho-2);
+  font-weight: var(--peso-forte);
+  color: var(--azul);
+  background: var(--branco);
+  border: 2px solid var(--azul-claro);
+  border-radius: var(--forma-pilula);
+  padding: var(--espaco-2) var(--espaco-4);
+  min-height: 44px;
+  cursor: pointer;
+}
+.modo-botao[aria-pressed="true"] {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--branco);
+}
+.modo-botao:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+
+.tela-svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto var(--espaco-4); }
+.tela-svg .cena { opacity: 0; visibility: hidden; transition: opacity .3s ease; }
+.tela-svg[data-modo="escola"] .cena[data-modo="escola"],
+.tela-svg[data-modo="trabalho"] .cena[data-modo="trabalho"],
+.tela-svg[data-modo="governo"] .cena[data-modo="governo"] { opacity: 1; visibility: visible; }
+
+.modo-detalhe { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.modo-box { padding: var(--espaco-4); border-radius: var(--forma-opcao); background: var(--creme); }
+.modo-box.destaque-box { background: var(--verde-claro); }
+.modo-box h3 { font-size: var(--tamanho-3); margin: 0 0 var(--espaco-2); color: var(--azul); }
+.modo-box ul { margin: 0; padding-left: 1.15em; font-size: var(--tamanho-2); }
+.modo-box li + li { margin-top: var(--espaco-1); }
+.modo-resumo { text-align: center; font-size: var(--tamanho-2); color: var(--texto); margin: 0; }
+@media (max-width: 560px) { .modo-detalhe { grid-template-columns: 1fr; } }
+
+/* Grades de dois blocos (comparação, fases, pilares) */
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.duas .cartao { padding: var(--espaco-4); }
+.duas .bloco-suave { background: var(--areia); box-shadow: none; }
+.duas .bloco-verde { background: var(--verde-claro); box-shadow: none; }
+.duas .bloco-azul { background: var(--azul-claro); box-shadow: none; }
+.duas p { margin: var(--espaco-2) 0 0; font-size: var(--tamanho-2); }
+.duas ul { margin: var(--espaco-2) 0 0; padding-left: 1.15em; font-size: var(--tamanho-2); }
+.duas li + li { margin-top: var(--espaco-1); }
+@media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
+
+/* Casos internacionais */
+.paises { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.pais { padding: var(--espaco-4); }
+.pais .selo { margin-bottom: var(--espaco-2); }
+.pais h3 { font-size: var(--tamanho-3); margin: 0 0 var(--espaco-2); }
+.pais p { font-size: var(--tamanho-2); margin: 0; }
+.pais .alerta { background: var(--amarelo-claro); color: var(--azul); }
+@media (max-width: 600px) { .paises { grid-template-columns: 1fr; } }
+
+/* Cartão de metas */
+.metas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.meta { padding: var(--espaco-4); }
+.meta strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+.meta p { font-size: var(--tamanho-2); margin: 0; }
+@media (max-width: 560px) { .metas { grid-template-columns: 1fr; } }
+
+/* Esboço legislativo (LC 95/1998) */
+.minuta { font-size: var(--tamanho-2); }
+.minuta .ementa { font-style: italic; background: var(--creme); padding: var(--espaco-3) var(--espaco-4); border-left: 4px solid var(--azul); border-radius: var(--forma-opcao-dentro); margin-bottom: var(--espaco-4); }
+.minuta p { margin: 0 0 var(--espaco-3); }
+.minuta strong { color: var(--azul); }
+.minuta ol { margin: 0 0 var(--espaco-3); padding-left: 1.3em; }
+.minuta li + li { margin-top: var(--espaco-1); }
+
+/* Fluxo alternando verde */
+.fluxo li:nth-child(even) .n { background: var(--verde-fundo); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tela-svg .cena { transition: none; }
+}

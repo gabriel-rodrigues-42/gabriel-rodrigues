@@ -333,8 +333,31 @@ def ferramentas():
                chao(70, 420, 560) + c1 + c2 + c3 + lupa + selo + estrela(560, 150, 18, "amarelo-escuro"))
 
 
+def sistema_brasil():
+    """Monitor com três modos (escola, trabalho e governo), grade de aplicativos da Loja Brasil e escudo verde-amarelo de auditoria."""
+    moldura = (ret(108, 92, 430, 290, "azul", 24)
+               + ret(126, 110, 394, 242, "branco", 14)
+               + ret(288, 382, 70, 30, "azul-medio", 4)
+               + ret(226, 408, 194, 16, "azul", 8))
+    barra = (ret(126, 110, 394, 34, "azul-claro", 10)
+             + circ(150, 127, 7, "verde")
+             + circ(172, 127, 7, "amarelo-escuro")
+             + ret(436, 120, 68, 14, "verde-fundo", 7))
+    # Grade da Loja Brasil dentro da tela (escola, caixa/trabalho, governo)
+    c1 = ret(146, 162, 108, 168, "verde-claro", 14) + ret(164, 182, 72, 14, "verde-escuro", 7) + linhas(164, 212, (64, 52, 70), "azul-medio", 18, 8) + ret(164, 286, 62, 24, "verde-fundo", 12)
+    c2 = ret(270, 162, 108, 168, "amarelo-claro", 14) + circ(324, 212, 26, "amarelo") + ret(292, 256, 64, 12, "azul", 6) + ret(292, 286, 64, 24, "azul", 12)
+    c3 = ret(394, 162, 108, 168, "azul-claro", 14) + ret(412, 182, 72, 34, "branco", 8) + linhas(412, 232, (68, 52), "azul", 18, 8) + ret(412, 286, 68, 24, "verde", 12)
+    # Escudo de auditoria da comissão (canto inferior direito)
+    escudo = (cam("M544,256 L618,284 V348 C618,402 582,434 544,452 C506,434 470,402 470,348 V284 Z", "amarelo")
+              + cam("M544,274 L602,296 V346 C602,388 574,414 544,430 C514,414 486,388 486,346 V296 Z", "verde-fundo")
+              + traco("M518,352 L537,371 L572,332", "branco", 12))
+    return svg("Computador com grade de aplicativos da Loja Brasil e um escudo verde e amarelo de auditoria",
+               chao(70, 424, 560) + moldura + barra + c1 + c2 + c3 + escudo + estrela(132, 70, 14, "amarelo-escuro") + estrela(596, 170, 18, "verde"))
+
+
 DESENHOS = {
     "galera-club": galera_club, "reindustrializacao": reindustrializacao, "desafio-dumont": desafio_dumont,
+    "sistema-brasil": sistema_brasil,
     "cartorio-digital": cartorio_digital, "qual-caminho": qual_caminho, "leis-com-mentalidade-de-software": leis_software,
     "canal-do-youtube": canal_do_youtube, "brasil-responde": brasil_responde, "pena-do-tamanho-do-dano": pena_do_tamanho_do_dano, "regulacao-da-cannabis": regulacao_da_cannabis, "cidade-esponja": cidade_esponja, "moradia-que-vira-sua": moradia_que_vira_sua, "rua-boa": rua_boa, "ferramentas": ferramentas, "ideia": ideia, "capa": capa,
 }

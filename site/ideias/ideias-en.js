@@ -185,4 +185,39 @@ window.IDEIAS = [
     ],
     pergunta: "What topic about Brazil have you never quite understood and would like someone to explain?",
   },
+
+  {
+    id: "sistema-brasil",
+    hashtag: "#SistemaBrasil",
+    titulo: "Sistema Brasil: a Brazilian Linux OS and audited app store",
+    estado: "pronta para postar",
+    gancho: "Brazil's public sector spent over R$ 23 billion on foreign big tech between 2014 and 2025. Part of that rent can fund a Brazilian operating system.",
+    problema: [
+      "Cities, states and ministries renew dollar-priced licenses every year, according to a 2025 USP, UnB and FGV study. In the 12 months to June 2025 alone, public spending hit R$ 10.35 billion.",
+      "With Windows 10 support ending in October 2025, millions of healthy PCs were pushed aside. Meanwhile, 70% of Brazilian public schools still lack a computer lab, according to INEP's School Census.",
+      "At work, over 13 million solo micro-entrepreneurs juggle cash registers, invoices, payroll and digital scams on their own.",
+    ],
+    proposta: [
+      "Build Sistema Brasil on a mainstream global Linux base with three hard-to-break immutable modes: School, Work and Government. Light enough to revive older machines.",
+      "Launch Loja Brasil, audited by an independent multistakeholder board modeled on CGI.br. Public and school tools stay free; Brazilian companies sell POS, payroll, construction and business apps via Pix without a 30% foreign store cut.",
+      "Pair certified AI with an official deterministic tax and eSocial rules engine: the math never hallucinates, the AI explains in plain language, and official rule bugs waive punitive fines.",
+      "Make Public Money, Public Code federal law like Switzerland did in 2024, and run app competitions with 70% of prizes tied to 12 months of active maintenance through CPSI.",
+    ],
+    criticas: [
+      {
+        critica: "Brazil already tried Linux Educacional and it fizzled out.",
+        resposta: "Earlier efforts lacked an immutable classroom system, dedicated teacher training budgets and a profitable private app store to keep software maintained.",
+      },
+      {
+        critica: "A government-backed app store could turn into censorship.",
+        resposta: "Governance follows CGI.br's multistakeholder model, audits check only objective security and privacy rules, every rejection is published with appeals and users stay free to install outside apps.",
+      },
+      {
+        critica: "Tax AI will hallucinate and get small businesses fined.",
+        resposta: "The AI never does the math. Calculations run in an official deterministic engine, and errors from certified official rules waive punitive fines.",
+      },
+    ],
+    pergunta: "If your computer or your neighborhood school ran Sistema Brasil, which work or study app should never be missing from Loja Brasil?",
+    links: [{ texto: "Read the full proposal and draft bill", url: "/en/projetos/sistema-brasil/" }],
+  },
 ];

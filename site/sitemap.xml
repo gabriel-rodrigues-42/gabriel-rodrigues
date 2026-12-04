@@ -212,4 +212,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/ferramentas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/ferramentas/"/>
   </url>
+  <url><loc>https://gabriel-rodrigues.com/projetos/sistema-brasil/</loc><lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/sistema-brasil/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/sistema-brasil/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/projetos/sistema-brasil/"/>
+  </url>
+  <url><loc>https://gabriel-rodrigues.com/en/projetos/sistema-brasil/</loc><lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/sistema-brasil/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/sistema-brasil/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gabriel-rodrigues.com/projetos/sistema-brasil/"/>
+  </url>
 </urlset>
