@@ -185,23 +185,82 @@
 .minuta ol { margin: 0 0 var(--espaco-3); padding-left: 1.3em; }
 .minuta li + li { margin-top: var(--espaco-1); }
 
-/* Chamada para o Simulador Raio-X do Caça-Níquel */
+/* Chamada para as duas ferramentas abertas (Raio-X + PGSI) */
 .simulador-chamada {
   margin-top: var(--espaco-5);
   padding: var(--espaco-5);
   background: var(--amarelo-claro);
   border-radius: var(--forma-cartao);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+}
+.simulador-cabeca {
+  margin-bottom: var(--espaco-4);
+}
+.simulador-cabeca .selo {
+  margin-bottom: var(--espaco-3);
+  white-space: nowrap;
+}
+.simulador-cabeca h3 {
+  margin: 0 0 var(--espaco-1);
+}
+.simulador-cabeca p {
+  margin: 0;
+  font-size: var(--tamanho-2);
+  color: var(--texto-suave);
+  max-width: 60ch;
+}
+.ferramentas-duas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--espaco-4);
 }
-.simulador-chamada > div { flex: 1 1 320px; }
-.simulador-chamada .selo { margin-bottom: var(--espaco-3); }
-.simulador-chamada h3 { margin: 0 0 var(--espaco-2); }
-.simulador-chamada p { margin: 0; font-size: var(--tamanho-2); }
-.simulador-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.ferramenta-item {
+  background: var(--branco);
+  border-radius: var(--forma-opcao);
+  padding: var(--espaco-4);
+  box-shadow: var(--sombra-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+.ferramenta-tag {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: var(--peso-forte);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--forma-pilula);
+  background: var(--azul-claro);
+  color: var(--azul);
+  white-space: nowrap;
+}
+.ferramenta-tag.verde {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+.ferramenta-item h4 {
+  font-size: var(--tamanho-3);
+  color: var(--azul);
+  margin: 2px 0 0;
+  line-height: 1.25;
+}
+.ferramenta-item p {
+  font-size: var(--tamanho-2);
+  color: var(--texto-suave);
+  margin: 0 0 var(--espaco-3);
+  flex: 1;
+  line-height: 1.5;
+}
+.ferramenta-item .botao {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+  margin-top: auto;
+}
+@media (max-width: 620px) {
+  .simulador-chamada { padding: var(--espaco-4); }
+  .ferramentas-duas { grid-template-columns: 1fr; }
+}
 
 /* Fluxo alternando verde */
 .fluxo li:nth-child(even) .n { background: var(--verde-fundo); }
