@@ -54,6 +54,17 @@
   --galera-texto: #f4f2fa;
   --galera-suave: #b4b2c0;     /* texto suave sobre --galera-fundo (contraste 9:1) */
 
+  /* Solarpunk Brazil 2030: cores do jogo, só no banner da página inicial (solarpunk-banner.css). */
+  --solarpunk-fundo: #0d3b32;
+  --solarpunk-fundo-claro: #14594a;
+  --solarpunk-borda: #247864;
+  --solarpunk-ouro: #ffd426;       /* amarelo do botão PLAY NOW; texto escuro sobre ele (contraste 11,4:1) */
+  --solarpunk-ouro-borda: #c49200;
+  --solarpunk-tinta: #102a24;
+  --solarpunk-texto: #f7faf7;
+  --solarpunk-suave: #c7e3d9;      /* texto suave sobre --solarpunk-fundo (contraste 8,9:1) */
+  --solarpunk-selo: rgba(255, 255, 255, .13);
+
   /* Cores livres: personalização e diversidade (ex.: miniaturas da galeria).
      Só para ilustração e destaque, nunca para texto. */
   --livre-coral: #ff7a45;

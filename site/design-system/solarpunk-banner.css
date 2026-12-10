@@ -1,0 +1,156 @@
+/* Banner compacto do jogo Solarpunk Brazil 2030 na página inicial (PT e EN).
+   Usa as cores do jogo (--solarpunk-* em tokens.css), válidas só neste bloco.
+   No celular: faixa de arte no topo + texto e botão compactos embaixo.
+   No computador (640px+): texto à esquerda, arte recortada à direita. */
+.sp {
+  margin-top: var(--espaco-7);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: linear-gradient(135deg, var(--solarpunk-fundo) 0%, var(--solarpunk-fundo-claro) 100%);
+  color: var(--solarpunk-texto);
+  border: 1px solid var(--solarpunk-borda);
+  border-radius: var(--forma-cartao);
+  overflow: hidden;
+}
+.sp a { text-decoration: none; }
+
+.sp-arte {
+  position: relative;
+  order: -1;
+  height: 148px;
+  overflow: hidden;
+  background: var(--solarpunk-fundo);
+}
+.sp-arte img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+.sp-arte::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--solarpunk-fundo) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.sp-corpo {
+  position: relative;
+  padding: var(--espaco-4) var(--espaco-5) var(--espaco-5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+}
+
+.sp-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: 4px 10px;
+  border-radius: var(--forma-pilula);
+  background: var(--solarpunk-selo);
+  color: var(--solarpunk-ouro);
+  font-size: var(--tamanho-1);
+  font-weight: var(--peso-forte);
+  letter-spacing: .02em;
+  margin: 0;
+}
+.sp-selo::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--solarpunk-ouro);
+  flex: none;
+}
+
+.sp h2 {
+  color: var(--solarpunk-texto);
+  font-size: clamp(1.35rem, 3.6vw, 1.65rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.sp-ouro { color: var(--solarpunk-ouro); }
+
+.sp p:not(.sp-selo) {
+  color: var(--solarpunk-suave);
+  font-size: var(--tamanho-2);
+  line-height: 1.45;
+  margin: 0;
+  max-width: 44ch;
+}
+
+.sp-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-2);
+  width: 100%;
+}
+
+.sp-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: 44px;
+  padding: 0 var(--espaco-5);
+  border-radius: 12px;
+  background: var(--solarpunk-ouro);
+  color: var(--solarpunk-tinta);
+  font-weight: 900;
+  font-size: var(--tamanho-2);
+  box-shadow: 0 3px 0 var(--solarpunk-ouro-borda);
+  width: 100%;
+}
+.sp-botao svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex: none;
+}
+.sp-botao:focus-visible {
+  outline: 3px solid var(--solarpunk-texto);
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .sp {
+    grid-template-columns: minmax(0, 1fr) 236px;
+    align-items: stretch;
+    background: linear-gradient(90deg, var(--solarpunk-fundo) 0%, var(--solarpunk-fundo-claro) 65%);
+  }
+  .sp-arte {
+    order: 1;
+    height: auto;
+    min-height: 184px;
+  }
+  .sp-arte img {
+    object-position: 50% 24%;
+  }
+  .sp-arte::after {
+    background: linear-gradient(to right, var(--solarpunk-fundo-claro) 0%, transparent 32%);
+  }
+  .sp-corpo {
+    padding: var(--espaco-5) var(--espaco-5) var(--espaco-5) var(--espaco-6);
+    justify-content: center;
+  }
+  .sp-acoes {
+    width: auto;
+  }
+  .sp-botao {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-botao { transition: transform .15s ease-out, box-shadow .15s ease-out; }
+  .sp-botao:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--solarpunk-ouro-borda); }
+  .sp-botao:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--solarpunk-ouro-borda); }
+}
