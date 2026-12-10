@@ -140,8 +140,8 @@ window.IDEIAS = [
       "The data exists, but it's scattered. How many votes you need, when you have to join a party, what each office really does.",
     ],
     proposta: [
-      "An open questionnaire that asks about your time, your income, your profile and the issues that move you. At the end, it shows the paths that suit you, with numbers from Brazil's Superior Electoral Court.",
-      "The paths go from city councilor to federal representative, but also include civic tech without an elected office and working inside government before any candidacy.",
+      "An open questionnaire that starts with your city and asks three questions: where you want your ideas to have an effect, whether you prefer making laws or running things, and which election you are thinking about. Your age is optional.",
+      "At the end, it shows the elected offices that suit you, from city councilor to senator, with numbers from Brazil's Superior Electoral Court. Paths without an elected office, such as civic tech, are not in the questionnaire yet.",
       "The data lives in a single file. Anyone can adapt the questionnaire to their own city or state.",
     ],
     criticas: [
@@ -151,7 +151,7 @@ window.IDEIAS = [
       },
       {
         critica: "This is propaganda disguised as a tool.",
-        resposta: "The questionnaire shows paths that involve no candidacy at all, and the code is open for anyone who wants to check or copy it.",
+        resposta: "It shows each office's numbers with an official source and asks for no vote. The code is open for anyone who wants to check or copy it.",
       },
     ],
     pergunta: "If you were to change a single thing in Brazil, where would you start?",

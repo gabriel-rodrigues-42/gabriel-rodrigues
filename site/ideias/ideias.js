@@ -153,8 +153,8 @@ window.IDEIAS = [
       "Os dados existem, mas estão espalhados. Quantos votos são precisos, quando é preciso se filiar a um partido, o que cada cargo realmente faz.",
     ],
     proposta: [
-      "Um questionário aberto que pergunta sobre o seu tempo, a sua renda, o seu perfil e os temas que te movem. No fim, ele mostra os caminhos que combinam com você, com os números do Tribunal Superior Eleitoral.",
-      "Os caminhos vão de vereador a deputado federal, mas também incluem tecnologia cívica sem mandato e trabalhar por dentro do governo antes de qualquer candidatura.",
+      "Um questionário aberto que começa pela sua cidade e faz três perguntas: onde você quer ter efeito, se prefere fazer leis ou administrar e em qual eleição pensa em entrar. A idade é opcional.",
+      "No fim, ele mostra os cargos eletivos que combinam com você, de vereador a senador, com os números do Tribunal Superior Eleitoral. Caminhos sem mandato, como tecnologia cívica, ainda não entram no questionário.",
       "Os dados ficam num único arquivo. Qualquer pessoa pode adaptar o questionário para a própria cidade ou estado.",
     ],
     criticas: [
@@ -164,7 +164,7 @@ window.IDEIAS = [
       },
       {
         critica: "Isso é propaganda disfarçada de ferramenta.",
-        resposta: "O questionário mostra caminhos que não passam por candidatura nenhuma, e o código é aberto para quem quiser conferir ou copiar.",
+        resposta: "Ele mostra os números de cada cargo com fonte oficial e não pede voto. O código é aberto para quem quiser conferir ou copiar.",
       },
     ],
     pergunta: "Se você fosse mudar uma única coisa no Brasil, por onde começaria?",
