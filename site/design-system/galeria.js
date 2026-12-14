@@ -84,7 +84,9 @@
     }
 
     const corpo = el("div", "slot-corpo");
-    corpo.append(el("strong", "slot-titulo", p.titulo), el("p", "slot-gancho", p.gancho));
+    const titulo = el("strong", "slot-titulo", p.titulo);
+    if (window.grFrases) window.grFrases(titulo);
+    corpo.append(titulo, el("p", "slot-gancho", p.gancho));
     if (p.fase) {
       const fase = el("div", "slot-fase");
       const nome = T.fases[p.fase - 1];

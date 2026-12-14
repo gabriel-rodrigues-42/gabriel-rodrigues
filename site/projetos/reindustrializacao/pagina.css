@@ -1,6 +1,4 @@
 /* Página do FSRI (PT e EN). O estilo comum das propostas está em design-system/proposta.css. */
-/* Segunda frase do título sempre na linha de baixo, como manchete. */
-h1 .linha { display: block; }
 .suave { color: var(--texto-suave); }
 .pequeno { font-size: var(--tamanho-2); }
 

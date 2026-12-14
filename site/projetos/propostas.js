@@ -10,8 +10,10 @@
 //   /projetos/img/ideia.svg.
 // - cor: fundo do palco da miniatura. Uma de: verde, amarelo, azul, coral, turquesa, roxo.
 // - tipo: projeto, ferramenta ou ideia (vira o selo do cartão).
-// - fase: em que ponto está. 1 Ideia, 2 Estudo, 3 Proposta, 4 No ar.
-// - titulo, gancho: { pt, en }. Gancho curto: no celular aparecem só três linhas.
+// - fase: em que ponto está. 1 Ideia, 2 Estudo, 3 Proposta, 4 No ar. Mantenha alinhada com o selo
+//   (.selo) no topo da página da proposta (PT e EN).
+// - titulo, gancho: { pt, en }. Mantenha titulo alinhado com o <h1> da página da proposta (PT e EN)
+//   e evite repetir o título no gancho. Gancho curto: no celular aparecem só três linhas.
 //
 // Ideias novas de ideias.js entram sozinhas no fim da galeria (fase 1, imagem padrão).
 // Quando ganharem página e miniatura própria, entram aqui.
@@ -24,10 +26,10 @@ window.PROPOSTAS = [
     cor: "verde",
     tipo: "projeto",
     fase: 4,
-    titulo: { pt: "galera.club: uma plataforma brasileira que já está no ar", en: "galera.club: a Brazilian platform that is already live" },
+    titulo: { pt: "Uma plataforma brasileira que já está no ar", en: "A Brazilian platform that is already live" },
     gancho: {
-      pt: "Uma plataforma brasileira de link na bio, com Pix na página e pedido no WhatsApp, sem taxa por venda.",
-      en: "A Brazilian link-in-bio platform, with Pix payments on the page and orders via WhatsApp, with no fee per sale.",
+      pt: "O galera.club é um link na bio brasileiro, com Pix na página e pedido no WhatsApp, sem taxa por venda.",
+      en: "galera.club is a Brazilian link-in-bio platform, with Pix payments on the page and orders via WhatsApp, with no fee per sale.",
     },
   },
   {
@@ -37,7 +39,7 @@ window.PROPOSTAS = [
     cor: "amarelo",
     tipo: "projeto",
     fase: 3,
-    titulo: { pt: "Reindustrializar o Brasil com o dinheiro que já existe", en: "Reindustrializing Brazil with money that already exists" },
+    titulo: { pt: "O dinheiro para reindustrializar o Brasil já existe. Ele só está parado.", en: "The money to reindustrialize Brazil already exists. It's just sitting still." },
     gancho: {
       pt: "Como fazer o crédito que os grandes patrimônios já usam virar fábrica, patente e plataforma brasileira.",
       en: "How to turn the credit that large fortunes already use into Brazilian factories, patents and platforms.",
@@ -50,10 +52,10 @@ window.PROPOSTAS = [
     cor: "coral",
     tipo: "projeto",
     fase: 3,
-    titulo: { pt: "Desafio Dumont: um carro brasileiro modular", en: "Dumont Challenge: a modular Brazilian car" },
+    titulo: { pt: "Um carro brasileiro que cada um pinta do seu jeito", en: "A Brazilian car that everyone paints their own way" },
     gancho: {
-      pt: "Um desafio aberto para criar um carro simples, fácil de consertar e de personalizar, com oficinas pelo país.",
-      en: "An open challenge to build a simple car that is easy to repair and customize, with workshops across the country.",
+      pt: "O Desafio Dumont é um desafio aberto para criar um carro modular, fácil de consertar e personalizar, com oficinas pelo país.",
+      en: "The Dumont Challenge is an open competition to build a modular car that is easy to repair and customize, with workshops across the country.",
     },
   },
   {
@@ -63,10 +65,10 @@ window.PROPOSTAS = [
     cor: "azul",
     tipo: "projeto",
     fase: 3,
-    titulo: { pt: "Sistema Brasil: sistema operacional e loja auditada", en: "Sistema Brasil: Brazilian Linux OS and audited app store" },
+    titulo: { pt: "Um sistema brasileiro para escola, trabalho e governo", en: "A Brazilian operating system for schools, work and government" },
     gancho: {
-      pt: "Um sistema brasileiro baseado em Linux para escola, trabalho e governo, com loja de aplicativos auditada e IA fiscal sem invenção.",
-      en: "A Brazilian Linux operating system for schools, work and government, with an audited app store and rule-checked tax AI.",
+      pt: "O Sistema Brasil une base Linux, loja de aplicativos auditada e IA fiscal sobre regras oficiais, sem aluguel em dólar.",
+      en: "Sistema Brasil combines a Linux base, an audited app store and rule-checked tax AI, cutting dollar licensing fees.",
     },
   },
   {
@@ -89,10 +91,10 @@ window.PROPOSTAS = [
     cor: "azul",
     tipo: "projeto",
     fase: 3,
-    titulo: { pt: "Cartório digital: o imóvel no seu nome num balcão só", en: "Digital notary office: your property in your name at one counter" },
+    titulo: { pt: "Passar um imóvel para o seu nome leva 14 etapas. Dá para ser uma.", en: "Putting a property in your name in Brazil takes 14 steps. It could take one." },
     gancho: {
-      pt: "Passar um imóvel para o seu nome leva 14 etapas e uns 5% do valor. Para onde vai cada real, e como simplificar.",
-      en: "Putting a property in your name takes 14 steps and about 5% of its value. Where each real goes, and how to simplify it.",
+      pt: "O Cartório digital mostra para onde vão os 5% do valor do imóvel hoje e como simplificar tudo num balcão só.",
+      en: "The Digital Notary Office breaks down where the 5% property transfer cost goes today and how to simplify it into one counter.",
     },
   },
   {
@@ -115,10 +117,10 @@ window.PROPOSTAS = [
     cor: "turquesa",
     tipo: "projeto",
     fase: 1,
-    titulo: { pt: "Pena do tamanho do dano: corrupção medida em Bolsas Família", en: "A sentence the size of the harm: corruption measured in Bolsa Família payments" },
+    titulo: { pt: "Cada R$ 690 desviados é o Bolsa Família de uma família por um mês", en: "Every R$ 690 stolen is the Bolsa Família of one family for a month" },
     gancho: {
-      pt: "Cada R$ 690 desviados é o Bolsa Família de uma família por um mês. Uma calculadora e uma pena que sobe em degraus.",
-      en: "Every R$ 690 stolen is one family's Bolsa Família for a month. A calculator and a sentence that rises in steps.",
+      pt: "Uma calculadora de corrupção e uma pena que sobe em degraus, do tamanho do dano causado.",
+      en: "A corruption-harm calculator and a stepped sentence scaled to the size of the damage.",
     },
   },
   {
