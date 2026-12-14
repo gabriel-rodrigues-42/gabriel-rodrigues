@@ -54,9 +54,20 @@ gr-propostas { display: block; }
 .slot:not(.slot-destaque) .slot-status { top: auto; bottom: var(--espaco-2); left: var(--espaco-2); right: auto; }
 
 .slot-corpo { display: flex; flex-direction: column; gap: var(--espaco-2); padding: var(--espaco-3) var(--espaco-3) var(--espaco-4); flex: 1; }
-.slot-titulo { color: var(--azul); font-size: var(--tamanho-2); line-height: 1.25; font-weight: 900; text-wrap: balance; }
+.slot-cartola {
+  display: none; margin-bottom: -4px;
+  font-size: 11px; font-weight: var(--peso-forte); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--verde-escuro); line-height: 1.15;
+}
+:root[data-modo-titulo="1"] .slot-cartola,
+:root[data-modo-titulo="3"] .slot-cartola { display: block; }
+.slot-destaque .slot-cartola { font-size: 12px; }
+/* Tipografia dinâmica pelo tamanho do título (curto / médio / longo). */
+.slot-titulo { color: var(--azul); font-size: clamp(14.5px, 3.9vw, 17px); line-height: 1.22; font-weight: 900; text-wrap: balance; }
+.slot-titulo[data-tam="curto"] { font-size: clamp(15.5px, 4.2vw, 18px); }
+.slot-titulo[data-tam="longo"] { font-size: clamp(13.5px, 3.6vw, 16px); line-height: 1.24; text-wrap: pretty; }
 .slot-titulo > .frase { display: block; }
-.slot-titulo > .frase + .frase { margin-top: .28em; }
+.slot-titulo > .frase + .frase { margin-top: .24em; }
 .slot-gancho {
   margin: 0; color: var(--texto-suave); font-size: var(--tamanho-1); line-height: 1.45;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
@@ -81,7 +92,9 @@ gr-propostas { display: block; }
 .slot > a:hover .slot-ir { transform: scale(1.12); }
 
 /* Destaque */
-.slot-destaque .slot-titulo { font-size: var(--tamanho-4); }
+.slot-destaque .slot-titulo { font-size: clamp(20px, 5.2vw, 24px); line-height: 1.16; }
+.slot-destaque .slot-titulo[data-tam="curto"] { font-size: clamp(22px, 5.8vw, 26px); }
+.slot-destaque .slot-titulo[data-tam="longo"] { font-size: clamp(18.5px, 4.8vw, 23px); line-height: 1.18; text-wrap: pretty; }
 .slot-destaque .slot-gancho { font-size: var(--tamanho-2); -webkit-line-clamp: 4; line-clamp: 4; }
 .slot-destaque .slot-corpo { padding: var(--espaco-4) var(--espaco-5) var(--espaco-5); }
 .slot-destaque .slot-fase, .slot-destaque .slot-acao { padding-right: 52px; min-height: 44px; }
@@ -98,6 +111,35 @@ gr-propostas { display: block; }
 @media (max-width: 599px) {
   .slot:not(.slot-destaque) .slot-ir { display: none; }
   .slot:not(.slot-destaque) .slot-fase, .slot:not(.slot-destaque) .slot-acao { padding-right: 0; min-height: 0; }
+
+  /* Modo 1 (Cartola + Manchete): gancho compacto em 2 linhas para diminuir buracos entre vizinhos. */
+  :root[data-modo-titulo="1"] .slot:not(.slot-destaque) .slot-gancho { -webkit-line-clamp: 2; line-clamp: 2; }
+  :root[data-modo-titulo="1"] .slot:not(.slot-destaque) .slot-corpo { gap: 6px; padding-bottom: var(--espaco-3); }
+
+  /* Modo 2 (Manchete Curta + Linha Fina): esconde o gancho cortado nos cartões pequenos. */
+  :root[data-modo-titulo="2"] .slot:not(.slot-destaque) .slot-gancho { display: none; }
+  :root[data-modo-titulo="2"] .slot:not(.slot-destaque) .slot-corpo { gap: var(--espaco-2); padding-bottom: var(--espaco-3); }
+
+  /* Modo 3 (Lista Editorial no celular): 1 coluna horizontal, sem alturas desiguais nem título espremido. */
+  :root[data-modo-titulo="3"] .galeria { grid-template-columns: 1fr; gap: var(--espaco-3); }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) > a { flex-direction: row; align-items: stretch; border-radius: var(--forma-opcao); }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-palco { flex: 0 0 116px; aspect-ratio: auto; min-height: 118px; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-palco img { inset: 10% 8% 26%; width: 84%; height: 64%; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-tipo { display: none; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-status { font-size: 9px; letter-spacing: .04em; padding: 2px 6px; left: 5px; bottom: 5px; gap: 4px; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-status::before { width: 6px; height: 6px; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-apoios { top: 6px; bottom: auto; left: 6px; font-size: 10px; padding: 2px 6px; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-corpo { padding: var(--espaco-3); gap: 5px; justify-content: center; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-titulo { font-size: 16px; line-height: 1.2; text-wrap: pretty; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-titulo[data-tam="longo"] { font-size: 15px; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-gancho { font-size: 13px; line-height: 1.38; -webkit-line-clamp: 2; line-clamp: 2; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-fase { margin-top: 2px; }
+  :root[data-modo-titulo="3"] .slot:not(.slot-destaque) .slot-melhorias { margin-top: 0; font-size: 11px; }
+}
+
+/* Modo 2: segunda frase como linha fina de contraste suave (cartão grande e pequeno). */
+:root[data-modo-titulo="2"] .slot-titulo > .frase + .frase {
+  color: var(--azul-medio); font-weight: 800; font-size: .88em; margin-top: .22em;
 }
 
 @media (min-width: 600px) {
@@ -105,7 +147,6 @@ gr-propostas { display: block; }
   .slot-destaque > a { flex-direction: row; }
   .slot-destaque .slot-palco { flex: 0 0 48%; aspect-ratio: auto; min-height: 240px; }
   .slot-destaque .slot-corpo { justify-content: center; }
-  .slot-titulo { font-size: var(--tamanho-3); }
   .slot-gancho { font-size: var(--tamanho-2); }
 }
 

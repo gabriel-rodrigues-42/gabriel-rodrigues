@@ -58,6 +58,15 @@
     return e;
   }
 
+  // Faixa de tamanho do título (curto / medio / longo) para ajustar a fonte sem encolher demais.
+  function faixaTamanho(texto) {
+    const t = (texto || "").trim();
+    const maiorPalavra = Math.max(0, ...t.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, "").length));
+    if (t.length <= 34 && maiorPalavra <= 12) return "curto";
+    if (t.length <= 52 && maiorPalavra <= 14) return "medio";
+    return "longo";
+  }
+
   function cartao(p, destaque) {
     const li = el("li", "slot" + (destaque ? " slot-destaque" : ""));
     li.dataset.cor = p.cor || "azul";
@@ -84,7 +93,11 @@
     }
 
     const corpo = el("div", "slot-corpo");
-    const titulo = el("strong", "slot-titulo", p.titulo);
+    const modo = document.documentElement.dataset.modoTitulo || "1";
+    const textoTitulo = (modo === "2" && p.tituloCurto) ? p.tituloCurto : p.titulo;
+    if (p.cartola) corpo.append(el("span", "slot-cartola", p.cartola));
+    const titulo = el("strong", "slot-titulo", textoTitulo);
+    titulo.dataset.tam = faixaTamanho(textoTitulo);
     if (window.grFrases) window.grFrases(titulo);
     corpo.append(titulo, el("p", "slot-gancho", p.gancho));
     if (p.fase) {
@@ -119,21 +132,30 @@
       }
       this.dataset.pronto = "1";
 
-      const lista = (window.PROPOSTAS || []).map((p) => ({ ...p, titulo: p.titulo[L], gancho: p.gancho[L] }));
+      const lista = (window.PROPOSTAS || []).map((p) => ({
+        ...p,
+        cartola: p.cartola ? p.cartola[L] : "",
+        titulo: p.titulo[L],
+        tituloCurto: p.tituloCurto ? p.tituloCurto[L] : "",
+        gancho: p.gancho[L],
+      }));
       const ja = new Set(lista.map((p) => p.id));
       (window.IDEIAS || []).filter((i) => !ja.has(i.id)).forEach((i) => lista.push({
         id: i.id, href: "/ideias/#" + encodeURIComponent(i.id), cor: "azul", tipo: "ideia", fase: 1,
-        titulo: i.titulo, gancho: i.gancho,
+        cartola: "", titulo: i.titulo, tituloCurto: "", gancho: i.gancho,
       }));
 
       this.lista = lista;
+      this.atual = lista;
       this.ul = el("ul", "galeria");
       this.desenhar(lista);
+      window.addEventListener("gr-modo-titulo", () => this.desenhar(this.atual));
       if (this.getAttribute("ordem") === "apoios") this.ordenarPorApoios();
       else this.replaceChildren(this.ul);
     }
 
     desenhar(lista) {
+      this.atual = lista;
       this.ul.replaceChildren(...lista.map((p, i) => cartao(p, i === 0)));
     }
 
