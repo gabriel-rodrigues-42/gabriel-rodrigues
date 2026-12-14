@@ -574,125 +574,16 @@
   if (!customElements.get("gr-cabecalho")) customElements.define("gr-cabecalho", Cabecalho);
   if (!customElements.get("gr-rodape")) customElements.define("gr-rodape", Rodape);
 
-  // ---------- [TEMPORÁRIO PR #137] Seletor de 3 modos de título (Cartola / Curta / Lista) ----------
-  const CHAVE_MODO = "gr_modo_titulo";
-  const MODOS_VALIDOS = new Set(["1", "2", "3"]);
-  function lerModoTitulo() {
-    try {
-      const q = new URLSearchParams(location.search).get("modo");
-      if (MODOS_VALIDOS.has(q)) { localStorage.setItem(CHAVE_MODO, q); return q; }
-      const salvo = localStorage.getItem(CHAVE_MODO);
-      if (MODOS_VALIDOS.has(salvo)) return salvo;
-    } catch {}
-    return "1";
-  }
-  function faixaTamanhoTitulo(texto) {
-    const t = (texto || "").trim();
+  // Tipografia dinâmica no <h1> das propostas: títulos longos ou com palavras compridas
+  // (ex.: "reindustrializar") reduzem um degrau para não empurrar o selo "Proposta viva" para fora.
+  function marcarTamanhoTitulo() {
+    if (!/^\/(?:en\/)?projetos\/[a-z0-9-]+\/?$/.test(location.pathname)) return;
+    const h1 = document.querySelector("main header h1");
+    if (!h1) return;
+    const t = h1.textContent.trim();
     const maior = Math.max(0, ...t.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, "").length));
-    if (t.length <= 34 && maior <= 12) return "curto";
-    if (t.length <= 52 && maior <= 14) return "medio";
-    return "longo";
+    h1.dataset.tam = (t.length <= 34 && maior <= 12) ? "curto" : (t.length <= 52 && maior <= 14) ? "medio" : "longo";
   }
-  const modoInicial = lerModoTitulo();
-  document.documentElement.dataset.modoTitulo = modoInicial;
-
-  function iniciarSeletorModos() {
-    const mSlug = location.pathname.match(/^\/(?:en\/)?projetos\/([a-z0-9-]+)\/?$/);
-    const slug = mSlug && mSlug[1] !== "_modelo" ? mSlug[1] : "";
-    const temGaleria = !!document.querySelector("gr-propostas");
-    if (!temGaleria && !slug) return;
-
-    const L = EN ? "en" : "pt";
-    const h1 = slug ? document.querySelector("main header h1") : null;
-    const h1Original = h1 ? h1.innerHTML : "";
-    const h1TextoOriginal = h1 ? h1.textContent.trim() : "";
-    let propostaAtual = null;
-    let cartolaEl = null;
-
-    function aplicarNaPagina(modo) {
-      if (!h1) return;
-      if (propostaAtual && propostaAtual.cartola && propostaAtual.cartola[L] && !cartolaEl) {
-        cartolaEl = document.createElement("span");
-        cartolaEl.className = "proposta-cartola";
-        cartolaEl.textContent = propostaAtual.cartola[L];
-        h1.parentNode.insertBefore(cartolaEl, h1);
-      }
-      const curto = propostaAtual && propostaAtual.tituloCurto && propostaAtual.tituloCurto[L];
-      if (modo === "2" && curto && curto.replace(/\.$/, "") !== h1TextoOriginal.replace(/\.$/, "")) {
-        const partes = curto.split(FIM_DE_FRASE);
-        h1.replaceChildren();
-        if (partes.length >= 2) {
-          h1.append(document.createTextNode(partes[0] + " "));
-          const linha = document.createElement("span");
-          linha.className = "linha";
-          const dest = document.createElement("span");
-          dest.className = "destaque";
-          dest.textContent = partes.slice(1).join(" ");
-          linha.append(dest);
-          h1.append(linha);
-        } else {
-          const idx = curto.indexOf(": ");
-          if (idx > 0) {
-            h1.append(document.createTextNode(curto.slice(0, idx + 2)));
-            const dest = document.createElement("span");
-            dest.className = "destaque";
-            dest.textContent = curto.slice(idx + 2);
-            h1.append(dest);
-          } else {
-            h1.textContent = curto;
-          }
-        }
-      } else {
-        h1.innerHTML = h1Original;
-      }
-      h1.dataset.tam = faixaTamanhoTitulo(h1.textContent);
-    }
-
-    if (h1) {
-      h1.dataset.tam = faixaTamanhoTitulo(h1.textContent);
-      const carregarProposta = () => {
-        propostaAtual = (window.PROPOSTAS || []).find((p) => p.id === slug) || null;
-        aplicarNaPagina(document.documentElement.dataset.modoTitulo || "1");
-      };
-      if (window.PROPOSTAS) carregarProposta();
-      else {
-        const s = document.createElement("script");
-        s.src = "/projetos/propostas.js";
-        s.onload = carregarProposta;
-        document.head.appendChild(s);
-      }
-    }
-
-    const rotulos = EN
-      ? [["1", "1 · Kicker"], ["2", "2 · Short"], ["3", "3 · List"]]
-      : [["1", "1 · Cartola"], ["2", "2 · Curta"], ["3", "3 · Lista"]];
-    const pilula = document.createElement("div");
-    pilula.className = "modo-pilula";
-    pilula.setAttribute("role", "group");
-    pilula.setAttribute("aria-label", EN ? "Title layout mode" : "Modo de teste dos títulos");
-    const botoes = rotulos.map(([valor, texto]) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = texto;
-      b.dataset.modo = valor;
-      b.setAttribute("aria-pressed", String(valor === (document.documentElement.dataset.modoTitulo || "1")));
-      b.addEventListener("click", () => {
-        document.documentElement.dataset.modoTitulo = valor;
-        try { localStorage.setItem(CHAVE_MODO, valor); } catch {}
-        try {
-          const u = new URL(location.href);
-          u.searchParams.set("modo", valor);
-          history.replaceState(null, "", u);
-        } catch {}
-        botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        aplicarNaPagina(valor);
-        window.dispatchEvent(new CustomEvent("gr-modo-titulo", { detail: { modo: valor } }));
-      });
-      return b;
-    });
-    pilula.append(...botoes);
-    document.body.appendChild(pilula);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciarSeletorModos);
-  else iniciarSeletorModos();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcarTamanhoTitulo);
+  else marcarTamanhoTitulo();
 })();

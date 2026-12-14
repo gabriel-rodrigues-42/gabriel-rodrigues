@@ -232,23 +232,3 @@ body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { #apoiar h2 .destaque.moldura-sublinhado { animation: none; } }
 #apoiar h2:focus { outline: none; }
-
-/* [TEMPORÁRIO PR #137] Pílula flutuante para comparar os 3 modos de título no celular e no computador. */
-.modo-pilula {
-  position: fixed; left: 50%; transform: translateX(-50%); z-index: 26;
-  bottom: calc(var(--barra-altura, 0px) + env(safe-area-inset-bottom, 0px) + var(--espaco-3));
-  display: inline-flex; gap: 4px; padding: 4px; max-width: calc(100vw - 16px);
-  background: var(--creme-vidro); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--azul) 18%, transparent);
-}
-.modo-pilula button {
-  font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); cursor: pointer;
-  min-height: 36px; padding: 5px 12px; border: 0; border-radius: var(--forma-pilula);
-  background: transparent; color: var(--azul); white-space: nowrap;
-}
-.modo-pilula button[aria-pressed="true"] { background: var(--azul); color: var(--branco); }
-.modo-pilula button:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
-@media (max-width: 719px) {
-  body:has(.apoiar-flutuante) .modo-pilula { bottom: calc(var(--barra-altura) + env(safe-area-inset-bottom, 0px) + 30px); }
-}

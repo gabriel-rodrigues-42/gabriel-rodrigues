@@ -16,6 +16,9 @@ Vai só o nome do evento, a página e, quando faz sentido, de qual proposta ele 
 | `share` | A pessoa compartilha (nome recomendado pelo Google) | `method`, `content_type`, `item_id` |
 | `simulador_fsri_inicio` | Primeiro toque no simulador do FSRI | nenhum |
 | `simulador_fsri_resultado` | O simulador mostra o resultado pela primeira vez | `origem` (`propria` ou `link`), `regras_ok` (`sim`/`nao`), `porta` (`grande`/`menor`) |
+| `galeria_variante` | A galeria de propostas carrega (teste A/B 50/50 entre grade compacta e lista) | `variante` (`grade` ou `lista`), `origem` (`ab`, `escolha` ou `link`) |
+| `galeria_abrir_proposta` | A pessoa abre uma proposta pela galeria | `proposta` (slug), `variante` (`grade` ou `lista`) |
+| `galeria_trocar_modo` | A pessoa alterna manualmente entre Grade e Lista | `para` (`grade` ou `lista`) |
 
 Todo evento leva também `idioma` (`pt` ou `en`).
 
@@ -40,9 +43,9 @@ Evento novo? Ponha na tabela acima, no gatilho do GTM e na página de privacidad
 ## Ligar no Google Tag Manager (uma vez)
 
 1. Abra [tagmanager.google.com](https://tagmanager.google.com) e entre no contêiner `GTM-KQKJVCCZ`.
-2. **Variáveis** → Variáveis definidas pelo usuário → Nova → **Variável da camada de dados**. Crie uma para cada nome: `proposta`, `opcao`, `method`, `content_type`, `item_id`, `origem`, `regras_ok`, `porta`, `idioma`. Dê o mesmo nome à variável (ex.: `dlv proposta`).
+2. **Variáveis** → Variáveis definidas pelo usuário → Nova → **Variável da camada de dados**. Crie uma para cada nome: `proposta`, `opcao`, `method`, `content_type`, `item_id`, `origem`, `regras_ok`, `porta`, `variante`, `para`, `idioma`. Dê o mesmo nome à variável (ex.: `dlv proposta`).
 3. **Acionadores** → Novo → **Evento personalizado**. Nome do evento:
-   `^(apoio_proposta|apoio_enviado|voto_lema|share|simulador_fsri_inicio|simulador_fsri_resultado)$`
+   `^(apoio_proposta|apoio_enviado|voto_lema|share|simulador_fsri_inicio|simulador_fsri_resultado|galeria_variante|galeria_abrir_proposta|galeria_trocar_modo)$`
    e marque **Usar correspondência de expressão regular**. Nome do acionador: "Eventos do site".
 4. **Tags** → Nova → **Google Analytics: evento do GA4**.
    - ID de medição: o mesmo `G-...` da tag do Google que já existe no contêiner.
