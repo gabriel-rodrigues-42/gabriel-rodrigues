@@ -194,8 +194,8 @@ gr-propostas[data-ver="lista"] .slot:not(.slot-destaque) .slot-ir { display: non
 .fases-linha .galeria-controles { margin: 0; }
 .galeria-ordem { display: flex; flex-wrap: nowrap; gap: var(--espaco-2); margin: 0; min-width: 0; }
 .galeria-ordem-opcao {
-  font: inherit; font-size: var(--tamanho-2); font-weight: var(--peso-forte); cursor: pointer; min-height: 36px;
-  padding: 5px 14px; border-radius: var(--forma-pilula); background: var(--branco); color: var(--azul); border: 2px solid var(--azul-claro);
+  font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); cursor: pointer; min-height: 36px;
+  padding: 4px 14px; border-radius: var(--forma-pilula); background: var(--branco); color: var(--azul); border: 2px solid var(--azul-claro);
   white-space: nowrap; flex: none;
 }
 .galeria-ordem-opcao[aria-pressed="true"] { background: var(--azul); color: var(--branco); border-color: var(--azul); }
@@ -216,27 +216,15 @@ gr-propostas[data-ver="lista"] .slot:not(.slot-destaque) .slot-ir { display: non
 .galeria-ver-opcao[aria-pressed="true"] { background: var(--azul); color: var(--branco); }
 .galeria-ver-opcao:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
 
-/* Celular (opção padrão compacta): sem rolagem lateral — ícones no canto direito quando há botões de ordem. */
+/* Celular: barra compacta sem rolagem lateral — ícones no canto direito quando há botões de ordem. */
 @media (max-width: 599px) {
-  .galeria-controles:not([data-barra="scroll"]) .galeria-ordem { gap: 6px; }
-  .galeria-controles:not([data-barra="scroll"]) .galeria-ordem-opcao { padding: 4px 11px; font-size: var(--tamanho-1); }
-  .galeria-controles:not([data-barra="scroll"]) .galeria-ordem + .galeria-ver .galeria-ver-rotulo { display: none; }
-  .galeria-controles:not([data-barra="scroll"]) .galeria-ordem + .galeria-ver .galeria-ver-opcao { min-width: 34px; padding: 4px 8px; justify-content: center; }
+  .galeria-ordem { gap: 6px; }
+  .galeria-ordem-opcao { padding: 4px 11px; }
+  .galeria-ordem + .galeria-ver .galeria-ver-rotulo { display: none; }
+  .galeria-ordem + .galeria-ver .galeria-ver-opcao { min-width: 34px; padding: 4px 8px; justify-content: center; }
 }
 @media (max-width: 359px) {
-  .galeria-controles:not([data-barra="scroll"]) .galeria-ordem-opcao { padding: 4px 9px; font-size: 12px; }
-}
-
-/* Opção B (?barra=scroll): rótulos completos (Curta / Lista) na mesma linha com rolagem horizontal suave. */
-.galeria-controles[data-barra="scroll"] {
-  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
-}
-.galeria-controles[data-barra="scroll"]::-webkit-scrollbar { display: none; }
-.galeria-controles[data-barra="scroll"] .galeria-ver { margin-left: 0; }
-@media (max-width: 599px) {
-  .galeria-controles[data-barra="scroll"] {
-    width: auto; margin-inline: calc(-1 * var(--espaco-4)); padding-inline: var(--espaco-4);
-  }
+  .galeria-ordem-opcao { padding: 4px 9px; font-size: 12px; }
 }
 
 /* Número de apoios no canto de baixo da miniatura (só a partir de 10). */

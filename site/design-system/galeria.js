@@ -11,7 +11,7 @@
 // propostas.js entram no fim da galeria. Os textos seguem o lang da página (pt ou en).
 //
 // Dois modos de visualização (teste A/B 50/50 na primeira visita, salvo em localStorage e
-// trocável pelo botão Grade / Lista ou por ?ver=grade|lista):
+// trocável pelo botão Curta / Lista ou por ?ver=grade|lista):
 // - grade: cartões compactos em grade (título curto e direto no celular, sem gancho cortado).
 // - lista: lista editorial em 1 coluna com miniatura 5:4 sem distorção e resumo completo.
 //
@@ -77,40 +77,31 @@
     return e;
   }
 
-  // Faixa de tamanho do título (curto / medio / longo) para ajustar a fonte sem encolher demais.
-  function faixaTamanho(texto) {
-    const t = (texto || "").trim();
-    const maiorPalavra = Math.max(0, ...t.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, "").length));
-    if (t.length <= 34 && maiorPalavra <= 12) return "curto";
-    if (t.length <= 52 && maiorPalavra <= 14) return "medio";
-    return "longo";
+  const VARIANTES_URL = { grade: "grade", curta: "grade", lista: "lista" };
+
+  function salvarVariante(variante, origem) {
+    try {
+      localStorage.setItem(CHAVE_VER, variante);
+      localStorage.setItem(CHAVE_ORIGEM, origem);
+    } catch {}
   }
 
   // Sorteio A/B 50/50 na primeira visita, persistido no aparelho e trocável pelo usuário ou por ?ver=.
   function resolverVariante() {
+    const q = (new URLSearchParams(location.search).get("ver") || "").toLowerCase();
+    if (VARIANTES_URL[q]) {
+      salvarVariante(VARIANTES_URL[q], "link");
+      return { variante: VARIANTES_URL[q], origem: "link" };
+    }
     try {
-      const q = (new URLSearchParams(location.search).get("ver") || "").toLowerCase();
-      if (q === "grade" || q === "curta") {
-        localStorage.setItem(CHAVE_VER, "grade");
-        localStorage.setItem(CHAVE_ORIGEM, "link");
-        return { variante: "grade", origem: "link" };
-      }
-      if (q === "lista") {
-        localStorage.setItem(CHAVE_VER, "lista");
-        localStorage.setItem(CHAVE_ORIGEM, "link");
-        return { variante: "lista", origem: "link" };
-      }
       const salvo = localStorage.getItem(CHAVE_VER);
       if (salvo === "grade" || salvo === "lista") {
         return { variante: salvo, origem: localStorage.getItem(CHAVE_ORIGEM) || "ab" };
       }
-      const sorteado = Math.random() < 0.5 ? "grade" : "lista";
-      localStorage.setItem(CHAVE_VER, sorteado);
-      localStorage.setItem(CHAVE_ORIGEM, "ab");
-      return { variante: sorteado, origem: "ab" };
-    } catch {
-      return { variante: "grade", origem: "ab" };
-    }
+    } catch {}
+    const sorteado = Math.random() < 0.5 ? "grade" : "lista";
+    salvarVariante(sorteado, "ab");
+    return { variante: sorteado, origem: "ab" };
   }
 
   // Convite animado em 3 tempos para propostas abertas que ainda não receberam sugestão do público.
@@ -150,8 +141,10 @@
     img.decoding = "async";
     palco.append(img, el("span", "slot-tipo", T.tipos[p.tipo] || T.tipos.ideia));
     const noAr = p.fase >= 4;
+    const statusClasse = noAr ? " no-ar" : "";
+    const statusTexto = noAr ? T.noAr : T.construcao;
     if (p.fase) {
-      palco.append(el("span", "slot-status" + (noAr ? " no-ar" : ""), noAr ? T.noAr : T.construcao));
+      palco.append(el("span", "slot-status" + statusClasse, statusTexto));
     }
     if (p.apoios >= MINIMO_PARA_MOSTRAR) {
       const ap = el("span", "slot-apoios");
@@ -165,7 +158,7 @@
     const textoTitulo = (ver === "grade" && p.tituloCurto) ? p.tituloCurto : p.titulo;
     if (p.cartola) cabeca.append(el("span", "slot-cartola", p.cartola));
     const titulo = el("strong", "slot-titulo", textoTitulo);
-    titulo.dataset.tam = faixaTamanho(textoTitulo);
+    if (window.grFaixaTitulo) titulo.dataset.tam = window.grFaixaTitulo(textoTitulo);
     if (window.grFrases) window.grFrases(titulo);
     cabeca.append(titulo);
     corpo.append(cabeca, el("p", "slot-gancho", p.gancho));
@@ -184,7 +177,7 @@
       const n = window.grContribuicoes ? window.grContribuicoes(propSlug, L).length : 0;
       if (n) corpo.append(el("span", "slot-melhorias", T.sugestoes(n)));
       else if (propSlug) corpo.append(criarColab(indice));
-      rodape.append(fase, el("span", "slot-status-inline" + (noAr ? " no-ar" : ""), noAr ? T.noAr : T.construcao));
+      rodape.append(fase, el("span", "slot-status-inline" + statusClasse, statusTexto));
       corpo.append(rodape);
     } else if (p.acao) {
       rodape.append(el("span", "slot-acao", p.acao + " →"));
@@ -229,9 +222,6 @@
       this.atual = lista;
       this.ul = el("ul", "galeria");
       this.controles = el("div", "galeria-controles");
-      if ((new URLSearchParams(location.search).get("barra") || "").toLowerCase() === "scroll") {
-        this.controles.dataset.barra = "scroll";
-      }
       this.controles.append(this.criarSeletorVer());
 
       this.desenhar(lista);
@@ -264,10 +254,7 @@
           if (this.ver === valor) return;
           this.ver = valor;
           this.dataset.ver = valor;
-          try {
-            localStorage.setItem(CHAVE_VER, valor);
-            localStorage.setItem(CHAVE_ORIGEM, "escolha");
-          } catch {}
+          salvarVariante(valor, "escolha");
           botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
           this.desenhar(this.atual);
           window.grMedir?.("galeria_trocar_modo", { para: valor });
