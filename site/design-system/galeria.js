@@ -36,7 +36,7 @@
     maisApoiadas: "Most supported",
     destaque: "Featured",
     verRotulo: "Layout",
-    grade: "Grid",
+    grade: "Compact",
     lista: "List",
     apoios: (n) => `${n.toLocaleString("en")} supports`,
     sugestoes: (n) => `${n} ${n === 1 ? "suggestion" : "suggestions"} from readers`,
@@ -52,7 +52,7 @@
     maisApoiadas: "Mais apoiadas",
     destaque: "Em destaque",
     verRotulo: "Visualização",
-    grade: "Grade",
+    grade: "Curta",
     lista: "Lista",
     apoios: (n) => `${n.toLocaleString("pt-BR")} apoios`,
     sugestoes: (n) => `${n} ${n === 1 ? "sugestão" : "sugestões"} do público`,
@@ -229,6 +229,9 @@
       this.atual = lista;
       this.ul = el("ul", "galeria");
       this.controles = el("div", "galeria-controles");
+      if ((new URLSearchParams(location.search).get("barra") || "").toLowerCase() === "scroll") {
+        this.controles.dataset.barra = "scroll";
+      }
       this.controles.append(this.criarSeletorVer());
 
       this.desenhar(lista);
@@ -253,8 +256,10 @@
         b.type = "button";
         b.dataset.ver = valor;
         b.setAttribute("aria-pressed", String(valor === this.ver));
+        b.setAttribute("aria-label", texto);
+        b.title = texto;
         b.innerHTML = icone;
-        b.append(el("span", "", texto));
+        b.append(el("span", "galeria-ver-rotulo", texto));
         b.addEventListener("click", () => {
           if (this.ver === valor) return;
           this.ver = valor;

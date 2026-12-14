@@ -49,6 +49,7 @@
   .lead { font-size: var(--tamanho-3); color: var(--texto-suave); margin: 0; }
   /* As fases e o seletor de ordem (galeria.js) dividem a mesma linha quando cabem. */
   .fases-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); margin-top: var(--espaco-4); }
+  .fases-linha #ordem-propostas { flex: 1 1 100%; min-width: 0; }
   .fases-linha .galeria-ordem { margin: 0; gap: var(--espaco-2); }
   .fases-linha .galeria-ordem-opcao { font-size: var(--tamanho-1); min-height: 36px; padding: 4px 14px; }
   .fases { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--espaco-2); counter-reset: fase; }

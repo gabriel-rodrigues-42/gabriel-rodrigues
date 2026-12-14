@@ -46,8 +46,8 @@ window.PROPOSTAS = [
     titulo: { pt: "O dinheiro para reindustrializar o Brasil já existe. Ele só está parado.", en: "The money to reindustrialize Brazil already exists. It's just sitting still." },
     tituloCurto: { pt: "O dinheiro para reindustrializar o Brasil já existe. Ele só está parado.", en: "The money to reindustrialize Brazil already exists. It's just sitting still." },
     gancho: {
-      pt: "Como fazer o crédito que os grandes patrimônios já usam virar fábrica, patente e plataforma brasileira.",
-      en: "How to turn the credit that large fortunes already use into Brazilian factories, patents and platforms.",
+      pt: "Quem tem muito patrimônio já pega crédito no banco usando ações como garantia. O FSRI leva esse dinheiro parado para financiar fábricas, patentes e plataformas brasileiras.",
+      en: "Large fortunes already borrow from banks using their shares as collateral. The FSRI channels that idle capital into Brazilian factories, patents and platforms.",
     },
   },
   {
@@ -61,8 +61,8 @@ window.PROPOSTAS = [
     titulo: { pt: "Um carro brasileiro que cada um pinta do seu jeito", en: "A Brazilian car that everyone paints their own way" },
     tituloCurto: { pt: "Desafio Dumont: um carro brasileiro modular", en: "Dumont Challenge: a modular Brazilian car" },
     gancho: {
-      pt: "O Desafio Dumont é um desafio aberto para criar um carro modular, fácil de consertar e personalizar, com oficinas pelo país.",
-      en: "The Dumont Challenge is an open competition to build a modular car that is easy to repair and customize, with workshops across the country.",
+      pt: "Carros estão caros e fechados em poucas montadoras. O Desafio Dumont abre uma competição nacional para criar um carro modular, fácil de consertar e personalizado em oficinas pelo país.",
+      en: "Cars are expensive and locked behind a few automakers. The Dumont Challenge opens a national competition to build a modular car that is easy to repair and customize at local workshops.",
     },
   },
   {
@@ -76,8 +76,8 @@ window.PROPOSTAS = [
     titulo: { pt: "Um sistema brasileiro para escola, trabalho e governo", en: "A Brazilian operating system for schools, work and government" },
     tituloCurto: { pt: "Sistema Brasil: Linux e loja auditada", en: "Sistema Brasil: Linux OS and audited store" },
     gancho: {
-      pt: "O Sistema Brasil une base Linux, loja de aplicativos auditada e IA fiscal sobre regras oficiais, sem aluguel em dólar.",
-      en: "Sistema Brasil combines a Linux base, an audited app store and rule-checked tax AI, cutting dollar licensing fees.",
+      pt: "O setor público gasta bilhões por ano em licenças estrangeiras. O Sistema Brasil une base Linux leve, loja de aplicativos auditada e IA fiscal sobre regras oficiais.",
+      en: "Brazil's public sector spends billions each year on foreign software licenses. Sistema Brasil combines a lightweight Linux OS, an audited app store and rule-checked tax AI.",
     },
   },
   {
@@ -91,8 +91,8 @@ window.PROPOSTAS = [
     titulo: { pt: "Bets: nem faroeste, nem proibição cega", en: "Betting rules: neither Wild West nor blind ban" },
     tituloCurto: { pt: "Bets: nem faroeste, nem proibição cega", en: "Betting: neither Wild West nor blind ban" },
     gancho: {
-      pt: "Como as apostas falharam no Brasil, o que deu certo em seis países e cinco travas de KYC, limite por renda e marketing para proteger famílias.",
-      en: "How betting failed in Brazil, what worked in six countries, and five KYC, income-limit and marketing locks to protect families.",
+      pt: "Apostas sem freio drenaram o orçamento de milhões de famílias. A proposta proíbe cassinos 24h e cria cinco travas reais na aposta esportiva: KYC, limite por renda e fim da propaganda.",
+      en: "Unchecked betting drained millions of family budgets. This proposal bans 24/7 online casinos and adds five real locks on sports betting: KYC, income caps and an ad ban.",
     },
   },
   {
@@ -106,8 +106,8 @@ window.PROPOSTAS = [
     titulo: { pt: "Passar um imóvel para o seu nome leva 14 etapas. Dá para ser uma.", en: "Putting a property in your name in Brazil takes 14 steps. It could take one." },
     tituloCurto: { pt: "Cartório digital: 14 etapas. Dá para ser uma.", en: "Digital notary: 14 steps. It could be one." },
     gancho: {
-      pt: "O Cartório digital mostra para onde vão os 5% do valor do imóvel hoje e como simplificar tudo num balcão só.",
-      en: "The Digital Notary Office breaks down where the 5% property transfer cost goes today and how to simplify it into one counter.",
+      pt: "Transferir um imóvel consome cerca de 5% do valor entre taxas, certidões e cartório. A proposta mostra para onde vai cada real e como resolver tudo num único balcão digital.",
+      en: "Transferring a property costs around 5% of its value across fees, certificates and notaries. This proposal shows where each real goes and how to merge it into one digital counter.",
     },
   },
   {
@@ -121,8 +121,8 @@ window.PROPOSTAS = [
     titulo: { pt: "Brasil Responde: ouvir quem vive o problema antes de votar a lei", en: "Brazil Answers: hearing from the people who live the problem before voting on the law" },
     tituloCurto: { pt: "Brasil Responde: ouvir quem vive a lei", en: "Brazil Answers: hear who lives the law" },
     gancho: {
-      pt: "Questionários pelo gov.br para quem é afetado por uma lei, anônimos ou com depoimento, com amostra sorteada.",
-      en: "Questionnaires through gov.br for the people a law affects, anonymous or with a testimony, with a random sample.",
+      pt: "Leis são votadas sem ouvir quem vive o problema na prática. A proposta cria questionários curtos pelo gov.br com amostra sorteada, anônimos ou com depoimento, antes da votação.",
+      en: "Laws are voted on without hearing the people who live the problem. This proposal creates short gov.br questionnaires with random samples, anonymous or signed, before the vote.",
     },
   },
   {
@@ -136,8 +136,8 @@ window.PROPOSTAS = [
     titulo: { pt: "Cada R$ 690 desviados é o Bolsa Família de uma família por um mês", en: "Every R$ 690 stolen is the Bolsa Família of one family for a month" },
     tituloCurto: { pt: "Corrupção medida em Bolsas Família", en: "Corruption measured in Bolsa Família" },
     gancho: {
-      pt: "Uma calculadora de corrupção e uma pena que sobe em degraus, do tamanho do dano causado.",
-      en: "A corruption-harm calculator and a stepped sentence scaled to the size of the damage.",
+      pt: "Valores milionários desviados parecem abstratos para quem paga imposto. A proposta traduz cada R$ 690 desviados em um Bolsa Família e cria uma pena que sobe em degraus conforme o dano.",
+      en: "Millions stolen in corruption feel abstract to taxpayers. This proposal translates every R$ 690 stolen into one Bolsa Família payment and scales prison sentences in steps with the harm.",
     },
   },
   {
@@ -151,8 +151,8 @@ window.PROPOSTAS = [
     titulo: { pt: "A maconha já tem regra: a do tráfico", en: "Cannabis already has rules: the dealers'" },
     tituloCurto: { pt: "A maconha já tem regra: a do tráfico", en: "Cannabis already has rules: the dealers'" },
     gancho: {
-      pt: "Cânhamo para a indústria e clubes para adultos a partir de 21 anos, com produto rastreado e imposto pago.",
-      en: "Hemp for industry and clubs for adults aged 21 and over, with tracked products and taxes paid.",
+      pt: "Hoje o mercado existe na clandestinidade, sem controle nem arrecadação. A proposta libera cânhamo para a indústria e clubes para maiores de 21 anos, com produto rastreado e imposto pago.",
+      en: "Today the market runs underground with no safety checks or tax revenue. This proposal legalizes industrial hemp and 21+ adult clubs with tracked products and taxes paid.",
     },
   },
   {
