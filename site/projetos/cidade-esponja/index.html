@@ -129,7 +129,7 @@
     </form>
     <div class="atalhos" id="atalhos" hidden>
       <p id="t-atalhos">Não conhece Goiânia? Comece por um dos pontos mais críticos:</p>
-      <ul class="chips" aria-labelledby="t-atalhos"></ul>
+      <div class="faixa-chips"><ul class="chips" aria-labelledby="t-atalhos"></ul></div>
     </div>
     <div id="resultados-busca" class="resultados-busca" aria-live="polite"></div>
     <p class="fontes">O CEP vai direto do seu navegador para o ViaCEP e o OpenStreetMap, só para achar o ponto no mapa. Nada fica guardado aqui. O resultado vale para a região, não para um imóvel.</p>
@@ -141,13 +141,15 @@
       <span class="barra-tour-dica">Veja em 1 minuto os 81 mil moradores, a Marginal Botafogo, por que o satélite de 30 m falha e o simulador.</span>
     </div>
     <section id="tour-painel" class="tour-painel cartao" aria-live="polite" aria-label="Roteiro guiado" hidden></section>
-    <div class="chips" role="group" aria-label="Camadas do mapa">
-      <button type="button" class="chip" data-camada="pontos" aria-pressed="true"><span class="bola" style="background: var(--livre-coral)"></span>Pontos de alagamento</button>
-      <button type="button" class="chip" data-camada="risco" aria-pressed="true"><span class="bola" style="background: var(--livre-roxo)"></span>Áreas de risco</button>
-      <button type="button" class="chip" data-camada="marcos" aria-pressed="true"><span class="bola marco"></span>Marcos da Memória</button>
-      <button type="button" class="chip" data-camada="analise" aria-pressed="false"><span class="bola analise"></span>Terreno baixo (teste)</button>
-      <button type="button" class="chip" data-camada="exposicao" aria-pressed="false" hidden><span class="bola escola"></span>Escolas e saúde perto dos pontos</button>
-      <button type="button" class="chip" data-camada="agua" aria-pressed="true"><span class="bola" style="background: var(--azul-medio)"></span>Córregos e parques</button>
+    <div class="faixa-chips">
+      <div class="chips" role="group" aria-label="Camadas do mapa">
+        <button type="button" class="chip" data-camada="pontos" aria-pressed="true"><span class="bola" style="background: var(--livre-coral)"></span>Pontos de alagamento</button>
+        <button type="button" class="chip" data-camada="risco" aria-pressed="true"><span class="bola" style="background: var(--livre-roxo)"></span>Áreas de risco</button>
+        <button type="button" class="chip" data-camada="marcos" aria-pressed="true"><span class="bola marco"></span>Marcos da Memória</button>
+        <button type="button" class="chip" data-camada="analise" aria-pressed="false"><span class="bola analise"></span>Terreno baixo (teste)</button>
+        <button type="button" class="chip" data-camada="exposicao" aria-pressed="false" hidden><span class="bola escola"></span>Escolas e saúde perto dos pontos</button>
+        <button type="button" class="chip" data-camada="agua" aria-pressed="true"><span class="bola" style="background: var(--azul-medio)"></span>Córregos e parques</button>
+      </div>
     </div>
     <p class="dica-mapa">Use dois dedos para mover o mapa. Toque num ponto para abrir a ficha.</p>
     <div class="mapa-e-ficha">
@@ -199,10 +201,12 @@
   <section id="cenarios" class="cenarios" aria-labelledby="t-cenarios">
     <h2 id="t-cenarios">A Marginal Botafogo em três cenários</h2>
     <p>Já vi carro dentro do córrego Botafogo e gente sendo tirada por guincho. Num dia de chuva, o alerta da cidade fez o motorista do meu Uber mudar de caminho. O aviso funcionou. O canal continua engolindo carro. Mexa na chuva e veja o que acontece com a pista em cada cenário.</p>
-    <div class="chips" role="group" aria-label="Escolha o cenário" data-leitura="pular">
-      <button type="button" class="chip" data-cenario="hoje" aria-pressed="true">Hoje</button>
-      <button type="button" class="chip" data-cenario="piloto" aria-pressed="false">Plano oficial + parque-piloto</button>
-      <button type="button" class="chip" data-cenario="elevada" aria-pressed="false">Pista elevada</button>
+    <div class="faixa-chips" data-leitura="pular">
+      <div class="chips" role="group" aria-label="Escolha o cenário">
+        <button type="button" class="chip" data-cenario="hoje" aria-pressed="true">Hoje</button>
+        <button type="button" class="chip" data-cenario="piloto" aria-pressed="false">Plano oficial + parque-piloto</button>
+        <button type="button" class="chip" data-cenario="elevada" aria-pressed="false">Pista elevada</button>
+      </div>
     </div>
     <svg id="palco" class="palco" viewBox="0 0 360 240" role="img" aria-label="Trecho da Marginal Botafogo em perspectiva: o canal, as pistas, os carros e o nível da água" data-leitura="pular"></svg>
     <div class="controle-chuva" data-leitura="pular">

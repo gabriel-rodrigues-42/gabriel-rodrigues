@@ -129,7 +129,7 @@
     </form>
     <div class="atalhos" id="atalhos" hidden>
       <p id="t-atalhos">Don't know Goiânia? Start with one of the most critical points:</p>
-      <ul class="chips" aria-labelledby="t-atalhos"></ul>
+      <div class="faixa-chips"><ul class="chips" aria-labelledby="t-atalhos"></ul></div>
     </div>
     <div id="resultados-busca" class="resultados-busca" aria-live="polite"></div>
     <p class="fontes">Postcodes go straight from your browser to ViaCEP and OpenStreetMap only to find the spot on the map. Nothing is stored here. Results describe the surrounding area, not a specific property.</p>
@@ -141,13 +141,15 @@
       <span class="barra-tour-dica">See in 1 minute the 81,000 nearby residents, Marginal Botafogo, why 30 m satellites miss street floods, and the simulator.</span>
     </div>
     <section id="tour-painel" class="tour-painel cartao" aria-live="polite" aria-label="Guided tour" hidden></section>
-    <div class="chips" role="group" aria-label="Map layers">
-      <button type="button" class="chip" data-camada="pontos" aria-pressed="true"><span class="bola" style="background: var(--livre-coral)"></span>Flood points</button>
-      <button type="button" class="chip" data-camada="risco" aria-pressed="true"><span class="bola" style="background: var(--livre-roxo)"></span>Risk areas</button>
-      <button type="button" class="chip" data-camada="marcos" aria-pressed="true"><span class="bola marco"></span>Memory Markers</button>
-      <button type="button" class="chip" data-camada="analise" aria-pressed="false"><span class="bola analise"></span>Low ground (test)</button>
-      <button type="button" class="chip" data-camada="exposicao" aria-pressed="false" hidden><span class="bola escola"></span>Schools &amp; health nearby</button>
-      <button type="button" class="chip" data-camada="agua" aria-pressed="true"><span class="bola" style="background: var(--azul-medio)"></span>Streams and parks</button>
+    <div class="faixa-chips">
+      <div class="chips" role="group" aria-label="Map layers">
+        <button type="button" class="chip" data-camada="pontos" aria-pressed="true"><span class="bola" style="background: var(--livre-coral)"></span>Flood points</button>
+        <button type="button" class="chip" data-camada="risco" aria-pressed="true"><span class="bola" style="background: var(--livre-roxo)"></span>Risk areas</button>
+        <button type="button" class="chip" data-camada="marcos" aria-pressed="true"><span class="bola marco"></span>Memory Markers</button>
+        <button type="button" class="chip" data-camada="analise" aria-pressed="false"><span class="bola analise"></span>Low ground (test)</button>
+        <button type="button" class="chip" data-camada="exposicao" aria-pressed="false" hidden><span class="bola escola"></span>Schools &amp; health nearby</button>
+        <button type="button" class="chip" data-camada="agua" aria-pressed="true"><span class="bola" style="background: var(--azul-medio)"></span>Streams and parks</button>
+      </div>
     </div>
     <p class="dica-mapa">Use two fingers to move the map. Tap a point to open its card.</p>
     <div class="mapa-e-ficha">
@@ -199,10 +201,12 @@
   <section id="cenarios" class="cenarios" aria-labelledby="t-cenarios">
     <h2 id="t-cenarios">The Marginal Botafogo in three scenarios</h2>
     <p>I have seen a car inside the Botafogo stream and people being pulled out by a tow truck. One rainy day, the city's alert made my Uber driver change route. The warning worked. The channel still swallows cars. Move the rain slider to see what happens to the road in each scenario.</p>
-    <div class="chips" role="group" aria-label="Choose a scenario" data-leitura="pular">
-      <button type="button" class="chip" data-cenario="hoje" aria-pressed="true">Today</button>
-      <button type="button" class="chip" data-cenario="piloto" aria-pressed="false">Official plan + pilot park</button>
-      <button type="button" class="chip" data-cenario="elevada" aria-pressed="false">Elevated road</button>
+    <div class="faixa-chips" data-leitura="pular">
+      <div class="chips" role="group" aria-label="Choose a scenario">
+        <button type="button" class="chip" data-cenario="hoje" aria-pressed="true">Today</button>
+        <button type="button" class="chip" data-cenario="piloto" aria-pressed="false">Official plan + pilot park</button>
+        <button type="button" class="chip" data-cenario="elevada" aria-pressed="false">Elevated road</button>
+      </div>
     </div>
     <svg id="palco" class="palco" viewBox="0 0 360 240" role="img" aria-label="Perspective stretch of Marginal Botafogo: channel, lanes, cars and water level" data-leitura="pular"></svg>
     <div class="controle-chuva" data-leitura="pular">

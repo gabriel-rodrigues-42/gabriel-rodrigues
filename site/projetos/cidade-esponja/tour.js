@@ -151,4 +151,71 @@
   });
 
   window.ondeAlagaTour = { irPara, fechar: () => { indice = -1; renderizar(); }, passos: PASSOS };
+
+  // ---------- Faixas horizontais de pílulas no celular (gradiente + setas ‹/›) ----------
+  const ROLAR_ESQ = EN ? "Scroll options left" : "Rolar opções para a esquerda";
+  const ROLAR_DIR = EN ? "Scroll options right" : "Rolar opções para a direita";
+  const SVG_ESQ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  const SVG_DIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+  function prepararFaixa(faixa) {
+    const trilha = faixa.querySelector(":scope > .chips");
+    if (!trilha || faixa.dataset.faixaPronta) return;
+    faixa.dataset.faixaPronta = "1";
+
+    const btnEsq = document.createElement("button");
+    btnEsq.type = "button";
+    btnEsq.className = "faixa-seta esq";
+    btnEsq.setAttribute("aria-label", ROLAR_ESQ);
+    btnEsq.innerHTML = `<span>${SVG_ESQ}</span>`;
+    btnEsq.hidden = true;
+
+    const btnDir = document.createElement("button");
+    btnDir.type = "button";
+    btnDir.className = "faixa-seta dir";
+    btnDir.setAttribute("aria-label", ROLAR_DIR);
+    btnDir.innerHTML = `<span>${SVG_DIR}</span>`;
+    btnDir.hidden = true;
+
+    faixa.append(btnEsq, btnDir);
+
+    const atualizar = () => {
+      const sobra = trilha.scrollWidth - trilha.clientWidth;
+      const rolavel = sobra > 4;
+      faixa.toggleAttribute("data-rolavel", rolavel);
+      btnEsq.hidden = !rolavel || trilha.scrollLeft <= 2;
+      btnDir.hidden = !rolavel || trilha.scrollLeft >= sobra - 2;
+    };
+
+    const rolar = (dir) => {
+      const passo = Math.max(160, Math.round(trilha.clientWidth * 0.68));
+      trilha.scrollBy({ left: dir * passo, behavior: reduzido() ? "auto" : "smooth" });
+    };
+
+    btnEsq.addEventListener("click", () => rolar(-1));
+    btnDir.addEventListener("click", () => rolar(1));
+    trilha.addEventListener("scroll", atualizar, { passive: true });
+    trilha.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (chip && faixa.hasAttribute("data-rolavel")) {
+        chip.scrollIntoView({ inline: "nearest", block: "nearest", behavior: reduzido() ? "auto" : "smooth" });
+      }
+    });
+
+    if (window.ResizeObserver) new ResizeObserver(atualizar).observe(trilha);
+    if (window.MutationObserver) new MutationObserver(atualizar).observe(trilha, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    window.addEventListener("resize", atualizar, { passive: true });
+    faixa._atualizarFaixa = atualizar;
+    requestAnimationFrame(atualizar);
+  }
+
+  function ligarFaixas() {
+    document.querySelectorAll(".faixa-chips").forEach((faixa) => {
+      prepararFaixa(faixa);
+      faixa._atualizarFaixa?.();
+    });
+  }
+
+  window.ondeAlagaFaixas = ligarFaixas;
+  ligarFaixas();
 })();

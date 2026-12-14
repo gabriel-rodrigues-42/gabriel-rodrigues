@@ -35,7 +35,6 @@ gr-melhorias[resumo] { margin: var(--espaco-4) 0 0; }
 .melhorias-cartao { border: 2px solid var(--verde-claro); }
 .melhorias-titulo { font-size: var(--tamanho-5); line-height: 1.15; color: var(--azul); margin: var(--espaco-3) 0 var(--espaco-2); }
 .melhorias-texto { font-size: var(--tamanho-3); margin: 0 0 var(--espaco-4); }
-.melhorias-vazio { margin: 0; padding: var(--espaco-4); background: var(--creme); border-radius: var(--forma-opcao); font-weight: var(--peso-forte); }
 
 .melhorias-placar { list-style: none; padding: 0; margin: 0 0 var(--espaco-5); display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
 .melhorias-placar li {

@@ -9,6 +9,7 @@
 //   <gr-melhorias resumo></gr-melhorias>  no fim do <header>: selo "Proposta viva" que leva à lista.
 //                                         Some quando a proposta ainda não tem sugestão.
 //   <gr-melhorias></gr-melhorias>         antes de <gr-contribuir>: placar e linha do tempo.
+//                                         Some quando a proposta ainda não tem sugestão.
 // Marca no texto (roda sozinha, com ou sem os elementos acima):
 //   data-contribuicao="<id>"       no bloco que nasceu da sugestão: fundo verde-claro e etiqueta
 //                                  "Sugestão do público · Sugerido por ...". O primeiro bloco ganha um id,
@@ -33,7 +34,6 @@
     selo: "Living proposal",
     titulo: "Who helped improve it",
     texto: "This proposal changes with the criticism of the people who read it. Here is what each person pointed out, what changed and when.",
-    vazio: "Nobody has suggested a change here yet. You can be the first: use the card below.",
     sugestoes: ["suggestion from readers", "suggestions from readers"],
     status: { aplicada: ["applied", "applied", "Applied"], estudo: ["under study", "under study", "Under study"], respondida: ["answered", "answered", "Answered"] },
     total: ["suggestion", "suggestions"],
@@ -51,7 +51,6 @@
     selo: "Proposta viva",
     titulo: "Quem ajudou a melhorar",
     texto: "Esta proposta muda com a crítica de quem lê. Aqui fica o que cada pessoa apontou, o que mudou e quando.",
-    vazio: "Ninguém sugeriu mudança aqui ainda. Você pode ser a primeira pessoa: use o cartão logo abaixo.",
     sugestoes: ["sugestão do público", "sugestões do público"],
     status: { aplicada: ["aplicada", "aplicadas", "Aplicada"], estudo: ["em estudo", "em estudo", "Em estudo"], respondida: ["respondida", "respondidas", "Respondida"] },
     total: ["sugestão", "sugestões"],
@@ -124,6 +123,7 @@
   }
 
   function completo(host, lista) {
+    if (!lista.length) { host.hidden = true; return; }
     const secao = el("section", "melhorias");
     secao.id = "melhorias";
     secao.setAttribute("aria-labelledby", "melhorias-titulo");
@@ -134,24 +134,20 @@
     if (window.grFrases) window.grFrases(texto);
     cartao.append(el("span", "selo", T.selo), h2, texto);
 
-    if (!lista.length) {
-      cartao.append(el("p", "melhorias-vazio", T.vazio));
-    } else {
-      const placar = el("ul", "melhorias-placar");
-      const linha = (n, nomes, classe) => {
-        const li = el("li", classe);
-        li.append(el("strong", "", String(n)), el("span", "", n === 1 ? nomes[0] : nomes[1]));
-        placar.append(li);
-      };
-      linha(lista.length, T.total, "");
-      for (const s of Object.keys(T.status)) {
-        const n = lista.filter((c) => c.status === s).length;
-        if (n) linha(n, T.status[s], "placar-" + s);
-      }
-      const ol = el("ol", "melhorias-linha");
-      lista.forEach((c) => ol.append(item(c)));
-      cartao.append(placar, ol, el("p", "melhorias-nota", T.nota));
+    const placar = el("ul", "melhorias-placar");
+    const linha = (n, nomes, classe) => {
+      const li = el("li", classe);
+      li.append(el("strong", "", String(n)), el("span", "", n === 1 ? nomes[0] : nomes[1]));
+      placar.append(li);
+    };
+    linha(lista.length, T.total, "");
+    for (const s of Object.keys(T.status)) {
+      const n = lista.filter((c) => c.status === s).length;
+      if (n) linha(n, T.status[s], "placar-" + s);
     }
+    const ol = el("ol", "melhorias-linha");
+    lista.forEach((c) => ol.append(item(c)));
+    cartao.append(placar, ol, el("p", "melhorias-nota", T.nota));
     secao.append(cartao);
     host.replaceChildren(secao);
   }

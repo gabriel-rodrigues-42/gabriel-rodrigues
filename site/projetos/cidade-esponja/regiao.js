@@ -266,13 +266,15 @@
     if (!html) return;
     caixa.querySelector("ul").innerHTML = html;
     caixa.hidden = false;
+    window.ondeAlagaFaixas?.();
   }
   document.querySelector(".busca")?.addEventListener("click", (e) => {
     const b = e.target.closest("[data-atalho]");
     if (b && OA) abrirAtalho(b.dataset.atalho);
   });
   function semLocal(msg) {
-    saida.innerHTML = `<div class="sem-local" role="status"><p><strong>${msg}</strong></p>${OA ? `<p>${T.escolherCritico}</p><ul class="chips">${botoesAtalho()}</ul>` : ""}</div>`;
+    saida.innerHTML = `<div class="sem-local" role="status"><p><strong>${msg}</strong></p>${OA ? `<p>${T.escolherCritico}</p><div class="faixa-chips"><ul class="chips">${botoesAtalho()}</ul></div>` : ""}</div>`;
+    window.ondeAlagaFaixas?.();
   }
 
   function classeEm(p) {
