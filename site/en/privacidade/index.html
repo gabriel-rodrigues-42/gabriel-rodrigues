@@ -76,13 +76,14 @@
   <p>Until you ask to be removed. If I give up on the project, I delete the list.</p>
   <p>If I ever become a candidate, I'll only send messages to people who signed up here, always with a way to unsubscribe in every email, as electoral law requires (Law 9.504/1997, arts. 57-B and 57-G).</p>
 
-  <h2 id="cidade">Location and CEP in the city field</h2>
-  <p>The city field (in the form and in the <a href="/en/caminho/">Which path</a> questionnaire) has two shortcuts. They only work when you click them.</p>
+  <h2 id="cidade">Location and CEP in the city field and flood map</h2>
+  <p>The city field (in the form and in the <a href="/en/caminho/">Which path</a> questionnaire) and the <a href="/en/projetos/cidade-esponja/#minha-regiao">Goiânia flood map</a> call external services directly from your browser, only when you ask:</p>
   <ul>
-    <li><strong>Use my location</strong>: the browser asks for your permission. If you allow it, I send the approximate coordinates to <a href="https://nominatim.org/">OpenStreetMap's Nominatim</a>, only to find out the name of the city.</li>
-    <li><strong>Search by CEP</strong> (Brazilian postal code): I send the CEP to <a href="https://viacep.com.br/">ViaCEP</a> (or to <a href="https://brasilapi.com.br/">BrasilAPI</a>, if ViaCEP fails), only to find out the city.</li>
+    <li><strong>Use my location</strong>: the browser asks for your permission. If you allow it, I send the approximate coordinates to <a href="https://nominatim.org/">OpenStreetMap's Nominatim</a>, only to find the name of the city (or centre the flood map on your area).</li>
+    <li><strong>Search by CEP or address</strong>: I send the CEP to <a href="https://viacep.com.br/">ViaCEP</a> (or <a href="https://brasilapi.com.br/">BrasilAPI</a> if ViaCEP fails) and the address to Nominatim, only to find the city or place the pin on the map.</li>
+    <li><strong>Base map and rain forecast</strong>: the <a href="/en/projetos/cidade-esponja/">sponge city</a> page loads map tiles from <a href="https://openfreemap.org/">OpenFreeMap</a> and hourly rainfall forecasts from <a href="https://open-meteo.com/">Open-Meteo</a> directly in your browser.</li>
   </ul>
-  <p>This site doesn't keep coordinates or CEP. The form only keeps what you see in the field: city and state. These services receive your IP address, like any site the browser visits.</p>
+  <p>This site doesn't keep coordinates, addresses or CEP. The form only keeps what you see in the field: city and state. These services receive your IP address, like any site the browser visits.</p>
 
   <h2 id="lema">Slogan vote</h2>
   <p>On the home page you can choose between two phrases for my slogan. The vote is anonymous: I only keep how many votes each phrase has. I don't keep your name, email or IP address with the vote.</p>
@@ -106,7 +107,7 @@
   <p>You can ask to see, correct or delete your data, or withdraw your authorization, at any time (LGPD, art. 18). Write to <a href="mailto:gabrielr47@gmail.com">gabrielr47@gmail.com</a> from the same email you signed up with. I reply within 15 days.</p>
   <p>If you think I didn't take good care of your data, you can also file a complaint with the <a href="https://www.gov.br/anpd/">ANPD</a>, Brazil's data protection authority.</p>
 
-  <p class="versao">Version of December 1, 2026.</p>
+  <p class="versao">Version of December 14, 2026.</p>
 </main>
 <gr-rodape></gr-rodape>
 </body>

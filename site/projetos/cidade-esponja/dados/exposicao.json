@@ -1,0 +1,30 @@
+{
+ "data": "2026-11-29",
+ "raio": 500,
+ "pontos": 21,
+ "fonte": {
+  "saude": "CNES, Ministério da Saúde (API de dados abertos)",
+  "escola": "OpenStreetMap (ODbL)"
+ },
+ "tipos_saude": [
+  "Posto de saúde",
+  "Unidade básica de saúde",
+  "Policlínica",
+  "Hospital geral",
+  "Hospital especializado",
+  "Unidade mista",
+  "Pronto-socorro geral",
+  "Pronto-socorro especializado",
+  "UPA ou pronto atendimento"
+ ],
+ "goiania": {
+  "total": {
+   "escola": 188,
+   "saude": 389
+  },
+  "perto": {
+   "escola": 18,
+   "saude": 46
+  }
+ }
+}

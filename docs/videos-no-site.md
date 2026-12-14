@@ -51,6 +51,6 @@ Toda estreia é às 18:00 de Brasília. Brasília não tem horário de verão, e
 | `/sobre/no-que-acredito/` | `sobre` | depois da abertura | Assista ao vídeo completo (2 min 57 s). |
 | `/caminho/` | `caminho` | depois do `.intro`, antes do exemplo do Gabriel | Assista ao vídeo curto do Gabriel. |
 | `/projetos/reindustrializacao/` | `reindustrializacao` | no `<header>`, antes do `<gr-melhorias resumo>` | Assista ao vídeo curto do Gabriel. |
-| `/projetos/cidade-esponja/` | `onde-alaga` | depois da seção da ferramenta Onde alaga | Veja como o mapa funciona em 3 minutos. |
+| `/projetos/cidade-esponja/` | `onde-alaga` | logo depois da abertura, antes da busca por CEP (`#minha-regiao`) | Veja como o mapa funciona em 3 minutos. |
 
-Na Cidade esponja, o espaço acima do cartão era `.ferramenta + .video-curto { margin-top: var(--espaco-4); }` no `pagina.css`. O PR que tirou os vídeos tem o HTML exato de cada página (`git log -- docs/videos-no-site.md`).
+Na Cidade esponja, quando o vídeo voltar, use um espaço abaixo do cartão (`margin-bottom: var(--espaco-4)`). O PR que tirou os vídeos tem o HTML exato de cada página (`git log -- docs/videos-no-site.md`).

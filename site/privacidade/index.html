@@ -75,13 +75,14 @@
   <p>Até você pedir para sair. Se eu desistir do projeto, apago o cadastro.</p>
   <p>Se um dia eu for candidato, só mando mensagem para quem se cadastrou aqui, sempre com um jeito de sair em cada email, como pede a lei eleitoral (Lei 9.504/1997, arts. 57-B e 57-G).</p>
 
-  <h2 id="cidade">Localização e CEP no campo de cidade</h2>
-  <p>O campo de cidade (no formulário e no questionário <a href="/caminho/">Qual caminho</a>) tem dois atalhos. Eles só funcionam quando você clica.</p>
+  <h2 id="cidade">Localização e CEP no campo de cidade e no mapa de alagamentos</h2>
+  <p>O campo de cidade (no formulário e no questionário <a href="/caminho/">Qual caminho</a>) e o <a href="/projetos/cidade-esponja/#minha-regiao">mapa de alagamentos de Goiânia</a> usam serviços externos direto do seu navegador, só quando você pede:</p>
   <ul>
-    <li><strong>Usar minha localização</strong>: o navegador pede sua permissão. Se você permitir, mando as coordenadas aproximadas para o <a href="https://nominatim.org/">Nominatim, do OpenStreetMap</a>, só para descobrir o nome da cidade.</li>
-    <li><strong>Buscar pelo CEP</strong>: mando o CEP para o <a href="https://viacep.com.br/">ViaCEP</a> (ou para a <a href="https://brasilapi.com.br/">BrasilAPI</a>, se o ViaCEP falhar), só para descobrir a cidade.</li>
+    <li><strong>Usar minha localização</strong>: o navegador pede sua permissão. Se você permitir, mando as coordenadas aproximadas para o <a href="https://nominatim.org/">Nominatim, do OpenStreetMap</a>, só para descobrir o nome da cidade (ou centralizar o mapa de alagamentos na sua região).</li>
+    <li><strong>Buscar pelo CEP ou endereço</strong>: mando o CEP para o <a href="https://viacep.com.br/">ViaCEP</a> (ou para a <a href="https://brasilapi.com.br/">BrasilAPI</a>, se o ViaCEP falhar) e o endereço para o Nominatim, só para achar a cidade ou o ponto no mapa.</li>
+    <li><strong>Mapa e previsão de chuva</strong>: a página <a href="/projetos/cidade-esponja/">Cidade esponja</a> carrega o mapa base do <a href="https://openfreemap.org/">OpenFreeMap</a> e a previsão de chuva do <a href="https://open-meteo.com/">Open-Meteo</a> direto no navegador.</li>
   </ul>
-  <p>Este site não guarda coordenadas nem CEP. No formulário fica só o que você vê no campo: cidade e UF. Esses serviços recebem o seu IP, como qualquer site que o navegador visita.</p>
+  <p>Este site não guarda coordenadas, endereço nem CEP. No formulário fica só o que você vê no campo: cidade e UF. Esses serviços recebem o seu IP, como qualquer site que o navegador visita.</p>
 
   <h2 id="lema">Votação do lema</h2>
   <p>Na página inicial você pode escolher entre duas frases para o meu lema. O voto é anônimo: guardo só quantos votos cada frase tem. Não guardo nome, email nem IP junto com o voto.</p>
@@ -105,7 +106,7 @@
   <p>Você pode pedir para ver, corrigir ou apagar seus dados, ou retirar a autorização, a qualquer momento (LGPD, art. 18). Escreva para <a href="mailto:gabrielr47@gmail.com">gabrielr47@gmail.com</a> do mesmo email cadastrado. Respondo em até 15 dias.</p>
   <p>Se achar que não cuidei bem dos seus dados, você também pode reclamar na <a href="https://www.gov.br/anpd/">ANPD</a>.</p>
 
-  <p class="versao">Versão de 01/12/2026.</p>
+  <p class="versao">Versão de 14/12/2026.</p>
 </main>
 <gr-rodape></gr-rodape>
 </body>
