@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flooding in Goiânia: sponge city and what to change · Gabriel Rodrigues</title>
-<meta name="description" content="Goiânia went from 20 to 134 flood points. What I propose: open data, Memory Markers, a park that floods on the Marginal, and the Onde alaga map.">
+<title>Flooding in Goiânia: sponge city and open map · Gabriel Rodrigues</title>
+<meta name="description" content="Search Goiânia's flood map by street or CEP, see forecast rain, test the Marginal Botafogo simulator, and read what I propose to change in law.">
 <link rel="canonical" href="https://gabriel-rodrigues.com/en/projetos/cidade-esponja/">
 <link rel="alternate" hreflang="pt-BR" href="https://gabriel-rodrigues.com/projetos/cidade-esponja/">
 <link rel="alternate" hreflang="en" href="https://gabriel-rodrigues.com/en/projetos/cidade-esponja/">
@@ -20,22 +20,22 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Gabriel Rodrigues">
 <meta property="og:url" content="https://gabriel-rodrigues.com/en/projetos/cidade-esponja/">
-<meta property="og:title" content="Flooding in Goiânia: sponge city and what to change · Gabriel Rodrigues">
-<meta property="og:description" content="Goiânia went from 20 to 134 flood points. What to change in the law and on the Marginal Botafogo, and the map to search your street.">
+<meta property="og:title" content="Flooding in Goiânia: sponge city and open map · Gabriel Rodrigues">
+<meta property="og:description" content="Search Goiânia's flood map by street or CEP, see forecast rain, test the Marginal Botafogo simulator, and read what I propose to change in law.">
 <meta property="og:image" content="https://gabriel-rodrigues.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gabriel Rodrigues, software engineering in service of Brazil">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Flooding in Goiânia: sponge city and what to change · Gabriel Rodrigues">
-<meta name="twitter:description" content="Goiânia went from 20 to 134 flood points. What to change in the law and on the Marginal Botafogo, and the map to search your street.">
+<meta name="twitter:title" content="Flooding in Goiânia: sponge city and open map · Gabriel Rodrigues">
+<meta name="twitter:description" content="Search Goiânia's flood map by street or CEP, see forecast rain, test the Marginal Botafogo simulator, and read what I propose to change in law.">
 <meta name="twitter:image" content="https://gabriel-rodrigues.com/og.jpg">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Article",
  "headline": "Where Goiânia floods and what can change",
- "description": "Goiânia went from 20 to 134 flood points. What I propose: open data, Memory Markers, a park that floods on the Marginal, and the Onde alaga map.",
+ "description": "Search Goiânia's flood map by street or CEP, see forecast rain, test the Marginal Botafogo simulator, and read what I propose to change in law.",
  "inLanguage": "en",
  "image": "https://gabriel-rodrigues.com/og.jpg",
  "author": {
@@ -52,7 +52,7 @@
   "name": "Gabriel Rodrigues",
   "url": "https://gabriel-rodrigues.com/"
  },
- "dateModified": "2026-11-28"
+ "dateModified": "2026-12-14"
 }
 </script>
 <script type="application/ld+json">
@@ -92,8 +92,15 @@
 <script src="/design-system/melhorias.js" defer></script>
 <link rel="stylesheet" href="/design-system/apoiar.css">
 <script src="/design-system/apoiar.js"></script>
+<link rel="stylesheet" href="/vendor/maplibre-gl-5.24.0/maplibre-gl.css">
 <link rel="stylesheet" href="/design-system/proposta.css">
 <link rel="stylesheet" href="/projetos/cidade-esponja/pagina.css">
+<script src="/vendor/maplibre-gl-5.24.0/maplibre-gl.js" defer></script>
+<script src="/projetos/cidade-esponja/areas.js" defer></script>
+<script src="/projetos/cidade-esponja/mapa.js" defer></script>
+<script src="/projetos/cidade-esponja/regiao.js" defer></script>
+<script src="/projetos/cidade-esponja/chuva.js" defer></script>
+<script src="/projetos/cidade-esponja/tour.js" defer></script>
 </head>
 <body>
 <gr-cabecalho></gr-cabecalho>
@@ -103,55 +110,121 @@
     <nav><a href="/en/projetos/"><svg class="seta-voltar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Proposals</a></nav>
     <span class="selo">In study · Goiânia</span>
     <h1>Where Goiânia <span class="destaque">floods</span> and what can change</h1>
-    <p class="lead">Goiânia had 20 flood points in 2010 and 134 in 2025. The water keeps coming back to the same places. These are the changes I propose, with Goiânia as the example for all of Brazil.</p>
+    <p class="lead">Goiânia had 20 flood points in 2010 and 134 in 2025. The water keeps coming back to the same places. Search a postcode or street on the map, check the rain forecast, and read the changes I propose, with Goiânia as the example for all of Brazil.</p>
     <gr-melhorias resumo></gr-melhorias>
   </div>
 
-  <section class="ferramenta cartao" aria-labelledby="t-ferramenta">
-    <div class="ferramenta-topo">
-      <svg class="ferramenta-logo" viewBox="2 2 56 56" aria-hidden="true" focusable="false"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="logo-pino" d="M26 54C26 54 8 37 8 23.5a18 18 0 0 1 36 0C44 37 26 54 26 54Z"/><path class="logo-casa" d="M17.5 25.5 26 18l8.5 7.5M19.5 24v6M32.5 24v6"/><g class="logo-agua"><path d="M14 33.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0"/><path d="M18 39.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0 3.2-1.6 4.8 0"/></g></g><g class="logo-gotas"><path d="M50 6c1.8 2.5 2.9 4 2.9 5.4a2.9 2.9 0 0 1-5.8 0c0-1.4 1.1-2.9 2.9-5.4Z"/><path d="M54.5 17c1.2 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .8-2 2-3.7Z"/><path d="M48.5 16c1.2 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .8-2 2-3.7Z"/></g></svg>
-      <div><span class="ferramenta-rotulo">Open map</span><h2 id="t-ferramenta" lang="pt-BR">Onde alaga?</h2></div>
+  <section id="minha-regiao" class="busca cartao" aria-labelledby="t-busca" data-leitura="pular">
+    <h2 id="t-busca">Does your area flood?</h2>
+    <form id="form-busca" class="form-busca" role="search"
+      toolname="search_flood_area"
+      tooldescription="Searches a postcode (CEP), address, street or neighbourhood in Goiânia and its metro area and shows nearby known flood points, residents around them, forecast rain and Civil Defense alerts.">
+      <label for="campo-busca">Postcode (CEP), street or neighbourhood</label>
+      <div class="linha-busca">
+        <input id="campo-busca" name="q" type="search" autocomplete="postal-code" placeholder="e.g. 74083-010 or Setor Sul" required minlength="3" inputmode="text"
+          toolparamdescription="Postcode (CEP), address, street or neighbourhood in Goiânia or a neighbouring city. Example: 74083-010 or Av. 90, Setor Sul">
+        <button type="submit" class="botao">Search</button>
+        <button type="button" id="usar-local" class="botao secundario"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Use <span class="so-largo">my </span>location</span></button>
+      </div>
+    </form>
+    <div class="atalhos" id="atalhos" hidden>
+      <p id="t-atalhos">Don't know Goiânia? Start with one of the most critical points:</p>
+      <ul class="chips" aria-labelledby="t-atalhos"></ul>
     </div>
-    <p class="frases">Search a postcode (CEP) and see the places nearby that have flooded, the rain forecast and how to get Civil Defense alerts. The map lives on its own open-source site, in Portuguese.</p>
-    <ul class="ferramenta-itens">
-      <li>Search by CEP</li>
-      <li>Who lives nearby</li>
-      <li>Rain in 24 hours</li>
-      <li>Marginal simulator</li>
-    </ul>
-    <a class="botao" href="https://gabriel-rodrigues-42.github.io/onde-alaga/?de=gr-en">Open Onde alaga</a>
+    <div id="resultados-busca" class="resultados-busca" aria-live="polite"></div>
+    <p class="fontes">Postcodes go straight from your browser to ViaCEP and OpenStreetMap only to find the spot on the map. Nothing is stored here. Results describe the surrounding area, not a specific property.</p>
   </section>
 
+  <section id="bloco-mapa" class="bloco-mapa" aria-label="Flood map of Goiânia and its metro area" data-leitura="pular">
+    <div class="barra-tour">
+      <button type="button" id="abrir-tour" class="botao secundario botao-tour" aria-expanded="false" aria-controls="tour-painel">Take guided map tour (4 steps)</button>
+      <span class="barra-tour-dica">See in 1 minute the 81,000 nearby residents, Marginal Botafogo, why 30 m satellites miss street floods, and the simulator.</span>
+    </div>
+    <section id="tour-painel" class="tour-painel cartao" aria-live="polite" aria-label="Guided tour" hidden></section>
+    <div class="chips" role="group" aria-label="Map layers">
+      <button type="button" class="chip" data-camada="pontos" aria-pressed="true"><span class="bola" style="background: var(--livre-coral)"></span>Flood points</button>
+      <button type="button" class="chip" data-camada="risco" aria-pressed="true"><span class="bola" style="background: var(--livre-roxo)"></span>Risk areas</button>
+      <button type="button" class="chip" data-camada="marcos" aria-pressed="true"><span class="bola marco"></span>Memory Markers</button>
+      <button type="button" class="chip" data-camada="analise" aria-pressed="false"><span class="bola analise"></span>Low ground (test)</button>
+      <button type="button" class="chip" data-camada="exposicao" aria-pressed="false" hidden><span class="bola escola"></span>Schools &amp; health nearby</button>
+      <button type="button" class="chip" data-camada="agua" aria-pressed="true"><span class="bola" style="background: var(--azul-medio)"></span>Streams and parks</button>
+    </div>
+    <p class="dica-mapa">Use two fingers to move the map. Tap a point to open its card.</p>
+    <div class="mapa-e-ficha">
+      <div id="mapa" role="region" aria-label="Interactive map. Tap a coloured point to open its card, or anywhere else to inspect the area. The list below opens the same cards."></div>
+      <aside id="ficha" class="ficha" aria-labelledby="ficha-rotulo"><span id="ficha-rotulo" class="so-leitor">Card</span></aside>
+    </div>
+    <p id="aviso-reserva" class="aviso-reserva" hidden></p>
+    <details class="lista">
+      <summary>See all points as a list</summary>
+      <ul id="lista-areas"></ul>
+    </details>
+    <p class="fontes">Approximate positions based on street or neighbourhood names. The official Civil Defense list has no public coordinates. Base map: © OpenStreetMap contributors.</p>
+  </section>
+
+  <section id="chuva-hoje" class="chuva cartao" aria-labelledby="t-chuva" data-leitura="pular" hidden>
+    <h2 id="t-chuva">Forecast rain for Goiânia</h2>
+    <div id="chuva-conteudo"></div>
+  </section>
 
   <h2>What we already know</h2>
   <div class="numeros">
-    <div class="cartao"><strong>134</strong>flood points on the Civil Defense list. There were 20 in 2010. <span class="fontes"><a href="https://ohoje.com/2025/11/07/goiania-tem-134-pontos-de-alagamento/">O Hoje, 2025</a>; <a href="https://creago.org.br/noticia/view/1808/cinco-pontos-do-plano-diretor-de-goiania-ameacam-piorar-inundacoes">CREA-GO, 2023</a></span></div>
-    <div class="cartao"><strong>6,464</strong>people live in 120 risk sectors. Flooding is the most common risk. <span class="fontes"><a href="https://www.sgb.gov.br/w/mais-de-6-mil-pessoas-vivem-em-areas-de-risco-geologico-e-hidrologico-em-goiania">Geological Survey of Brazil, 2026</a></span></div>
-    <div class="cartao"><strong>12 cm</strong>error in the laser survey (LiDAR) the city made in 2024. It is not open to the public. <span class="fontes"><a href="https://www.goiania.go.gov.br/arg/wp-content/uploads/sites/19/2024/06/02_Botafogo_Diagnostico.pdf">Drainage Plan, 2024</a></span></div>
-    <div class="cartao"><strong>R$&nbsp;400 mi</strong>is the estimated package for the Marginal Botafogo, with basins and a new channel. <span class="fontes"><a href="https://www.jornalopcao.com.br/ultimas-noticias/marginal-botafogo-pode-custar-400-milhoes-diz-mabel-858641/">Jornal Opção, 2026</a></span></div>
+    <div class="cartao numero"><strong>134</strong><p class="numero-texto">flood points on the Civil Defense list. There were 20 in 2010.</p><p class="fontes"><a href="https://ohoje.com/2025/11/07/goiania-tem-134-pontos-de-alagamento/">O Hoje, 2025</a>; <a href="https://creago.org.br/noticia/view/1808/cinco-pontos-do-plano-diretor-de-goiania-ameacam-piorar-inundacoes">CREA-GO, 2023</a></p></div>
+    <div class="cartao numero"><strong>6,464</strong><p class="numero-texto">people live in 120 risk sectors. Flooding is the most common risk.</p><p class="fontes"><a href="https://www.sgb.gov.br/w/mais-de-6-mil-pessoas-vivem-em-areas-de-risco-geologico-e-hidrologico-em-goiania">Geological Survey of Brazil, 2026</a></p></div>
+    <div class="cartao numero"><strong>12 cm</strong><p class="numero-texto">error in the laser survey (LiDAR) the city made in 2024. It is not open to the public.</p><p class="fontes"><a href="https://www.goiania.go.gov.br/arg/wp-content/uploads/sites/19/2024/06/02_Botafogo_Diagnostico.pdf">Drainage Plan, 2024</a></p></div>
+    <div class="cartao numero"><strong>R$&nbsp;400 mi</strong><p class="numero-texto">is the estimated package for the Marginal Botafogo, with basins and a new channel.</p><p class="fontes"><a href="https://www.jornalopcao.com.br/ultimas-noticias/marginal-botafogo-pode-custar-400-milhoes-diz-mabel-858641/">Jornal Opção, 2026</a></p></div>
   </div>
+  <div id="exposicao" class="exposicao" hidden></div>
   <p>The list of 134 points only reached the public through the press. The Geological Survey's maps have no published polygons. LiDAR, a laser survey flown by drones, measures the ground to within centimetres. The city has already paid for it. With this data open, anyone could check where the water ends up.</p>
+
+  <details class="aprofundar" id="como-funciona">
+    <summary><span><span class="aprofundar-rotulo">Go deeper · open method</span><span class="aprofundar-titulo">How does the map work, and why do 30 m satellites miss street floods?</span></span></summary>
+    <div class="aprofundar-corpo">
+      <p>Everything runs on open data and open source. A GitHub Action rebuilds the data when the method changes, and the page is plain HTML, CSS and JavaScript, with no server.</p>
+      <ol class="fluxo">
+        <li><span class="n">1</span><div><strong>Flood points</strong>The 10 worst spots and 33 risk areas from Civil Defense, plus dated press-reported storms. Each point has a card with what happened, what can be done, what it costs and who already did it.</div></li>
+        <li><span class="n">2</span><div><strong>Terrain</strong>Copernicus GLO-30, an open 30-metre elevation model (<a href="https://registry.opendata.aws/copernicus-dem/">European Space Agency</a>). It measures the surface, so buildings and trees add height.</div></li>
+        <li><span class="n">3</span><div><strong>Height above the stream (context only)</strong>For each point, the script computes how many metres it sits above the nearest OpenStreetMap stream (a simplified HAND index). Up to 2 m is valley bottom; 2 to 5 m is valley edge.</div></li>
+        <li><span class="n">4</span><div><strong>Who lives and cares for people nearby</strong>Population from 2022 Census tracts (IBGE) and health units from the official CNES registry (Ministry of Health) within 500 m of each known flood point. Schools come from OpenStreetMap because INEP's catalogue blocks automated downloads.</div></li>
+        <li><span class="n">5</span><div><strong>Forecast rain</strong>Hourly rain comes from Open-Meteo directly in the browser and can be sent straight into the Marginal simulator.</div></li>
+      </ol>
+      <h3>We tested the terrain screening — and it misses</h3>
+      <p>We checked the low-ground polygons against the 21 known flood points. Only 1 fell inside. With a 150-metre buffer, the valley bottom caught 6 of 21, but the buffered polygons covered 39% of the city: random guesses would do just as well, or better.</p>
+      <p>We tried again with FABDEM, a model that strips out buildings and trees (University of Bristol, 2023), and with depressions and flow paths. None beat chance.</p>
+      <p>The reason is concrete: most flooding in Goiânia is street runoff driven by storm drains and culverts that a 30-metre satellite cannot see. That is why the layer starts turned off and every card leads with documented flood points. Once the 2024 LiDAR is opened, this test can be rerun in an afternoon.</p>
+      <p class="fontes">Validation code in <a href="https://github.com/gabriel-rodrigues-42/onde-alaga/tree/main/validacao">validacao/</a>. Approximate point positions also count against the score.</p>
+    </div>
+  </details>
 
   <section id="cenarios" class="cenarios" aria-labelledby="t-cenarios">
     <h2 id="t-cenarios">The Marginal Botafogo in three scenarios</h2>
-    <p>I have seen a car inside the Botafogo stream and people being pulled out by a tow truck. One rainy day, the city's alert made my Uber driver change route. The warning worked. The channel still swallows cars.</p>
-    <div class="cenarios-lista">
-      <article class="cartao cenario"><span class="etiqueta">Today</span><h3>Deep channel, road right beside it</h3><p>The channel is made of concrete, and the road runs right beside it, on top of the floodplain. It closes with 25 to 35 mm of rain in under an hour (<a href="https://ohoje.com/2025/12/08/marginal-botafogo-problema-cronico/">O Hoje, 2025</a>). Two people died swept away by the current, in 2022 and in 2026.</p></article>
-      <article class="cartao cenario proposto"><span class="etiqueta">What I propose</span><h3>Official plan + pilot park</h3><p>The official plan puts detention basins upstream, for about R$&nbsp;400 million (<a href="https://www.jornalopcao.com.br/ultimas-noticias/marginal-botafogo-pode-custar-400-milhoes-diz-mabel-858641/">Jornal Opção, 2026</a>). The first one promises up to 50% less water at Jamel Cecílio. I would add a pilot stretch: one bank becomes a park that floods, and the road stays on the other side. The pilot has no closed cost yet, because it depends on a traffic study.</p></article>
-      <article class="cartao cenario"><span class="etiqueta">Too expensive</span><h3>Elevated road</h3><p>A road on a viaduct keeps every car. Over 14 km it would cost R$&nbsp;1.6 billion or more, four times the official package. This is our own estimate, based on the Jamel Cecílio viaduct: R$&nbsp;32.5 million for 282 metres (<a href="https://ohoje.com/2022/05/14/apos-dois-anos-de-atraso-complexo-viario-jamel-cecilio-e-inaugurado/">O Hoje, 2022</a>). Seoul did the opposite in 2005: it tore down its elevated road and opened up the stream.</p></article>
+    <p>I have seen a car inside the Botafogo stream and people being pulled out by a tow truck. One rainy day, the city's alert made my Uber driver change route. The warning worked. The channel still swallows cars. Move the rain slider to see what happens to the road in each scenario.</p>
+    <div class="chips" role="group" aria-label="Choose a scenario" data-leitura="pular">
+      <button type="button" class="chip" data-cenario="hoje" aria-pressed="true">Today</button>
+      <button type="button" class="chip" data-cenario="piloto" aria-pressed="false">Official plan + pilot park</button>
+      <button type="button" class="chip" data-cenario="elevada" aria-pressed="false">Elevated road</button>
     </div>
-    <p><a class="link-seta" href="https://gabriel-rodrigues-42.github.io/onde-alaga/?de=gr-en#cenarios">Make it rain on all three scenarios, on Onde alaga (in Portuguese) →</a></p>
-    <p class="fontes">The 25 to 35 mm limit comes from the press.</p>
+    <svg id="palco" class="palco" viewBox="0 0 360 240" role="img" aria-label="Perspective stretch of Marginal Botafogo: channel, lanes, cars and water level" data-leitura="pular"></svg>
+    <div class="controle-chuva" data-leitura="pular">
+      <label for="chuva" id="chuva-rotulo">Rain in one hour: 0 mm</label>
+      <input type="range" id="chuva" min="0" max="80" step="1" value="0">
+      <button type="button" id="chover" class="botao">Make it rain</button>
+    </div>
+    <p id="situacao" class="situacao" aria-live="polite" data-leitura="pular"></p>
+    <p data-legenda="hoje">Today the channel is deep concrete, and the road runs right beside it, on top of the floodplain. It closes with 25 to 35 mm of rain in under an hour (<a href="https://ohoje.com/2025/12/08/marginal-botafogo-problema-cronico/">O Hoje, 2025</a>). Two people died swept away by the current, in 2022 and in 2026.</p>
+    <p data-legenda="piloto" hidden>The official plan puts detention basins upstream, for about R$&nbsp;400 million (<a href="https://www.jornalopcao.com.br/ultimas-noticias/marginal-botafogo-pode-custar-400-milhoes-diz-mabel-858641/">Jornal Opção, 2026</a>). The first one promises up to 50% less water at Jamel Cecílio. I would add a pilot stretch: one bank becomes a park that floods, and the road stays on the other side. The pilot has no closed cost yet, because it depends on a traffic study.</p>
+    <p data-legenda="elevada" hidden>A road on a viaduct keeps every car. Over 14 km it would cost R$&nbsp;1.6 billion or more, four times the official package. This is our own estimate, based on the Jamel Cecílio viaduct: R$&nbsp;32.5 million for 282 metres (<a href="https://ohoje.com/2022/05/14/apos-dois-anos-de-atraso-complexo-viario-jamel-cecilio-e-inaugurado/">O Hoje, 2022</a>). Seoul did the opposite in 2005: it tore down its elevated road and opened up the stream.</p>
+    <p class="fontes">Not to scale. The block shows a stretch of the Marginal: channel and lanes continue on both sides. The 25 to 35 mm threshold comes from the press. In the pilot scenario, upstream water drops 40% as an illustration of the basins' effect.</p>
   </section>
 
   <h2>Who already did it</h2>
   <div class="casos">
-    <div class="cartao"><h3>Seoul, South Korea</h3><p>Tore down a 5.6 km elevated road carrying 169,000 cars a day and opened up the Cheonggyecheon stream (2003–2005). Bus use rose 15.1% by 2008.</p><p class="fontes"><a href="https://landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration">Landscape Architecture Foundation</a></p></div>
-    <div class="cartao"><h3>Singapore</h3><p>A 2.7 km concrete canal became a 3.2 km river in a 62-hectare park, for €&nbsp;39 million (2009–2012).</p><p class="fontes"><a href="https://www.c40.org/wp-content/static/other_uploads/images/1963_AD-Ref_Singapore_Bishan-Park.original.pdf?1538133801=">C40</a></p></div>
-    <div class="cartao"><h3>Copenhagen, Denmark</h3><p>After the 2011 cloudburst, it chose to store water in streets and parks. It cost DKK 11 billion, against DKK 20 billion for pipes only (2015).</p><p class="fontes"><a href="https://climate-adapt.eea.europa.eu/en/metadata/case-studies/the-economics-of-managing-heavy-rains-and-stormwater-in-copenhagen-2013-the-cloudburst-management-plan/">Climate-ADAPT</a></p></div>
-    <div class="cartao"><h3>Belo Horizonte</h3><p>Stopped channelling streams and built linear parks with basins. Phase 2 has a US$&nbsp;204 million loan from the IDB (2026).</p><p class="fontes"><a href="https://prefeitura.pbh.gov.br/noticias/bh-tera-mais-recursos-para-investir-em-programa-de-recuperacao-ambiental">Belo Horizonte City Hall, 2026</a></p></div>
-    <div class="cartao"><h3>Zhengzhou, China</h3><p>It was a sponge city and still flooded in 2021, with more than 200 mm in one hour. Warnings had no power to close the subway and tunnels.</p><p class="fontes"><a href="https://www.caixinglobal.com/2021-07-27/cover-story-how-historic-rainfall-overwhelmed-zhengzhou-101745293.html">Caixin, 2021</a></p></div>
-    <div class="cartao"><h3>Porto Alegre</h3><p>In May 2024 the city flooded with the Guaíba below its design level. At the peak, 19 of 23 pump houses were down.</p><p class="fontes"><a href="https://agenciabrasil.ebc.com.br/geral/noticia/2024-05/inundacao-em-porto-alegre-foi-falta-de-manutencao-dizem-especialistas">Agência Brasil, 2024</a></p></div>
+    <div class="cartao caso" data-resultado="certo"><p class="caso-selo">Worked</p><h3>Seoul <small>South Korea</small></h3><p class="caso-numero"><strong>5.6 km</strong> elevated highway torn down</p><p>Tore down a 5.6 km elevated road carrying 169,000 cars a day and opened up the Cheonggyecheon stream (2003–2005). Bus use rose 15.1% by 2008.</p><p class="fontes"><a href="https://landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration">Landscape Architecture Foundation</a></p></div>
+    <div class="cartao caso" data-resultado="certo"><p class="caso-selo">Worked</p><h3>Singapore</h3><p class="caso-numero"><strong>62 ha</strong> park replacing concrete canal</p><p>A 2.7 km concrete canal became a 3.2 km river in a 62-hectare park, for €&nbsp;39 million (2009–2012).</p><p class="fontes"><a href="https://www.c40.org/wp-content/static/other_uploads/images/1963_AD-Ref_Singapore_Bishan-Park.original.pdf?1538133801=">C40</a></p></div>
+    <div class="cartao caso" data-resultado="certo"><p class="caso-selo">Worked</p><h3>Copenhagen <small>Denmark</small></h3><p class="caso-numero"><strong>45%</strong> cheaper than pipes alone</p><p>After the 2011 cloudburst, it chose to store water in streets and parks. It cost DKK 11 billion, against DKK 20 billion for pipes only (2015).</p><p class="fontes"><a href="https://climate-adapt.eea.europa.eu/en/metadata/case-studies/the-economics-of-managing-heavy-rains-and-stormwater-in-copenhagen-2013-the-cloudburst-management-plan/">Climate-ADAPT</a></p></div>
+    <div class="cartao caso" data-resultado="andamento"><p class="caso-selo">In progress</p><h3>Belo Horizonte</h3><p class="caso-numero"><strong>US$&nbsp;204 mi</strong> from IDB for phase 2</p><p>Stopped channelling streams and built linear parks with basins. Phase 2 has a US$&nbsp;204 million loan from the IDB (2026).</p><p class="fontes"><a href="https://prefeitura.pbh.gov.br/noticias/bh-tera-mais-recursos-para-investir-em-programa-de-recuperacao-ambiental">Belo Horizonte City Hall, 2026</a></p></div>
+    <div class="cartao caso" data-resultado="licao"><p class="caso-selo">Lesson</p><h3>Zhengzhou <small>China</small></h3><p class="caso-numero"><strong>200 mm</strong> in one hour, in 2021</p><p>It was a sponge city and still flooded in 2021, with more than 200 mm in one hour. Warnings had no power to close the subway and tunnels.</p><p class="fontes"><a href="https://www.caixinglobal.com/2021-07-27/cover-story-how-historic-rainfall-overwhelmed-zhengzhou-101745293.html">Caixin, 2021</a></p></div>
+    <div class="cartao caso" data-resultado="licao"><p class="caso-selo">Lesson</p><h3>Porto Alegre</h3><p class="caso-numero"><strong>19 of 23</strong> pump houses down</p><p>In May 2024 the city flooded with the Guaíba below its design level. At the peak, 19 of 23 pump houses were down.</p><p class="fontes"><a href="https://agenciabrasil.ebc.com.br/geral/noticia/2024-05/inundacao-em-porto-alegre-foi-falta-de-manutencao-dizem-especialistas">Agência Brasil, 2024</a></p></div>
   </div>
   <p>Storing water on the surface is cheaper than pipes when there is public space. The Botafogo corridor is almost all public: the streambed, the lanes and eight parks.</p>
 
@@ -169,16 +242,50 @@
     <p>In Japan, the stones marking past tsunamis were ignored by towns protected by sea walls. "It takes about three generations for people to forget," says professor Fumihiko Imamura (<a href="https://en.wikipedia.org/wiki/Tsunami_stone">Tsunami stone</a>). That is why the plaque needs a rule. And the rule needs LiDAR: it shows whether a project sits below the mark.</p>
   </section>
 
-  <h2>What I propose for Brazil, with Goiânia as the example</h2>
-  <ul class="propostas">
-    <li><strong>Open the data.</strong> The spreadsheet of flood points with coordinates, the Geological Survey polygons, the 2024 LiDAR and the drainage plan's flood maps, in open formats. Anyone can request this data without giving a reason (Law 12,527/2011, art. 10).</li>
-    <li><strong>Put the Memory Markers into the Civil Defense Law</strong> (Law 12,608/2012), with the three risk levels above. The law already requires mapping risk areas. It does not yet require recording how high the water reached.</li>
-    <li><strong>Complete the official plan for the Marginal</strong> with a stretch where the stream gets its floodplain back. Before a lane is removed, traffic gets another way out: buses with their own lane on the north-south axis and parallel routes. The stretch would be measured before and after with the rain gauges the city already has.</li>
-    <li><strong>A fair drainage fee.</strong> Lots with more paved area pay more. Lots that hold water on site get a discount, and low-income families are exempt. Germany and Philadelphia (USA) charge this way (<a href="https://water.phila.gov/development/stormwater-plan-review/manual/chapter-6/6-3-stormwater-credits/">Philadelphia</a>). In Brazil, the Sanitation Framework already allows it (Law 14,026/2020). The money goes to maintenance.</li>
-    <li><strong>Protect the people who already live near the park.</strong> Before announcing the project, the city marks Special Zones of Social Interest (City Statute, Law 10,257/2001) around it. In Washington, the housing plan for the 11th Street Bridge Park came before the park, with a community land trust that bought homes to keep rents low (<a href="https://s3.amazonaws.com/cdn.catalog.results4america.org/content/uploads/Updated-RFA_EMC_Case_Study_35_Washington_DC_R1v1.pdf">case study</a>).</li>
-    <li><strong>A public cost card for every drainage project</strong>, like the ones on Onde alaga: what it costs, how much water it holds and who pays.</li>
-  </ul>
+  <section id="brasil" class="brasil" aria-labelledby="t-brasil">
+    <h2 id="t-brasil">What I propose for Brazil, with Goiânia as the example</h2>
+    <ul class="propostas">
+      <li><strong>Open the data.</strong> The spreadsheet of flood points with coordinates, the Geological Survey polygons, the 2024 LiDAR and the drainage plan's flood maps, in open formats. Anyone can request this data without giving a reason (Law 12,527/2011, art. 10).</li>
+      <li><strong>Put the Memory Markers into the Civil Defense Law</strong> (Law 12,608/2012), with the three risk levels above. The law already requires mapping risk areas. It does not yet require recording how high the water reached.</li>
+      <li><strong>Complete the official plan for the Marginal</strong> with a stretch where the stream gets its floodplain back. Before a lane is removed, traffic gets another way out: buses with their own lane on the north-south axis and parallel routes. The stretch would be measured before and after with the rain gauges the city already has.</li>
+      <li><strong>A fair drainage fee.</strong> Lots with more paved area pay more. Lots that hold water on site get a discount, and low-income families are exempt. Germany and Philadelphia (USA) charge this way (<a href="https://water.phila.gov/development/stormwater-plan-review/manual/chapter-6/6-3-stormwater-credits/">Philadelphia</a>). In Brazil, the Sanitation Framework already allows it (Law 14,026/2020). The money goes to maintenance.</li>
+      <li><strong>Protect the people who already live near the park.</strong> Before announcing the project, the city marks Special Zones of Social Interest (City Statute, Law 10,257/2001) around it. In Washington, the housing plan for the 11th Street Bridge Park came before the park, with a community land trust that bought homes to keep rents low (<a href="https://s3.amazonaws.com/cdn.catalog.results4america.org/content/uploads/Updated-RFA_EMC_Case_Study_35_Washington_DC_R1v1.pdf">case study</a>).</li>
+      <li><strong>A public cost card for every drainage project</strong>, like the ones in the map above: what it costs, how much water it holds and who pays.</li>
+    </ul>
 
+    <h3>The same map works for any Brazilian city</h3>
+    <p>Goiânia is the first case, not the only one. Almost everything in the map already uses nationwide data (IBGE, CNES, OpenStreetMap, SMS 40199 and Open-Meteo). Only one piece is local: each city's Civil Defense list of flood points.</p>
+    <div class="numeros">
+      <div class="cartao numero"><strong>129.8 million</strong><p class="numero-texto">people affected by disasters in Brazil between 1991 and 2024, with losses above US$&nbsp;123 billion.</p><p class="fontes"><a href="https://agencia.fapesp.br/nove-em-cada-dez-cidades-brasileiras-ja-enfrentaram-desastres-climaticos-nas-ultimas-tres-decadas/58646">S2iD and Digital Disaster Atlas, via Agência FAPESP, 2026</a></p></div>
+      <div class="cartao numero"><strong>91.5%</strong><p class="numero-texto">of Brazil's 5,570 municipalities recorded at least one disaster between 1991 and 2024, including floods and flash floods.</p><div class="medidor" role="img" aria-label="91.5% of municipalities"><span style="--p:91.5%"></span></div><p class="medidor-legenda" aria-hidden="true">91.5% of municipalities</p><p class="fontes"><a href="https://agencia.fapesp.br/nove-em-cada-dez-cidades-brasileiras-ja-enfrentaram-desastres-climaticos-nas-ultimas-tres-decadas/58646">S2iD and Digital Disaster Atlas, via Agência FAPESP, 2026</a></p></div>
+      <div class="cartao numero"><strong>3,620</strong><p class="numero-texto">Cemaden disaster alerts in 2024, an all-time record. 47% were flash floods and river overflows.</p><div class="medidor" role="img" aria-label="47% flash floods and river overflows"><span style="--p:47%"></span></div><p class="medidor-legenda" aria-hidden="true">47% flash floods and river overflows</p><p class="fontes"><a href="https://agenciagov.ebc.com.br/noticias/202501/cemaden-registra-recorde-de-alertas-e-mais-de-1-6-mil-ocorrencias-de-desastre-no-brasil-em-2024">Agência Gov, 2025</a></p></div>
+      <div class="cartao numero"><strong>1,295</strong><p class="numero-texto">municipalities have automatic Cemaden rain gauges. The target is 2,095 risk-listed cities.</p><div class="medidor" role="img" aria-label="1,295 of 2,095 risk-listed municipalities (62%)"><span style="--p:62%"></span></div><p class="medidor-legenda" aria-hidden="true">1,295 of 2,095 risk-listed municipalities (62%)</p><p class="fontes"><a href="https://jornaldebrasilia.com.br/noticias/brasil/cemaden-expande-rede-de-monitoramento-para-1-295-municipios/">Jornal de Brasília, 2026</a></p></div>
+    </div>
+
+    <h3>We ran the same code on two other cities</h3>
+    <div id="outras-cidades" class="outras-cidades">
+      <p>Anápolis (GO) and Porto Alegre (RS): the data pipeline already calculates Census residents and CNES health units. Only each city's Civil Defense flood-point list is missing.</p>
+    </div>
+
+    <details class="aprofundar">
+      <summary><span><span class="aprofundar-rotulo">Go deeper · national scale</span><span class="aprofundar-titulo">How does the map scale from one neighbourhood to all of Brazil?</span></span></summary>
+      <div class="aprofundar-corpo">
+        <ol class="escada" aria-label="Steps to scale the map">
+          <li class="feito"><span class="escada-marco" aria-hidden="true">✓</span><details open><summary><span class="etapa">Today</span><strong>Goiânia, 21 points</strong></summary><p>The publicly documented points, with cost cards, Census data and CNES health units. Live and open source.</p></details></li>
+          <li><span class="escada-marco" aria-hidden="true">1</span><details open><summary><span class="etapa">Step 1</span><strong>Goiânia, 134 points</strong></summary><p>Civil Defense publishes the list it already keeps, with coordinates and dates. Near-zero cost. Anyone can request it under Brazil's Freedom of Information Law (Law 12,527/2011).</p></details></li>
+          <li><span class="escada-marco" aria-hidden="true">2</span><details open><summary><span class="etapa">Step 2</span><strong>Other cities</strong></summary><p>Each city brings a flood-points file and its IBGE code. Everything else already runs, as shown for Anápolis and Porto Alegre.</p></details></li>
+          <li><span class="escada-marco" aria-hidden="true">3</span><details open><summary><span class="etapa">Step 3</span><strong>Brazil</strong></summary><p>Cities already log disasters in S2iD, the federal Civil Defense system. Adding point coordinates turns that registry into a national map with no new system needed.</p></details></li>
+        </ol>
+        <h3>What is still missing to make the map better</h3>
+        <ul class="propostas">
+          <li><strong>Open official data.</strong> The flood-points spreadsheet with coordinates, Geological Survey polygons, and the 2024 LiDAR survey.</li>
+          <li><strong>Verified resident reports.</strong> Location, date and flood type, with no name or photo, published only after cross-checking with another report, press coverage or official record.</li>
+          <li><strong>Measured rainfall, not just forecasts.</strong> Connecting the city's existing rain gauges to show last-hour rainfall per basin.</li>
+        </ul>
+        <p><a class="link-seta" href="https://github.com/gabriel-rodrigues-42/onde-alaga#levar-para-outra-cidade">How to adapt the open-source code to another city →</a></p>
+      </div>
+    </details>
+  </section>
 
   <p>This proposal is still being studied. It will change when official data arrives.</p>
 
@@ -187,14 +294,20 @@
 
   <h2>Sources</h2>
   <ul class="fontes">
+    <li><a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html">Residents by census tract (IBGE, 2022 Census)</a></li>
+    <li><a href="https://apidadosabertos.saude.gov.br/">National Registry of Health Establishments, CNES (Ministry of Health, open data)</a></li>
+    <li><a href="https://alertas2.inmet.gov.br/">Weather warnings (INMET)</a> and <a href="https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/alertas-de-desastres-2">SMS 40199 alerts (National Civil Defense)</a></li>
+    <li><a href="https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn">FABDEM, bare-earth terrain model (University of Bristol, 2023), used only in the screening validation</a></li>
     <li><a href="https://www.jornalopcao.com.br/cidades/veja-quais-os-principais-pontos-criticos-de-alagamentos-em-goiania-762480/">The 10 most critical points, citing the Civil Defense (Jornal Opção, 2025)</a></li>
     <li><a href="https://curtamais.com.br/goiania/defesa-civil-goiania/">The Civil Defense's 33 risk areas (Curta Mais, 2025)</a></li>
     <li><a href="https://www.sgb.gov.br/w/mais-de-6-mil-pessoas-vivem-em-areas-de-risco-geologico-e-hidrologico-em-goiania">Municipal Risk Reduction Plan (Geological Survey of Brazil, 2026)</a></li>
     <li><a href="https://www.goiania.go.gov.br/arg/wp-content/uploads/sites/19/2026/04/Apendice_C___Painel_de_acoes_especificas_Botafogo.pdf">Urban Drainage Master Plan, Botafogo actions (Goiânia City Hall and UFG, 2026)</a></li>
     <li><a href="https://ohoje.com/2025/12/07/chuva-alagamento-marginal-botafogo/">Storm of 06/12/2025 (O Hoje, 2025)</a> and <a href="https://ohoje.com/2026/11/10/prefeitura-de-goiania-atua-em-obras-e-limpeza-apos-forte-chuva/">of 09/11/2026 (O Hoje, 2026)</a></li>
     <li><a href="https://ohoje.com/2026/06/24/piscinao-de-r-40-milhoes-tenta-conter-alagamentos-na-bacia-do-botafogo/">Vila Redenção basin (O Hoje, 2026)</a></li>
-    <li>Map, flood points and cards: <a href="https://github.com/gabriel-rodrigues-42/onde-alaga">Onde alaga</a>, open source (MIT licence).</li>
-    <li>Foreign-currency values are shown in their original currency.</li>
+    <li>Weather forecast: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Address search: <a href="https://nominatim.org/">Nominatim</a> and <a href="https://viacep.com.br/">ViaCEP</a>.</li>
+    <li>Base map: <a href="https://openfreemap.org">OpenFreeMap</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Map library: <a href="https://maplibre.org">MapLibre</a>.</li>
+    <li>Standalone map release (Hack Brasil 2026): <a href="https://github.com/gabriel-rodrigues-42/onde-alaga">Onde alaga</a>, open source (MIT licence).</li>
+    <li>Foreign-currency values are shown in their original currency. Each map card lists its own sources.</li>
   </ul>
 </main>
 <gr-apoiar></gr-apoiar>
