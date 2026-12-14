@@ -573,4 +573,23 @@
 
   if (!customElements.get("gr-cabecalho")) customElements.define("gr-cabecalho", Cabecalho);
   if (!customElements.get("gr-rodape")) customElements.define("gr-rodape", Rodape);
+
+  // Faixa de tamanho do título (curto / medio / longo) para ajustar a fonte sem encolher demais.
+  // Reaproveitada pela galeria (galeria.js) e pelo <h1> das páginas de proposta.
+  function faixaTamanhoTitulo(texto) {
+    const t = (texto || "").trim();
+    const maiorPalavra = Math.max(0, ...t.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, "").length));
+    if (t.length <= 34 && maiorPalavra <= 12) return "curto";
+    if (t.length <= 52 && maiorPalavra <= 14) return "medio";
+    return "longo";
+  }
+  window.grFaixaTitulo = faixaTamanhoTitulo;
+
+  function marcarTamanhoTitulo() {
+    if (!/^\/(?:en\/)?projetos\/[a-z0-9-]+\/?$/.test(location.pathname)) return;
+    const h1 = document.querySelector("main header h1");
+    if (h1) h1.dataset.tam = faixaTamanhoTitulo(h1.textContent);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcarTamanhoTitulo);
+  else marcarTamanhoTitulo();
 })();

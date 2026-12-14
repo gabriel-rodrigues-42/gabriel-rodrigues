@@ -10,6 +10,11 @@
 // Se a página carregar /ideias/ideias.js (ou ideias-en.js), as ideias que ainda não estão em
 // propostas.js entram no fim da galeria. Os textos seguem o lang da página (pt ou en).
 //
+// Dois modos de visualização (teste A/B 50/50 na primeira visita, salvo em localStorage e
+// trocável pelo botão Curta / Lista ou por ?ver=grade|lista):
+// - grade: cartões compactos em grade (título curto e direto no celular, sem gancho cortado).
+// - lista: lista editorial em 1 coluna com miniatura 5:4 sem distorção e resumo completo.
+//
 // Com o atributo ordem="apoios" (em /projetos/), a galeria busca em /api/propostas quantos apoios
 // cada proposta tem (o polegar de <gr-apoiar>, apoiar.js) e mostra primeiro as mais apoiadas.
 // Empate fica na ordem de propostas.js. Aparece um seletor para voltar à ordem "Em destaque"
@@ -30,8 +35,13 @@
     ordem: "Order",
     maisApoiadas: "Most supported",
     destaque: "Featured",
+    verRotulo: "Layout",
+    grade: "Compact",
+    lista: "List",
     apoios: (n) => `${n.toLocaleString("en")} supports`,
     sugestoes: (n) => `${n} ${n === 1 ? "suggestion" : "suggestions"} from readers`,
+    colabPassos: ["Read the proposal", "Spot a flaw", "We improve together"],
+    colabEstatico: "Read, critique, improve together",
   } : {
     fases: ["Ideia", "Estudo", "Proposta", "No ar"],
     fase: (n, nome) => `Fase ${n} de 4: ${nome}`,
@@ -41,11 +51,20 @@
     ordem: "Ordem",
     maisApoiadas: "Mais apoiadas",
     destaque: "Em destaque",
+    verRotulo: "Visualização",
+    grade: "Curta",
+    lista: "Lista",
     apoios: (n) => `${n.toLocaleString("pt-BR")} apoios`,
     sugestoes: (n) => `${n} ${n === 1 ? "sugestão" : "sugestões"} do público`,
+    colabPassos: ["Leia a proposta", "Aponte uma crítica", "Melhoramos juntos"],
+    colabEstatico: "Leia, critique e melhore junto",
   };
   const MINIMO_PARA_MOSTRAR = 10; // o mesmo de apoiar.js
   const POLEGAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z"/></svg>';
+  const ICONE_GRADE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.2"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></svg>';
+  const ICONE_LISTA = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="3.5" height="3.5" rx="1"/><path d="M7.5 3.75h7"/><rect x="1.5" y="10.5" width="3.5" height="3.5" rx="1"/><path d="M7.5 12.25h7"/></svg>';
+  const CHAVE_VER = "gr_galeria_modo";
+  const CHAVE_ORIGEM = "gr_galeria_origem";
   const slug = (href) => (href.match(/^\/projetos\/([a-z0-9-]+)\//) || [])[1] || "";
 
   const IMG_PADRAO = "/projetos/img/ideia.svg";
@@ -58,11 +77,60 @@
     return e;
   }
 
-  function cartao(p, destaque) {
+  const VARIANTES_URL = { grade: "grade", curta: "grade", lista: "lista" };
+
+  function salvarVariante(variante, origem) {
+    try {
+      localStorage.setItem(CHAVE_VER, variante);
+      localStorage.setItem(CHAVE_ORIGEM, origem);
+    } catch {}
+  }
+
+  // Sorteio A/B 50/50 na primeira visita, persistido no aparelho e trocável pelo usuário ou por ?ver=.
+  function resolverVariante() {
+    const q = (new URLSearchParams(location.search).get("ver") || "").toLowerCase();
+    if (VARIANTES_URL[q]) {
+      salvarVariante(VARIANTES_URL[q], "link");
+      return { variante: VARIANTES_URL[q], origem: "link" };
+    }
+    try {
+      const salvo = localStorage.getItem(CHAVE_VER);
+      if (salvo === "grade" || salvo === "lista") {
+        return { variante: salvo, origem: localStorage.getItem(CHAVE_ORIGEM) || "ab" };
+      }
+    } catch {}
+    const sorteado = Math.random() < 0.5 ? "grade" : "lista";
+    salvarVariante(sorteado, "ab");
+    return { variante: sorteado, origem: "ab" };
+  }
+
+  // Convite animado em 3 tempos para propostas abertas que ainda não receberam sugestão do público.
+  function criarColab(indice) {
+    const box = el("span", "slot-colab");
+    box.setAttribute("aria-label", T.colabEstatico);
+    box.style.setProperty("--atraso", `${-(indice % 4) * 2.3}s`);
+    const ponto = el("span", "slot-colab-ponto");
+    ponto.setAttribute("aria-hidden", "true");
+    const janela = el("span", "slot-colab-janela");
+    janela.setAttribute("aria-hidden", "true");
+    const faixa = el("span", "slot-colab-faixa");
+    T.colabPassos.forEach((passo) => faixa.append(el("span", "", passo)));
+    faixa.append(el("span", "", T.colabPassos[0])); // repete o primeiro para fechar o ciclo sem salto
+    janela.append(faixa);
+    const estatico = el("span", "slot-colab-estatico", T.colabEstatico);
+    estatico.setAttribute("aria-hidden", "true");
+    box.append(ponto, janela, estatico);
+    return box;
+  }
+
+  function cartao(p, destaque, indice, ver) {
     const li = el("li", "slot" + (destaque ? " slot-destaque" : ""));
     li.dataset.cor = p.cor || "azul";
     const a = el("a");
     a.href = local(p.href);
+    a.addEventListener("click", () => {
+      window.grMedir?.("galeria_abrir_proposta", { proposta: p.id, variante: ver });
+    });
 
     const palco = el("div", "slot-palco");
     const img = el("img");
@@ -72,9 +140,11 @@
     img.loading = destaque ? "eager" : "lazy";
     img.decoding = "async";
     palco.append(img, el("span", "slot-tipo", T.tipos[p.tipo] || T.tipos.ideia));
+    const noAr = p.fase >= 4;
+    const statusClasse = noAr ? " no-ar" : "";
+    const statusTexto = noAr ? T.noAr : T.construcao;
     if (p.fase) {
-      const noAr = p.fase >= 4;
-      palco.append(el("span", "slot-status" + (noAr ? " no-ar" : ""), noAr ? T.noAr : T.construcao));
+      palco.append(el("span", "slot-status" + statusClasse, statusTexto));
     }
     if (p.apoios >= MINIMO_PARA_MOSTRAR) {
       const ap = el("span", "slot-apoios");
@@ -84,7 +154,16 @@
     }
 
     const corpo = el("div", "slot-corpo");
-    corpo.append(el("strong", "slot-titulo", p.titulo), el("p", "slot-gancho", p.gancho));
+    const cabeca = el("div", "slot-cabeca");
+    const textoTitulo = (ver === "grade" && p.tituloCurto) ? p.tituloCurto : p.titulo;
+    if (p.cartola) cabeca.append(el("span", "slot-cartola", p.cartola));
+    const titulo = el("strong", "slot-titulo", textoTitulo);
+    if (window.grFaixaTitulo) titulo.dataset.tam = window.grFaixaTitulo(textoTitulo);
+    if (window.grFrases) window.grFrases(titulo);
+    cabeca.append(titulo);
+    corpo.append(cabeca, el("p", "slot-gancho", p.gancho));
+
+    const rodape = el("div", "slot-rodape");
     if (p.fase) {
       const fase = el("div", "slot-fase");
       const nome = T.fases[p.fase - 1];
@@ -94,11 +173,15 @@
       for (let i = 1; i <= 4; i++) barras.append(el("i", i <= p.fase ? "cheia" : ""));
       fase.append(barras, el("span", "slot-fase-nome", nome));
       // Proposta viva: quantas sugestões do público ela já recebeu (/projetos/contribuicoes.js).
-      const n = window.grContribuicoes ? window.grContribuicoes(slug(p.href), L).length : 0;
+      const propSlug = slug(p.href);
+      const n = window.grContribuicoes ? window.grContribuicoes(propSlug, L).length : 0;
       if (n) corpo.append(el("span", "slot-melhorias", T.sugestoes(n)));
-      corpo.append(fase);
+      else if (propSlug) corpo.append(criarColab(indice));
+      rodape.append(fase, el("span", "slot-status-inline" + statusClasse, statusTexto));
+      corpo.append(rodape);
     } else if (p.acao) {
-      corpo.append(el("span", "slot-acao", p.acao + " →"));
+      rodape.append(el("span", "slot-acao", p.acao + " →"));
+      corpo.append(rodape);
     }
     const ir = el("span", "slot-ir");
     ir.setAttribute("aria-hidden", "true");
@@ -117,22 +200,74 @@
       }
       this.dataset.pronto = "1";
 
-      const lista = (window.PROPOSTAS || []).map((p) => ({ ...p, titulo: p.titulo[L], gancho: p.gancho[L] }));
+      const { variante, origem } = resolverVariante();
+      this.ver = variante;
+      this.dataset.ver = variante;
+      window.grMedir?.("galeria_variante", { variante, origem });
+
+      const lista = (window.PROPOSTAS || []).map((p) => ({
+        ...p,
+        cartola: p.cartola ? p.cartola[L] : "",
+        titulo: p.titulo[L],
+        tituloCurto: p.tituloCurto ? p.tituloCurto[L] : "",
+        gancho: p.gancho[L],
+      }));
       const ja = new Set(lista.map((p) => p.id));
       (window.IDEIAS || []).filter((i) => !ja.has(i.id)).forEach((i) => lista.push({
         id: i.id, href: "/ideias/#" + encodeURIComponent(i.id), cor: "azul", tipo: "ideia", fase: 1,
-        titulo: i.titulo, gancho: i.gancho,
+        cartola: "", titulo: i.titulo, tituloCurto: "", gancho: i.gancho,
       }));
 
       this.lista = lista;
+      this.atual = lista;
       this.ul = el("ul", "galeria");
+      this.controles = el("div", "galeria-controles");
+      this.controles.append(this.criarSeletorVer());
+
       this.desenhar(lista);
+      this.replaceChildren(this.ul);
+      const lugar = this.getAttribute("seletor") && document.querySelector(this.getAttribute("seletor"));
+      if (lugar) lugar.replaceChildren(this.controles);
+      else this.prepend(this.controles);
+
       if (this.getAttribute("ordem") === "apoios") this.ordenarPorApoios();
-      else this.replaceChildren(this.ul);
+    }
+
+    criarSeletorVer() {
+      const grupo = el("div", "galeria-ver");
+      grupo.setAttribute("role", "group");
+      grupo.setAttribute("aria-label", T.verRotulo);
+      const opcoes = [
+        ["grade", ICONE_GRADE, T.grade],
+        ["lista", ICONE_LISTA, T.lista],
+      ];
+      const botoes = opcoes.map(([valor, icone, texto]) => {
+        const b = el("button", "galeria-ver-opcao");
+        b.type = "button";
+        b.dataset.ver = valor;
+        b.setAttribute("aria-pressed", String(valor === this.ver));
+        b.setAttribute("aria-label", texto);
+        b.title = texto;
+        b.innerHTML = icone;
+        b.append(el("span", "galeria-ver-rotulo", texto));
+        b.addEventListener("click", () => {
+          if (this.ver === valor) return;
+          this.ver = valor;
+          this.dataset.ver = valor;
+          salvarVariante(valor, "escolha");
+          botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          this.desenhar(this.atual);
+          window.grMedir?.("galeria_trocar_modo", { para: valor });
+        });
+        return b;
+      });
+      grupo.append(...botoes);
+      return grupo;
     }
 
     desenhar(lista) {
-      this.ul.replaceChildren(...lista.map((p, i) => cartao(p, i === 0)));
+      this.atual = lista;
+      this.ul.replaceChildren(...lista.map((p, i) => cartao(p, i === 0, i, this.ver)));
     }
 
     async ordenarPorApoios() {
@@ -152,7 +287,6 @@
       });
       opcoes.append(...botoes);
       this.porApoios = this.lista;
-      this.replaceChildren(this.ul);
 
       let apoios = {};
       // Teste: ?apoio=demo usa números de exemplo, para ver a ordem mudar.
@@ -161,14 +295,12 @@
       } else try {
         const dados = await (await fetch("/api/propostas")).json();
         if (dados.ok) apoios = dados.apoios || {};
-      } catch { return; } // sem servidor: fica a ordem em destaque, sem seletor
+      } catch { return; } // sem servidor: fica a ordem em destaque, sem seletor de ordem
       this.lista = this.lista.map((p) => ({ ...p, apoios: apoios[slug(p.href)] || 0 }));
       this.porApoios = this.lista.map((p, i) => [p, i])
         .sort((a, b) => b[0].apoios - a[0].apoios || a[1] - b[1]).map(([p]) => p);
       this.desenhar(this.porApoios);
-      // Com seletor="#id", o seletor de ordem vai para esse lugar da página (em /projetos/, ao lado das fases).
-      const lugar = this.getAttribute("seletor") && document.querySelector(this.getAttribute("seletor"));
-      if (lugar) lugar.replaceChildren(opcoes); else this.prepend(opcoes);
+      this.controles.prepend(opcoes);
     }
   }
 
