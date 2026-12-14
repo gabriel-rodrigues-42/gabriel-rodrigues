@@ -1,0 +1,656 @@
+/* Botão Play "Anel Vivo" no avatar (.apresentacao-foto) + pílula + modal YouTube.
+   Usa apenas tokens de tokens.css. Respeita prefers-reduced-motion e 390px sem rolagem lateral. */
+
+/* ── Avatar com Anel Vivo ──────────────────────────────────────────────── */
+.av-palco {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  margin: 0;
+}
+
+.av-gatilho {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  border-radius: var(--forma-bolha-3);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.av-gatilho:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 6px;
+}
+
+.av-halo {
+  position: absolute;
+  inset: -6px;
+  z-index: 0;
+  border-radius: var(--forma-bolha-3);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--verde) 32%, transparent),
+    color-mix(in srgb, var(--amarelo) 72%, transparent)
+  );
+  animation: av-respirar 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.av-gatilho .apresentacao-foto {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: var(--forma-bolha-3);
+  border: 3px solid var(--branco);
+  box-shadow: var(--sombra-cartao);
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+
+.av-gatilho:hover .apresentacao-foto {
+  transform: scale(1.03);
+}
+
+.av-play {
+  position: absolute;
+  right: -2px;
+  bottom: 2px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--forma-pilula);
+  background: var(--verde-fundo);
+  color: var(--branco);
+  border: 3px solid var(--creme);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--verde-fundo) 40%, transparent);
+  display: grid;
+  place-items: center;
+  transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), background .2s ease;
+}
+
+.av-play::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: var(--forma-pilula);
+  border: 2.5px solid var(--amarelo);
+  animation: av-pulso 2.2s cubic-bezier(0, 0, .2, 1) infinite;
+}
+
+.av-gatilho:hover .av-play {
+  transform: scale(1.12);
+  background: var(--verde);
+}
+
+/* ── Linha do selo no celular: [● Assista em 7 min] - [GOIÂNIA · GOIÁS · BRASIL] ── */
+.av-selo-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.av-sep {
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: var(--peso-forte);
+  opacity: .55;
+  user-select: none;
+  line-height: 1;
+}
+
+.av-selo-linha .selo,
+.av-pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--fonte);
+  font-size: 11px;
+  font-weight: var(--peso-forte);
+  line-height: 1.2;
+  letter-spacing: .04em;
+  padding: 5px 10px;
+  white-space: nowrap;
+  height: 26px;
+}
+
+.av-selo-linha .selo {
+  text-transform: uppercase;
+  border-radius: var(--forma-selo);
+}
+
+.av-pilula {
+  border: 1.5px solid var(--azul-claro);
+  background: var(--branco);
+  color: var(--azul);
+  border-radius: var(--forma-pilula);
+  box-shadow: 0 3px 0 -1px var(--azul-claro);
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.av-pilula:hover {
+  transform: translateY(-1px);
+  border-color: var(--verde);
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+
+.av-pilula:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.av-pilula-desktop {
+  display: none;
+}
+
+.av-pilula-ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--forma-pilula);
+  background: var(--verde);
+  flex: none;
+  animation: av-respirar 1.6s ease-in-out infinite;
+}
+
+.av-gatilho:focus:not(:focus-visible),
+.av-pilula:focus:not(:focus-visible),
+.av-girar-fechar:focus:not(:focus-visible),
+.av-modal-caixa:focus {
+  outline: none;
+}
+
+/* ── Desktop (>= 720px): avatar à direita com pílula embaixo; selo limpo à esquerda ── */
+@media (min-width: 720px) {
+  .av-palco {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    flex-direction: column;
+    gap: var(--espaco-3);
+  }
+
+  .av-gatilho {
+    width: 200px;
+    height: 200px;
+  }
+
+  .av-play {
+    width: 50px;
+    height: 50px;
+  }
+
+  .av-pilula-mobile,
+  .av-sep {
+    display: none;
+  }
+
+  .av-pilula-desktop {
+    display: inline-flex;
+    height: auto;
+    font-size: var(--tamanho-1);
+    letter-spacing: normal;
+    padding: 6px 14px;
+    box-shadow: var(--sombra-cartao);
+  }
+
+  .av-selo-linha .selo {
+    font-size: var(--tamanho-1);
+    letter-spacing: .06em;
+    padding: 6px 14px;
+    height: auto;
+  }
+}
+
+/* ── Animações ─────────────────────────────────────────────────────────── */
+@keyframes av-respirar {
+  0%, 100% { transform: scale(1); opacity: .85; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes av-pulso {
+  0%        { transform: scale(.92); opacity: .9; }
+  80%, 100% { transform: scale(1.42); opacity: 0; }
+}
+
+@keyframes av-girar-celular {
+  0%, 20%   { transform: rotate(0deg); }
+  50%, 75%  { transform: rotate(-90deg); }
+  100%      { transform: rotate(0deg); }
+}
+
+@keyframes av-modal-entra {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* ── Modal nativo (<dialog>): tela cheia no celular, cartão orgânico no computador ── */
+html.av-modal-aberto {
+  overflow: hidden;
+}
+
+dialog.av-modal {
+  font-family: var(--fonte);
+  color: var(--texto);
+  background: var(--creme);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+}
+
+dialog.av-modal[open] {
+  display: flex;
+  animation: av-modal-entra .18s ease-out;
+}
+
+dialog.av-modal::backdrop {
+  background: color-mix(in srgb, var(--azul) 52%, transparent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.av-modal-caixa {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding: calc(var(--espaco-4) + env(safe-area-inset-top, 0px)) var(--espaco-4) calc(var(--espaco-4) + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+
+.av-modal-topo-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  flex: none;
+}
+
+.av-modal-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-width: 0;
+}
+
+.av-modal-mini-foto {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--forma-pilula);
+  object-fit: cover;
+  border: 2px solid var(--amarelo);
+  flex: none;
+}
+
+.av-modal-titulo {
+  margin: 0;
+  color: var(--azul);
+  font-size: clamp(17px, 4.5vw, 22px);
+  font-weight: var(--peso-forte);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.av-chamada {
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--branco);
+  border-radius: var(--forma-opcao);
+  box-shadow: var(--sombra-cartao);
+  font-size: var(--tamanho-2);
+  line-height: 1.5;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}
+
+.av-chamada strong {
+  display: block;
+  color: var(--azul);
+  margin-bottom: var(--espaco-1);
+}
+
+/* Centro vertical no celular: vídeo 16:9 + faixa de capítulos centralizados */
+.av-meio {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  width: 100%;
+  flex: none;
+}
+
+.av-video-palco {
+  position: relative;
+  width: 100%;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--forma-opcao);
+  overflow: hidden;
+  background: var(--texto);
+  box-shadow: var(--sombra-cartao);
+}
+
+.av-video-palco iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Capítulos em linha única rolável na horizontal */
+.av-capitulos {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--espaco-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 2px 4px;
+  flex: none;
+}
+
+.av-capitulos::-webkit-scrollbar {
+  display: none;
+}
+
+.av-cap {
+  flex: none;
+  white-space: nowrap;
+  border: 1.5px solid var(--azul-claro);
+  background: var(--branco);
+  color: var(--azul);
+  font: inherit;
+  font-size: var(--tamanho-1);
+  font-weight: var(--peso-forte);
+  padding: 7px 12px;
+  border-radius: var(--forma-pilula);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+
+.av-cap:hover,
+.av-cap:focus-visible {
+  transform: translateY(-1px);
+  background: var(--amarelo);
+  color: var(--azul);
+  border-color: var(--amarelo);
+}
+
+.av-cap[aria-current="true"] {
+  background: var(--azul);
+  color: var(--branco);
+  border-color: var(--azul);
+}
+
+.av-cap span {
+  opacity: .72;
+  margin-right: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rodapé: aviso de girar celular + privacidade/YouTube + Fechar */
+.av-modal-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  flex: none;
+}
+
+.av-girar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--forma-opcao-dentro);
+  font-size: var(--tamanho-1);
+  font-weight: var(--peso-forte);
+  background: var(--amarelo-claro);
+  color: var(--texto);
+  border: 1.5px solid var(--amarelo-escuro);
+}
+
+.av-girar[hidden] {
+  display: none;
+}
+
+.av-girar-texto {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+.av-celular-icone {
+  flex: none;
+  animation: av-girar-celular 2.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.av-girar-fechar {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-weight: var(--peso-forte);
+  cursor: pointer;
+  padding: 4px 6px;
+  flex: none;
+  opacity: .78;
+}
+
+.av-girar-fechar:focus-visible {
+  outline: 2px solid var(--azul);
+  border-radius: 6px;
+}
+
+.av-modal-rodape-linha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.av-modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  padding-top: var(--espaco-2);
+  border-top: 1px solid var(--azul-claro);
+  font-size: var(--tamanho-1);
+  color: var(--texto-suave);
+}
+
+.av-modal-meta a {
+  color: var(--azul);
+  font-weight: var(--peso-forte);
+}
+
+.av-modal-fechar {
+  width: 100%;
+  min-height: 46px;
+  font: inherit;
+  font-weight: var(--peso-forte);
+  font-size: var(--tamanho-2);
+  border: 0;
+  border-radius: var(--forma-pilula);
+  background: var(--azul);
+  color: var(--branco);
+  cursor: pointer;
+  padding: 12px 20px;
+  transition: background .15s ease, transform .15s ease;
+}
+
+.av-modal-fechar:hover {
+  background: var(--azul-medio);
+}
+
+.av-modal-fechar:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+/* ── Modal no computador (somente quando há altura real, excluindo celular deitado) ── */
+@media (min-width: 720px) and (min-height: 540px) {
+  dialog.av-modal {
+    margin: auto;
+    width: min(860px, calc(100vw - 32px));
+    max-width: 860px;
+    height: auto;
+    max-height: calc(100dvh - 32px);
+    border-radius: var(--forma-cartao);
+    border: 2px solid var(--azul-claro);
+    box-shadow: var(--sombra-cartao);
+  }
+
+  .av-modal-caixa {
+    padding: var(--espaco-5);
+    gap: var(--espaco-4);
+  }
+
+  .av-meio {
+    margin-block: 0;
+  }
+
+  .av-modal-rodape-linha {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--espaco-2);
+    border-top: 1px solid var(--azul-claro);
+  }
+
+  .av-modal-meta {
+    border-top: 0;
+    padding-top: 0;
+    flex: 1;
+  }
+
+  .av-modal-fechar {
+    width: auto;
+    min-width: 124px;
+  }
+}
+
+/* ── Cinema total no celular deitado (landscape) ───────────────────────── */
+@media (orientation: landscape) and (max-height: 540px) {
+  dialog.av-modal {
+    background: var(--texto);
+    color: var(--branco);
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .av-modal-caixa {
+    padding: 6px max(12px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    gap: 6px;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .av-modal-topo-bloco,
+  .av-girar,
+  .av-modal-meta {
+    display: none;
+  }
+
+  .av-meio {
+    margin-block: 0;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .av-video-palco {
+    width: min(
+      calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 24px),
+      calc((100dvh - 54px) * 16 / 9)
+    );
+    border-radius: var(--forma-opcao-dentro);
+    box-shadow: none;
+  }
+
+  .av-capitulos {
+    width: calc(100% - 100px);
+    align-self: flex-start;
+    padding: 0;
+  }
+
+  .av-cap {
+    background: var(--branco-vidro);
+    color: var(--branco);
+    border-color: var(--branco-vidro-forte);
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  .av-cap[aria-current="true"] {
+    background: var(--amarelo);
+    color: var(--azul);
+    border-color: var(--amarelo);
+  }
+
+  .av-modal-rodape {
+    position: fixed;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: max(6px, env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    padding: 0;
+    z-index: 5;
+  }
+
+  .av-modal-rodape-linha {
+    gap: 0;
+  }
+
+  .av-modal-fechar {
+    width: auto;
+    min-height: 32px;
+    padding: 5px 14px;
+    font-size: 12px;
+    background: var(--creme);
+    color: var(--azul);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-halo,
+  .av-play::before,
+  .av-pilula-ponto,
+  .av-celular-icone,
+  dialog.av-modal[open] {
+    animation: none !important;
+  }
+}
