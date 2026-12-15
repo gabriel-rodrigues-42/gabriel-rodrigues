@@ -114,17 +114,17 @@ gr-propostas[data-ver="lista"] .slot-cartola { display: block; }
 .slot-destaque .slot-fase { font-size: var(--tamanho-1); }
 .slot-destaque .slot-barras i { width: 22px; height: 10px; }
 
-/* Modo Grade (Curta): segunda frase como linha fina de destaque mais leve. */
+/* Modo Grade (Curta): cartões compactos sem gancho cortado (celular e computador) e segunda frase mais leve. */
 gr-propostas[data-ver="grade"] .slot-titulo > .frase + .frase {
   color: var(--azul-medio); font-weight: 800; font-size: .88em; margin-top: .22em;
 }
+gr-propostas[data-ver="grade"] .slot:not(.slot-destaque) .slot-gancho { display: none; }
+gr-propostas[data-ver="grade"] .slot:not(.slot-destaque) .slot-corpo { gap: var(--espaco-2); padding-bottom: var(--espaco-3); }
 
 /* Celular: nos cartões pequenos o cartão todo já é o botão; o "play" some para o medidor caber. */
 @media (max-width: 599px) {
   .slot:not(.slot-destaque) .slot-ir { display: none; }
   .slot:not(.slot-destaque) .slot-fase, .slot:not(.slot-destaque) .slot-acao { padding-right: 0; min-height: 0; }
-  gr-propostas[data-ver="grade"] .slot:not(.slot-destaque) .slot-gancho { display: none; }
-  gr-propostas[data-ver="grade"] .slot:not(.slot-destaque) .slot-corpo { gap: var(--espaco-2); padding-bottom: var(--espaco-3); }
 }
 
 @media (min-width: 600px) {
@@ -215,6 +215,20 @@ gr-propostas[data-ver="lista"] .slot:not(.slot-destaque) .slot-ir { display: non
 .galeria-ver-opcao svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .galeria-ver-opcao[aria-pressed="true"] { background: var(--azul); color: var(--branco); }
 .galeria-ver-opcao:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* Computador: aproxima Curta / Lista de Mais apoiadas / Em destaque em /projetos/. */
+@media (min-width: 600px) {
+  .galeria-ordem + .galeria-ver { margin-left: var(--espaco-2); }
+}
+
+/* Página inicial: alinha Curta / Lista à direita da última linha de .revisao no computador. */
+.revisao-linha { display: flex; flex-direction: column; gap: var(--espaco-3); margin: var(--espaco-3) 0 var(--espaco-4); }
+.revisao-linha .revisao, .revisao-linha .galeria-controles { margin: 0; }
+@media (min-width: 600px) {
+  .revisao-linha { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--espaco-4); margin-bottom: var(--espaco-5); }
+  .revisao-linha > :last-child { flex: none; }
+  .revisao-linha .galeria-controles { width: auto; }
+}
 
 /* Celular: barra compacta sem rolagem lateral — ícones no canto direito quando há botões de ordem. */
 @media (max-width: 599px) {
