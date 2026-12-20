@@ -55,11 +55,11 @@
 <script src="/design-system/avatar-video.js" defer></script>
 <style>
   main { max-width: 760px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4) var(--espaco-7); }
-  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--azul); margin: var(--espaco-4) 0 var(--espaco-3); }
-  h2 { font-size: var(--tamanho-5); line-height: 1.15; color: var(--azul); margin: 0 0 var(--espaco-3); }
+  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--titulo); margin: var(--espaco-4) 0 var(--espaco-3); }
+  h2 { font-size: var(--tamanho-5); line-height: 1.15; color: var(--titulo); margin: 0 0 var(--espaco-3); }
   p { font-size: var(--tamanho-3); line-height: 1.6; margin: 0 0 var(--espaco-4); }
   .lead { color: var(--texto-suave); }
-  a { color: var(--azul); }
+  a { color: var(--link); }
 
   /* Abertura */
   /* Foto e grade: .apresentacao em componentes.css (igual ao início). */
@@ -70,19 +70,19 @@
 
   /* Capítulos */
   .capitulo { margin-top: var(--espaco-7); }
-  .quando { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); letter-spacing: .08em; text-transform: uppercase; color: var(--verde-escuro); margin-bottom: var(--espaco-2); }
+  .quando { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); letter-spacing: .08em; text-transform: uppercase; color: var(--verde-texto); margin-bottom: var(--espaco-2); }
 
   .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--espaco-4); margin: var(--espaco-5) 0; }
   .numeros .cartao { font-size: var(--tamanho-2); }
-  .numeros strong { display: block; font-size: var(--tamanho-5); color: var(--verde-escuro); line-height: 1.1; margin-bottom: var(--espaco-1); }
+  .numeros strong { display: block; font-size: var(--tamanho-5); color: var(--verde-texto); line-height: 1.1; margin-bottom: var(--espaco-1); }
   .numeros .fonte { display: block; margin-top: var(--espaco-2); font-size: var(--tamanho-1); color: var(--texto-suave); }
 
 
 
   .passos { counter-reset: passo; list-style: none; padding: 0; margin: var(--espaco-4) 0; display: grid; gap: var(--espaco-3); }
   .passos li { counter-increment: passo; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--espaco-3); align-items: start; font-size: var(--tamanho-3); line-height: 1.5; }
-  .passos li::before { content: counter(passo); display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--forma-bolha-2); background: var(--verde-claro); color: var(--verde-escuro); font-weight: var(--peso-forte); }
-  .passos strong { color: var(--azul); }
+  .passos li::before { content: counter(passo); display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--forma-bolha-2); background: var(--verde-suave); color: var(--verde-texto); font-weight: var(--peso-forte); }
+  .passos strong { color: var(--titulo); }
 
   .chamada { margin-top: var(--espaco-7); text-align: center; }
   .chamada .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); justify-content: center; }

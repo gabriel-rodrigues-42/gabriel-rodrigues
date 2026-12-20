@@ -13,7 +13,7 @@
   transition: transform .15s, border-radius .4s;
 }
 .leitor-tocar:hover { transform: scale(1.06); border-radius: var(--forma-bolha-3); }
-.leitor-tocar:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.leitor-tocar:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 .leitor-tocar .leitor-icone { width: 20px; height: 20px; }
 .leitor-tocar[aria-pressed="true"] { background: var(--amarelo); color: var(--azul); }
 
@@ -31,10 +31,10 @@
 .leitor-pausa[data-estado="deNovo"] [data-rotulo="deNovo"], .leitor-pausa[data-estado="deNovo"] [data-icone="play"] { visibility: visible; }
 
 /* Trecho sendo lido. Com CSS Custom Highlight, só a frase; sem ele, o bloco inteiro. */
-::highlight(leitor-frase) { background-color: var(--amarelo-claro); color: var(--texto); }
-.leitor-atual-inteiro { background-color: var(--amarelo-claro); box-shadow: 0 0 0 4px var(--amarelo-claro); border-radius: 6px; }
-tr.leitor-atual-inteiro > * { background-color: var(--amarelo-claro); }
-.leitor-parte-atual { box-shadow: 0 10px 0 -2px var(--amarelo), 0 2px 18px color-mix(in srgb, var(--azul) 12%, transparent); transition: box-shadow .2s; }
+::highlight(leitor-frase) { background-color: var(--amarelo-suave); color: var(--texto); }
+.leitor-atual-inteiro { background-color: var(--amarelo-suave); box-shadow: 0 0 0 4px var(--amarelo-suave); border-radius: 6px; }
+tr.leitor-atual-inteiro > * { background-color: var(--amarelo-suave); }
+.leitor-parte-atual { box-shadow: 0 10px 0 -2px var(--amarelo), 0 2px 18px var(--sombra-cor); transition: box-shadow .2s; }
 html.leitor-aberto main { cursor: pointer; }
 html.leitor-aberto main :is(a, button, input, select, textarea, label, summary) { cursor: pointer; }
 html.leitor-aberto body { padding-bottom: var(--leitor-altura, 220px); }
@@ -43,7 +43,7 @@ html.leitor-aberto body { padding-bottom: var(--leitor-altura, 220px); }
 .leitor {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; font-family: var(--fonte);
   padding: var(--espaco-3) var(--espaco-4) calc(var(--espaco-3) + env(safe-area-inset-bottom, 0px));
-  background: var(--azul); color: var(--branco); border-radius: 28px 34px 0 0;
+  background: var(--apoio-fundo); color: var(--branco); border-top: 1px solid var(--apoio-borda); border-radius: 28px 34px 0 0;
   transform: translateY(110%); visibility: hidden; transition: transform .3s, visibility .3s;
 }
 .leitor.aberta { transform: none; visibility: visible; }
@@ -84,7 +84,7 @@ html.leitor-aberto body { padding-bottom: var(--leitor-altura, 220px); }
   background-position: calc(100% - 18px) 52%, calc(100% - 12px) 52%;
   min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.leitor select option { color: var(--texto); background-color: var(--branco); }
+.leitor select option { color: var(--texto); background-color: var(--superficie); }
 .leitor-voz { flex: 0 1 15em; }
 .leitor-velocidade { flex: none; width: 4.8em; }
 .leitor-opcoes .leitor-so-icone { width: 40px; height: 40px; flex: none; }
@@ -106,11 +106,11 @@ html.leitor-aberto body { padding-bottom: var(--leitor-altura, 220px); }
 
 /* Dica de voz melhor */
 .leitor-dica {
-  width: min(560px, calc(100% - 32px)); border: none; border-radius: var(--forma-cartao); padding: var(--espaco-5);
-  background: var(--branco); color: var(--texto); font-family: var(--fonte); font-size: var(--tamanho-2);
+  width: min(560px, calc(100% - 32px)); border: 1px solid var(--borda); border-radius: var(--forma-cartao); padding: var(--espaco-5);
+  background: var(--superficie); color: var(--texto); font-family: var(--fonte); font-size: var(--tamanho-2);
 }
-.leitor-dica::backdrop { background: color-mix(in srgb, var(--azul) 45%, transparent); }
-.leitor-dica h2 { font-size: var(--tamanho-4); color: var(--azul); margin: 0 0 var(--espaco-3); line-height: 1.2; }
+.leitor-dica::backdrop { background: color-mix(in srgb, var(--escuro-fundo) 65%, transparent); }
+.leitor-dica h2 { font-size: var(--tamanho-4); color: var(--titulo); margin: 0 0 var(--espaco-3); line-height: 1.2; }
 .leitor-dica ul { margin: 0 0 var(--espaco-4); padding-left: var(--espaco-5); }
 .leitor-dica li { margin-bottom: var(--espaco-2); }
 .leitor-dica form { margin: 0; text-align: right; }

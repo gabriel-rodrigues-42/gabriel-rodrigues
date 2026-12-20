@@ -23,29 +23,29 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 /* ---------- Cabeçalho (mobile first) ----------
    Celular: logo + botão Apoiar no topo; o menu fica na barra de baixo.
    A partir de 720px: logo, menu e Apoiar numa linha só, fixo no topo. */
-.moldura-topo { background: var(--creme-vidro); border-bottom: 2px solid var(--azul-claro); }
+.moldura-topo { background: var(--fundo-vidro); border-bottom: 2px solid var(--borda); }
 .moldura-topo-dentro {
   max-width: 960px; margin: 0 auto; padding: var(--espaco-3) var(--espaco-4);
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "marca apoiar";
   align-items: center; column-gap: var(--espaco-3);
 }
 /* A área de toque é só o logo (no mínimo 44px), não o espaço vazio até o Apoiar. */
-.moldura-marca { grid-area: marca; justify-self: start; min-height: 44px; border-radius: 50%; display: flex; align-items: center; text-decoration: none; color: var(--azul); min-width: 0; }
+.moldura-marca { grid-area: marca; justify-self: start; min-height: 44px; border-radius: 50%; display: flex; align-items: center; text-decoration: none; color: var(--titulo); min-width: 0; }
 .moldura-logo { display: block; width: 48px; height: 48px; flex: none; }
+.moldura-logo .logo-g { stroke-width: var(--logo-g-traco, 2.2); }
+.moldura-logo .logo-pessoas { stroke-width: var(--logo-pessoas-traco, 2.2); }
 .moldura-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .moldura-menu { grid-area: menu; display: flex; gap: var(--espaco-1) var(--espaco-2); }
 .moldura-menu a, .moldura-apoiar {
-  font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--azul); text-decoration: none;
+  font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--titulo); text-decoration: none;
   padding: 6px 10px; border-radius: var(--forma-pilula); white-space: nowrap;
 }
-.moldura-menu a:hover, .moldura-menu a[aria-current="page"] { background: var(--azul-claro); }
+.moldura-menu a:hover, .moldura-menu a[aria-current="page"] { background: var(--azul-suave); color: var(--barra-cor-ativa); }
 .moldura-acoes { grid-area: apoiar; display: flex; align-items: center; gap: var(--espaco-2); }
 .moldura-apoiar { background: var(--verde-fundo); color: var(--branco); padding: 8px 16px; }
 
-/* Troca de idioma PT/EN (no rodapé, sobre o azul): duas pílulas juntas, a do idioma atual preenchida.
-   A borda abraça só os dois botões (inline-flex + fit-content), em qualquer pai. */
-/* Ajustes do rodapé: idioma e modo leitura lado a lado, na mesma altura. */
-.moldura-ajustes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
+/* Ajustes do rodapé: idioma, modo leitura e tema lado a lado, na mesma altura e numa só linha no celular. */
+.moldura-ajustes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2) var(--espaco-3); }
 .moldura-idioma { display: inline-flex; justify-self: start; width: fit-content; border: 2px solid var(--branco-vidro-forte); border-radius: var(--forma-pilula); padding: 2px; }
 .moldura-idioma a {
   font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--branco); text-decoration: none;
@@ -68,8 +68,25 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .moldura-chave::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--branco); transition: transform .2s; }
 .moldura-leitura[aria-pressed="true"] .moldura-chave { background: var(--amarelo); }
 .moldura-leitura[aria-pressed="true"] .moldura-chave::after { transform: translateX(12px); background: var(--azul); }
+/* Tema claro/escuro: chip compacto (só o ícone) na mesma linha do idioma e do modo leitura. */
+.moldura-tema {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; flex: none;
+  background: none; color: var(--branco); cursor: pointer;
+  border: 2px solid var(--branco-vidro-forte); border-radius: var(--forma-pilula);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.moldura-tema svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.moldura-tema:hover { background: var(--branco-vidro); }
+.moldura-tema[aria-pressed="true"] { color: var(--amarelo); border-color: color-mix(in srgb, var(--amarelo) 55%, var(--branco-vidro-forte)); }
+.moldura-tema:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+@media (max-width: 420px) {
+  .moldura-ajustes { gap: var(--espaco-2); }
+  .moldura-idioma a { padding: 6px 11px; }
+  .moldura-leitura { padding: 8px 9px 8px 10px; gap: 6px; }
+}
 .moldura-apoiar:hover { background: var(--verde-escuro); }
-.moldura-menu a:focus-visible, .moldura-apoiar:focus-visible, .moldura-marca:focus-visible, .moldura-rodape a:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.moldura-menu a:focus-visible, .moldura-apoiar:focus-visible, .moldura-marca:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.moldura-rodape a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
 
 /* Link para uma seção (#algo): a seção para um pouco abaixo do topo.
    No computador, desconta também o cabeçalho fixo. Vale para o site todo; não use scroll-margin-top na página. */
@@ -84,7 +101,7 @@ html { scroll-padding-top: var(--espaco-4); }
 }
 
 /* ---------- Rodapé ---------- */
-.moldura-rodape { background: var(--azul); color: var(--branco); margin-top: var(--espaco-7); }
+.moldura-rodape { background: var(--rodape-fundo); color: var(--branco); border-top: 1px solid var(--rodape-borda); margin-top: var(--espaco-7); }
 .moldura-rodape-dentro {
   max-width: 960px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4);
   display: grid; gap: var(--espaco-5); grid-template-columns: minmax(0, 1fr);
@@ -109,23 +126,23 @@ html { scroll-padding-top: var(--espaco-4); }
   width: fit-content; max-width: calc(100vw - 2 * var(--espaco-3)); margin-inline: auto; box-sizing: border-box;
   display: flex; align-items: center; gap: var(--espaco-3); padding: 6px 6px 6px var(--espaco-4);
   font-family: var(--fonte); font-size: var(--tamanho-2); color: var(--texto);
-  background: var(--branco); border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula);
+  background: var(--superficie); border: 2px solid var(--borda); border-radius: var(--forma-pilula);
   /* Sombra leve, sem a "base" de cartão (--sombra-cartao), que pesava demais numa pílula pequena. */
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--azul) 18%, transparent);
+  box-shadow: 0 4px 16px var(--sombra-cor);
   animation: moldura-cookies-entra .3s ease-out;
 }
 .moldura-cookies p { margin: 0; max-width: none; white-space: nowrap; }
 .moldura-cookies-info {
   display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: 2px; vertical-align: 1px;
-  border-radius: 50%; background: var(--azul-claro); color: var(--azul); font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-decoration: none;
+  border-radius: 50%; background: var(--azul-suave); color: var(--titulo); font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-decoration: none;
 }
 .moldura-cookies-botoes { display: flex; gap: var(--espaco-2); flex: none; }
 .moldura-cookies button {
   font: inherit; font-weight: var(--peso-forte); cursor: pointer; min-width: 60px; min-height: 40px; padding: 6px 14px;
-  border-radius: var(--forma-pilula); border: 2px solid var(--azul); background: var(--branco); color: var(--azul);
+  border-radius: var(--forma-pilula); border: 2px solid var(--titulo); background: var(--superficie); color: var(--titulo);
 }
-.moldura-cookies button:hover { background: var(--azul-claro); }
-.moldura-cookies :is(button, a):focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.moldura-cookies button:hover { background: var(--azul-suave); }
+.moldura-cookies :is(button, a):focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 /* Telas bem estreitas (até uns 360px): a pergunta quebra em duas linhas para os botões caberem. */
 @media (max-width: 359px) { .moldura-cookies { gap: var(--espaco-2); } .moldura-cookies p { white-space: normal; } }
 @keyframes moldura-cookies-entra { from { opacity: 0; transform: translateY(8px); } }
@@ -133,7 +150,7 @@ html { scroll-padding-top: var(--espaco-4); }
 
 /* Depois da resposta (Sim ou Não, igual): três mordidas no biscoito, farelos caem e a pílula some. */
 .moldura-cookies-mordida { padding: 6px var(--espaco-4) 6px 8px; min-height: 56px; animation: moldura-cookies-sai .25s ease-in 1.05s forwards; }
-.moldura-cookies-mordida p { font-weight: var(--peso-forte); color: var(--azul); }
+.moldura-cookies-mordida p { font-weight: var(--peso-forte); color: var(--titulo); }
 .moldura-biscoito { width: 40px; height: 40px; flex: none; animation: moldura-biscoito-entra .2s ease-out; }
 .moldura-biscoito .massa { fill: var(--biscoito); stroke: var(--biscoito-tostado); stroke-width: 1.5; }
 .moldura-biscoito .gota { fill: var(--chocolate); }
@@ -159,12 +176,12 @@ body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
 /* ---------- Lupa da busca (busca.js abre a tela) ---------- */
 .moldura-buscar {
   width: 44px; height: 44px; flex: none; display: grid; place-items: center; cursor: pointer;
-  background: var(--azul-claro); color: var(--azul); border: 0; border-radius: 50%; padding: 0;
+  background: var(--azul-suave); color: var(--titulo); border: 0; border-radius: 50%; padding: 0;
   transition: background .15s, color .15s;
 }
-.moldura-buscar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
-.moldura-buscar:hover { background: var(--azul); color: var(--branco); }
-.moldura-buscar:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.moldura-buscar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: var(--barra-traco-ativo, 2.6); stroke-linecap: round; }
+.moldura-buscar:hover { background: var(--azul-acao); color: var(--branco); }
+.moldura-buscar:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 
 /* ---------- Barra de baixo: no celular, o menu vira uma barra fixa embaixo, onde o polegar alcança.
    No computador ela some, e o menu e a lupa ficam no cabeçalho fixo do topo. ---------- */
@@ -177,24 +194,25 @@ body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
     height: calc(var(--barra-altura) + env(safe-area-inset-bottom, 0px)); padding: 0 var(--espaco-2) env(safe-area-inset-bottom, 0px);
-    background: var(--creme-vidro); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-top: 2px solid var(--azul-claro); box-shadow: 0 -6px 18px -12px color-mix(in srgb, var(--azul) 35%, transparent);
+    background: var(--fundo-vidro); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-top: 2px solid var(--borda); box-shadow: 0 -6px 18px -12px var(--sombra-cor);
   }
   /* O polegar de apoio sobe uns 18px acima da barra: o aviso fica acima dele. */
   body:has(.apoiar-flutuante) .moldura-cookies { bottom: calc(var(--barra-altura) + env(safe-area-inset-bottom, 0px) + 28px); }
 }
 .moldura-barra a, .moldura-barra button {
-  font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--azul); text-decoration: none;
+  font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--barra-cor); text-decoration: none;
   background: none; border: 0; padding: 0; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0;
   -webkit-tap-highlight-color: transparent;
 }
 .moldura-barra-icone { display: grid; place-items: center; width: 56px; height: 30px; border-radius: var(--forma-pilula); transition: background .15s; }
-.moldura-barra svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.moldura-barra [aria-current="page"] .moldura-barra-icone { background: var(--azul-claro); }
-.moldura-barra [aria-current="page"] svg { stroke-width: 2.6; }
-.moldura-barra :is(a, button):active .moldura-barra-icone { background: var(--amarelo-claro); }
-.moldura-barra :is(a, button):focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; border-radius: 12px; }
+.moldura-barra svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: var(--barra-traco, 2.2); stroke-linecap: round; stroke-linejoin: round; }
+.moldura-barra [aria-current="page"] { color: var(--barra-cor-ativa); }
+.moldura-barra [aria-current="page"] .moldura-barra-icone { background: var(--azul-suave); }
+.moldura-barra [aria-current="page"] svg { stroke-width: var(--barra-traco-ativo, 2.6); }
+.moldura-barra :is(a, button):active .moldura-barra-icone { background: var(--amarelo-suave); }
+.moldura-barra :is(a, button):focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; border-radius: 12px; }
 
 /* ---------- Animação do logo (moldura.js põe data-anima ao tocar) ----------
    O G se desenha em volta das pessoas, a da frente sobe e as estrelas piscam em sequência. Menos de 1 s. */

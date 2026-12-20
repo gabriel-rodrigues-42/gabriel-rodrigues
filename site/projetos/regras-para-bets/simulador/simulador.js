@@ -468,7 +468,7 @@
 
     [0, maxVal / 2, maxVal].forEach((val) => {
       const y = yAt(val);
-      elSvg.appendChild(mk("line", { x1: PL, y1: y, x2: W - PR, y2: y, stroke: "var(--areia)", "stroke-width": "1" }));
+      elSvg.appendChild(mk("line", { x1: PL, y1: y, x2: W - PR, y2: y, stroke: "var(--borda)", "stroke-width": "1" }));
       elSvg.appendChild(mk("text", { x: PL - 6, y: y + 4, "text-anchor": "end", fill: "var(--texto-suave)", "font-size": "10" },
         `R$${Math.round(val)}`));
     });
@@ -476,18 +476,18 @@
     const yInit = yAt(INITIAL_BALANCE);
     elSvg.appendChild(mk("line", {
       x1: PL, y1: yInit, x2: W - PR, y2: yInit,
-      stroke: "var(--azul-medio)", "stroke-dasharray": "4 4", "stroke-width": "1", opacity: "0.45"
+      stroke: "var(--azul-texto)", "stroke-dasharray": "4 4", "stroke-width": "1", opacity: "0.45"
     }));
 
     const ptsExp = s.map((st, i) => `${xAt(i).toFixed(1)},${yAt(INITIAL_BALANCE - st * 0.04).toFixed(1)}`).join(" ");
     elSvg.appendChild(mk("polyline", {
-      points: ptsExp, fill: "none", stroke: "var(--vermelho-fundo)",
+      points: ptsExp, fill: "none", stroke: "var(--vermelho-texto)",
       "stroke-width": "2", "stroke-dasharray": "5 3"
     }));
 
     const ptsReal = h.map((val, i) => `${xAt(i).toFixed(1)},${yAt(val).toFixed(1)}`).join(" ");
     elSvg.appendChild(mk("polyline", {
-      points: ptsReal, fill: "none", stroke: "var(--azul)",
+      points: ptsReal, fill: "none", stroke: "var(--azul-texto)",
       "stroke-width": "2.6", "stroke-linejoin": "round", "stroke-linecap": "round"
     }));
 

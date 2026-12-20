@@ -29,7 +29,7 @@
 .gc-linhas .gc-zap svg .cheio { fill: var(--galera-fundo); }
 
 /* Vitrine escura: texto à esquerda, perfil à direita */
-.gc-a { background: var(--galera-fundo); color: var(--galera-texto); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); display: grid; gap: var(--espaco-6); overflow: hidden; }
+.gc-a { background: var(--galera-fundo); color: var(--galera-texto); border: 1px solid var(--galera-borda); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); display: grid; gap: var(--espaco-6); overflow: hidden; }
 .gc-a::before { content: ""; position: absolute; right: -80px; bottom: -80px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(var(--galera-limao), transparent 70%); opacity: .18; pointer-events: none; }
 .gc-marca { margin: 0 0 var(--espaco-3); font-weight: 900; font-size: var(--tamanho-3); letter-spacing: -.02em; }
 .gc-a h2 { color: var(--galera-texto); font-size: var(--tamanho-5); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 var(--espaco-3); }

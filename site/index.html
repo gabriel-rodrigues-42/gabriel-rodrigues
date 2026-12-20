@@ -87,21 +87,21 @@
 <script src="/design-system/cidade.js" defer></script>
 <style>
   main { max-width: 760px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4) 0; }
-  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--azul); margin: var(--espaco-4) 0 var(--espaco-3); }
-  h2 { font-size: var(--tamanho-5); line-height: 1.15; color: var(--azul); margin: 0 0 var(--espaco-2); }
+  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--titulo); margin: var(--espaco-4) 0 var(--espaco-3); }
+  h2 { font-size: var(--tamanho-5); line-height: 1.15; color: var(--titulo); margin: 0 0 var(--espaco-2); }
   .lead { font-size: var(--tamanho-3); color: var(--texto-suave); margin: 0 0 var(--espaco-3); }
   .sem-quebra { white-space: nowrap; } /* link curto inteiro numa linha */
-  a { color: var(--azul); }
+  a { color: var(--link); }
 
   /* Sobre */
   /* Mobile first: foto em cima, texto embaixo. A partir de 720px, foto à direita. */
   /* Foto e grade: .apresentacao em componentes.css (igual ao Sobre). */
-  .objetivo { margin: 0 0 var(--espaco-4); padding: var(--espaco-3) var(--espaco-4); background: var(--branco); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); color: var(--azul); font-weight: var(--peso-forte); }
+  .objetivo { margin: 0 0 var(--espaco-4); padding: var(--espaco-3) var(--espaco-4); background: var(--superficie); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); color: var(--titulo); font-weight: var(--peso-forte); }
   .objetivo span { display: block; font-weight: var(--peso-normal); color: var(--texto-suave); font-size: var(--tamanho-2); margin-top: var(--espaco-1); }
-  .objetivo a { color: var(--verde-escuro); font-weight: var(--peso-forte); white-space: nowrap; }
+  .objetivo a { color: var(--verde-texto); font-weight: var(--peso-forte); white-space: nowrap; }
   .jeito { list-style: none; padding: 0; margin: var(--espaco-5) 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); }
-  .jeito li { background: var(--branco); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); box-shadow: var(--sombra-cartao); font-size: var(--tamanho-2); color: var(--texto-suave); }
-  .jeito strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); }
+  .jeito li { background: var(--superficie); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); box-shadow: var(--sombra-cartao); font-size: var(--tamanho-2); color: var(--texto-suave); }
+  .jeito strong { display: block; color: var(--verde-texto); font-size: var(--tamanho-3); }
   @media (min-width: 720px) {
     .jeito { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
@@ -114,7 +114,7 @@
 
   /* Apoio */
   #apoiar { margin-top: var(--espaco-7); }
-  .apoio { background: var(--azul); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); box-shadow: var(--sombra-clay); }
+  .apoio { background: var(--apoio-fundo); border: 1px solid var(--apoio-borda); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); box-shadow: var(--sombra-clay); }
   .apoio h2 { color: var(--branco); }
   .apoio .lead { color: var(--branco); opacity: .9; }
   .apoio .destaque { background: none; color: var(--amarelo); }
@@ -129,7 +129,7 @@
   .campos { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--espaco-2); margin-top: var(--espaco-3); }
   .campos .largo { grid-column: 1 / -1; }
   .campos label, .campo-cidade > label { display: grid; gap: 2px; font-size: var(--tamanho-1); font-weight: 700; }
-  .campos input, .campos select { font: inherit; font-size: var(--tamanho-campo); line-height: 1.25; color: var(--texto); background-color: var(--branco); border: 2px solid transparent; padding: 8px 14px; border-radius: var(--forma-opcao); width: 100%; min-width: 0; }
+  .campos input, .campos select { font: inherit; font-size: var(--tamanho-campo); line-height: 1.25; color: var(--texto); background-color: var(--superficie); border: 2px solid var(--apoio-borda); padding: 8px 14px; border-radius: var(--forma-opcao); width: 100%; min-width: 0; }
   .campos .campo-email { font-size: var(--tamanho-2); }
   .campos .campo-email input { padding-block: 11px; }
   .campos input:focus, .campos select:focus { outline: none; border-color: var(--amarelo); }
@@ -158,23 +158,23 @@
   #lema { margin-top: var(--espaco-7); }
   .votacao-opcoes { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); margin-top: var(--espaco-4); }
   @media (min-width: 640px) { .votacao-opcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .voto { position: relative; display: flex; flex-direction: column; gap: var(--espaco-3); background: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-5); box-shadow: var(--sombra-cartao); }
+  .voto { position: relative; display: flex; flex-direction: column; gap: var(--espaco-3); background: var(--superficie); border-radius: var(--forma-cartao); padding: var(--espaco-5); box-shadow: var(--sombra-cartao); }
   .voto::before { content: ""; width: 48px; height: 8px; border-radius: var(--forma-pilula); background: var(--verde-fundo); }
-  .voto + .voto::before { background: var(--azul-medio); }
-  .voto-frase { margin: 0; font-size: var(--tamanho-4); font-weight: 900; line-height: 1.15; color: var(--azul); text-wrap: balance; hyphens: manual; }
+  .voto + .voto::before { background: var(--azul-texto); }
+  .voto-frase { margin: 0; font-size: var(--tamanho-4); font-weight: 900; line-height: 1.15; color: var(--titulo); text-wrap: balance; hyphens: manual; }
   .voto-porque { margin: 0; font-size: var(--tamanho-2); color: var(--texto-suave); flex: 1; }
   .voto .botao { align-self: flex-start; }
   .voto-resultado { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--espaco-3); }
   .voto-resultado[hidden], .voto-seu[hidden], .voto .botao[hidden] { display: none; }
-  .voto-barra { height: 14px; background: var(--azul-claro); border-radius: var(--forma-pilula); overflow: hidden; }
+  .voto-barra { height: 14px; background: var(--borda); border-radius: var(--forma-pilula); overflow: hidden; }
   .voto-barra span { display: block; height: 100%; width: calc(var(--pct, 0) * 1%); background: var(--verde-fundo); border-radius: inherit; transition: width .6s ease-out; }
-  .voto + .voto .voto-barra span { background: var(--azul-medio); }
-  .voto-pct { font-size: var(--tamanho-4); font-weight: 900; color: var(--azul); font-variant-numeric: tabular-nums; }
-  /* Selo "Seu voto" pendurado na borda de cima do cartão, longe do título. O anel creme separa o selo do contorno amarelo. */
-  .voto-seu { position: absolute; top: 0; right: var(--espaco-5); transform: translateY(-50%); box-shadow: 0 0 0 4px var(--creme); }
+  .voto + .voto .voto-barra span { background: var(--azul-texto); }
+  .voto-pct { font-size: var(--tamanho-4); font-weight: 900; color: var(--titulo); font-variant-numeric: tabular-nums; }
+  /* Selo "Seu voto" pendurado na borda de cima do cartão, longe do título. O anel na cor do fundo separa o selo do contorno amarelo. */
+  .voto-seu { position: absolute; top: 0; right: var(--espaco-5); transform: translateY(-50%); box-shadow: 0 0 0 4px var(--fundo); }
   .voto.escolhido { outline: 3px solid var(--amarelo); outline-offset: 2px; }
   .votacao-nota { margin: var(--espaco-4) 0 0; font-size: var(--tamanho-2); color: var(--texto-suave); }
-  .votacao-resposta { margin: var(--espaco-2) 0 0; min-height: 1.5em; font-weight: 700; color: var(--verde-escuro); }
+  .votacao-resposta { margin: var(--espaco-2) 0 0; min-height: 1.5em; font-weight: 700; color: var(--verde-texto); }
   @media (prefers-reduced-motion: reduce) { .voto-barra span { transition: none; } }
   /* No celular, a votação cabe numa tela (com a barra de baixo): título e cartões mais baixos,
      botão ao lado da explicação. Do computador em diante fica como antes. */

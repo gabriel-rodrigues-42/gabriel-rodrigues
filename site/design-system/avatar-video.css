@@ -27,7 +27,7 @@
 }
 
 .av-gatilho:focus-visible {
-  outline: 3px solid var(--azul);
+  outline: 3px solid var(--foco);
   outline-offset: 6px;
 }
 
@@ -53,7 +53,7 @@
   display: block;
   object-fit: cover;
   border-radius: var(--forma-bolha-3);
-  border: 3px solid var(--branco);
+  border: 3px solid var(--superficie);
   box-shadow: var(--sombra-cartao);
   transition: transform .25s cubic-bezier(.22, 1, .36, 1);
 }
@@ -72,7 +72,7 @@
   border-radius: var(--forma-pilula);
   background: var(--verde-fundo);
   color: var(--branco);
-  border: 3px solid var(--creme);
+  border: 3px solid var(--fundo);
   box-shadow: 0 8px 18px color-mix(in srgb, var(--verde-fundo) 40%, transparent);
   display: grid;
   place-items: center;
@@ -131,11 +131,11 @@
 }
 
 .av-pilula {
-  border: 1.5px solid var(--azul-claro);
-  background: var(--branco);
-  color: var(--azul);
+  border: 1.5px solid var(--borda);
+  background: var(--superficie);
+  color: var(--titulo);
   border-radius: var(--forma-pilula);
-  box-shadow: 0 3px 0 -1px var(--azul-claro);
+  box-shadow: 0 3px 0 -1px var(--borda);
   cursor: pointer;
   transition: transform .15s ease, border-color .15s ease, background .15s ease, color .15s ease;
 }
@@ -143,12 +143,12 @@
 .av-pilula:hover {
   transform: translateY(-1px);
   border-color: var(--verde);
-  background: var(--verde-claro);
-  color: var(--verde-escuro);
+  background: var(--verde-suave);
+  color: var(--verde-texto);
 }
 
 .av-pilula:focus-visible {
-  outline: 3px solid var(--azul);
+  outline: 3px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -237,7 +237,7 @@ html.av-modal-aberto {
 dialog.av-modal {
   font-family: var(--fonte);
   color: var(--texto);
-  background: var(--creme);
+  background: var(--fundo);
   border: 0;
   padding: 0;
   margin: 0;
@@ -256,7 +256,7 @@ dialog.av-modal[open] {
 }
 
 dialog.av-modal::backdrop {
-  background: color-mix(in srgb, var(--azul) 52%, transparent);
+  background: color-mix(in srgb, var(--escuro-fundo) 70%, transparent);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
@@ -296,7 +296,7 @@ dialog.av-modal::backdrop {
 
 .av-modal-titulo {
   margin: 0;
-  color: var(--azul);
+  color: var(--titulo);
   font-size: clamp(15px, 4vw, 20px);
   font-weight: var(--peso-forte);
   line-height: 1.25;
@@ -308,7 +308,7 @@ dialog.av-modal::backdrop {
 .av-chamada {
   margin: 0;
   padding: var(--espaco-3) var(--espaco-4);
-  background: var(--branco);
+  background: var(--superficie);
   border-radius: var(--forma-opcao);
   box-shadow: var(--sombra-cartao);
   font-size: var(--tamanho-2);
@@ -319,7 +319,7 @@ dialog.av-modal::backdrop {
 
 .av-chamada strong {
   display: block;
-  color: var(--azul);
+  color: var(--titulo);
   margin-bottom: var(--espaco-1);
 }
 
@@ -341,7 +341,7 @@ dialog.av-modal::backdrop {
   aspect-ratio: 16 / 9;
   border-radius: var(--forma-opcao);
   overflow: hidden;
-  background: var(--texto);
+  background: var(--escuro-fundo);
   box-shadow: var(--sombra-cartao);
 }
 
@@ -384,13 +384,13 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
   justify-content: space-between;
   gap: var(--espaco-2);
   padding-top: var(--espaco-2);
-  border-top: 1px solid var(--azul-claro);
+  border-top: 1px solid var(--borda);
   font-size: var(--tamanho-1);
   color: var(--texto-suave);
 }
 
 .av-modal-meta a {
-  color: var(--azul);
+  color: var(--link);
   font-weight: var(--peso-forte);
 }
 
@@ -402,7 +402,7 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
   font-size: var(--tamanho-2);
   border: 0;
   border-radius: var(--forma-pilula);
-  background: var(--azul);
+  background: var(--azul-acao);
   color: var(--branco);
   cursor: pointer;
   padding: 12px 20px;
@@ -427,7 +427,7 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
     height: auto;
     max-height: calc(100dvh - 32px);
     border-radius: var(--forma-cartao);
-    border: 2px solid var(--azul-claro);
+    border: 2px solid var(--borda);
     box-shadow: var(--sombra-cartao);
   }
 
@@ -454,7 +454,7 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
     align-items: center;
     justify-content: space-between;
     padding-top: var(--espaco-2);
-    border-top: 1px solid var(--azul-claro);
+    border-top: 1px solid var(--borda);
   }
 
   .av-modal-meta {
@@ -472,7 +472,7 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
 /* ── Cinema total no celular deitado (landscape) ───────────────────────── */
 @media (orientation: landscape) and (max-height: 540px) {
   dialog.av-modal {
-    background: var(--texto);
+    background: var(--escuro-fundo);
     color: var(--branco);
     margin: 0;
     width: 100%;

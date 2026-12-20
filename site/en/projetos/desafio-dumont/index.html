@@ -96,7 +96,7 @@
 <style>
   .pequeno { font-size: var(--tamanho-2); }
   .suave { color: var(--texto-suave); }
-  .pausa { text-align: center; padding: var(--espaco-6) var(--espaco-4); font-size: var(--tamanho-5); font-weight: var(--peso-forte); line-height: 1.2; color: var(--azul); }
+  .pausa { text-align: center; padding: var(--espaco-6) var(--espaco-4); font-size: var(--tamanho-5); font-weight: var(--peso-forte); line-height: 1.2; color: var(--titulo); }
   .capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
   .ilustra { display: block; width: 100%; height: auto; margin: var(--espaco-5) 0 var(--espaco-2); }
   .legenda-ilustra { font-size: var(--tamanho-1); color: var(--texto-suave); text-align: center; margin: 0; }
@@ -112,15 +112,15 @@
   .monte { display: grid; gap: var(--espaco-3); justify-items: center; margin-top: var(--espaco-3); }
   .kits, .cores { display: flex; flex-wrap: wrap; gap: var(--espaco-2); justify-content: center; align-items: center; }
   .rotulo-monte { flex-basis: 100%; text-align: center; font-size: var(--tamanho-1); font-weight: var(--peso-forte); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
-  .kit-botao { font: inherit; font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--azul); background: var(--branco); border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula); padding: var(--espaco-2) var(--espaco-3); min-height: 44px; cursor: pointer; }
+  .kit-botao { font: inherit; font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--titulo); background: var(--superficie); border: 2px solid var(--borda); border-radius: var(--forma-pilula); padding: var(--espaco-2) var(--espaco-3); min-height: 44px; cursor: pointer; }
   .kit-botao span { font-weight: var(--peso-normal); color: var(--texto-suave); }
-  .kit-botao[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+  .kit-botao[aria-pressed="true"] { background: var(--azul-acao); border-color: var(--azul-acao); color: var(--branco); }
   .kit-botao[aria-pressed="true"] span { color: var(--branco); }
   @media (max-width: 430px) { .kit-botao { line-height: 1.2; } .kit-botao span { display: block; font-size: var(--tamanho-1); } }
-  .kit-botao:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
-  .cor { width: 40px; height: 40px; border: 3px solid var(--branco); border-radius: 50%; box-shadow: var(--sombra-cartao); cursor: pointer; padding: 0; }
-  .cor[aria-pressed="true"] { outline: 3px solid var(--azul); outline-offset: 2px; }
-  .cor:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+  .kit-botao:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .cor { width: 40px; height: 40px; border: 3px solid var(--superficie); border-radius: 50%; box-shadow: var(--sombra-cartao); cursor: pointer; padding: 0; }
+  .cor[aria-pressed="true"] { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .cor:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
   .carro .adesivo, .carro .adesivo-grande { transition: opacity .35s ease; opacity: 0; visibility: hidden; }
   .carro[data-adesivo="completo"] .adesivo[data-adesivo="completo"] { opacity: 1; visibility: visible; }
   .carro[data-adesivo="completo"][data-kit="furgao"] .adesivo-grande { opacity: 1; visibility: visible; }
@@ -131,10 +131,10 @@
   /* Comparação de barras */
   .barras { display: grid; gap: var(--espaco-3); margin-top: var(--espaco-4); }
   .linha-barra { display: grid; grid-template-columns: 120px 1fr; gap: var(--espaco-3); align-items: center; font-size: var(--tamanho-2); }
-  .linha-barra b { color: var(--azul); }
-  .linha-barra .trilho { background: var(--creme); border-radius: var(--forma-pilula); height: 28px; overflow: hidden; }
+  .linha-barra b { color: var(--titulo); }
+  .linha-barra .trilho { background: var(--superficie-suave); border-radius: var(--forma-pilula); height: 28px; overflow: hidden; }
   .linha-barra .valor { height: 100%; background: var(--verde); border-radius: var(--forma-pilula); min-width: 10px; }
-  .linha-barra.br .valor { background: var(--azul); }
+  .linha-barra.br .valor { background: var(--azul-acao); }
   .linha-barra small { display: block; color: var(--texto-suave); font-size: var(--tamanho-1); margin-top: 2px; }
   @media (max-width: 420px) { .linha-barra { grid-template-columns: 1fr; gap: var(--espaco-1); } }
 
@@ -143,8 +143,8 @@
 
   .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
   .duas .cartao { padding: var(--espaco-4); }
-  .duas .contra { background: var(--areia); box-shadow: none; }
-  .duas .pro { background: var(--verde-claro); box-shadow: none; }
+  .duas .contra { background: var(--areia-suave); box-shadow: none; }
+  .duas .pro { background: var(--verde-suave); box-shadow: none; }
   .duas p { margin: var(--espaco-2) 0 0; font-size: var(--tamanho-2); }
   @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
 
@@ -152,18 +152,18 @@
   .calc { margin-top: var(--espaco-5); padding: var(--espaco-5); }
   .calc .opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-2) 0 var(--espaco-4); }
   .calc .opcoes .opcao { width: auto; padding: 10px 14px; }
-  .total { font-size: var(--tamanho-5); font-weight: var(--peso-forte); color: var(--azul); line-height: 1.1; }
-  .barra { display: flex; height: 48px; border-radius: var(--forma-opcao); overflow: hidden; background: var(--creme); margin: var(--espaco-3) 0; }
+  .total { font-size: var(--tamanho-5); font-weight: var(--peso-forte); color: var(--titulo); line-height: 1.1; }
+  .barra { display: flex; height: 48px; border-radius: var(--forma-opcao); overflow: hidden; background: var(--superficie-suave); margin: var(--espaco-3) 0; }
   .barra div { transition: flex-basis .5s ease; min-width: 0; }
   .b-fundo { background: var(--verde); }
   .b-estado { background: var(--amarelo); }
   .linhas { list-style: none; padding: 0; margin: 0; font-size: var(--tamanho-2); }
-  .linhas li { display: grid; grid-template-columns: 1fr auto; gap: var(--espaco-3); padding: var(--espaco-2) 0; border-bottom: 1px dashed var(--azul-claro); }
-  .linhas li span:first-child::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: var(--forma-bolha-1); margin-right: 8px; vertical-align: -1px; background: var(--azul-claro); }
+  .linhas li { display: grid; grid-template-columns: 1fr auto; gap: var(--espaco-3); padding: var(--espaco-2) 0; border-bottom: 1px dashed var(--borda); }
+  .linhas li span:first-child::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: var(--forma-bolha-1); margin-right: 8px; vertical-align: -1px; background: var(--borda); }
   .linhas li.l-fundo span:first-child::before { background: var(--verde); }
   .linhas li.l-estado span:first-child::before { background: var(--amarelo); }
-  .linhas li b { color: var(--azul); white-space: nowrap; }
-  .frase-calc { margin-top: var(--espaco-4); font-weight: var(--peso-forte); color: var(--verde-escuro); }
+  .linhas li b { color: var(--titulo); white-space: nowrap; }
+  .frase-calc { margin-top: var(--espaco-4); font-weight: var(--peso-forte); color: var(--verde-texto); }
 
   /* Camadas da lei */
   .camadas { display: grid; gap: var(--espaco-4); margin-top: var(--espaco-4); }
@@ -254,13 +254,13 @@
           <text x="449" y="123" font-size="11" font-weight="700">your slogan here</text>
         </g>
       </g>
-      <path d="M396 64 L 396 188" stroke="var(--azul)" stroke-width="3" stroke-dasharray="6 7" fill="none" opacity=".55"/>
-      <g font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--azul)">
+      <path d="M396 64 L 396 188" stroke="var(--titulo)" stroke-width="3" stroke-dasharray="6 7" fill="none" opacity=".55"/>
+      <g font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--titulo)">
         <text x="20" y="254">one chassis</text>
         <text x="430" y="30">kits that fit</text>
       </g>
-      <path d="M62 238 C 74 226, 92 212, 106 200" stroke="var(--azul)" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M488 38 C 482 46, 474 52, 462 56" stroke="var(--azul)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M62 238 C 74 226, 92 212, 106 200" stroke="var(--titulo)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M488 38 C 482 46, 474 52, 462 56" stroke="var(--titulo)" stroke-width="3" fill="none" stroke-linecap="round"/>
     </svg>
     <div class="monte">
       <div class="kits" role="group" aria-label="Choose the illustration's kit">

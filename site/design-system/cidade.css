@@ -15,15 +15,15 @@ gr-cidade .gr-cidade-busca input.gr-cidade-escolhida { font-weight: var(--peso-f
 .gr-cidade-limpar {
   position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
   width: 36px; height: 36px; border: none; border-radius: var(--forma-pilula); cursor: pointer;
-  background: var(--azul-claro); color: var(--azul); font: inherit; font-size: var(--tamanho-4); line-height: 1;
+  background: var(--azul-suave); color: var(--titulo); font: inherit; font-size: var(--tamanho-4); line-height: 1;
 }
 .gr-cidade-limpar:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 1px; }
 
-/* Lista de cidades: sempre clara, para ler bem também sobre o azul */
+/* Lista de cidades: usa a superfície do tema, legível também sobre o cartão azul de apoio */
 .gr-cidade-lista {
   position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0;
   margin: 0; padding: var(--espaco-1); list-style: none; max-height: 300px; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--branco); color: var(--texto); border: 2px solid var(--azul-claro);
+  background: var(--superficie); color: var(--texto); border: 2px solid var(--borda);
   border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao);
 }
 .gr-cidade-lista[hidden] { display: none; }
@@ -33,8 +33,8 @@ gr-cidade .gr-cidade-busca input.gr-cidade-escolhida { font-weight: var(--peso-f
 }
 .gr-cidade-lista [role="option"] span { min-width: 0; overflow-wrap: anywhere; }
 .gr-cidade-lista [role="option"] small { flex: none; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--texto-suave); }
-.gr-cidade-lista [role="option"]:hover { background: var(--creme); }
-.gr-cidade-lista [aria-selected="true"] { background: var(--verde-claro); color: var(--verde-escuro); font-weight: 700; }
+.gr-cidade-lista [role="option"]:hover { background: var(--superficie-suave); }
+.gr-cidade-lista [aria-selected="true"] { background: var(--verde-suave); color: var(--verde-texto); font-weight: 700; }
 .gr-cidade-dica { padding: 6px 12px; font-size: var(--tamanho-1); color: var(--texto-suave); }
 
 /* Atalhos: localização, CEP e exterior */

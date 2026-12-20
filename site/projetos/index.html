@@ -45,13 +45,13 @@
   main { max-width: 960px; margin: 0 auto; padding: var(--espaco-5) var(--espaco-4) var(--espaco-7); }
   .capa { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); align-items: center; margin-bottom: var(--espaco-5); }
   .capa img { width: min(100%, 300px); height: auto; justify-self: center; }
-  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--azul); margin: 0 0 var(--espaco-3); hyphens: manual; }
+  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--titulo); margin: 0 0 var(--espaco-3); hyphens: manual; }
   .lead { font-size: var(--tamanho-3); color: var(--texto-suave); margin: 0; }
   /* As fases e o seletor de ordem (galeria.js) dividem a mesma linha quando cabem. */
   .fases-linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); margin-top: var(--espaco-4); }
   .fases-linha #ordem-propostas { flex: 1 1 100%; min-width: 0; }
   .fases { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--espaco-2); counter-reset: fase; }
-  .fases li { counter-increment: fase; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--azul); background: var(--branco); padding: 4px 12px 4px 4px; border-radius: var(--forma-pilula); box-shadow: var(--sombra-cartao); display: flex; align-items: center; gap: 6px; }
+  .fases li { counter-increment: fase; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--titulo); background: var(--superficie); padding: 4px 12px 4px 4px; border-radius: var(--forma-pilula); box-shadow: var(--sombra-cartao); display: flex; align-items: center; gap: 6px; }
   .fases li::before { content: counter(fase); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--amarelo-escuro); color: var(--branco); }
   .fases li:last-child::before { background: var(--verde-fundo); }
   /* Celular: as quatro fases cabem numa linha só (390px e até 320px). */
