@@ -77,10 +77,17 @@
   --livre-turquesa-claro: #d3f2ef;
   --livre-roxo-claro: #e8dff8;
 
-  /* Logo: G verde, pessoas azuis, estrelas amarelas (no escuro, ganham brilho) */
+  /* Logo: G verde, pessoas azuis, estrelas amarelas (no escuro, ganham brilho e traço mais fino) */
   --logo-g: var(--verde);
   --logo-pessoas: var(--azul);
   --logo-estrelas: var(--amarelo-escuro);
+  --logo-g-traco: 2.2;
+  --logo-pessoas-traco: 2.2;
+  /* Barra de navegação: traço mais fino e cor suave no escuro evitam ofuscamento óptico */
+  --barra-cor: var(--titulo);
+  --barra-cor-ativa: var(--titulo);
+  --barra-traco: 2.2;
+  --barra-traco-ativo: 2.6;
 
   /* Neutros da paleta (constantes do papel claro e do cinema escuro) */
   --creme: #fbf8ef;          /* papel claro */
@@ -206,8 +213,14 @@
   --bolha-verde: rgba(0, 156, 59, .10);
   --destaque-fundo: linear-gradient(transparent 80%, var(--amarelo) 80%);
   --logo-g: #2dd46c;
-  --logo-pessoas: #edf2ff;
+  --logo-pessoas: #7ab3ff;
   --logo-estrelas: #ffdf00;
+  --logo-g-traco: 2.05;
+  --logo-pessoas-traco: 1.85;
+  --barra-cor: var(--texto-suave);
+  --barra-cor-ativa: var(--link);
+  --barra-traco: 1.8;
+  --barra-traco-ativo: 2.1;
   --palco-azul: #b7c8e6;
   --palco-verde: #aad6bc;
   --palco-amarelo: #e5dc9e;
@@ -250,8 +263,14 @@
     --bolha-verde: rgba(0, 156, 59, .10);
     --destaque-fundo: linear-gradient(transparent 80%, var(--amarelo) 80%);
     --logo-g: #2dd46c;
-    --logo-pessoas: #edf2ff;
+    --logo-pessoas: #7ab3ff;
     --logo-estrelas: #ffdf00;
+    --logo-g-traco: 2.05;
+    --logo-pessoas-traco: 1.85;
+    --barra-cor: var(--texto-suave);
+    --barra-cor-ativa: var(--link);
+    --barra-traco: 1.8;
+    --barra-traco-ativo: 2.1;
     --palco-azul: #b7c8e6;
     --palco-verde: #aad6bc;
     --palco-amarelo: #e5dc9e;

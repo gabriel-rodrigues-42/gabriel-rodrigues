@@ -126,7 +126,7 @@ gr-apoiar { display: block; }
   .apoiar-flutuante .apoiar-botao:hover,
   .apoiar-flutuante .apoiar-botao.apoiado {
     flex-direction: column; gap: 2px; min-height: 0; padding: 0 0 2px; border: 0; border-radius: 0;
-    background: none; box-shadow: none; color: var(--titulo);
+    background: none; box-shadow: none; color: var(--barra-cor);
   }
   .apoiar-flutuante .apoiar-botao .icone-polegar {
     box-sizing: border-box; width: 52px; height: 52px; padding: 13px; margin-top: -18px; border-radius: 50%;

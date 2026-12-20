@@ -32,13 +32,15 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 /* A área de toque é só o logo (no mínimo 44px), não o espaço vazio até o Apoiar. */
 .moldura-marca { grid-area: marca; justify-self: start; min-height: 44px; border-radius: 50%; display: flex; align-items: center; text-decoration: none; color: var(--titulo); min-width: 0; }
 .moldura-logo { display: block; width: 48px; height: 48px; flex: none; }
+.moldura-logo .logo-g { stroke-width: var(--logo-g-traco, 2.2); }
+.moldura-logo .logo-pessoas { stroke-width: var(--logo-pessoas-traco, 2.2); }
 .moldura-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .moldura-menu { grid-area: menu; display: flex; gap: var(--espaco-1) var(--espaco-2); }
 .moldura-menu a, .moldura-apoiar {
   font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--titulo); text-decoration: none;
   padding: 6px 10px; border-radius: var(--forma-pilula); white-space: nowrap;
 }
-.moldura-menu a:hover, .moldura-menu a[aria-current="page"] { background: var(--azul-suave); }
+.moldura-menu a:hover, .moldura-menu a[aria-current="page"] { background: var(--azul-suave); color: var(--barra-cor-ativa); }
 .moldura-acoes { grid-area: apoiar; display: flex; align-items: center; gap: var(--espaco-2); }
 .moldura-apoiar { background: var(--verde-fundo); color: var(--branco); padding: 8px 16px; }
 
@@ -177,7 +179,7 @@ body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
   background: var(--azul-suave); color: var(--titulo); border: 0; border-radius: 50%; padding: 0;
   transition: background .15s, color .15s;
 }
-.moldura-buscar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.moldura-buscar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: var(--barra-traco-ativo, 2.6); stroke-linecap: round; }
 .moldura-buscar:hover { background: var(--azul-acao); color: var(--branco); }
 .moldura-buscar:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 
@@ -199,15 +201,16 @@ body:has(.apoiar-painel:not([hidden])) .moldura-cookies { visibility: hidden; }
   body:has(.apoiar-flutuante) .moldura-cookies { bottom: calc(var(--barra-altura) + env(safe-area-inset-bottom, 0px) + 28px); }
 }
 .moldura-barra a, .moldura-barra button {
-  font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--titulo); text-decoration: none;
+  font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--barra-cor); text-decoration: none;
   background: none; border: 0; padding: 0; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0;
   -webkit-tap-highlight-color: transparent;
 }
 .moldura-barra-icone { display: grid; place-items: center; width: 56px; height: 30px; border-radius: var(--forma-pilula); transition: background .15s; }
-.moldura-barra svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.moldura-barra svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: var(--barra-traco, 2.2); stroke-linecap: round; stroke-linejoin: round; }
+.moldura-barra [aria-current="page"] { color: var(--barra-cor-ativa); }
 .moldura-barra [aria-current="page"] .moldura-barra-icone { background: var(--azul-suave); }
-.moldura-barra [aria-current="page"] svg { stroke-width: 2.6; }
+.moldura-barra [aria-current="page"] svg { stroke-width: var(--barra-traco-ativo, 2.6); }
 .moldura-barra :is(a, button):active .moldura-barra-icone { background: var(--amarelo-suave); }
 .moldura-barra :is(a, button):focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; border-radius: 12px; }
 
