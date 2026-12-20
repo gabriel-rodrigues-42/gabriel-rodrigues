@@ -1,8 +1,11 @@
-// Botão Play "Anel Vivo" no avatar da Home e do Sobre + pílula + modal YouTube.
+// Botão Play "Anel Vivo" no avatar da Home e do Sobre + pílula + modal YouTube (16:9 no computador e Short 9:16 no celular).
 (function () {
   "use strict";
 
-  const VIDEO_ID = "40TkQpZYGmY";
+  const VIDEOS = {
+    completo: "9DdOGTlp0wo",
+    curto: "QzeBsK53BF0",
+  };
 
   const EN =
     /^en\b/i.test(document.documentElement.lang) ||
@@ -11,50 +14,48 @@
 
   const T = EN
     ? {
-        ariaBotao: "Watch the 7-minute Manifesto video",
-        pilula: "Watch · 7 min",
+        ariaBotao: "Watch The Code of Laws video",
+        pilula: "Watch video",
         titulo: "The Code of Laws",
         chamadaForte: "Politics doesn't have to be a black box.",
         chamadaResto:
-          "Watch in 7 minutes and help improve every proposal like an open-source project. (Portuguese audio, captions on YouTube.)",
-        girar: "Rotate your phone horizontally for the full experience.",
+          "Watch the video and help improve every proposal like an open-source project. (Portuguese audio, captions on YouTube.)",
+        girar: "Rotate your phone horizontally for full screen.",
+        verCompleto: "Watch full video",
+        verCurto: "Watch short version",
         fechar: "Close",
         fecharAviso: "Dismiss tip",
         privacidade: "No YouTube cookies until Play.",
         abrirYt: "Open on YouTube ↗",
-        capitulosRotulo: "Video chapters",
-        capitulos: [
-          [0, "00:00", "The Trap"],
-          [121, "02:01", "Reindustrialization"],
-          [227, "03:47", "Housing"],
-          [306, "05:06", "Sistema Brasil"],
-          [396, "06:36", "Open GitHub"],
-        ],
       }
     : {
-        ariaBotao: "Assistir ao vídeo Manifesto de 7 minutos",
-        pilula: "Assista em 7 min",
+        ariaBotao: "Assistir ao vídeo O Código das Leis",
+        pilula: "Assista ao vídeo",
         titulo: "O Código das Leis",
         chamadaForte: "A política não precisa ser caixa-preta.",
         chamadaResto:
-          "Assista em 7 minutos e ajude a melhorar cada proposta como num projeto de código aberto.",
-        girar: "Gire o celular na horizontal para a experiência completa.",
+          "Assista ao vídeo e ajude a melhorar cada proposta como num projeto de código aberto.",
+        girar: "Gire o celular na horizontal para ver em tela cheia.",
+        verCompleto: "Ver vídeo completo",
+        verCurto: "Ver versão curta",
         fechar: "Fechar",
         fecharAviso: "Fechar aviso",
         privacidade: "Sem cookies do YouTube até clicar Play.",
         abrirYt: "Abrir no YouTube ↗",
-        capitulosRotulo: "Capítulos do vídeo",
-        capitulos: [
-          [0, "00:00", "A Armadilha"],
-          [121, "02:01", "Reindustrialização (FSRI)"],
-          [227, "03:47", "Moradia"],
-          [306, "05:06", "Sistema Brasil"],
-          [396, "06:36", "GitHub Aberto"],
-        ],
       };
 
   const PLAY_SVG =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left:2px"><polygon points="6,4 21,12 6,20"/></svg>';
+
+  function ehCelularRetrato() {
+    return window.matchMedia("(max-width: 720px) and (orientation: portrait)").matches;
+  }
+
+  function urlYoutube(modo) {
+    return modo === "curto"
+      ? `https://youtube.com/shorts/${VIDEOS.curto}`
+      : `https://youtu.be/${VIDEOS.completo}`;
+  }
 
   function criarPilula(classeExtra) {
     const btn = document.createElement("button");
@@ -65,15 +66,16 @@
     return btn;
   }
 
-  function criarIframeYoutube(segundos) {
+  function criarIframeYoutube(modo) {
     const iframe = document.createElement("iframe");
-    const inicio = segundos > 0 ? `&start=${segundos}` : "";
+    const id = VIDEOS[modo] || VIDEOS.completo;
     iframe.width = "100%";
     iframe.height = "100%";
-    iframe.src = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1${inicio}`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
     iframe.title = T.titulo;
     iframe.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allowFullscreen = true;
     return iframe;
   }
@@ -81,6 +83,7 @@
   function criarModal() {
     const modal = document.createElement("dialog");
     modal.className = "av-modal";
+    modal.dataset.modo = "completo";
     modal.setAttribute("aria-label", T.titulo);
     modal.innerHTML = `
       <div class="av-modal-caixa" tabindex="-1">
@@ -94,14 +97,6 @@
 
         <div class="av-meio">
           <div class="av-video-palco"></div>
-          <div class="av-capitulos" role="region" aria-label="${T.capitulosRotulo}">
-            ${T.capitulos
-              .map(
-                ([sec, tempo, nome], i) =>
-                  `<button type="button" class="av-cap" data-sec="${sec}" aria-current="${i === 0 ? "true" : "false"}"><span>${tempo}</span>${nome}</button>`,
-              )
-              .join("")}
-          </div>
         </div>
 
         <div class="av-modal-rodape">
@@ -119,9 +114,12 @@
           <div class="av-modal-rodape-linha">
             <div class="av-modal-meta">
               <span>${T.privacidade}</span>
-              <a href="https://www.youtube.com/watch?v=${VIDEO_ID}" target="_blank" rel="noopener">${T.abrirYt}</a>
+              <a class="av-modal-yt" href="${urlYoutube("completo")}" target="_blank" rel="noopener noreferrer">${T.abrirYt}</a>
             </div>
-            <button type="button" class="av-modal-fechar">${T.fechar}</button>
+            <div class="av-modal-acoes">
+              <button type="button" class="av-modal-alternar">${T.verCurto}</button>
+              <button type="button" class="av-modal-fechar">${T.fechar}</button>
+            </div>
           </div>
         </div>
       </div>
@@ -136,6 +134,7 @@
     if (!secao || !foto || foto.closest(".av-palco")) return;
 
     let avisoDispensado = false;
+    let modoAtual = "completo";
 
     // Usa <figure> (não <div>) para não casar com .abertura > div { container-type: inline-size } no Sobre.
     const palco = document.createElement("figure");
@@ -182,26 +181,28 @@
     const modalCaixa = modal.querySelector(".av-modal-caixa");
     const videoPalco = modal.querySelector(".av-video-palco");
     const girarBanner = modal.querySelector(".av-girar");
+    const linkYt = modal.querySelector(".av-modal-yt");
+    const btnAlternar = modal.querySelector(".av-modal-alternar");
     const btnFechar = modal.querySelector(".av-modal-fechar");
     const btnFecharGirar = modal.querySelector(".av-girar-fechar");
-    const capBotoes = Array.from(modal.querySelectorAll(".av-cap"));
 
     function atualizarAvisoGirar() {
-      const mobileRetrato = window.matchMedia("(max-width: 720px) and (orientation: portrait)").matches;
-      girarBanner.hidden = avisoDispensado || !mobileRetrato;
+      girarBanner.hidden = avisoDispensado || modoAtual !== "completo" || !ehCelularRetrato();
     }
 
-    function carregarYoutube(segundos) {
-      capBotoes.forEach((b) => {
-        b.setAttribute("aria-current", String(Number(b.dataset.sec || 0) === segundos));
-      });
-      videoPalco.replaceChildren(criarIframeYoutube(segundos));
+    function aplicarModo(modo) {
+      modoAtual = modo === "curto" ? "curto" : "completo";
+      modal.dataset.modo = modoAtual;
+      linkYt.href = urlYoutube(modoAtual);
+      btnAlternar.textContent = modoAtual === "curto" ? T.verCompleto : T.verCurto;
+      atualizarAvisoGirar();
+      videoPalco.replaceChildren(criarIframeYoutube(modoAtual));
     }
 
     function abrirModal() {
       avisoDispensado = false;
-      atualizarAvisoGirar();
-      carregarYoutube(0);
+      const modoInicial = ehCelularRetrato() ? "curto" : "completo";
+      aplicarModo(modoInicial);
       document.documentElement.classList.add("av-modal-aberto");
       if (typeof modal.showModal === "function") {
         modal.showModal();
@@ -210,7 +211,10 @@
       }
       modalCaixa.focus({ preventScroll: true });
       if (typeof window.grMedir === "function") {
-        window.grMedir("manifesto_video_abrir", { pagina: location.pathname });
+        window.grMedir("manifesto_video_abrir", {
+          pagina: location.pathname,
+          formato: modoInicial,
+        });
       }
     }
 
@@ -227,6 +231,10 @@
     gatilho.addEventListener("click", abrirModal);
     pilulaDesk.addEventListener("click", abrirModal);
     pilulaMob?.addEventListener("click", abrirModal);
+    btnAlternar.addEventListener("click", () => {
+      avisoDispensado = false;
+      aplicarModo(modoAtual === "curto" ? "completo" : "curto");
+    });
     btnFechar.addEventListener("click", fecharModal);
     btnFecharGirar.addEventListener("click", () => {
       avisoDispensado = true;
@@ -236,13 +244,6 @@
       if (e.target === modal) fecharModal();
     });
     modal.addEventListener("close", limparModal);
-
-    capBotoes.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        carregarYoutube(Number(btn.dataset.sec || 0));
-        btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-      });
-    });
 
     window.addEventListener("resize", atualizarAvisoGirar);
     window.addEventListener("orientationchange", atualizarAvisoGirar);
