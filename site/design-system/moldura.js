@@ -19,15 +19,19 @@
   function salvarTema(tema) {
     try { localStorage.setItem(CHAVE_TEMA, tema); } catch { /* sem armazenamento: vale só nesta página */ }
   }
-  const temaInicial = () => lerTemaSalvo() || (mqlEscuro.matches ? "escuro" : "claro");
-  function atualizarMetaTema(tema) {
+  function temaInicial() {
+    return lerTemaSalvo() || (mqlEscuro.matches ? "escuro" : "claro");
+  }
+  function definirTemaDocumento(tema) {
+    document.documentElement.dataset.tema = tema;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", COR_TEMA[tema] || COR_TEMA.claro);
   }
-  const temaAgora = temaInicial();
-  document.documentElement.dataset.tema = temaAgora;
-  atualizarMetaTema(temaAgora);
-  window.grTema = () => document.documentElement.dataset.tema || temaInicial();
+  function temaAtual() {
+    return document.documentElement.dataset.tema || temaInicial();
+  }
+  definirTemaDocumento(temaInicial());
+  window.grTema = temaAtual;
 
   // Idioma: português é o padrão. A versão em inglês de /x/ fica em /en/x/ e tem <html lang="en">.
   const EN = /^en\b/i.test(document.documentElement.lang) || location.pathname === "/en" || location.pathname.startsWith("/en/");
@@ -105,8 +109,7 @@
     botao.innerHTML = svg(escuro ? "sol" : "lua");
   }
   function aplicarTema(tema, disparar) {
-    document.documentElement.dataset.tema = tema;
-    atualizarMetaTema(tema);
+    definirTemaDocumento(tema);
     document.querySelectorAll("[data-tema-botao]").forEach((b) => sincronizarBotaoTema(b, tema));
     if (disparar) document.dispatchEvent(new CustomEvent("gr-tema", { detail: { tema } }));
   }

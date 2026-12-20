@@ -222,22 +222,29 @@
     escuro: "https://tiles.openfreemap.org/styles/fiord",
   };
   const cacheEstilo = {};
-  const temaMapa = () => (window.grTema ? window.grTema() : (document.documentElement.dataset.tema || "claro"));
-  const estiloReserva = () => ({
-    version: 8, sources: {},
-    layers: [{ id: "fundo", type: "background", paint: { "background-color": cor("fundo") || cor("creme") } }],
-  });
+  function temaMapa() {
+    return window.grTema ? window.grTema() : (document.documentElement.dataset.tema || "claro");
+  }
+  function estiloReserva() {
+    return {
+      version: 8, sources: {},
+      layers: [{ id: "fundo", type: "background", paint: { "background-color": cor("fundo") || cor("creme") } }],
+    };
+  }
+  function clonarEstilo(st) {
+    return typeof structuredClone === "function" ? structuredClone(st) : JSON.parse(JSON.stringify(st));
+  }
 
   async function estilo(tema = temaMapa()) {
-    if (cacheEstilo[tema]) return cacheEstilo[tema];
+    if (cacheEstilo[tema]) return { estilo: clonarEstilo(cacheEstilo[tema]), reserva: false };
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 6000);
     try {
       const r = await fetch(ESTILOS_ONLINE[tema] || ESTILOS_ONLINE.claro, { signal: ctl.signal });
       if (!r.ok) throw new Error(r.status);
-      const res = { estilo: await r.json(), reserva: false };
-      cacheEstilo[tema] = res;
-      return res;
+      const dados = await r.json();
+      cacheEstilo[tema] = dados;
+      return { estilo: clonarEstilo(dados), reserva: false };
     } catch {
       return { estilo: estiloReserva(), reserva: true };
     } finally { clearTimeout(t); }
@@ -322,13 +329,13 @@
       if (!map.getSource("areas")) map.addSource("areas", { type: "geojson", data: geo.areas, promoteId: "id" });
       if (!map.getSource("marcos")) map.addSource("marcos", { type: "geojson", data: geo.marcos, promoteId: "id" });
       const raioCom = (e) => ["interpolate", ["linear"], ["zoom"], 10, ["case", ["==", ["get", "destaque"], 1], 9 + e, 6 + e], 15, ["case", ["==", ["get", "destaque"], 1], 20 + e, 14 + e]];
-      const raio = raioCom(0);
+      const corGrau = ["match", ["get", "grau"], ...Object.entries(CORES).flat(), "#888"];
       if (!map.getLayer("areas-halo")) map.addLayer({ id: "areas-halo", type: "circle", source: "areas", paint: {
-        "circle-radius": raioCom(7), "circle-color": ["match", ["get", "grau"], ...Object.entries(CORES).flat(), "#888"],
+        "circle-radius": raioCom(7), "circle-color": corGrau,
         "circle-opacity": ["case", ["boolean", ["feature-state", "ativa"], false], 0.45, 0.22],
       } });
       if (!map.getLayer("areas")) map.addLayer({ id: "areas", type: "circle", source: "areas", paint: {
-        "circle-radius": raio, "circle-color": ["match", ["get", "grau"], ...Object.entries(CORES).flat(), "#888"],
+        "circle-radius": raioCom(0), "circle-color": corGrau,
         "circle-stroke-color": cor("branco"), "circle-stroke-width": ["case", ["boolean", ["feature-state", "ativa"], false], 4, 2],
       } });
       if (!map.getLayer("marcos")) map.addLayer({ id: "marcos", type: "circle", source: "marcos", paint: {
@@ -354,7 +361,9 @@
 
       // Troca o mapa-base ao vivo quando a pessoa muda o tema no rodapé.
       document.addEventListener("gr-tema", async (e) => {
-        const novo = await estilo(e.detail?.tema || temaMapa());
+        const pedido = e.detail?.tema || temaMapa();
+        const novo = await estilo(pedido);
+        if (pedido !== temaMapa()) return;
         map.once("style.load", () => montarCamadas(novo.reserva));
         map.setStyle(novo.estilo);
       });
