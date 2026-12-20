@@ -5,8 +5,8 @@
 /* Fluxo de hoje */
 .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
 .duas .cartao { padding: var(--espaco-4); }
-.duas .contra { background: var(--areia); box-shadow: none; }
-.duas .pro { background: var(--verde-claro); box-shadow: none; }
+.duas .contra { background: var(--areia-suave); box-shadow: none; }
+.duas .pro { background: var(--verde-suave); box-shadow: none; }
 .duas p { margin: var(--espaco-2) 0 0; font-size: var(--tamanho-2); }
 @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
 /* Camadas da proposta */
@@ -20,11 +20,11 @@
 .conversa .capa-acoes { justify-content: center; }
 
 /* Barras da capa */
-.barras-capa { margin: var(--espaco-5) 0; padding: var(--espaco-4) var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
+.barras-capa { margin: var(--espaco-5) 0; padding: var(--espaco-4) var(--espaco-5); background: var(--superficie); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
 .linha-barra { display: grid; grid-template-columns: 1fr auto; gap: var(--espaco-1) var(--espaco-3); align-items: center; margin-bottom: var(--espaco-4); }
-.linha-barra span { grid-column: 1 / -1; font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--azul); }
-.linha-barra .trilho { background: var(--creme); border-radius: var(--forma-pilula); height: 28px; overflow: hidden; }
+.linha-barra span { grid-column: 1 / -1; font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--titulo); }
+.linha-barra .trilho { background: var(--superficie-suave); border-radius: var(--forma-pilula); height: 28px; overflow: hidden; }
 .linha-barra .cheio { height: 100%; background: var(--verde); border-radius: var(--forma-pilula); min-width: 12px; }
-.linha-barra .cheio.pouco { background: var(--azul-medio); }
-.linha-barra b { font-size: var(--tamanho-4); color: var(--verde-escuro); min-width: 3ch; text-align: right; }
+.linha-barra .cheio.pouco { background: var(--azul-texto); }
+.linha-barra b { font-size: var(--tamanho-4); color: var(--verde-texto); min-width: 3ch; text-align: right; }
 

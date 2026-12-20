@@ -217,19 +217,27 @@
     return { areas: { type: "FeatureCollection", features: areas }, marcos: { type: "FeatureCollection", features: marcos } };
   }
 
-  const ESTILO_ONLINE = "https://tiles.openfreemap.org/styles/positron";
+  const ESTILOS_ONLINE = {
+    claro: "https://tiles.openfreemap.org/styles/positron",
+    escuro: "https://tiles.openfreemap.org/styles/fiord",
+  };
+  const cacheEstilo = {};
+  const temaMapa = () => (window.grTema ? window.grTema() : (document.documentElement.dataset.tema || "claro"));
   const estiloReserva = () => ({
     version: 8, sources: {},
-    layers: [{ id: "fundo", type: "background", paint: { "background-color": cor("creme") } }],
+    layers: [{ id: "fundo", type: "background", paint: { "background-color": cor("fundo") || cor("creme") } }],
   });
 
-  async function estilo() {
+  async function estilo(tema = temaMapa()) {
+    if (cacheEstilo[tema]) return cacheEstilo[tema];
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 6000);
     try {
-      const r = await fetch(ESTILO_ONLINE, { signal: ctl.signal });
+      const r = await fetch(ESTILOS_ONLINE[tema] || ESTILOS_ONLINE.claro, { signal: ctl.signal });
       if (!r.ok) throw new Error(r.status);
-      return { estilo: await r.json(), reserva: false };
+      const res = { estilo: await r.json(), reserva: false };
+      cacheEstilo[tema] = res;
+      return res;
     } catch {
       return { estilo: estiloReserva(), reserva: true };
     } finally { clearTimeout(t); }
@@ -239,7 +247,7 @@
   async function iniciar() {
     fichaInicio();
     const [{ estilo: st, reserva }, osm, posicoes, analise, exposicao] = await Promise.all([
-      estilo(), pegar(pasta + "osm.geojson"), pegar(pasta + "posicoes.json"), pegar(pasta + "analise.geojson"),
+      estilo(temaMapa()), pegar(pasta + "osm.geojson"), pegar(pasta + "posicoes.json"), pegar(pasta + "analise.geojson"),
       pegar(pasta + "exposicao.geojson"),
     ]);
     const geo = pontosGeo(posicoes || {});
@@ -265,43 +273,70 @@
       if (aviso) { aviso.textContent = T.reserva; aviso.hidden = false; }
     }
 
-    map.on("load", () => {
-      if (osm) {
+    let ativa = null;
+    const grupos = {
+      pontos: [["areas", ["==", ["get", "risco"], 0]], ["areas-halo", ["==", ["get", "risco"], 0]]],
+      risco: [["areas", ["==", ["get", "risco"], 1]], ["areas-halo", ["==", ["get", "risco"], 1]]],
+      agua: [["corregos"], ["parques"], ["marginal"]],
+      marcos: [["marcos"]],
+      analise: [["analise"]],
+      exposicao: [["exposicao"]],
+    };
+    const estado = { pontos: true, risco: true, agua: true, marcos: true, analise: false, exposicao: false };
+    const aplicar = () => {
+      for (const camada of ["areas", "areas-halo"]) {
+        if (!map.getLayer(camada)) continue;
+        const mostrar = [];
+        if (estado.pontos) mostrar.push(["==", ["get", "risco"], 0]);
+        if (estado.risco) mostrar.push(["==", ["get", "risco"], 1]);
+        map.setFilter(camada, mostrar.length ? ["any", ...mostrar] : ["==", 1, 0]);
+      }
+      for (const [g, lista] of Object.entries(grupos)) {
+        if (g === "pontos" || g === "risco") continue;
+        for (const [id] of lista) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", estado[g] ? "visible" : "none");
+      }
+    };
+
+    const montarCamadas = (usandoReserva) => {
+      const escuro = temaMapa() === "escuro";
+      const corLimite = escuro ? cor("azul-texto") : cor("azul");
+      const corAgua = escuro ? cor("azul-texto") : cor("azul-medio");
+      if (osm && !map.getSource("osm")) {
         map.addSource("osm", { type: "geojson", data: osm });
-        if (reserva) {
-          map.addLayer({ id: "limite-fundo", type: "fill", source: "osm", filter: ["==", ["get", "camada"], "limite"], paint: { "fill-color": cor("branco") } });
-          map.addLayer({ id: "vias", type: "line", source: "osm", filter: ["==", ["get", "camada"], "via"], paint: { "line-color": cor("carro-prata"), "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 15, 3] } });
+        if (usandoReserva) {
+          map.addLayer({ id: "limite-fundo", type: "fill", source: "osm", filter: ["==", ["get", "camada"], "limite"], paint: { "fill-color": cor("superficie") || cor("branco") } });
+          map.addLayer({ id: "vias", type: "line", source: "osm", filter: ["==", ["get", "camada"], "via"], paint: { "line-color": cor("borda") || cor("carro-prata"), "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 15, 3] } });
         }
         map.addLayer({ id: "parques", type: "fill", source: "osm", filter: ["==", ["get", "camada"], "parque"], paint: { "fill-color": cor("verde"), "fill-opacity": 0.28 } });
-        map.addLayer({ id: "limite", type: "line", source: "osm", filter: ["==", ["get", "camada"], "limite"], paint: { "line-color": cor("azul"), "line-width": 1.5, "line-dasharray": [3, 2], "line-opacity": 0.6 } });
-        map.addLayer({ id: "marginal", type: "line", source: "osm", filter: ["==", ["get", "camada"], "marginal"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": cor("livre-coral"), "line-width": ["interpolate", ["linear"], ["zoom"], 10, 2, 15, 7], "line-opacity": 0.55 } });
-        map.addLayer({ id: "corregos", type: "line", source: "osm", filter: ["==", ["get", "camada"], "corrego"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": cor("azul-medio"), "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 15, 5] } });
+        map.addLayer({ id: "limite", type: "line", source: "osm", filter: ["==", ["get", "camada"], "limite"], paint: { "line-color": corLimite, "line-width": 1.5, "line-dasharray": [3, 2], "line-opacity": 0.65 } });
+        map.addLayer({ id: "marginal", type: "line", source: "osm", filter: ["==", ["get", "camada"], "marginal"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": cor("livre-coral"), "line-width": ["interpolate", ["linear"], ["zoom"], 10, 2, 15, 7], "line-opacity": 0.65 } });
+        map.addLayer({ id: "corregos", type: "line", source: "osm", filter: ["==", ["get", "camada"], "corrego"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": corAgua, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 15, 5] } });
       }
-      if (analise) {
+      if (analise && !map.getSource("analise")) {
         map.addSource("analise", { type: "geojson", data: analise });
         const antes = map.getLayer("corregos") ? "corregos" : undefined;
         map.addLayer({ id: "analise", type: "fill", source: "analise", paint: {
-          "fill-color": cor("azul-medio"), "fill-opacity": ["match", ["get", "classe"], "fundo", 0.42, 0.16],
+          "fill-color": corAgua, "fill-opacity": ["match", ["get", "classe"], "fundo", 0.42, 0.18],
         } }, antes);
       }
-      map.addSource("areas", { type: "geojson", data: geo.areas, promoteId: "id" });
-      map.addSource("marcos", { type: "geojson", data: geo.marcos, promoteId: "id" });
+      if (!map.getSource("areas")) map.addSource("areas", { type: "geojson", data: geo.areas, promoteId: "id" });
+      if (!map.getSource("marcos")) map.addSource("marcos", { type: "geojson", data: geo.marcos, promoteId: "id" });
       const raioCom = (e) => ["interpolate", ["linear"], ["zoom"], 10, ["case", ["==", ["get", "destaque"], 1], 9 + e, 6 + e], 15, ["case", ["==", ["get", "destaque"], 1], 20 + e, 14 + e]];
       const raio = raioCom(0);
-      map.addLayer({ id: "areas-halo", type: "circle", source: "areas", paint: {
+      if (!map.getLayer("areas-halo")) map.addLayer({ id: "areas-halo", type: "circle", source: "areas", paint: {
         "circle-radius": raioCom(7), "circle-color": ["match", ["get", "grau"], ...Object.entries(CORES).flat(), "#888"],
-        "circle-opacity": ["case", ["boolean", ["feature-state", "ativa"], false], 0.45, 0.18],
+        "circle-opacity": ["case", ["boolean", ["feature-state", "ativa"], false], 0.45, 0.22],
       } });
-      map.addLayer({ id: "areas", type: "circle", source: "areas", paint: {
+      if (!map.getLayer("areas")) map.addLayer({ id: "areas", type: "circle", source: "areas", paint: {
         "circle-radius": raio, "circle-color": ["match", ["get", "grau"], ...Object.entries(CORES).flat(), "#888"],
         "circle-stroke-color": cor("branco"), "circle-stroke-width": ["case", ["boolean", ["feature-state", "ativa"], false], 4, 2],
       } });
-      map.addLayer({ id: "marcos", type: "circle", source: "marcos", paint: {
+      if (!map.getLayer("marcos")) map.addLayer({ id: "marcos", type: "circle", source: "marcos", paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 6, 15, 12], "circle-color": cor("amarelo"),
         "circle-stroke-color": cor("azul"), "circle-stroke-width": ["case", ["boolean", ["feature-state", "ativa"], false], 5, 3],
       } });
 
-      if (exposicao && exposicao.features.length) {
+      if (exposicao && exposicao.features.length && !map.getSource("exposicao")) {
         map.addSource("exposicao", { type: "geojson", data: exposicao });
         map.addLayer({ id: "exposicao", type: "circle", source: "exposicao", layout: { visibility: "none" }, paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 3.5, 15, 8],
@@ -310,8 +345,20 @@
         } }, "areas-halo");
         document.querySelector('[data-camada="exposicao"]')?.removeAttribute("hidden");
       }
+      aplicar();
+      if (ativa) map.setFeatureState(ativa, { ativa: true });
+    };
 
-      let ativa = null;
+    map.on("load", () => {
+      montarCamadas(reserva);
+
+      // Troca o mapa-base ao vivo quando a pessoa muda o tema no rodapé.
+      document.addEventListener("gr-tema", async (e) => {
+        const novo = await estilo(e.detail?.tema || temaMapa());
+        map.once("style.load", () => montarCamadas(novo.reserva));
+        map.setStyle(novo.estilo);
+      });
+
       const marcar = (fonte, id) => {
         if (ativa) map.setFeatureState(ativa, { ativa: false });
         ativa = id ? { source: fonte, id } : null;
@@ -350,28 +397,6 @@
         map.on("mouseleave", camada, () => { map.getCanvas().style.cursor = ""; });
       }
 
-      // Camadas ligáveis
-      const grupos = {
-        pontos: [["areas", ["==", ["get", "risco"], 0]], ["areas-halo", ["==", ["get", "risco"], 0]]],
-        risco: [["areas", ["==", ["get", "risco"], 1]], ["areas-halo", ["==", ["get", "risco"], 1]]],
-        agua: [["corregos"], ["parques"], ["marginal"]],
-        marcos: [["marcos"]],
-        analise: [["analise"]],
-        exposicao: [["exposicao"]],
-      };
-      const estado = { pontos: true, risco: true, agua: true, marcos: true, analise: false, exposicao: false };
-      const aplicar = () => {
-        for (const camada of ["areas", "areas-halo"]) {
-          const mostrar = [];
-          if (estado.pontos) mostrar.push(["==", ["get", "risco"], 0]);
-          if (estado.risco) mostrar.push(["==", ["get", "risco"], 1]);
-          map.setFilter(camada, mostrar.length ? ["any", ...mostrar] : ["==", 1, 0]);
-        }
-        for (const [g, lista] of Object.entries(grupos)) {
-          if (g === "pontos" || g === "risco") continue;
-          for (const [id] of lista) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", estado[g] ? "visible" : "none");
-        }
-      };
       document.querySelectorAll("[data-camada]").forEach((b) => {
         b.addEventListener("click", () => {
           const g = b.dataset.camada;
@@ -380,8 +405,6 @@
           aplicar();
         });
       });
-
-      aplicar();
 
       // Lista acessível de áreas
       document.querySelectorAll("[data-area]").forEach((b) => b.addEventListener("click", () => {
@@ -640,7 +663,7 @@
     }).join("") : "";
 
     palco.innerHTML = `
-      <rect x="0" y="0" width="360" height="240" fill="var(--azul-claro)"/>
+      <rect x="0" y="0" width="360" height="240" fill="var(--palco-azul)"/>
       ${solo(c, baixo)}${arvores(false)}${submersos}${aguaTopo}${solo(c, alto)}${arvores(true)}${secos}${frenteSolo(c)}${aguaFrente}${pilares}${deck}${emCima}${cancelas(c, fluxo === 0)}${gotas}`;
     rotulo.textContent = T.chuva(mm);
     situacao.textContent = c.estado(mm);

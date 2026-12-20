@@ -77,17 +77,57 @@
   --livre-turquesa-claro: #d3f2ef;
   --livre-roxo-claro: #e8dff8;
 
-  /* Logo: G verde, pessoas azuis, estrelas amarelas */
+  /* Logo: G verde, pessoas azuis, estrelas amarelas (no escuro, ganham brilho) */
   --logo-g: var(--verde);
   --logo-pessoas: var(--azul);
   --logo-estrelas: var(--amarelo-escuro);
 
-  /* Neutros */
-  --creme: #fbf8ef;          /* fundo padrão: papel, não branco puro */
-  --creme-vidro: rgba(251, 248, 239, .92); /* cabeçalho fixo sobre o conteúdo */
+  /* Neutros da paleta (constantes do papel claro e do cinema escuro) */
+  --creme: #fbf8ef;          /* papel claro */
+  --creme-vidro: rgba(251, 248, 239, .92); /* papel translúcido */
   --areia: #efe6cf;
-  --texto: #14213d;
-  --texto-suave: #4a5470;
+  --escuro-fundo: #060b16;   /* fundo sempre escuro (player de vídeo, cinema) */
+
+  /* Tokens semânticos: mudam entre o tema claro e o tema escuro ("Noite no Cerrado").
+     Use estes em páginas e componentes para funcionar nos dois temas sem ajuste extra. */
+  color-scheme: light;
+  --fundo: var(--creme);               /* fundo das páginas */
+  --fundo-vidro: var(--creme-vidro);   /* cabeçalho fixo e barra do celular */
+  --superficie: var(--branco);         /* cartões, caixas, campos e janelas */
+  --superficie-suave: var(--creme);    /* blocos internos, opções e faixas */
+  --borda: var(--azul-claro);          /* divisórias, contornos e trilhos */
+  --titulo: var(--azul);               /* h1, h2, h3 e destaques fortes */
+  --texto: #14213d;                    /* texto principal */
+  --texto-suave: #4a5470;              /* notas, legendas e fontes */
+  --link: var(--azul);                 /* links no texto */
+  --azul-texto: var(--azul-medio);     /* detalhe azul legível sobre fundo/cartão */
+  --azul-acao: var(--azul);            /* botão e pílula ativa azul (com texto branco) */
+  --azul-suave: var(--azul-claro);     /* fundo azul leve de atalhos e hover */
+  --verde-texto: var(--verde-escuro);  /* texto verde legível sobre fundo/cartão (AA) */
+  --verde-suave: var(--verde-claro);   /* destaque verde leve (opção marcada, contribuições) */
+  --amarelo-suave: var(--amarelo-claro); /* destaque amarelo leve (conversa, busca) */
+  --amarelo-texto: var(--amarelo-escuro); /* detalhe amarelo legível sobre fundo/cartão */
+  --vermelho-texto: var(--vermelho-fundo); /* aviso ou erro em vermelho sobre fundo/cartão */
+  --areia-suave: var(--areia);         /* pílulas e selos neutros */
+  --foco: var(--azul);                 /* anel de foco pelo teclado */
+  --rodape-fundo: var(--azul);         /* rodapé do site */
+  --rodape-borda: transparent;         /* filete superior do rodapé no escuro */
+  --apoio-fundo: var(--azul);          /* cartão principal de apoio na home */
+  --apoio-borda: transparent;          /* filete do cartão de apoio no escuro */
+  --bolha-amarela: var(--amarelo-claro);
+  --bolha-verde: var(--verde-claro);
+  --destaque-fundo: linear-gradient(transparent 60%, var(--amarelo) 60%);
+  --sombra-cor: rgba(0, 39, 118, .18);
+
+  /* Palco das miniaturas da galeria de propostas (.slot-palco): suavizado no escuro para
+     manter o contraste das ilustrações SVG sem ofuscar. */
+  --palco-azul: var(--azul-claro);
+  --palco-verde: var(--verde-claro);
+  --palco-amarelo: var(--amarelo-claro);
+  --palco-coral: var(--livre-coral-claro);
+  --palco-turquesa: var(--livre-turquesa-claro);
+  --palco-roxo: var(--livre-roxo-claro);
+  --palco-halo: .55;
 
   /* Tipografia */
   --fonte: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -132,4 +172,95 @@
 
   /* Legado: nomes usados nas primeiras páginas */
   --raio-organico: var(--forma-bolha-1);
+}
+
+/* Tema escuro ("Noite no Cerrado"): azul-noite derivado de --azul e --texto,
+   com amarelo e verde luminosos e contraste AA/AAA.
+   Ativado por data-tema="escuro" (moldura.js) ou pela preferência do sistema sem JS. */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #0b1324;
+  --fundo-vidro: rgba(11, 19, 36, .90);
+  --superficie: #131f38;
+  --superficie-suave: #192847;
+  --borda: #243861;
+  --titulo: #f4f7ff;
+  --texto: #e6ecf8;
+  --texto-suave: #a7b6d4;
+  --link: #82b1ff;
+  --azul-texto: #82b1ff;
+  --azul-acao: #1a45b8;
+  --azul-suave: #1c2f56;
+  --verde-texto: #4ade80;
+  --verde-suave: #103229;
+  --amarelo-suave: #2b2612;
+  --amarelo-texto: #ffdf00;
+  --vermelho-texto: #ff7b7b;
+  --areia-suave: #222940;
+  --foco: #ffdf00;
+  --rodape-fundo: #060b16;
+  --rodape-borda: #1e3358;
+  --apoio-fundo: #0a2a6e;
+  --apoio-borda: rgba(130, 177, 255, .22);
+  --bolha-amarela: rgba(255, 223, 0, .06);
+  --bolha-verde: rgba(0, 156, 59, .10);
+  --destaque-fundo: linear-gradient(transparent 80%, var(--amarelo) 80%);
+  --logo-g: #2dd46c;
+  --logo-pessoas: #edf2ff;
+  --logo-estrelas: #ffdf00;
+  --palco-azul: #b7c8e6;
+  --palco-verde: #aad6bc;
+  --palco-amarelo: #e5dc9e;
+  --palco-coral: #e2beae;
+  --palco-turquesa: #a7d4cf;
+  --palco-roxo: #c4b6de;
+  --palco-halo: .42;
+  --sombra-cor: rgba(0, 0, 0, .48);
+  --sombra-cartao: 0 10px 0 -2px #070d1a, 0 2px 18px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(130, 177, 255, .14);
+  --sombra-clay: inset -6px -8px 0 rgba(0, 0, 0, .28), inset 6px 6px 0 rgba(255, 255, 255, .16), 0 8px 0 -2px rgba(0, 0, 0, .35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --fundo: #0b1324;
+    --fundo-vidro: rgba(11, 19, 36, .90);
+    --superficie: #131f38;
+    --superficie-suave: #192847;
+    --borda: #243861;
+    --titulo: #f4f7ff;
+    --texto: #e6ecf8;
+    --texto-suave: #a7b6d4;
+    --link: #82b1ff;
+    --azul-texto: #82b1ff;
+    --azul-acao: #1a45b8;
+    --azul-suave: #1c2f56;
+    --verde-texto: #4ade80;
+    --verde-suave: #103229;
+    --amarelo-suave: #2b2612;
+    --amarelo-texto: #ffdf00;
+    --vermelho-texto: #ff7b7b;
+    --areia-suave: #222940;
+    --foco: #ffdf00;
+    --rodape-fundo: #060b16;
+    --rodape-borda: #1e3358;
+    --apoio-fundo: #0a2a6e;
+    --apoio-borda: rgba(130, 177, 255, .22);
+    --bolha-amarela: rgba(255, 223, 0, .06);
+    --bolha-verde: rgba(0, 156, 59, .10);
+    --destaque-fundo: linear-gradient(transparent 80%, var(--amarelo) 80%);
+    --logo-g: #2dd46c;
+    --logo-pessoas: #edf2ff;
+    --logo-estrelas: #ffdf00;
+    --palco-azul: #b7c8e6;
+    --palco-verde: #aad6bc;
+    --palco-amarelo: #e5dc9e;
+    --palco-coral: #e2beae;
+    --palco-turquesa: #a7d4cf;
+    --palco-roxo: #c4b6de;
+    --palco-halo: .42;
+    --sombra-cor: rgba(0, 0, 0, .48);
+    --sombra-cartao: 0 10px 0 -2px #070d1a, 0 2px 18px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(130, 177, 255, .14);
+    --sombra-clay: inset -6px -8px 0 rgba(0, 0, 0, .28), inset 6px 6px 0 rgba(255, 255, 255, .16), 0 8px 0 -2px rgba(0, 0, 0, .35);
+  }
 }

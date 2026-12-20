@@ -96,11 +96,11 @@
 <style>
   .pequeno { font-size: var(--tamanho-2); }
   .suave { color: var(--texto-suave); }
-  .pausa { text-align: center; padding: var(--espaco-6) var(--espaco-4); font-size: var(--tamanho-5); font-weight: var(--peso-forte); line-height: 1.2; color: var(--azul); }
+  .pausa { text-align: center; padding: var(--espaco-6) var(--espaco-4); font-size: var(--tamanho-5); font-weight: var(--peso-forte); line-height: 1.2; color: var(--titulo); }
   .capa-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-5); }
   .ilustra { display: block; width: 100%; height: auto; margin: var(--espaco-5) 0 var(--espaco-2); }
   .duas-legendas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--texto-suave); }
-  .duas-legendas span:last-child { color: var(--verde-escuro); text-align: right; }
+  .duas-legendas span:last-child { color: var(--verde-texto); text-align: right; }
   .legenda-ilustra { font-size: var(--tamanho-1); color: var(--texto-suave); text-align: center; margin: 0; }
 
   /* Calculadora */
@@ -109,21 +109,21 @@
   .calc .opcoes .opcao { width: auto; padding: 10px 14px; }
   .calc label.marcar { display: flex; gap: var(--espaco-2); align-items: flex-start; font-size: var(--tamanho-2); margin-bottom: var(--espaco-4); cursor: pointer; }
   .calc label.marcar input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--verde); flex: none; }
-  .total { font-size: var(--tamanho-5); font-weight: var(--peso-forte); color: var(--azul); line-height: 1.1; }
-  .barra { display: flex; height: 48px; border-radius: var(--forma-opcao); overflow: hidden; background: var(--creme); margin: var(--espaco-3) 0; }
+  .total { font-size: var(--tamanho-5); font-weight: var(--peso-forte); color: var(--titulo); line-height: 1.1; }
+  .barra { display: flex; height: 48px; border-radius: var(--forma-opcao); overflow: hidden; background: var(--superficie-suave); margin: var(--espaco-3) 0; }
   .barra div { transition: flex-basis .5s ease; min-width: 0; }
   .barra .b-pref, .linhas .b-pref::before { background: var(--amarelo); }
   .barra .b-fundo, .linhas .b-fundo::before { background: var(--verde); }
-  .barra .b-cart, .linhas .b-cart::before { background: var(--azul); }
+  .barra .b-cart, .linhas .b-cart::before { background: var(--azul-acao); }
   .linhas { list-style: none; padding: 0; margin: 0; font-size: var(--tamanho-2); }
-  .linhas li { display: grid; grid-template-columns: 1fr auto; gap: var(--espaco-3); padding: var(--espaco-2) 0; border-bottom: 1px dashed var(--azul-claro); }
+  .linhas li { display: grid; grid-template-columns: 1fr auto; gap: var(--espaco-3); padding: var(--espaco-2) 0; border-bottom: 1px dashed var(--borda); }
   .linhas li::before { content: none; }
   .linhas li span:first-child::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: var(--forma-bolha-1); margin-right: 8px; vertical-align: -1px; background: inherit; }
   .linhas li.b-pref span:first-child::before { background: var(--amarelo); }
   .linhas li.b-fundo span:first-child::before { background: var(--verde); }
-  .linhas li.b-cart span:first-child::before { background: var(--azul); }
-  .linhas li b { color: var(--azul); white-space: nowrap; }
-  .frase-calc { margin-top: var(--espaco-4); font-weight: var(--peso-forte); color: var(--verde-escuro); }
+  .linhas li.b-cart span:first-child::before { background: var(--azul-acao); }
+  .linhas li b { color: var(--titulo); white-space: nowrap; }
+  .frase-calc { margin-top: var(--espaco-4); font-weight: var(--peso-forte); color: var(--verde-texto); }
 
   /* Números */
 
@@ -132,16 +132,16 @@
   /* Países */
   .paises { display: grid; gap: var(--espaco-3); margin-top: var(--espaco-4); }
   .pais { display: grid; grid-template-columns: 112px 1fr; gap: var(--espaco-3); align-items: center; font-size: var(--tamanho-2); }
-  .pais b { color: var(--azul); }
-  .pais .trilho { background: var(--creme); border-radius: var(--forma-pilula); height: 28px; position: relative; overflow: hidden; }
+  .pais b { color: var(--titulo); }
+  .pais .trilho { background: var(--superficie-suave); border-radius: var(--forma-pilula); height: 28px; position: relative; overflow: hidden; }
   .pais .dias { height: 100%; background: var(--verde); border-radius: var(--forma-pilula); min-width: 10px; }
-  .pais.br .dias { background: var(--azul); }
+  .pais.br .dias { background: var(--azul-acao); }
   .pais small { display: block; color: var(--texto-suave); font-size: var(--tamanho-1); margin-top: 2px; }
   @media (max-width: 420px) { .pais { grid-template-columns: 1fr; gap: var(--espaco-1); } }
   .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
   .duas .cartao { padding: var(--espaco-4); }
-  .duas .contra { background: var(--areia); box-shadow: none; }
-  .duas .pro { background: var(--verde-claro); box-shadow: none; }
+  .duas .contra { background: var(--areia-suave); box-shadow: none; }
+  .duas .pro { background: var(--verde-suave); box-shadow: none; }
   .duas p { margin: var(--espaco-2) 0 0; font-size: var(--tamanho-2); }
   @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
 
@@ -153,15 +153,15 @@
   .camada li + li { margin-top: var(--espaco-2); }
 
   /* Comprovante */
-  .comprovante { position: relative; max-width: 420px; margin: var(--espaco-5) auto 0; background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); padding: var(--espaco-5); overflow: hidden; }
-  .comprovante::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: linear-gradient(90deg, var(--verde) 0 33%, var(--amarelo) 33% 66%, var(--azul) 66%); }
+  .comprovante { position: relative; max-width: 420px; margin: var(--espaco-5) auto 0; background: var(--superficie); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); padding: var(--espaco-5); overflow: hidden; }
+  .comprovante::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: linear-gradient(90deg, var(--verde) 0 33%, var(--amarelo) 33% 66%, var(--azul-acao) 66%); }
   .comprovante .topo { display: flex; justify-content: space-between; gap: var(--espaco-3); align-items: flex-start; margin-top: var(--espaco-2); }
-  .comprovante .topo small { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--verde-escuro); }
-  .comprovante .topo b { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.2; }
+  .comprovante .topo small { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--verde-texto); }
+  .comprovante .topo b { display: block; color: var(--titulo); font-size: var(--tamanho-3); line-height: 1.2; }
   .comprovante .qr { width: 76px; height: 76px; flex: none; }
   .comprovante dl { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--espaco-3); margin: var(--espaco-4) 0 0; font-size: var(--tamanho-2); }
   .comprovante dt { color: var(--texto-suave); }
-  .comprovante dd { margin: 0; font-weight: var(--peso-forte); color: var(--azul); text-align: right; }
+  .comprovante dd { margin: 0; font-weight: var(--peso-forte); color: var(--titulo); text-align: right; }
   .comprovante .rodape-c { margin-top: var(--espaco-4); font-size: var(--tamanho-1); color: var(--texto-suave); }
 
   /* Críticas */
@@ -187,14 +187,14 @@
 
     <svg class="ilustra" viewBox="0 0 640 230" role="img" aria-labelledby="t-capa">
       <title id="t-capa">Ilustração: à esquerda, um caminho cheio de paradas; à direita, uma casa e um resumo com código de verificação, saídos de um balcão só.</title>
-      <path d="M20 170 C 70 90, 110 200, 160 120 S 230 190, 270 110" fill="none" stroke="var(--areia)" stroke-width="16" stroke-linecap="round"/>
-      <g fill="var(--azul)">
+      <path d="M20 170 C 70 90, 110 200, 160 120 S 230 190, 270 110" fill="none" stroke="var(--areia-suave)" stroke-width="16" stroke-linecap="round"/>
+      <g fill="var(--azul-texto)">
         <circle cx="30" cy="156" r="10"/><circle cx="62" cy="122" r="10"/><circle cx="96" cy="146" r="10"/><circle cx="126" cy="160" r="10"/>
         <circle cx="152" cy="130" r="10"/><circle cx="182" cy="128" r="10"/><circle cx="214" cy="160" r="10"/><circle cx="246" cy="138" r="10"/>
       </g>
       <path d="M296 130 h 44" stroke="var(--verde)" stroke-width="10" stroke-linecap="round"/>
       <path d="M330 110 l 24 20 -24 20" fill="none" stroke="var(--verde)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M380 112 L 456 50 L 532 112 Z" fill="var(--azul)" stroke="var(--azul)" stroke-width="14" stroke-linejoin="round"/>
+      <path d="M380 112 L 456 50 L 532 112 Z" fill="var(--azul-acao)" stroke="var(--azul-acao)" stroke-width="14" stroke-linejoin="round"/>
       <rect x="392" y="104" width="128" height="96" rx="18" fill="var(--verde)"/>
       <rect x="436" y="140" width="40" height="60" rx="12" fill="var(--amarelo)"/>
       <circle cx="456" cy="86" r="12" fill="var(--amarelo-claro)"/>

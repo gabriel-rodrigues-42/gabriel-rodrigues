@@ -5,6 +5,30 @@
 (function () {
   "use strict";
 
+  // ---------- Tema claro / escuro (antes do corpo renderizar, sem piscar claro) ----------
+  // Por padrão segue o aparelho (prefers-color-scheme). Ao tocar no botão do rodapé, salva em localStorage.
+  const CHAVE_TEMA = "gr-tema"; // "claro" | "escuro" | ausente
+  const COR_TEMA = { claro: "#fbf8ef", escuro: "#0b1324" };
+  const mqlEscuro = matchMedia("(prefers-color-scheme: dark)");
+  function lerTemaSalvo() {
+    try {
+      const v = localStorage.getItem(CHAVE_TEMA);
+      return v === "escuro" || v === "claro" ? v : null;
+    } catch { return null; }
+  }
+  function salvarTema(tema) {
+    try { localStorage.setItem(CHAVE_TEMA, tema); } catch { /* sem armazenamento: vale só nesta página */ }
+  }
+  const temaInicial = () => lerTemaSalvo() || (mqlEscuro.matches ? "escuro" : "claro");
+  function atualizarMetaTema(tema) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", COR_TEMA[tema] || COR_TEMA.claro);
+  }
+  const temaAgora = temaInicial();
+  document.documentElement.dataset.tema = temaAgora;
+  atualizarMetaTema(temaAgora);
+  window.grTema = () => document.documentElement.dataset.tema || temaInicial();
+
   // Idioma: português é o padrão. A versão em inglês de /x/ fica em /en/x/ e tem <html lang="en">.
   const EN = /^en\b/i.test(document.documentElement.lang) || location.pathname === "/en" || location.pathname.startsWith("/en/");
   const RAIZ = EN ? "/en/" : "/";
@@ -31,6 +55,8 @@
     idiomaRotulo: "Language",
     leitura: "Reading mode",
     leituraTitulo: "Adds a play button to every page and section, to listen with captions",
+    temaEscuro: "Enable dark mode",
+    temaClaro: "Enable light mode",
     buscar: "Search",
     buscarRotulo: "Search the site",
     menuAtalhos: "Shortcuts",
@@ -52,6 +78,8 @@
     idiomaRotulo: "Idioma",
     leitura: "Modo leitura",
     leituraTitulo: "Coloca um botão de play em cada página e seção, para ouvir com legendas",
+    temaEscuro: "Ativar modo escuro",
+    temaClaro: "Ativar modo claro",
     buscar: "Buscar",
     buscarRotulo: "Buscar no site",
     menuAtalhos: "Atalhos",
@@ -63,8 +91,28 @@
     caminho: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
     sobre: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/>',
     buscar: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+    lua: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   };
   const svg = (nome) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONE[nome]}</svg>`;
+
+  function sincronizarBotaoTema(botao, tema) {
+    const escuro = tema === "escuro";
+    const rotulo = escuro ? T.temaClaro : T.temaEscuro;
+    botao.setAttribute("aria-pressed", String(escuro));
+    botao.setAttribute("aria-label", rotulo);
+    botao.setAttribute("title", rotulo);
+    botao.innerHTML = svg(escuro ? "sol" : "lua");
+  }
+  function aplicarTema(tema, disparar) {
+    document.documentElement.dataset.tema = tema;
+    atualizarMetaTema(tema);
+    document.querySelectorAll("[data-tema-botao]").forEach((b) => sincronizarBotaoTema(b, tema));
+    if (disparar) document.dispatchEvent(new CustomEvent("gr-tema", { detail: { tema } }));
+  }
+  mqlEscuro.addEventListener("change", (e) => {
+    if (!lerTemaSalvo()) aplicarTema(e.matches ? "escuro" : "claro", true);
+  });
 
   const MENU = [
     { href: RAIZ + "projetos/", icone: "propostas", texto: T.menu[0], ativo: (p) => p.startsWith("/projetos/") || p.startsWith("/ideias/") },
@@ -422,10 +470,13 @@
                 <span>${T.leitura}</span>
                 <span class="moldura-chave" aria-hidden="true"></span>
               </button>
+              <button type="button" class="moldura-tema" data-tema-botao></button>
             </div>
             <p class="moldura-aviso">${T.aviso}</p>
           </div>
         </footer>`;
+      const botaoTema = this.querySelector("[data-tema-botao]");
+      if (botaoTema) sincronizarBotaoTema(botaoTema, window.grTema());
     }
   }
 
@@ -556,6 +607,13 @@
   document.addEventListener("DOMContentLoaded", () => { if (!lerEscolha()) mostrarAviso(); });
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-buscar]")) { abrirBusca(); return; }
+    const botaoTema = e.target.closest("[data-tema-botao]");
+    if (botaoTema) {
+      const proximo = window.grTema() === "escuro" ? "claro" : "escuro";
+      salvarTema(proximo);
+      aplicarTema(proximo, true);
+      return;
+    }
     const botaoLeitura = e.target.closest("[data-modo-leitura-botao]");
     if (botaoLeitura) {
       const ligada = botaoLeitura.getAttribute("aria-pressed") !== "true";

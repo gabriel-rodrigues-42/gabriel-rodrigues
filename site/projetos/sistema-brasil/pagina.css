@@ -13,17 +13,17 @@
   font: inherit;
   font-size: var(--tamanho-2);
   font-weight: var(--peso-forte);
-  color: var(--azul);
-  background: var(--branco);
-  border: 2px solid var(--azul-claro);
+  color: var(--titulo);
+  background: var(--superficie);
+  border: 2px solid var(--borda);
   border-radius: var(--forma-pilula);
   padding: var(--espaco-2) var(--espaco-4);
   min-height: 44px;
   cursor: pointer;
 }
 .modo-botao[aria-pressed="true"] {
-  background: var(--azul);
-  border-color: var(--azul);
+  background: var(--azul-acao);
+  border-color: var(--azul-acao);
   color: var(--branco);
 }
 .modo-botao:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
@@ -35,9 +35,9 @@
 .tela-svg[data-modo="governo"] .cena[data-modo="governo"] { opacity: 1; visibility: visible; }
 
 .modo-detalhe { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
-.modo-box { padding: var(--espaco-4); border-radius: var(--forma-opcao); background: var(--creme); }
-.modo-box.destaque-box { background: var(--verde-claro); }
-.modo-box h3 { font-size: var(--tamanho-3); margin: 0 0 var(--espaco-2); color: var(--azul); }
+.modo-box { padding: var(--espaco-4); border-radius: var(--forma-opcao); background: var(--superficie-suave); }
+.modo-box.destaque-box { background: var(--verde-suave); }
+.modo-box h3 { font-size: var(--tamanho-3); margin: 0 0 var(--espaco-2); color: var(--titulo); }
 .modo-box ul { margin: 0; padding-left: 1.15em; font-size: var(--tamanho-2); }
 .modo-box li + li { margin-top: var(--espaco-1); }
 .modo-resumo { text-align: center; font-size: var(--tamanho-2); color: var(--texto); margin: 0; }
@@ -46,9 +46,9 @@
 /* Grades de dois blocos (comparação, fases, pilares) */
 .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
 .duas .cartao { padding: var(--espaco-4); }
-.duas .bloco-suave { background: var(--areia); box-shadow: none; }
-.duas .bloco-verde { background: var(--verde-claro); box-shadow: none; }
-.duas .bloco-azul { background: var(--azul-claro); box-shadow: none; }
+.duas .bloco-suave { background: var(--areia-suave); box-shadow: none; }
+.duas .bloco-verde { background: var(--verde-suave); box-shadow: none; }
+.duas .bloco-azul { background: var(--azul-suave); box-shadow: none; }
 .duas p { margin: var(--espaco-2) 0 0; font-size: var(--tamanho-2); }
 .duas ul { margin: var(--espaco-2) 0 0; padding-left: 1.15em; font-size: var(--tamanho-2); }
 .duas li + li { margin-top: var(--espaco-1); }
@@ -60,21 +60,21 @@
 .pais .selo { margin-bottom: var(--espaco-2); }
 .pais h3 { font-size: var(--tamanho-3); margin: 0 0 var(--espaco-2); }
 .pais p { font-size: var(--tamanho-2); margin: 0; }
-.pais .alerta { background: var(--amarelo-claro); color: var(--azul); }
+.pais .alerta { background: var(--amarelo-suave); color: var(--titulo); }
 @media (max-width: 600px) { .paises { grid-template-columns: 1fr; } }
 
 /* Cartão de metas */
 .metas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
 .meta { padding: var(--espaco-4); }
-.meta strong { display: block; color: var(--verde-escuro); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+.meta strong { display: block; color: var(--verde-texto); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
 .meta p { font-size: var(--tamanho-2); margin: 0; }
 @media (max-width: 560px) { .metas { grid-template-columns: 1fr; } }
 
 /* Esboço legislativo (LC 95/1998) */
 .minuta { font-size: var(--tamanho-2); }
-.minuta .ementa { font-style: italic; background: var(--creme); padding: var(--espaco-3) var(--espaco-4); border-left: 4px solid var(--azul); border-radius: var(--forma-opcao-dentro); margin-bottom: var(--espaco-4); }
+.minuta .ementa { font-style: italic; background: var(--superficie-suave); padding: var(--espaco-3) var(--espaco-4); border-left: 4px solid var(--azul-acao); border-radius: var(--forma-opcao-dentro); margin-bottom: var(--espaco-4); }
 .minuta p { margin: 0 0 var(--espaco-3); }
-.minuta strong { color: var(--azul); }
+.minuta strong { color: var(--titulo); }
 .minuta ol { margin: 0 0 var(--espaco-3); padding-left: 1.3em; }
 .minuta li + li { margin-top: var(--espaco-1); }
 

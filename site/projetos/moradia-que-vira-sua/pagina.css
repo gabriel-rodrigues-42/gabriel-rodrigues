@@ -12,8 +12,8 @@
 
 /* Modelos de prédio */
 .abas-modelo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-4) 0; }
-.abas-modelo .aba { font: inherit; font-weight: var(--peso-forte); font-size: var(--tamanho-2); cursor: pointer; border: 2px solid var(--azul-claro); background: var(--branco); color: var(--azul); padding: 10px 16px; border-radius: var(--forma-opcao); }
-.abas-modelo .aba[aria-selected="true"] { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+.abas-modelo .aba { font: inherit; font-weight: var(--peso-forte); font-size: var(--tamanho-2); cursor: pointer; border: 2px solid var(--borda); background: var(--superficie); color: var(--titulo); padding: 10px 16px; border-radius: var(--forma-opcao); }
+.abas-modelo .aba[aria-selected="true"] { background: var(--azul-acao); border-color: var(--azul-acao); color: var(--branco); }
 .abas-modelo .aba:focus-visible, .partes button:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
 .modelo-painel { padding: var(--espaco-4); }
 .modelo-painel[hidden] { display: none; }
@@ -23,15 +23,15 @@
 .modelo-painel svg .apagado { opacity: .18; }
 .modelo-painel h3 { margin-top: var(--espaco-4); }
 .partes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: var(--espaco-3) 0 var(--espaco-2); }
-.partes button { font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); cursor: pointer; border: 2px solid var(--verde-claro); background: var(--branco); color: var(--verde-escuro); padding: 6px 12px; border-radius: var(--forma-selo); }
+.partes button { font: inherit; font-size: var(--tamanho-1); font-weight: var(--peso-forte); cursor: pointer; border: 2px solid var(--verde-suave); background: var(--superficie); color: var(--verde-texto); padding: 6px 12px; border-radius: var(--forma-selo); }
 .partes button[aria-pressed="true"] { background: var(--verde-fundo); border-color: var(--verde-fundo); color: var(--branco); }
 .parte-nota { min-height: 1.5em; font-size: var(--tamanho-2); color: var(--texto-suave); margin: 0 0 var(--espaco-3); }
 @media (prefers-reduced-motion: reduce) { .modelo-painel svg [data-parte] { transition: none; } }
 
 /* Régua de localização */
 .regua { list-style: none; padding: 0; margin: var(--espaco-4) 0 0; display: grid; gap: var(--espaco-3); }
-.regua li { display: grid; grid-template-columns: 84px 1fr; gap: var(--espaco-3); align-items: center; background: var(--branco); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); padding: var(--espaco-3) var(--espaco-4); }
-.regua .dist { font-size: var(--tamanho-4); font-weight: var(--peso-forte); color: var(--verde-escuro); line-height: 1.1; text-align: center; }
+.regua li { display: grid; grid-template-columns: 84px 1fr; gap: var(--espaco-3); align-items: center; background: var(--superficie); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); padding: var(--espaco-3) var(--espaco-4); }
+.regua .dist { font-size: var(--tamanho-4); font-weight: var(--peso-forte); color: var(--verde-texto); line-height: 1.1; text-align: center; }
 .regua .dist small { display: block; font-size: var(--tamanho-1); color: var(--texto-suave); }
 
 /* Fila */
@@ -39,13 +39,13 @@
 
 /* Calculadora */
 .calc { padding: var(--espaco-5); }
-.calc label { display: block; font-weight: var(--peso-forte); color: var(--azul); margin-bottom: var(--espaco-2); }
-.calc input, .calc select { font: inherit; font-size: var(--tamanho-campo); width: 100%; padding: 10px 12px; border: 2px solid var(--azul-claro); border-radius: var(--forma-opcao); background-color: var(--branco); color: var(--texto); }
+.calc label { display: block; font-weight: var(--peso-forte); color: var(--titulo); margin-bottom: var(--espaco-2); }
+.calc input, .calc select { font: inherit; font-size: var(--tamanho-campo); width: 100%; padding: 10px 12px; border: 2px solid var(--borda); border-radius: var(--forma-opcao); background-color: var(--superficie-suave); color: var(--texto); }
 .calc .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-4); margin-bottom: var(--espaco-4); }
 
 .calc .resultado { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--espaco-3); }
-.calc .resultado div { background: var(--creme); border-radius: var(--forma-opcao); padding: var(--espaco-3); font-size: var(--tamanho-2); }
-.calc .resultado output { font-size: var(--tamanho-4); color: var(--verde-escuro); font-weight: var(--peso-forte); line-height: 1.2; }
+.calc .resultado div { background: var(--superficie-suave); border-radius: var(--forma-opcao); padding: var(--espaco-3); font-size: var(--tamanho-2); }
+.calc .resultado output { font-size: var(--tamanho-4); color: var(--verde-texto); font-weight: var(--peso-forte); line-height: 1.2; }
 
 /* Dinheiro */
 .dinheiro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
@@ -67,13 +67,13 @@
   .calc .campos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4) var(--espaco-5); }
   .calc .campos > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
   .calc .campos label { align-self: end; margin-bottom: 0; }
-  .calc .resultado { grid-template-columns: 1fr; gap: 0; background: var(--creme); border-radius: var(--forma-opcao); padding: var(--espaco-2) var(--espaco-5); }
+  .calc .resultado { grid-template-columns: 1fr; gap: 0; background: var(--superficie-suave); border-radius: var(--forma-opcao); padding: var(--espaco-2) var(--espaco-5); }
   .calc .resultado > div { grid-row: auto; grid-template-rows: none; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--espaco-4); row-gap: 2px; background: none; border-radius: 0; padding: var(--espaco-3) 0; }
-  .calc .resultado > div + div { border-top: 1px solid var(--areia); }
+  .calc .resultado > div + div { border-top: 1px solid var(--borda); }
   .calc .resultado .rot { grid-column: 1; grid-row: 1; align-self: end; font-size: var(--tamanho-2); }
   .calc .resultado small { grid-column: 1; grid-row: 2; margin: 0; align-self: start; }
   .calc .resultado > div > output { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: var(--tamanho-4); }
-  .calc .resultado > div:first-child > output { color: var(--azul); }
+  .calc .resultado > div:first-child > output { color: var(--titulo); }
 }
 
 /* Lojas do térreo */

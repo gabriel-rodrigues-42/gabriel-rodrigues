@@ -5,8 +5,8 @@
 /* Fluxo de hoje */
 .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
 .duas .cartao { padding: var(--espaco-4); }
-.duas .contra { background: var(--areia); box-shadow: none; }
-.duas .pro { background: var(--verde-claro); box-shadow: none; }
+.duas .contra { background: var(--areia-suave); box-shadow: none; }
+.duas .pro { background: var(--verde-suave); box-shadow: none; }
 .duas p { margin: var(--espaco-2) 0 0; font-size: var(--tamanho-2); }
 @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
 /* Camadas da proposta */
@@ -20,20 +20,20 @@
 .conversa .capa-acoes { justify-content: center; }
 
 /* Barras da capa */
-.barras-capa { margin: var(--espaco-5) 0; padding: var(--espaco-4) var(--espaco-5); background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
+.barras-capa { margin: var(--espaco-5) 0; padding: var(--espaco-4) var(--espaco-5); background: var(--superficie); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao); }
 .linha-barra { display: grid; grid-template-columns: 1fr auto; gap: var(--espaco-1) var(--espaco-3); align-items: center; margin-bottom: var(--espaco-4); }
-.linha-barra span { grid-column: 1 / -1; font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--azul); }
-.linha-barra .trilho { background: var(--creme); border-radius: var(--forma-pilula); height: 28px; overflow: hidden; }
+.linha-barra span { grid-column: 1 / -1; font-size: var(--tamanho-2); font-weight: var(--peso-forte); color: var(--titulo); }
+.linha-barra .trilho { background: var(--superficie-suave); border-radius: var(--forma-pilula); height: 28px; overflow: hidden; }
 .linha-barra .cheio { height: 100%; background: var(--verde); border-radius: var(--forma-pilula); min-width: 12px; }
-.linha-barra .cheio.pouco { background: var(--azul-medio); }
-.linha-barra b { font-size: var(--tamanho-4); color: var(--verde-escuro); min-width: 3ch; text-align: right; }
+.linha-barra .cheio.pouco { background: var(--azul-texto); }
+.linha-barra b { font-size: var(--tamanho-4); color: var(--verde-texto); min-width: 3ch; text-align: right; }
 
 /* Países */
 .paises { display: grid; gap: var(--espaco-4); margin-top: var(--espaco-4); }
 .pais-cartao { padding: var(--espaco-4) var(--espaco-5); }
 .pais-cartao .selo { margin-bottom: var(--espaco-3); }
 .pais-cartao h3 { margin-top: 0; }
-.pais-cartao.contra { background: var(--areia); box-shadow: none; }
+.pais-cartao.contra { background: var(--areia-suave); box-shadow: none; }
 .pais-cartao .fontes { font-size: var(--tamanho-1); margin: 0; }
 
 .paises { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -44,7 +44,7 @@
 .figura img { width: 100%; height: auto; display: block; border-radius: var(--forma-cartao); }
 .figura figcaption { font-size: var(--tamanho-1); color: var(--texto-suave); margin-top: var(--espaco-2); text-align: center; }
 /* Chamada para a reindustrialização */
-.ponte { background: var(--azul); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-5); }
+.ponte { background: var(--apoio-fundo); border: 1px solid var(--apoio-borda); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-5); }
 .ponte h3 { color: var(--amarelo); }
 .ponte p { color: var(--branco); }
 .ponte .botao { background: var(--amarelo); color: var(--azul); }
@@ -57,7 +57,7 @@ figure.frase strong { display: block; margin-bottom: var(--espaco-2); font-weigh
 figure.frase figcaption { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--espaco-3); }
 .assinatura { font-size: var(--tamanho-1); opacity: .9; }
 .assinatura span { white-space: nowrap; }
-figure.frase.azul { background: var(--azul); color: var(--branco); }
+figure.frase.azul { background: var(--apoio-fundo); border: 1px solid var(--apoio-borda); color: var(--branco); }
 figure.frase.azul strong { color: var(--amarelo); }
 figure.frase.verde { background: var(--verde-fundo); color: var(--branco); }
 figure.frase.amarelo { background: var(--amarelo); color: var(--azul); }
@@ -70,8 +70,8 @@ figure.frase .aviso-copiado:empty { display: none; }
 figure.frase.azul summary { background: var(--amarelo); }
 figure.frase.amarelo summary { background: var(--azul); color: var(--branco); }
 .menu-compartilhar summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
-.menu { position: absolute; left: 0; bottom: calc(100% + var(--espaco-2)); z-index: 5; min-width: 200px; display: grid; padding: var(--espaco-2); background: var(--branco); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); }
-.menu a, .menu button { display: block; text-align: left; padding: var(--espaco-2) var(--espaco-3); border-radius: var(--forma-opcao); color: var(--azul); font: inherit; font-weight: 700; text-decoration: none; background: none; border: 0; cursor: pointer; }
-.menu a:hover, .menu button:hover, .menu a:focus-visible, .menu button:focus-visible { background: var(--azul-claro); }
+.menu { position: absolute; left: 0; bottom: calc(100% + var(--espaco-2)); z-index: 5; min-width: 200px; display: grid; padding: var(--espaco-2); background: var(--superficie); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); }
+.menu a, .menu button { display: block; text-align: left; padding: var(--espaco-2) var(--espaco-3); border-radius: var(--forma-opcao); color: var(--titulo); font: inherit; font-weight: 700; text-decoration: none; background: none; border: 0; cursor: pointer; }
+.menu a:hover, .menu button:hover, .menu a:focus-visible, .menu button:focus-visible { background: var(--azul-suave); }
 @media (min-width: 640px) { .menu { left: auto; right: 0; } }
-.aviso-copiado { font-size: var(--tamanho-1); color: var(--verde-escuro); min-height: 1.2em; margin: 0; }
+.aviso-copiado { font-size: var(--tamanho-1); color: var(--verde-texto); min-height: 1.2em; margin: 0; }

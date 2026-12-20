@@ -42,35 +42,35 @@
 <script src="/design-system/melhorias.js" defer></script>
 <style>
   main { max-width: 960px; margin: 0 auto; padding: var(--espaco-7) var(--espaco-4) var(--espaco-7); }
-  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--azul); margin: var(--espaco-4) 0 var(--espaco-3); }
-  h2 { font-size: var(--tamanho-5); color: var(--azul); margin: var(--espaco-7) 0 var(--espaco-2); }
+  h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--titulo); margin: var(--espaco-4) 0 var(--espaco-3); }
+  h2 { font-size: var(--tamanho-5); color: var(--titulo); margin: var(--espaco-7) 0 var(--espaco-2); }
   .lead { font-size: var(--tamanho-3); color: var(--texto-suave); max-width: 640px; }
   .principios { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-5); }
-  .principios strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
+  .principios strong { display: block; color: var(--titulo); font-size: var(--tamanho-3); }
   .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--espaco-4); }
-  .cor { background: var(--branco); border-radius: var(--forma-cartao); overflow: hidden; box-shadow: var(--sombra-cartao); font-size: var(--tamanho-2); }
+  .cor { background: var(--superficie); border-radius: var(--forma-cartao); overflow: hidden; box-shadow: var(--sombra-cartao); font-size: var(--tamanho-2); }
   .cor div { height: 90px; border-radius: 0 0 40% 60% / 0 0 30% 22%; }
   .cor p { margin: 0; padding: 10px 14px 14px; }
   .cor code { color: var(--texto-suave); font-size: var(--tamanho-1); }
   .formas { display: flex; flex-wrap: wrap; gap: var(--espaco-5); align-items: center; }
-  .forma { width: 140px; height: 120px; display: grid; place-items: center; font-size: var(--tamanho-1); font-weight: 800; color: var(--azul); }
+  .forma { width: 140px; height: 120px; display: grid; place-items: center; font-size: var(--tamanho-1); font-weight: 800; color: var(--titulo); }
   .demo-progresso .opcao { min-height: 120px; }
-  .demo-progresso .opcao[aria-pressed="true"] { background: var(--verde-claro); border-color: var(--verde); }
+  .demo-progresso .opcao[aria-pressed="true"] { background: var(--verde-suave); border-color: var(--verde); }
   .vitrine { display: grid; gap: var(--espaco-4); }
   .linha { display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: center; }
   .tipo p { margin: 6px 0; }
-  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--forma-cartao); overflow: hidden; box-shadow: var(--sombra-cartao); background: #1b1b1b; }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--forma-cartao); overflow: hidden; box-shadow: var(--sombra-cartao); background: var(--escuro-fundo); }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .campos-demo label { display: block; font-weight: var(--peso-forte); margin: var(--espaco-3) 0 var(--espaco-1); }
   .campos-demo label:first-child { margin-top: 0; }
-  .campos-demo input, .campos-demo select { font: inherit; width: 100%; padding: 12px 14px; color: var(--texto); background-color: var(--creme); border: 2px solid var(--azul-claro); border-radius: var(--forma-opcao); }
+  .campos-demo input, .campos-demo select { font: inherit; width: 100%; padding: 12px 14px; color: var(--texto); background-color: var(--superficie-suave); border: 2px solid var(--borda); border-radius: var(--forma-opcao); }
   .fluxo-contrib { list-style: none; padding: 0; margin: var(--espaco-4) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--espaco-3); counter-reset: passo; }
-  .fluxo-contrib li { counter-increment: passo; background: var(--branco); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); padding: var(--espaco-4); font-size: var(--tamanho-2); }
+  .fluxo-contrib li { counter-increment: passo; background: var(--superficie); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); padding: var(--espaco-4); font-size: var(--tamanho-2); }
   .fluxo-contrib li::before { content: counter(passo); display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: var(--espaco-2); border-radius: var(--forma-bolha-2); background: var(--verde-fundo); color: var(--branco); font-weight: var(--peso-forte); }
-  .fluxo-contrib strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+  .fluxo-contrib strong { display: block; color: var(--titulo); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
   .demo-contrib gr-melhorias .melhorias { padding: 0; margin-top: var(--espaco-5); }
-  code.bloco { display: block; white-space: pre; overflow-x: auto; background: var(--azul); color: var(--branco); padding: var(--espaco-4); border-radius: var(--forma-opcao); font-size: var(--tamanho-2); }
-  a { color: var(--azul); }
+  code.bloco { display: block; white-space: pre; overflow-x: auto; background: var(--rodape-fundo); border: 1px solid var(--borda); color: var(--branco); padding: var(--espaco-4); border-radius: var(--forma-opcao); font-size: var(--tamanho-2); }
+  a { color: var(--link); }
 </style>
 </head>
 <body>
@@ -87,13 +87,17 @@
     <div class="cartao"><strong>Do Brasil</strong>Verde, amarelo e azul com papel creme de fundo. Brasileiro sem virar propaganda.</div>
   </div>
 
-  <h2>Cores</h2>
+  <h2>Cores semânticas (tema claro e escuro)</h2>
+  <p class="lead">Use sempre os tokens semânticos em páginas e componentes: eles mudam sozinhos entre o papel claro e o tema escuro ("Noite no Cerrado"). Troque o tema no rodapé para ver os valores mudarem ao vivo.</p>
+  <div class="grade" id="cores-semanticas"></div>
+
+  <h2>Cores da bandeira</h2>
   <div class="grade" id="cores"></div>
 
   <h2>Tipografia</h2>
   <div class="cartao tipo">
-    <p style="font-size: var(--tamanho-6); font-weight: 900; color: var(--azul); line-height: 1.1">Nunito 900, títulos</p>
-    <p style="font-size: var(--tamanho-4); font-weight: 800; color: var(--azul)">Nunito 800, subtítulos e botões</p>
+    <p style="font-size: var(--tamanho-6); font-weight: 900; color: var(--titulo); line-height: 1.1">Nunito 900, títulos</p>
+    <p style="font-size: var(--tamanho-4); font-weight: 800; color: var(--titulo)">Nunito 800, subtítulos e botões</p>
     <p style="font-size: var(--tamanho-3)">Nunito 400, texto corrido. Arredondada, amigável e fácil de ler no celular.</p>
     <p style="font-size: var(--tamanho-2); color: var(--texto-suave)">Texto suave, para notas e legendas.</p>
     <p style="font-size: var(--tamanho-2); color: var(--texto-suave)">Títulos nunca quebram palavra com hífen e têm linhas equilibradas, como manchete de jornal (regra em <code>moldura.css</code>). Título em cartão estreito usa <code>--tamanho-titulo-cartao</code>.</p>
@@ -102,10 +106,10 @@
 
   <h2>Formas</h2>
   <div class="formas">
-    <div class="forma" style="background: var(--amarelo-claro); border-radius: var(--forma-bolha-1)">bolha-1</div>
-    <div class="forma" style="background: var(--verde-claro); border-radius: var(--forma-bolha-2)">bolha-2</div>
-    <div class="forma" style="background: var(--azul-claro); border-radius: var(--forma-bolha-3)">bolha-3</div>
-    <div class="forma" style="background: var(--branco); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao)">cartão</div>
+    <div class="forma" style="background: var(--amarelo-suave); border-radius: var(--forma-bolha-1)">bolha-1</div>
+    <div class="forma" style="background: var(--verde-suave); border-radius: var(--forma-bolha-2)">bolha-2</div>
+    <div class="forma" style="background: var(--azul-suave); border-radius: var(--forma-bolha-3)">bolha-3</div>
+    <div class="forma" style="background: var(--superficie); border-radius: var(--forma-cartao); box-shadow: var(--sombra-cartao)">cartão</div>
     <div class="forma" style="background: var(--verde-fundo); color: var(--branco); border-radius: var(--forma-selo); height: 60px">selo</div>
   </div>
 
@@ -118,7 +122,7 @@
       <button class="botao">Botão</button><button class="botao verde">Botão verde</button><button class="botao secundario">Secundário</button>
     </div>
     <div class="cartao">
-      <strong style="color: var(--azul); font-size: var(--tamanho-4)">Cartão com <span class="destaque">destaque</span></strong>
+      <strong style="color: var(--titulo); font-size: var(--tamanho-4)">Cartão com <span class="destaque">destaque</span></strong>
       <p style="margin: 8px 0 16px">Use para agrupar uma ideia. A base azul clara embaixo dá a sensação de uma peça apoiada na mesa.</p>
       <div class="progresso" style="margin-bottom: 16px"><div style="width: 60%"></div></div>
       <div style="display: grid; gap: 10px">
@@ -226,16 +230,26 @@
   }));
 </script>
 <script>
-  const cores = [
-    ["--verde", "Ação principal, progresso"], ["--verde-escuro", "Texto verde sobre fundo claro"], ["--verde-fundo", "Fundo verde com texto branco (selo, botão verde)"], ["--verde-claro", "Fundos e bolhas"],
-    ["--amarelo", "Destaque, marca-texto"], ["--amarelo-claro", "Fundos e bolhas"],
-    ["--azul", "Títulos e botões"], ["--azul-medio", "Links e detalhes"], ["--azul-claro", "Trilhos e sombras"],
-    ["--creme", "Fundo das páginas"], ["--areia", "Chão nas animações"], ["--texto", "Texto principal"], ["--texto-suave", "Notas e legendas"],
+  const coresSemanticas = [
+    ["--fundo", "Fundo das páginas"], ["--superficie", "Cartões, campos e janelas"], ["--superficie-suave", "Blocos internos e opções"], ["--borda", "Divisórias, contornos e trilhos"],
+    ["--titulo", "Títulos e destaques fortes"], ["--texto", "Texto principal"], ["--texto-suave", "Notas, legendas e fontes"], ["--link", "Links no texto"],
+    ["--verde-texto", "Texto verde legível (AA)"], ["--azul-acao", "Botões e pílulas ativas"], ["--rodape-fundo", "Rodapé do site"], ["--apoio-fundo", "Cartão principal de apoio"],
   ];
-  const estilo = getComputedStyle(document.documentElement);
-  document.getElementById("cores").innerHTML = cores.map(([v, uso]) =>
-    `<div class="cor"><div style="background: var(${v})"></div><p><strong>${v.slice(2)}</strong><br><code>${estilo.getPropertyValue(v).trim()}</code><br>${uso}</p></div>`
-  ).join("");
+  const cores = [
+    ["--verde", "Ação principal, progresso"], ["--verde-escuro", "Verde escuro da paleta"], ["--verde-fundo", "Fundo verde com texto branco (selo, botão verde)"], ["--verde-claro", "Verde suave claro"],
+    ["--amarelo", "Destaque, marca-texto e botões"], ["--amarelo-claro", "Amarelo suave claro"],
+    ["--azul", "Azul da bandeira"], ["--azul-medio", "Azul médio da paleta"], ["--azul-claro", "Azul suave claro"],
+    ["--creme", "Papel claro"], ["--areia", "Chão e blocos neutros claros"],
+  ];
+  function pintarCores() {
+    const estilo = getComputedStyle(document.documentElement);
+    const bloco = ([v, uso]) =>
+      `<div class="cor"><div style="background: var(${v})"></div><p><strong>${v.slice(2)}</strong><br><code>${estilo.getPropertyValue(v).trim()}</code><br>${uso}</p></div>`;
+    document.getElementById("cores-semanticas").innerHTML = coresSemanticas.map(bloco).join("");
+    document.getElementById("cores").innerHTML = cores.map(bloco).join("");
+  }
+  pintarCores();
+  document.addEventListener("gr-tema", pintarCores);
 </script>
 </body>
 </html>

@@ -782,7 +782,7 @@
     y += 10;
     ctx.fillStyle = c.isento ? cor('--verde-claro') : cor('--amarelo-claro');
     roundRect(ctx, 80, y, W - 160, 70, 35); ctx.fill();
-    ctx.fillStyle = c.isento ? cor('--verde-escuro') : cor('--texto');
+    ctx.fillStyle = c.isento ? cor('--verde-escuro') : cor('--azul');
     ctx.font = `800 28px ${fonte}`; ctx.fillText(c.isento ? T.card.incentivo : T.card.semIncentivo, 110, y + 46);
     y += 130;
 

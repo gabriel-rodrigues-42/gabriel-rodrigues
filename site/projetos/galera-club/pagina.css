@@ -6,21 +6,21 @@
 
 /* Fluxo da venda: cores alternadas, o último passo em amarelo */
 .fluxo .n { background: var(--verde-fundo); }
-.fluxo li:nth-child(even) .n { background: var(--azul); }
+.fluxo li:nth-child(even) .n { background: var(--azul-acao); }
 .fluxo li:last-child .n { background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-3); }
 .fluxo p { margin: var(--espaco-1) 0 0; }
 
 /* O que já é brasileiro e o que ainda depende de fora */
 .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); margin-top: var(--espaco-4); }
 .duas .cartao { padding: var(--espaco-4) var(--espaco-5); box-shadow: none; }
-.duas .pro { background: var(--verde-claro); }
-.duas .contra { background: var(--areia); }
-.duas strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-2); }
+.duas .pro { background: var(--verde-suave); }
+.duas .contra { background: var(--areia-suave); }
+.duas strong { display: block; color: var(--titulo); font-size: var(--tamanho-3); margin-bottom: var(--espaco-2); }
 .duas ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--espaco-2); }
 @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
 
 /* Ponte com o FSRI */
-.ponte { background: var(--azul); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-4); }
+.ponte { background: var(--apoio-fundo); border: 1px solid var(--apoio-borda); color: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-5); margin-top: var(--espaco-4); }
 .ponte h3 { color: var(--amarelo); }
 .ponte p { color: var(--branco); }
 .ponte a { color: var(--branco); }
