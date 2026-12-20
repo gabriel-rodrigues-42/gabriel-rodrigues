@@ -225,12 +225,6 @@
   80%, 100% { transform: scale(1.42); opacity: 0; }
 }
 
-@keyframes av-girar-celular {
-  0%, 20%   { transform: rotate(0deg); }
-  50%, 75%  { transform: rotate(-90deg); }
-  100%      { transform: rotate(0deg); }
-}
-
 @keyframes av-modal-entra {
   from { opacity: 0; transform: translateY(10px); }
 }
@@ -303,12 +297,10 @@ dialog.av-modal::backdrop {
 .av-modal-titulo {
   margin: 0;
   color: var(--azul);
-  font-size: clamp(17px, 4.5vw, 22px);
+  font-size: clamp(15px, 4vw, 20px);
   font-weight: var(--peso-forte);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  text-wrap: balance;
   min-width: 0;
   flex: 1;
 }
@@ -358,7 +350,7 @@ dialog.av-modal[data-modo="curto"] .av-chamada {
 }
 
 dialog.av-modal[data-modo="curto"] .av-video-palco {
-  width: min(100%, calc((100dvh - 208px) * 9 / 16), 380px);
+  width: min(100%, calc((100dvh - 224px) * 9 / 16), 380px);
   aspect-ratio: 9 / 16;
 }
 
@@ -371,59 +363,12 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
   display: block;
 }
 
-/* Rodapé: aviso de girar celular + privacidade/YouTube + Fechar */
+/* Rodapé: privacidade/YouTube + Fechar */
 .av-modal-rodape {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-3);
   flex: none;
-}
-
-.av-girar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espaco-2);
-  padding: var(--espaco-2) var(--espaco-3);
-  border-radius: var(--forma-opcao-dentro);
-  font-size: var(--tamanho-1);
-  font-weight: var(--peso-forte);
-  background: var(--amarelo-claro);
-  color: var(--texto);
-  border: 1.5px solid var(--amarelo-escuro);
-}
-
-.av-girar[hidden] {
-  display: none;
-}
-
-.av-girar-texto {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-2);
-  min-width: 0;
-}
-
-.av-celular-icone {
-  flex: none;
-  animation: av-girar-celular 2.5s ease-in-out infinite;
-  transform-origin: center;
-}
-
-.av-girar-fechar {
-  border: none;
-  background: transparent;
-  color: inherit;
-  font-weight: var(--peso-forte);
-  cursor: pointer;
-  padding: 4px 6px;
-  flex: none;
-  opacity: .78;
-}
-
-.av-girar-fechar:focus-visible {
-  outline: 2px solid var(--azul);
-  border-radius: 6px;
 }
 
 .av-modal-rodape-linha {
@@ -449,40 +394,8 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
   font-weight: var(--peso-forte);
 }
 
-.av-modal-acoes {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-2);
-}
-
-.av-modal-alternar {
-  flex: 1;
-  min-height: 46px;
-  font: inherit;
-  font-weight: var(--peso-forte);
-  font-size: var(--tamanho-1);
-  border: 1.5px solid var(--amarelo-escuro);
-  border-radius: var(--forma-pilula);
-  background: var(--amarelo-claro);
-  color: var(--azul);
-  cursor: pointer;
-  padding: 10px 14px;
-  white-space: nowrap;
-  transition: background .15s ease, border-color .15s ease;
-}
-
-.av-modal-alternar:hover {
-  background: var(--amarelo);
-  border-color: var(--amarelo-escuro);
-}
-
-.av-modal-alternar:focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 2px;
-}
-
 .av-modal-fechar {
-  flex: 1;
+  width: 100%;
   min-height: 46px;
   font: inherit;
   font-weight: var(--peso-forte);
@@ -550,19 +463,9 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
     flex: 1;
   }
 
-  .av-modal-acoes {
-    flex: none;
-  }
-
-  .av-modal-alternar {
-    flex: none;
-    padding: 10px 16px;
-  }
-
   .av-modal-fechar {
-    flex: none;
     width: auto;
-    min-width: 112px;
+    min-width: 124px;
   }
 }
 
@@ -590,7 +493,6 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
   }
 
   .av-modal-topo-bloco,
-  .av-girar,
   .av-modal-meta {
     display: none;
   }
@@ -630,26 +532,11 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
     gap: 0;
   }
 
-  .av-modal-acoes {
-    gap: 6px;
-  }
-
-  .av-modal-alternar,
   .av-modal-fechar {
-    flex: none;
     width: auto;
     min-height: 32px;
-    padding: 5px 12px;
+    padding: 5px 14px;
     font-size: 12px;
-  }
-
-  .av-modal-alternar {
-    background: var(--amarelo);
-    color: var(--azul);
-    border-color: var(--amarelo);
-  }
-
-  .av-modal-fechar {
     background: var(--creme);
     color: var(--azul);
   }
@@ -659,7 +546,6 @@ dialog.av-modal[data-modo="curto"] .av-video-palco {
   .av-halo,
   .av-play::before,
   .av-pilula-ponto,
-  .av-celular-icone,
   dialog.av-modal[open] {
     animation: none !important;
   }
