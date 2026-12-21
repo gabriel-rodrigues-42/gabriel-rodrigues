@@ -77,9 +77,9 @@
   --livre-turquesa-claro: #d3f2ef;
   --livre-roxo-claro: #e8dff8;
 
-  /* Logo: G verde, pessoas azuis, estrelas amarelas (no escuro, ganham brilho e traço mais fino) */
+  /* Logo: G verde, pessoas na cor de título (azul no claro, branco no escuro), estrelas amarelas */
   --logo-g: var(--verde);
-  --logo-pessoas: var(--azul);
+  --logo-pessoas: var(--titulo);
   --logo-estrelas: var(--amarelo-escuro);
   --logo-g-traco: 2.2;
   --logo-pessoas-traco: 2.2;
@@ -213,10 +213,9 @@
   --bolha-verde: rgba(0, 156, 59, .10);
   --destaque-fundo: linear-gradient(transparent 80%, var(--amarelo) 80%);
   --logo-g: #2dd46c;
-  --logo-pessoas: #7ab3ff;
   --logo-estrelas: #ffdf00;
   --logo-g-traco: 2.05;
-  --logo-pessoas-traco: 1.85;
+  --logo-pessoas-traco: 1.7;
   --barra-cor: var(--texto-suave);
   --barra-cor-ativa: var(--link);
   --barra-traco: 1.8;
@@ -263,10 +262,9 @@
     --bolha-verde: rgba(0, 156, 59, .10);
     --destaque-fundo: linear-gradient(transparent 80%, var(--amarelo) 80%);
     --logo-g: #2dd46c;
-    --logo-pessoas: #7ab3ff;
     --logo-estrelas: #ffdf00;
     --logo-g-traco: 2.05;
-    --logo-pessoas-traco: 1.85;
+    --logo-pessoas-traco: 1.7;
     --barra-cor: var(--texto-suave);
     --barra-cor-ativa: var(--link);
     --barra-traco: 1.8;
